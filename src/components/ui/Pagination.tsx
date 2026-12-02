@@ -8,6 +8,8 @@ interface PaginationProps {
   basePath: string;
   startCursor?: string | null;
   endCursor?: string | null;
+  /** Last page that is served; deeper pages return 404. */
+  maxPage?: number;
 }
 
 export default function Pagination({
@@ -16,7 +18,9 @@ export default function Pagination({
   basePath,
   startCursor,
   endCursor,
+  maxPage,
 }: PaginationProps) {
+  const canGoNext = hasNextPage && (maxPage === undefined || currentPage < maxPage);
   // Helper to build hrefs by merging/updating query params reliably
   const buildHref = (
     updates: Record<string, string | number | null | undefined>
@@ -64,7 +68,7 @@ export default function Pagination({
         </span>
       </div>
       <div className="flex w-0 flex-1 justify-end">
-        {hasNextPage && (
+        {canGoNext && (
           <Link
             href={buildHref({
               page: currentPage + 1,

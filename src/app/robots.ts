@@ -22,9 +22,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: "/admin",
+        // Paginated archives (?page=N&after=cursor) are rendered live from
+        // WordPress on every request; crawlers walking them overloaded the
+        // backend. Articles are reachable through the sitemap.
+        disallow: ["/admin", "/*?page=", "/*&page=", "/*?after=", "/*&after="],
       },
     ],
-    sitemap: "https://paginaum.pt/sitemap/0.xml",
+    sitemap: "https://paginaum.pt/sitemap.xml",
   };
 }

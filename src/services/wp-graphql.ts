@@ -7,7 +7,27 @@ import { WP_URL } from "./config";
 // WordPress intermittently answers with an HTML database-error page — under a
 // 200 status and a JSON content-type — which urql surfaces as a networkError
 // while parsing. Left alone these blips blank out whichever block was unlucky.
-const REQUEST_TIMEOUT_MS = 15_000;
+// Short enough that a stalled backend fails the render well inside Vercel's
+// 30 s function limit instead of pinning a worker on both sides.
+const REQUEST_TIMEOUT_MS = 10_000;
+
+const isTimeout = (error: unknown) =>
+  error instanceof Error &&
+  (error.name === "TimeoutError" || error.name === "AbortError");
+
+/**
+ * Query context that lets Next's data cache keep the GraphQL response for
+ * `seconds`, across requests and function instances. Use it on pages whose
+ * content may lag a few minutes (archives, sitemap), never for admin data.
+ * The signal is repeated here because a context `fetchOptions` replaces the
+ * client's, it does not merge with it.
+ */
+export const cachedFor = (seconds: number) => ({
+  fetchOptions: () => ({
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    next: { revalidate: seconds },
+  }),
+});
 
 export const makeClient = () => {
   return createClient({
@@ -15,13 +35,16 @@ export const makeClient = () => {
     exchanges: [
       cacheExchange,
       // Retry transport failures only. GraphQL errors are deterministic — the
-      // same malformed query would just fail three times.
+      // same malformed query would just fail three times. A timeout is not
+      // retried either: it means the backend is overloaded, and retrying
+      // multiplies the load that caused it.
       retryExchange({
         initialDelayMs: 300,
         maxDelayMs: 5_000,
         randomDelay: true,
         maxNumberAttempts: 3,
-        retryIf: (error) => !!error.networkError,
+        retryIf: (error) =>
+          !!error.networkError && !isTimeout(error.networkError),
       }),
       fetchExchange,
     ],
@@ -34,6 +57,12 @@ export const makeClient = () => {
 };
 
 export const { getClient } = registerUrql(makeClient);
+
+// Archive pages (/author, /cat, /tag): how long their queries are cached and
+// how deep their pagination goes. Twelve posts a page, so twenty pages cover
+// the last 240 stories of any author or section.
+export const ARCHIVE_CACHE_SECONDS = 300;
+export const ARCHIVE_MAX_PAGE = 20;
 
 export const GET_CATEGORY_METADATA = graphql(`
   query GetCategoryMetadata($slug: String!) {

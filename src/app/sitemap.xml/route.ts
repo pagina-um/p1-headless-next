@@ -22,6 +22,10 @@ function errorResponse() {
   });
 }
 
+// Rebuilt at most once an hour. Without this every crawler fetch walked all
+// posts in fifty consecutive queries, and several crawlers fetch it an hour.
+export const revalidate = 3600;
+
 export async function GET() {
   const BASE_URL = "https://paginaum.pt";
   const xmlBuilder: string[] = [];

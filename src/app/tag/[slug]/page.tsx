@@ -1,10 +1,11 @@
-import { GET_POSTS_BY_TAG_SLUG, GET_TAG_METADATA, getClient } from "@/services/wp-graphql";
+import { GET_POSTS_BY_TAG_SLUG, GET_TAG_METADATA, getClient, cachedFor, ARCHIVE_CACHE_SECONDS, ARCHIVE_MAX_PAGE } from "@/services/wp-graphql";
 import Link from "next/link";
 import Image from "next/image";
 import Pagination from "@/components/ui/Pagination";
 import { formatDate } from "@/utils/categoryUtils";
 import { Calendar, User } from "lucide-react";
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 // Enable ISR with 1 hour revalidation for better caching
 // First page load will be cached, subsequent pagination requests will be dynamic
@@ -12,13 +13,17 @@ export const revalidate = 86400;
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ page?: string; after?: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const { page, after } = await searchParams;
+  const paginated = (Number(page) || 1) > 1 || !!after;
   const { data } = await getClient().query(GET_TAG_METADATA, {
     slug,
-  });
+  }, cachedFor(ARCHIVE_CACHE_SECONDS));
 
   const tag = data?.tags?.nodes[0];
   const name = tag?.name || slug;
@@ -31,6 +36,9 @@ export async function generateMetadata({
       title: name,
       description,
     },
+    // Only the first page of an archive is worth indexing; the rest is
+    // also disallowed in robots.txt.
+    robots: paginated ? { index: false, follow: false } : undefined,
   };
 }
 
@@ -44,6 +52,7 @@ export default async function TagPage({
   const { slug } = await params;
   const { page, after } = await searchParams;
   const currentPage = Number(page) || 1;
+  if (currentPage > ARCHIVE_MAX_PAGE) notFound();
   const postsPerPage = 12; // Increased for grid layout
 
   const afterCursor = after ? decodeURIComponent(after) : null;
@@ -55,9 +64,9 @@ export default async function TagPage({
       postsPerPage,
       after: afterCursor,
     },
-    currentPage > 1 || !!afterCursor
-      ? { requestPolicy: "network-only" }
-      : undefined
+    // Cached across requests: crawlers paging the archive used to hit
+    // WordPress twice per page, and the first page is the one readers see.
+    cachedFor(ARCHIVE_CACHE_SECONDS)
   );
 
   const tag = data?.tags?.nodes[0];
@@ -125,6 +134,7 @@ export default async function TagPage({
           currentPage={currentPage}
           hasNextPage={pageInfo.hasNextPage}
           basePath={`/tag/${slug}`}
+          maxPage={ARCHIVE_MAX_PAGE}
           startCursor={pageInfo.startCursor}
           endCursor={pageInfo.endCursor}
         />
