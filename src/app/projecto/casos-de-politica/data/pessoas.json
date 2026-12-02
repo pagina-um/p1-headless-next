@@ -2042,10 +2042,14 @@
   {
     "id": "fernando-ruas",
     "name": "Fernando Ruas",
-    "fullNames": ["Fernando Carvalho Ruas"],
+    "fullNames": [
+      "Fernando Carvalho Ruas",
+      "Fernando de Carvalho Ruas"
+    ],
     "recordIds": [
       "fernando-ruas-viseu-mandato-rejeitado-1997",
-      "fernando-ruas-pedradas-absolvicao-2010"
+      "fernando-ruas-pedradas-absolvicao-2010",
+      "viseu-atraso-adicionais-multas-2025"
     ],
     "source": {
       "label": "Diário da República · STA, 3 Setembro 1997, recurso 42.794",
@@ -3538,10 +3542,13 @@
   {
     "id": "jose-manuel-bolieiro",
     "name": "José Manuel Bolieiro",
-    "fullNames": ["José Manuel Cabral Dias Bolieiro"],
+    "fullNames": [
+      "José Manuel Cabral Dias Bolieiro"
+    ],
     "recordIds": [
       "bolieiro-azores-parque-qualificacao",
-      "azores-parque-responsabilidade-administradores"
+      "azores-parque-responsabilidade-administradores",
+      "amism-senhas-presenca-sao-miguel-2004"
     ],
     "source": {
       "label": "PSD/Açores · história dos congressos e composição dos órgãos internos",
@@ -4966,8 +4973,13 @@
   {
     "id": "miguel-albuquerque",
     "name": "Miguel Albuquerque",
-    "fullNames": [],
-    "recordIds": ["albuquerque-inqueritos-madeira"],
+    "fullNames": [
+      "Miguel Filipe Machado de Albuquerque"
+    ],
+    "recordIds": [
+      "albuquerque-inqueritos-madeira",
+      "funchal-albuquerque-atraso-informacao-participadas-2012"
+    ],
     "source": {
       "label": "Jornal de Negócios / Lusa · informação da PGR",
       "href": "https://www.jornaldenegocios.pt/economia/justica/amp/pj-cria-equipa-exclusiva-so-para-investigar-corrupcao-na-madeira"
@@ -5799,10 +5811,14 @@
   {
     "id": "ricardo-silva",
     "name": "Ricardo Silva",
-    "fullNames": ["Ricardo José Moniz da Silva"],
+    "fullNames": [
+      "Ricardo José Moniz da Silva"
+    ],
     "recordIds": [
       "ribeira-grande-remuneracoes",
-      "ribeira-grande-remuneracoes-financeiro"
+      "ribeira-grande-remuneracoes-financeiro",
+      "amism-parecer-defesa-ricardo-silva-2013",
+      "amism-senhas-presenca-sao-miguel-2004"
     ],
     "source": {
       "label": "Açoriano Oriental · condenação em recurso",
@@ -6816,7 +6832,8 @@
       "Humberto António Figueira da Silva"
     ],
     "recordIds": [
-      "fatima-humberto-silva-filstone"
+      "fatima-humberto-silva-filstone",
+      "fatima-casa-mortuaria-arrendamento"
     ],
     "source": {
       "label": "Junta de Freguesia de Fátima · tomada de posse em 2021",
@@ -6906,6 +6923,449 @@
     "source": {
       "label": "Câmara de Mesão Frio · acta da reunião de 5 de Janeiro de 2024",
       "href": "https://www.cm-mesaofrio.pt/cmmesaofrio/uploads/document/file/1884/ata_1_de_2024.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "rui-ventura",
+    "name": "Rui Ventura",
+    "fullNames": [],
+    "recordIds": [
+      "pinhel-ventura-peculato-de-uso-2025"
+    ],
+    "source": {
+      "label": "Relação de Coimbra · acórdão de 8 de Julho de 2025",
+      "href": "https://diariodarepublica.pt/dr/detalhe/acordao/20-2025-930006575"
+    },
+    "portrait": null
+  },
+  {
+    "id": "francisco-guimaraes",
+    "name": "Francisco Guimarães",
+    "fullNames": [
+      "Francisco José Mateus Albuquerque Guimarães"
+    ],
+    "recordIds": [
+      "mogadouro-seguranca-absolvicao-2026"
+    ],
+    "source": {
+      "label": "Mensageiro de Bragança · reportagem de Glória Lopes sobre a leitura do acórdão",
+      "href": "https://www.mdb.pt/noticia/ex-autarca-de-mogadouro-absolvido-de-tres-crimes-de-prevaricacao"
+    },
+    "portrait": null
+  },
+  {
+    "id": "evaristo-neves",
+    "name": "Evaristo Neves",
+    "fullNames": [
+      "Evaristo António Neves"
+    ],
+    "recordIds": [
+      "mogadouro-seguranca-absolvicao-2026"
+    ],
+    "source": {
+      "label": "Mensageiro de Bragança · reportagem de Glória Lopes sobre a leitura do acórdão",
+      "href": "https://www.mdb.pt/noticia/ex-autarca-de-mogadouro-absolvido-de-tres-crimes-de-prevaricacao"
+    },
+    "portrait": null
+  },
+  {
+    "id": "joana-silva-mogadouro",
+    "name": "Joana Silva",
+    "fullNames": [
+      "Joana Filipa Vicente da Silva"
+    ],
+    "recordIds": [
+      "mogadouro-seguranca-absolvicao-2026"
+    ],
+    "source": {
+      "label": "Mensageiro de Bragança · reportagem de Glória Lopes sobre a leitura do acórdão",
+      "href": "https://www.mdb.pt/noticia/ex-autarca-de-mogadouro-absolvido-de-tres-crimes-de-prevaricacao"
+    },
+    "portrait": null
+  },
+  {
+    "id": "jose-manuel-pereira-mendes",
+    "name": "José Manuel Pereira Mendes",
+    "fullNames": [],
+    "recordIds": [
+      "tondela-nandufe-combustiveis-2020"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · relatório 9/2021 da 2.ª Secção, decisão penal e trânsito",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosVerificacaoInternaContas/Documents/2021/vic-dgtc-rel009-2021-2s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "carlos-alberto-henriques-antunes-dos-santos",
+    "name": "Carlos Alberto Henriques Antunes dos Santos",
+    "fullNames": [],
+    "recordIds": [
+      "tondela-nandufe-combustiveis-2020"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · relatório 9/2021 da 2.ª Secção, decisão penal e trânsito",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosVerificacaoInternaContas/Documents/2021/vic-dgtc-rel009-2021-2s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "conceicao-azevedo",
+    "name": "Conceição Azevedo",
+    "fullNames": [
+      "Maria da Conceição Rodrigues de Azevedo"
+    ],
+    "recordIds": [
+      "viseu-atraso-adicionais-multas-2025"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · acórdão 6/2025, plenário da 3.ª Secção",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2025/ac006-2025-3s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "joao-paulo-gouveia",
+    "name": "João Paulo Gouveia",
+    "fullNames": [
+      "João Paulo Lopes Gouveia"
+    ],
+    "recordIds": [
+      "viseu-atraso-adicionais-multas-2025"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · acórdão 6/2025, plenário da 3.ª Secção",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2025/ac006-2025-3s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "antonio-soares-marques",
+    "name": "António Soares Marques",
+    "fullNames": [],
+    "recordIds": [
+      "mangualde-processos-contraordenacao-2014",
+      "mangualde-extincao-pagamento-multas-2009"
+    ],
+    "source": {
+      "label": "RTP / Lusa · leitura do acórdão, 14 de Fevereiro de 2014",
+      "href": "https://www.rtp.pt/noticias/pais/antigo-presidente-da-camara-de-mangualde-condenado-a-pena-suspensa-de-prisao_n716922"
+    },
+    "portrait": null
+  },
+  {
+    "id": "antonio-agnelo-de-figueiredo",
+    "name": "António Agnelo de Figueiredo",
+    "fullNames": [
+      "António Agnelo Almeida Esteves de Figueiredo"
+    ],
+    "recordIds": [
+      "mangualde-extincao-pagamento-multas-2009"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · sentença nominal 3/2009, de 16 de Julho",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2009/st003-2009-3s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "marco-paulo-cardoso-rodrigues",
+    "name": "Marco Rodrigues",
+    "fullNames": [
+      "Marco Paulo Cardoso Rodrigues"
+    ],
+    "recordIds": [
+      "alijo-marco-rodrigues-perda-mandato",
+      "alijo-marco-rodrigues-desobediencia-2017",
+      "alijo-castedo-contas-gerencia-2011",
+      "alijo-castedo-contas-gerencia-2012",
+      "alijo-castedo-cotas-contas-gerencia-2014"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · sentença n.º 18/2017, 2.ª Secção, factos provados e dispositivo",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/2s/Documents/2017/st018-2017-2s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "carlos-ferreira-neves",
+    "name": "Carlos Ferreira Neves",
+    "fullNames": [],
+    "recordIds": [
+      "fatima-casa-mortuaria-arrendamento"
+    ],
+    "source": {
+      "label": "O MIRANTE · pronúncia, recurso e posição de Carlos Neves, 06-12-2025",
+      "href": "https://omirante.pt/sociedade/2025-12-06-autarcas-do-anterior-executivo-da-junta-de-fatima-sao-arguidos-no-caso-da-casa-mortuaria-8c3b56fe"
+    },
+    "portrait": null
+  },
+  {
+    "id": "antonio-jorge-neves-oliveira",
+    "name": "António Jorge Neves Oliveira",
+    "fullNames": [],
+    "recordIds": [
+      "fatima-casa-mortuaria-arrendamento"
+    ],
+    "source": {
+      "label": "O MIRANTE · pronúncia, recurso e posição de Carlos Neves, 06-12-2025",
+      "href": "https://omirante.pt/sociedade/2025-12-06-autarcas-do-anterior-executivo-da-junta-de-fatima-sao-arguidos-no-caso-da-casa-mortuaria-8c3b56fe"
+    },
+    "portrait": null
+  },
+  {
+    "id": "rogerio-bacalhau",
+    "name": "Rogério Bacalhau",
+    "fullNames": [
+      "Rogério Conceição Bacalhau Coelho"
+    ],
+    "recordIds": [
+      "faro-bacalhau-terceira-circular-adicional"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · sentença n.º 3/2024, 1.ª Secção",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/1s/Documents/2024/st003-2024-1s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "abilio-maria-camacho",
+    "name": "Abílio Camacho",
+    "fullNames": [
+      "Abílio Maria Camacho"
+    ],
+    "recordIds": [
+      "caldas-santo-onofre-despesas-representacao"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · sentença n.º 4/2022, factos provados, trânsito e dispositivo",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2022/st004-2022-3s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "miguel-silva-gouveia",
+    "name": "Miguel Silva Gouveia",
+    "fullNames": [
+      "Miguel Sérgio Camacho Silva Gouveia"
+    ],
+    "recordIds": [
+      "funchal-canto-do-muro-sociohabita-2021"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · relatório 6/2021, decisão e anexo sobre o visto",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosAuditoria/Documents/2021/rel006-2021-srmtc.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "madalena-nunes",
+    "name": "Madalena Nunes",
+    "fullNames": [
+      "Maria Madalena Caetano Sacramento Nunes"
+    ],
+    "recordIds": [
+      "funchal-canto-do-muro-sociohabita-2021"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · relatório 6/2021, decisão e anexo sobre o visto",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosAuditoria/Documents/2021/rel006-2021-srmtc.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "jose-leonardo-silva",
+    "name": "José Leonardo Silva",
+    "fullNames": [
+      "José Leonardo Goulart da Silva"
+    ],
+    "recordIds": [
+      "horta-jose-leonardo-associacao-mar-visto-2019"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · relatório 2/2024, apuramento de responsabilidade financeira",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosApuramentoResponsabilidades/Documents/2024/arf-sratc-rel002-2024.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "gabriel-de-lima-farinha",
+    "name": "Gabriel Farinha",
+    "fullNames": [
+      "Gabriel de Lima Farinha"
+    ],
+    "recordIds": [
+      "porto-moniz-farinha-correia-progressoes-2016"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · acórdão 17/2016, com data de trânsito",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac017-2016-3s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "edegar-valter-castro-correia",
+    "name": "Valter Correia",
+    "fullNames": [
+      "Edegar Valter Castro Correia"
+    ],
+    "recordIds": [
+      "porto-moniz-farinha-correia-progressoes-2016"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · acórdão 17/2016, com data de trânsito",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac017-2016-3s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "joao-ferreira-ponte",
+    "name": "João Ponte",
+    "fullNames": [
+      "João António Ferreira Ponte"
+    ],
+    "recordIds": [
+      "amism-senhas-presenca-sao-miguel-2004"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · acórdão 25/2016, com sanções individualizadas",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac025-2016-3s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "rui-camara-melo",
+    "name": "Rui Melo",
+    "fullNames": [
+      "Rui António Dias da Câmara Carvalho e Melo"
+    ],
+    "recordIds": [
+      "amism-senhas-presenca-sao-miguel-2004"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · acórdão 25/2016, com sanções individualizadas",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac025-2016-3s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "antonio-paixao-melo-borges",
+    "name": "António Borges",
+    "fullNames": [
+      "António Luís da Paixão Melo Borges"
+    ],
+    "recordIds": [
+      "amism-senhas-presenca-sao-miguel-2004"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · acórdão 25/2016, com sanções individualizadas",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac025-2016-3s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "antonio-raposo-cordeiro",
+    "name": "António Cordeiro",
+    "fullNames": [
+      "António Fernando Raposo Cordeiro"
+    ],
+    "recordIds": [
+      "amism-senhas-presenca-sao-miguel-2004"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · acórdão 25/2016, com sanções individualizadas",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac025-2016-3s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "fernando-moniz-sousa",
+    "name": "Fernando Sousa",
+    "fullNames": [
+      "Fernando Moniz Sousa"
+    ],
+    "recordIds": [
+      "amism-senhas-presenca-sao-miguel-2004"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · acórdão 25/2016, com sanções individualizadas",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac025-2016-3s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "nina-rodrigues-pinto",
+    "name": "Nina Pinto",
+    "fullNames": [
+      "Nina Márcia Pacheco Rodrigues Pinto"
+    ],
+    "recordIds": [
+      "amism-senhas-presenca-sao-miguel-2004"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · acórdão 25/2016, com sanções individualizadas",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac025-2016-3s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "francisco-da-silva-alvares",
+    "name": "Francisco Álvares",
+    "fullNames": [
+      "Francisco da Silva Álvares"
+    ],
+    "recordIds": [
+      "amism-senhas-presenca-sao-miguel-2004"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · acórdão 25/2016, com sanções individualizadas",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac025-2016-3s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "gualberto-pimentel-bento",
+    "name": "Gualberto Bento",
+    "fullNames": [
+      "Gualberto Pimentel Bento"
+    ],
+    "recordIds": [
+      "amism-senhas-presenca-sao-miguel-2004"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · acórdão 25/2016, com sanções individualizadas",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac025-2016-3s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "jaime-costa-rita",
+    "name": "Jaime Rita",
+    "fullNames": [
+      "Jaime Manuel Serpa Costa Rita"
+    ],
+    "recordIds": [
+      "amism-senhas-presenca-sao-miguel-2004"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · acórdão 25/2016, com sanções individualizadas",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac025-2016-3s.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "jose-daniel-medeiros-raposo",
+    "name": "José Raposo",
+    "fullNames": [
+      "José Daniel de Medeiros Raposo"
+    ],
+    "recordIds": [
+      "amism-senhas-presenca-sao-miguel-2004"
+    ],
+    "source": {
+      "label": "Tribunal de Contas · acórdão 25/2016, com sanções individualizadas",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac025-2016-3s.pdf"
     },
     "portrait": null
   }
