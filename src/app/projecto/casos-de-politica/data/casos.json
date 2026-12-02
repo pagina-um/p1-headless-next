@@ -7180,21 +7180,23 @@
   },
   {
     "id": "lima-rosalina-ribeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
     "status": "Em julgamento · pedido de prescrição rejeitado",
-    "date": "2026-11-19",
-    "dateLabel": "2026-11-19",
+    "date": "2026-11-26",
+    "dateLabel": "2026-11-26",
     "datePrecision": "day",
-    "dateKind": "Data da sessão de julgamento noticiada",
+    "dateKind": "Data da sessão de julgamento",
     "year": 2026,
     "title": "Duarte Lima: julgamento pela morte de Rosalina Ribeiro",
-    "summary": "O julgamento de Duarte Lima pela morte de Rosalina Ribeiro começou em Sintra em 5 de Novembro de 2026. Na sessão de 19 de Novembro, o tribunal rejeitou o pedido de prescrição apresentado pela defesa.",
-    "detail": "A acusação refere-se ao homicídio ocorrido no Brasil em 2009. O julgamento foi precedido de adiamentos e da obtenção de elementos das autoridades brasileiras. Esta ficha é distinta do processo Homeland. O julgamento ainda decorria na data da revisão.",
+    "summary": "O julgamento de Duarte Lima pela morte de Rosalina Ribeiro começou em Sintra em 5 de Novembro de 2026. Na sessão de 26 de Novembro, o tribunal voltou a pedir apoio ao Ministério dos Negócios Estrangeiros para localizar testemunhas no Brasil.",
+    "detail": "A acusação respeita ao homicídio ocorrido no Brasil em 2009. Na sessão de 19 de Novembro de 2026, o tribunal rejeitou o pedido de prescrição da defesa. O julgamento prosseguiu com a produção de prova.",
     "affiliation": "PSD · antigo deputado e líder parlamentar. A imputação respeita a factos posteriores ao exercício desse cargo.",
-    "finality": "Não existe condenação neste julgamento nas fontes consultadas até 20 de Novembro de 2026. O arguido beneficia da presunção de inocência.",
+    "finality": "Na sessão documentada em 26 de Novembro de 2026, o julgamento continuava em primeira instância. Até 2 de Dezembro ficou por localizar sentença.",
     "penalty": "",
     "amount": null,
     "caseNumber": "",
@@ -7202,15 +7204,17 @@
     "location": "",
     "topic": "",
     "procedureType": "",
-    "reference": "Diário de Notícias · documentação e marcação do julgamento",
-    "sourceName": "Imprensa nacional",
+    "reference": "Lusa / DIÁRIO de Notícias da Madeira · sessão de julgamento de 26-11-2026",
+    "sourceName": "Imprensa · Lusa",
     "source": {
-      "label": "Diário de Notícias · documentação e marcação do julgamento",
-      "href": "https://www.dn.pt/sociedade/julgamento-do-ex-deputado-duarte-lima-vai-avanar-acusado-pelo-homicdio-de-rosalina-ribeiro-no-brasil"
+      "label": "Lusa / DIÁRIO de Notícias da Madeira · sessão de julgamento de 26-11-2026",
+      "href": "https://www.dnoticias.pt/2026/11/26/514421-tribunal-pede-ajuda-ao-mne-para-localizar-testemunhas-no-caso-de-duarte-lima/"
     },
-    "checkedAt": "2026-11-20",
+    "checkedAt": "2026-12-02",
     "researchBatch": "history-2026-11-20",
-    "related": ["lima-homeland"],
+    "related": [
+      "lima-homeland"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -7239,9 +7243,20 @@
         "dateLabel": "2026-11-19",
         "datePrecision": "day",
         "text": "Tribunal rejeita a prescrição e prossegue a prova."
+      },
+      {
+        "date": "2026-11-26",
+        "dateLabel": "2026-11-26",
+        "datePrecision": "day",
+        "text": "Na terceira sessão do julgamento, o tribunal volta a solicitar apoio ao Ministério dos Negócios Estrangeiros para localizar testemunhas no Brasil."
       }
     ],
     "sources": [
+      {
+        "label": "Lusa / DIÁRIO de Notícias da Madeira · sessão de julgamento de 26-11-2026",
+        "href": "https://www.dnoticias.pt/2026/11/26/514421-tribunal-pede-ajuda-ao-mne-para-localizar-testemunhas-no-caso-de-duarte-lima/",
+        "kind": "Imprensa · Lusa"
+      },
       {
         "label": "Diário de Notícias · documentação e marcação do julgamento",
         "href": "https://www.dn.pt/sociedade/julgamento-do-ex-deputado-duarte-lima-vai-avanar-acusado-pelo-homicdio-de-rosalina-ribeiro-no-brasil",
@@ -8523,17 +8538,17 @@
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
-    "status": "Julgamento concluído · leitura do acórdão adiada",
-    "date": "2026-11-20",
-    "dateLabel": "2026-11-20",
+    "status": "Leitura do acórdão marcada para 2 de Dezembro de 2026",
+    "date": "2026-12-01",
+    "dateLabel": "2026-12-01",
     "datePrecision": "day",
-    "dateKind": "Adiamento da leitura do acórdão",
+    "dateKind": "Notícia da nova marcação da leitura do acórdão",
     "year": 2026,
-    "title": "Barcelos: sentença do processo GProtect adiada",
-    "summary": "A greve dos funcionários judiciais impediu a leitura do acórdão no Tribunal de Braga em 20 de Novembro de 2026. O SETE JORNAL noticiou o adiamento no próprio dia.",
+    "title": "Barcelos — leitura do acórdão no caso GProtect marcada para 2 de Dezembro",
+    "summary": "Depois de a greve dos funcionários judiciais impedir a leitura de 20 de Novembro, O MINHO anunciou que o Tribunal de Braga marcou a leitura do acórdão para 2 de Dezembro.",
     "detail": "A acusação sustenta favorecimento da GProtect através de ajustes directos e imputa prevaricação e abuso de poder. A decisão de pronúncia noticiada em 2022 identifica contratos de segurança na Câmara e na Escola de Tecnologia e Gestão, da Empresa Municipal de Educação e Cultura de Barcelos (EMEC), entre 2010 e 2017. Alexandre Maciel, arguido neste processo e antigo vereador, integrou também o conselho de administração da EMEC empossado em 14 de Outubro de 2013, segundo a relação oficial dos órgãos sociais. A documentação consultada não permite imputar-lhe individualmente todos os contratos do processo nem antecipa uma condenação. O caso é distinto dos contratos para eventos, do concurso das luminárias e do processo individual de deslocações de outro antigo presidente da EMEC. Em Outubro de 2026, a leitura já tinha sido adiada após a comunicação de uma alteração não substancial dos factos e um pedido de prazo pela defesa.",
     "affiliation": "Antigos responsáveis do executivo eleito pelo PS, incluindo Costa Gomes, Domingos Pereira, Maria Armandina Saleiro e Alexandre Maciel. A militância pessoal de Alexandre Maciel está comprovada: um comunicado do secretariado concelhio do PS, reproduzido pelo Diário do Minho em 3 de Março de 2021, identifica-o como militante. A fonte de 2021 não fixa a data de inscrição no partido. O acórdão 698/2023 do Tribunal Constitucional identifica Miguel Jorge Costa Gomes como militante do PS e antigo presidente da concelhia; esta prova é histórica e não afirma militância actual após a expulsão discutida nesse acórdão.",
-    "finality": "Até 27 de Novembro de 2026 ficaram por localizar nova marcação e acórdão posteriores ao adiamento de 20 de Novembro.",
+    "finality": "Na madrugada de 2 de Dezembro de 2026, o último elemento confirmado era a nova marcação. O resultado da leitura ficou por apurar.",
     "penalty": "",
     "amount": null,
     "caseNumber": "",
@@ -8541,13 +8556,13 @@
     "location": "Barcelos",
     "topic": "",
     "procedureType": "",
-    "reference": "SETE JORNAL · 20-11-2026",
+    "reference": "O MINHO · nova marcação da leitura do acórdão, 01-12-2026",
     "sourceName": "Imprensa regional",
     "source": {
-      "label": "SETE JORNAL · 20-11-2026",
-      "href": "https://setejornal.pt/greve-nos-tribunais-volta-a-adiar-leitura-do-acordao-no-caso-g-protect/"
+      "label": "O MINHO · nova marcação da leitura do acórdão, 01-12-2026",
+      "href": "https://ominho.pt/ex-autarca-de-barcelos-conhece-sentenca-por-ajustes-a-firma-de-seguranca-esta-quarta-feira/"
     },
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-02",
     "researchBatch": "imprensa-local-2026-11-27",
     "related": [
       "pereira-barcelos-envelope",
@@ -8616,9 +8631,20 @@
         "dateLabel": "2026-11-20",
         "datePrecision": "day",
         "text": "A greve dos funcionários judiciais impede a leitura do acórdão marcada para esse dia."
+      },
+      {
+        "date": "2026-12-01",
+        "dateLabel": "2026-12-01",
+        "datePrecision": "day",
+        "text": "O MINHO noticia que a leitura do acórdão ficou marcada para 2 de Dezembro."
       }
     ],
     "sources": [
+      {
+        "label": "O MINHO · nova marcação da leitura do acórdão, 01-12-2026",
+        "href": "https://ominho.pt/ex-autarca-de-barcelos-conhece-sentenca-por-ajustes-a-firma-de-seguranca-esta-quarta-feira/",
+        "kind": "Imprensa regional"
+      },
       {
         "label": "SETE JORNAL · 20-11-2026",
         "href": "https://setejornal.pt/greve-nos-tribunais-volta-a-adiar-leitura-do-acordao-no-caso-g-protect/",
@@ -25056,37 +25082,41 @@
   },
   {
     "id": "maia-tecmaia-reposicoes-financeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
-    "status": "Condenação parcialmente alterada em recurso",
-    "date": "2026-02-04",
-    "dateLabel": "2026-02-04",
+    "status": "Reposições decididas em Fevereiro · recurso distribuído em Novembro",
+    "date": "2026-11-09",
+    "dateLabel": "2026-11-09",
     "datePrecision": "day",
-    "dateKind": "Acórdão de recurso",
+    "dateKind": "Distribuição de recurso ordinário na 3.ª Secção",
     "year": 2026,
     "title": "Maia/Tecmaia: reposições mantidas para Bragança Fernandes e Silva Tiago",
-    "summary": "O recurso conservou reposições de €394.433,01 e €137.789,35, respectivamente, acrescidas de juros.",
+    "summary": "O acórdão de Fevereiro manteve reposições de 394.433,01 euros para Bragança Fernandes e de 137.789,35 euros para Silva Tiago, acrescidas de juros. Em Novembro, o Tribunal de Contas registou os dois como recorrentes no processo da Maia.",
     "detail": "Em causa estiveram pagamentos municipais de dívidas fiscais imputadas pessoalmente a antigos administradores da Tecmaia, em 2016 e 2018. O acórdão absolveu Ana Vieira de Carvalho, Mário Nuno Neves e Marta Peneda, mantendo as restantes decisões. As devoluções fiscais já recebidas influenciaram os montantes de reposição. A sentença regista ainda o arquivamento, em 27-06-2024, do inquérito criminal autónomo 2404/19.6T9PRT, por insuficiência de indícios de responsabilidade penal. Esse arquivamento não corresponde ao desfecho deste processo financeiro.",
     "affiliation": "PSD · Bragança Fernandes e Silva Tiago têm cargos internos no PSD documentados. Os executivos foram eleitos pela coligação PSD/CDS-PP, mas essa coligação não prova a filiação pessoal dos restantes intervenientes nem justifica, por si, a contagem deste caso como CDS-PP.",
-    "finality": "O PDF do acórdão 3/2026 contém indicações contraditórias de trânsito; não se certifica decisão definitiva.",
+    "finality": "O registo de distribuição de 9 de Novembro identifica o processo de origem e os dois recorrentes. Não especifica que decisão é impugnada. O desfecho deste recurso e o trânsito das reposições ficaram por confirmar.",
     "penalty": "Reposições individuais: €394.433,01 e €137.789,35, mais juros; Silva Tiago manteve também multa de €5.100.",
     "amount": null,
-    "caseNumber": "28/2024-JRF; RO 15/2025; acórdão 3/2026",
+    "caseNumber": "28/2024-JRF · RO 15/2025 · Acórdão 3/2026 · RO 4/2026",
     "court": "Tribunal de Contas",
     "location": "Maia, Porto",
     "topic": "",
     "procedureType": "",
-    "reference": "Tribunal de Contas · sentença 41/2025",
-    "sourceName": "Decisão judicial",
+    "reference": "Tribunal de Contas · distribuição do recurso 4/2026-RO, 09-11-2026",
+    "sourceName": "Registo judicial oficial",
     "source": {
-      "label": "Tribunal de Contas · sentença 41/2025",
-      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2025/st041-2025-3s.pdf"
+      "label": "Tribunal de Contas · distribuição do recurso 4/2026-RO, 09-11-2026",
+      "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx"
     },
-    "checkedAt": "2026-11-20",
+    "checkedAt": "2026-12-02",
     "researchBatch": "municipal-round9-2026-11-20",
-    "related": ["maia-tecmaia-jpp-perdas-revogadas-2020"],
+    "related": [
+      "maia-tecmaia-jpp-perdas-revogadas-2020"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -25122,9 +25152,20 @@
         "dateLabel": "2026-02-04",
         "datePrecision": "day",
         "text": "Recurso mantém reposições e absolve três demandados."
+      },
+      {
+        "date": "2026-11-09",
+        "dateLabel": "2026-11-09",
+        "datePrecision": "day",
+        "text": "O Tribunal de Contas distribui o recurso ordinário 4/2026-RO, de Bragança Fernandes e Silva Tiago, com origem no processo 28/2024-JRF."
       }
     ],
     "sources": [
+      {
+        "label": "Tribunal de Contas · distribuição do recurso 4/2026-RO, 09-11-2026",
+        "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx",
+        "kind": "Registo judicial oficial"
+      },
       {
         "label": "Tribunal de Contas · sentença 41/2025",
         "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2025/st041-2025-3s.pdf",
@@ -43032,13 +43073,13 @@
     "date": "2026-11-19",
     "dateLabel": "2026-11-19",
     "datePrecision": "day",
-    "dateKind": "Acórdão em recurso",
+    "dateKind": "Data do acórdão segundo o PÁGINA UM",
     "year": 2026,
     "title": "Gouveia e Melo: Relação confirma absolvição de Pedro Almeida Vieira",
     "summary": "O Tribunal da Relação de Lisboa rejeitou o recurso de Henrique Gouveia e Melo e confirmou a absolvição de Pedro Almeida Vieira no processo por difamação relativo à investigação sobre a vacinação de médicos em 2021.",
     "detail": "A primeira instância absolveu o director do PÁGINA UM em 10 de Março de 2026. Gouveia e Melo, assistente no processo, recorreu. A Relação considerou fundamentada a decisão, reconheceu interesse público à matéria e concluiu que a investigação assentava numa base factual séria. A expressão contestada foi tratada como juízo de valor duro e polémico, mas apoiado nos factos relatados. Gouveia e Melo não foi arguido neste processo: interveio como assistente e recorrente.",
     "affiliation": "Henrique Gouveia e Melo foi candidato independente à Presidência da República em 2026. Não é atribuída filiação partidária.",
-    "finality": "Absolvição confirmada pela Relação em 19-11-2026. A fonte consultada apresenta a decisão como encerramento do recurso, mas não foi obtida certidão autónoma de trânsito em julgado.",
+    "finality": "A notícia de 23 de Novembro de 2026 indica que a Relação confirmou a absolvição por acórdão datado de 19 de Novembro de 2026. O trânsito em julgado carece de confirmação documental.",
     "penalty": "Sem condenação de Pedro Almeida Vieira. Custas do recurso, no valor de 530 euros, imputadas ao recorrente segundo a notícia.",
     "amount": null,
     "caseNumber": "Processo n.º 1076/22.5T9LSB, apensado ao processo n.º 144/23.0T9LSB",
@@ -43046,13 +43087,13 @@
     "location": "Lisboa",
     "topic": "Difamação, liberdade de imprensa e vacinação de médicos",
     "procedureType": "Processo criminal",
-    "reference": "PÁGINA UM · 23-11-2026",
+    "reference": "PÁGINA UM · notícia de 23-11-2026",
     "sourceName": "PÁGINA UM",
     "source": {
-      "label": "PÁGINA UM · 23-11-2026",
+      "label": "PÁGINA UM · notícia de 23-11-2026",
       "href": "https://paginaum.pt/2026/11/23/gouveia-e-melo-tribunal-da-relacao-afunda-derradeira-tentativa-de-condenar-o-pagina-um"
     },
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-02",
     "researchBatch": "recent-and-financial-2026-11-26",
     "related": [],
     "partyOutcomes": {},
@@ -43067,13 +43108,25 @@
           "label": "Assistente e recorrente",
           "asOf": "2026-11-19",
           "source": {
-            "label": "PÁGINA UM · 23-11-2026",
+            "label": "PÁGINA UM · notícia de 23-11-2026",
             "href": "https://paginaum.pt/2026/11/23/gouveia-e-melo-tribunal-da-relacao-afunda-derradeira-tentativa-de-condenar-o-pagina-um"
           }
         }
       }
     ],
     "timeline": [
+      {
+        "date": null,
+        "dateLabel": "2021-02",
+        "datePrecision": "month",
+        "text": "A vacinação de médicos referida na investigação decorre em Fevereiro e Março de 2021, segundo os factos provados na sentença de primeira instância."
+      },
+      {
+        "date": "2022-12-15",
+        "dateLabel": "2022-12-15",
+        "datePrecision": "day",
+        "text": "O PÁGINA UM publica a investigação sobre a vacinação de médicos que deu origem ao processo por difamação."
+      },
       {
         "date": "2026-03-10",
         "dateLabel": "2026-03-10",
@@ -43084,20 +43137,26 @@
         "date": "2026-11-19",
         "dateLabel": "2026-11-19",
         "datePrecision": "day",
-        "text": "Tribunal da Relação de Lisboa rejeita o recurso de Gouveia e Melo e confirma a absolvição."
+        "text": "Data do acórdão da Relação de Lisboa que confirmou a absolvição, segundo a notícia do PÁGINA UM."
+      },
+      {
+        "date": "2026-11-20",
+        "dateLabel": "2026-11-20",
+        "datePrecision": "day",
+        "text": "O acórdão foi assinado na sexta-feira anterior à publicação da notícia, segundo o PÁGINA UM."
       },
       {
         "date": "2026-11-23",
         "dateLabel": "2026-11-23",
         "datePrecision": "day",
-        "text": "Publicação da notícia e disponibilização do resultado do acórdão."
+        "text": "O PÁGINA UM noticia a confirmação da absolvição e refere que o acórdão foi disponibilizado nesse dia."
       }
     ],
     "sources": [
       {
-        "label": "PÁGINA UM · 23-11-2026",
+        "label": "PÁGINA UM · notícia de 23-11-2026",
         "href": "https://paginaum.pt/2026/11/23/gouveia-e-melo-tribunal-da-relacao-afunda-derradeira-tentativa-de-condenar-o-pagina-um",
-        "kind": "Imprensa nacional · consulta do acórdão"
+        "kind": "Imprensa nacional"
       },
       {
         "label": "PÁGINA UM · 10-05-2026 · sentença de primeira instância",
@@ -43822,17 +43881,17 @@
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Acusações e julgamentos",
-    "status": "Processo de responsabilidade financeira distribuído",
-    "date": "2026-05-25",
-    "dateLabel": "2026-05-25",
+    "status": "Audiência de primeira instância marcada para 13 de Janeiro de 2027",
+    "date": "2026-11-09",
+    "dateLabel": "2026-11-09",
     "datePrecision": "day",
-    "dateKind": "Distribuição do processo na 3.ª Secção",
+    "dateKind": "Data indicada na tabela de julgamentos do Tribunal de Contas",
     "year": 2026,
     "title": "Seixal — processo financeiro sobre a nomeação de dirigentes em substituição",
-    "summary": "O Tribunal de Contas distribuiu um processo de julgamento de responsabilidade financeira que identifica o presidente Paulo Silva e o seu antecessor Joaquim Santos como demandados.",
+    "summary": "O Tribunal de Contas marcou para 13 de Janeiro de 2027 uma audiência do processo de responsabilidade financeira contra Joaquim Santos e Paulo Silva, sucessivos presidentes da Câmara do Seixal.",
     "detail": "Na auditoria ao Município do Seixal, a 2.ª Secção apontou o prolongamento de nomeações em regime de substituição para cargos dirigentes. O relatório n.º 4/2026 foi publicado em Maio. Paulo Silva atribuiu o recurso a esse regime a dificuldades na constituição de júris para concursos. A distribuição oficial identifica um processo próprio do Seixal.",
     "affiliation": "Paulo Silva e Joaquim Santos chefiaram executivos eleitos pela CDU, coligação que inclui o PCP.",
-    "finality": "Processo de julgamento de responsabilidade financeira identificado na distribuição oficial. Até 27 de Novembro de 2026, ficaram por localizar a marcação do julgamento e uma decisão de mérito.",
+    "finality": "A tabela oficial também contém uma marcação para 21 de Outubro de 2026 no mesmo processo. Até 2 de Dezembro ficou por confirmar se essa sessão se realizou. A marcação para Janeiro de 2027 consta da tabela publicada pelo tribunal.",
     "penalty": "",
     "amount": null,
     "caseNumber": "6/2026-JRF · Auditoria n.º 16/2025-ARF da 2.ª Secção",
@@ -43840,13 +43899,13 @@
     "location": "Seixal, Setúbal",
     "topic": "Nomeação de dirigentes em regime de substituição",
     "procedureType": "Julgamento de responsabilidade financeira",
-    "reference": "Tribunal de Contas · distribuição de processos da 3.ª Secção, Maio de 2026",
-    "sourceName": "Tribunal de Contas",
+    "reference": "Tribunal de Contas · tabela de audiências de primeira instância",
+    "sourceName": "Registo judicial oficial",
     "source": {
-      "label": "Tribunal de Contas · distribuição de processos da 3.ª Secção, Maio de 2026",
-      "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx"
+      "label": "Tribunal de Contas · tabela de audiências de primeira instância",
+      "href": "https://www.tcontas.pt/pt-pt/Transparencia/TabelasJulgamentos/Paginas/tabelas-de-julgamentos.aspx"
     },
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-02",
     "researchBatch": "editorial-review-2026-11-27",
     "related": [
       "oeiras-isaltino-dirigentes-tdc",
@@ -43887,9 +43946,26 @@
         "dateLabel": "2026-08-29",
         "datePrecision": "day",
         "text": "A imprensa noticia a perspectiva de julgamento e a resposta do presidente da Câmara."
+      },
+      {
+        "date": "2026-10-21",
+        "dateLabel": "2026-10-21",
+        "datePrecision": "day",
+        "text": "Primeira data de audiência indicada na tabela oficial. A realização da sessão ficou por confirmar."
+      },
+      {
+        "date": "2026-11-09",
+        "dateLabel": "2026-11-09",
+        "datePrecision": "day",
+        "text": "A tabela do Tribunal de Contas indica uma audiência para 13 de Janeiro de 2027, às 9 horas."
       }
     ],
     "sources": [
+      {
+        "label": "Tribunal de Contas · tabela de audiências de primeira instância",
+        "href": "https://www.tcontas.pt/pt-pt/Transparencia/TabelasJulgamentos/Paginas/tabelas-de-julgamentos.aspx",
+        "kind": "Registo judicial oficial"
+      },
       {
         "label": "Tribunal de Contas · distribuição de processos da 3.ª Secção, Maio de 2026",
         "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx",
@@ -44663,6 +44739,383 @@
         "label": "RTP / Lusa · resultados autárquicos em Coruche, 09-10-2005",
         "href": "https://www.rtp.pt/noticias/pais/dionisio-mendes-ps-reeleito-presidente-cm-de-coruche_n18383",
         "kind": "Imprensa · Lusa · cargo e eleição"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "madeira-junta-peculato-375-19",
+    "parties": [],
+    "category": "Casos",
+    "nature": "Criminal",
+    "phase": "Acusações e julgamentos",
+    "status": "Acusação do Ministério Público",
+    "date": "2026-10-30",
+    "dateLabel": "2026-10-30",
+    "datePrecision": "day",
+    "dateKind": "Dedução da acusação",
+    "year": 2026,
+    "title": "Madeira — Ministério Público acusa quatro autarcas de uma junta de freguesia",
+    "summary": "O Ministério Público acusou um antigo presidente de junta de 29 crimes de peculato. Um desses crimes é também imputado aos outros três membros do executivo acusados no mesmo processo.",
+    "detail": "Segundo a acusação, entre 2017 e 2021 foram usadas verbas da freguesia para financiar passeios, refeições, viagens e estadias em benefício dos próprios ou de terceiros. O Ministério Público pediu uma indemnização em representação da freguesia.",
+    "affiliation": "O comunicado identifica os cargos dos quatro arguidos. A freguesia, os nomes e as ligações partidárias ficaram por confirmar. Duas notícias atribuem o mesmo processo a freguesias diferentes.",
+    "finality": "O último acto confirmado é a acusação de 30 de Outubro de 2026. Até 2 de Dezembro ficou por localizar uma decisão de instrução ou de julgamento.",
+    "penalty": "",
+    "amount": null,
+    "caseNumber": "375/19.8T9FNC",
+    "court": "DIAP da Comarca da Madeira · 1.ª Secção do Funchal",
+    "location": "Região Autónoma da Madeira",
+    "topic": "Uso alegadamente indevido de verbas da freguesia",
+    "procedureType": "Processo penal",
+    "reference": "Ministério Público · acusação de 30-10-2026",
+    "sourceName": "Ministério Público",
+    "source": {
+      "label": "Ministério Público · acusação de 30-10-2026",
+      "href": "https://comarca-madeira.ministeriopublico.pt/destaque/peculato-de-titular-de-cargo-politico-participacao-economica-em-negocio-de-titular-de"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "actualizacao-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [],
+    "timeline": [
+      {
+        "date": "2026-10-30",
+        "dateLabel": "2026-10-30",
+        "datePrecision": "day",
+        "text": "O Ministério Público deduz acusação contra quatro titulares de cargos autárquicos."
+      },
+      {
+        "date": "2026-11-03",
+        "dateLabel": "2026-11-03",
+        "datePrecision": "day",
+        "text": "A Procuradoria da República da Comarca da Madeira divulga a acusação e o pedido de indemnização civil."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Ministério Público · acusação de 30-10-2026",
+        "href": "https://comarca-madeira.ministeriopublico.pt/destaque/peculato-de-titular-de-cargo-politico-participacao-economica-em-negocio-de-titular-de",
+        "kind": "Documento primário"
+      },
+      {
+        "label": "RTP Madeira / Lusa · comunicado sobre a acusação, 03-11-2026",
+        "href": "https://madeira.rtp.pt/justica/ex-presidente-e-tres-membros-de-junta-de-freguesia-acusados-de-peculato-na-madeira/",
+        "kind": "Imprensa regional"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "vinhais-martinho-martins-responsabilidade-financeira",
+    "parties": [
+      "PS"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Acusações e julgamentos",
+    "status": "Audiência de primeira instância marcada para 30 de Setembro de 2026",
+    "date": "2026-09-30",
+    "dateLabel": "2026-09-30",
+    "datePrecision": "day",
+    "dateKind": "Data para a qual foi marcada a audiência",
+    "year": 2026,
+    "title": "Vinhais — Tribunal de Contas marcou audiência no processo de Martinho Martins",
+    "summary": "O Tribunal de Contas marcou para 30 de Setembro de 2026 a audiência do processo de responsabilidade financeira contra Martinho Magno Martins, antigo vice-presidente da Câmara de Vinhais.",
+    "detail": "O Ministério Público é o requerente. A distribuição remete para a auditoria 12/2024-ROCI da 2.ª Secção ao Município de Vinhais. Os registos consultados identificam o demandado e o dia previsto para a audiência. A conduta concreta em apreciação, a realização da sessão e o seu desfecho ficaram por apurar.",
+    "affiliation": "Martinho Magno Martins foi eleito vereador pelo PS em 2017. Uma acta municipal de 2021 documenta a sua designação como vice-presidente.",
+    "finality": "À data da consulta, a última referência localizada era a marcação da audiência. Ficou por confirmar se o tribunal proferiu sentença.",
+    "penalty": "",
+    "amount": null,
+    "caseNumber": "2/2026-JRF · processo 12/2024-ROCI da 2.ª Secção",
+    "court": "Tribunal de Contas · 3.ª Secção",
+    "location": "Vinhais, Bragança",
+    "topic": "Responsabilidade financeira municipal · objecto não descrito na listagem pública",
+    "procedureType": "Julgamento de responsabilidade financeira",
+    "reference": "Tribunal de Contas · tabela de julgamentos de 2026",
+    "sourceName": "Tribunal de Contas",
+    "source": {
+      "label": "Tribunal de Contas · tabela de julgamentos de 2026",
+      "href": "https://www.tcontas.pt/pt-pt/Transparencia/TabelasJulgamentos/Paginas/tabelas-de-julgamentos.aspx"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "actualizacao-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "martinho-magno-martins",
+        "name": "Martinho Martins",
+        "fullName": "Martinho Magno Martins",
+        "role": "Antigo vice-presidente da Câmara de Vinhais e vereador eleito pelo PS em 2017. Demandado no processo de responsabilidade financeira.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2026-02-06",
+        "dateLabel": "2026-02-06",
+        "datePrecision": "day",
+        "text": "Entrada do processo 2/2026-JRF no Tribunal de Contas."
+      },
+      {
+        "date": "2026-02-09",
+        "dateLabel": "2026-02-09",
+        "datePrecision": "day",
+        "text": "Distribuição do processo na 3.ª Secção."
+      },
+      {
+        "date": "2026-09-30",
+        "dateLabel": "2026-09-30",
+        "datePrecision": "day",
+        "text": "Data marcada para a audiência de julgamento de primeira instância."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · distribuição de processos da 3.ª Secção em 2026",
+        "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx",
+        "kind": "Documento primário"
+      },
+      {
+        "label": "Tribunal de Contas · tabela de julgamentos de 2026",
+        "href": "https://www.tcontas.pt/pt-pt/Transparencia/TabelasJulgamentos/Paginas/tabelas-de-julgamentos.aspx",
+        "kind": "Documento primário"
+      },
+      {
+        "label": "Município de Vinhais · designação de Martinho Martins como vice-presidente, 29-11-2021",
+        "href": "https://www.cm-vinhais.pt/cmvinhais/uploads/document/file/1608/ata_4_a.pdf",
+        "kind": "Fonte oficial · cargo"
+      },
+      {
+        "label": "Município de Vinhais · tomada de posse da vereação em 2017, p. 29",
+        "href": "https://www.cm-vinhais.pt/uploads/document/file/1105/Boletim_Municipal_Viver_Vinhais_Edi__o_N_8_-_2017.pdf",
+        "kind": "Fonte oficial · força política"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "mesao-frio-responsabilidade-financeira-2026",
+    "parties": [
+      "PS",
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Acusações e julgamentos",
+    "status": "Processo de responsabilidade financeira distribuído",
+    "date": "2026-11-16",
+    "dateLabel": "2026-11-16",
+    "datePrecision": "day",
+    "dateKind": "Distribuição do processo na 3.ª Secção",
+    "year": 2026,
+    "title": "Mesão Frio — Tribunal de Contas identifica cinco autarcas em processo financeiro",
+    "summary": "O Tribunal de Contas distribuiu em 16 de Novembro de 2026 um processo de responsabilidade financeira relativo ao Município de Mesão Frio. Os cinco demandados integraram o executivo municipal no mandato de 2021 a 2025.",
+    "detail": "A 3.ª Secção identifica os cinco demandados e remete para o Relatório 11/2026-VIC da 2.ª Secção. Ficaram por apurar os actos individuais em apreciação e os pedidos do Ministério Público. A acta camarária identifica as funções de cada eleito no executivo que reuniu em Janeiro de 2024.",
+    "affiliation": "No mandato de 2021 a 2025, Paulo Silva presidia à Câmara pelo PS. Manuel Correia e Justina Teixeira figuram na acta municipal como vereadores do PS, e Mário Pinto e Diogo Rocha pelo Movimento Mais Mesão Frio. No mandato iniciado em 2025, o município identifica Diogo Rocha como vereador do PSD e Mário Pinto como independente eleito pelo PSD.",
+    "finality": "Processo de julgamento de responsabilidade financeira distribuído. Não foram localizadas marcação de audiência ou decisão de mérito até 2 de Dezembro de 2026.",
+    "penalty": "",
+    "amount": null,
+    "caseNumber": "11/2026-JRF · Relatório 11/2026-VIC da 2.ª Secção",
+    "court": "Tribunal de Contas · 3.ª Secção",
+    "location": "Mesão Frio, Vila Real",
+    "topic": "Responsabilidade financeira municipal · objecto não descrito na distribuição pública",
+    "procedureType": "Julgamento de responsabilidade financeira",
+    "reference": "Tribunal de Contas · distribuição de 16-11-2026",
+    "sourceName": "Tribunal de Contas",
+    "source": {
+      "label": "Tribunal de Contas · distribuição de 16-11-2026",
+      "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "actualizacao-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "paulo-silva-mesao-frio",
+        "name": "Paulo Silva",
+        "fullName": "Paulo Jorge Peres Teixeira da Silva",
+        "role": "Presidente da Câmara de Mesão Frio pelo PS. Demandado no processo de responsabilidade financeira.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "manuel-fernando-mesquita-correia",
+        "name": "Manuel Correia",
+        "fullName": "Manuel Fernando Mesquita Correia",
+        "role": "Vice-presidente da Câmara de Mesão Frio pelo PS. Demandado no processo de responsabilidade financeira.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "justina-alexandra-de-sousa-teixeira",
+        "name": "Justina Teixeira",
+        "fullName": "Justina Alexandra de Sousa Teixeira",
+        "role": "Vereadora do PS no mandato de 2021 a 2025. Demandada no processo de responsabilidade financeira.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "diogo-miguel-figueiredo-rocha",
+        "name": "Diogo Rocha",
+        "fullName": "Diogo Miguel Figueiredo Rocha",
+        "role": "Vereador pelo Movimento Mais Mesão Frio no mandato de 2021 a 2025, eleito pelo PSD em 2025. Demandado no processo de responsabilidade financeira.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "mario-luis-mendes-sousa-pinto",
+        "name": "Mário Pinto",
+        "fullName": "Mário Luís Mendes de Sousa Pinto",
+        "role": "Vereador pelo Movimento Mais Mesão Frio no mandato de 2021 a 2025, eleito em 2025 como independente pelo PSD. Demandado no processo de responsabilidade financeira.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2026-11-12",
+        "dateLabel": "2026-11-12",
+        "datePrecision": "day",
+        "text": "Entrada do processo 11/2026-JRF no Tribunal de Contas."
+      },
+      {
+        "date": "2026-11-16",
+        "dateLabel": "2026-11-16",
+        "datePrecision": "day",
+        "text": "Distribuição do processo na 3.ª Secção, com cinco demandados."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · distribuição de 16-11-2026",
+        "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx",
+        "kind": "Documento primário"
+      },
+      {
+        "label": "Município de Mesão Frio · composição, forças políticas e biografias do executivo",
+        "href": "https://www.cm-mesaofrio.pt/pages/817",
+        "kind": "Fonte oficial · cargos e forças políticas"
+      },
+      {
+        "label": "Diário da República · delegação de competências em Manuel Correia, 12-05-2026",
+        "href": "https://diariodarepublica.pt/dr/detalhe/despacho/6087-2026-1119817837",
+        "kind": "Fonte oficial · cargo"
+      },
+      {
+        "label": "Câmara de Mesão Frio · acta da reunião de 5 de Janeiro de 2024",
+        "href": "https://www.cm-mesaofrio.pt/cmmesaofrio/uploads/document/file/1884/ata_1_de_2024.pdf",
+        "kind": "Acta municipal"
+      },
+      {
+        "label": "Administração Eleitoral · grupos de cidadãos nas autárquicas de 2021, Movimento Mais Mesão Frio",
+        "href": "https://www.eleicoes.mai.gov.pt/autarquicas2021/assets/static/files/GruposCidadaosPDF.pdf",
+        "kind": "Registo eleitoral oficial"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "oeiras-inquerito-contratos-psicologia",
+    "parties": [],
+    "category": "Casos",
+    "nature": "Criminal",
+    "phase": "Investigações",
+    "status": "Inquérito criminal em curso segundo a notícia de 28 de Novembro",
+    "date": "2026-11-28",
+    "dateLabel": "2026-11-28",
+    "datePrecision": "day",
+    "dateKind": "Data da notícia sobre o estado do inquérito",
+    "year": 2026,
+    "title": "Oeiras — PJ investiga contratos de psicologia com empresas da filha de Isaltino Morais",
+    "summary": "Segundo o Observador, a Polícia Judiciária investiga, por delegação do Ministério Público, contratos de psicologia celebrados pela Câmara de Oeiras com empresas da filha de Isaltino Morais. O autarca negou ter intervindo na contratação.",
+    "detail": "Em Outubro de 2026, a autarquia voltou a contratar a Purechoice por 33.600 euros. Em Dezembro de 2025, o Ministério Público junto do Tribunal Administrativo e Fiscal de Sintra arquivara um procedimento sobre os contratos por entender que faltavam pressupostos para propor a perda de mandato. O Observador, que consultou esse despacho, apurou em Novembro de 2026 que o inquérito criminal aberto em 2025 prosseguia na Unidade Nacional de Combate à Corrupção da PJ.",
+    "affiliation": "Isaltino Morais presidia à Câmara de Oeiras por eleição em lista independente. Foi reeleito pelo movimento Inovar Oeiras em 2025.",
+    "finality": "A notícia de 28 de Novembro documenta o estado do inquérito nessa data. O jornal refere que a Procuradoria-Geral da República não esclareceu se havia arguidos nem quais os tipos de crime investigados.",
+    "penalty": "",
+    "amount": null,
+    "caseNumber": "",
+    "court": "DIAP da Comarca de Lisboa Oeste, Sintra, segundo o Observador",
+    "location": "Oeiras",
+    "topic": "Contratação municipal de serviços de psicologia",
+    "procedureType": "Inquérito criminal",
+    "reference": "Observador · inquérito criminal e despacho de arquivamento administrativo, 28-11-2026",
+    "sourceName": "Imprensa nacional",
+    "source": {
+      "label": "Observador · inquérito criminal e despacho de arquivamento administrativo, 28-11-2026",
+      "href": "https://observador.pt/especiais/caso-papa-estou-a-trabalhar-la-na-camara-investigado-pela-pj-isaltino-disse-que-tinha-sido-fechado-mas-confundiu-com-caso-administrativo/"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "actualizacao-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "isaltino-morais",
+        "name": "Isaltino Morais",
+        "fullName": "Isaltino Afonso Morais",
+        "role": "Presidente da Câmara de Oeiras. Negou ter intervindo na escolha da prestadora. Estatuto de arguido por confirmar.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": null,
+        "dateLabel": "2025",
+        "datePrecision": "year",
+        "text": "Segundo o Observador, o inquérito criminal teve origem no DIAP de Lisboa Oeste, em Sintra."
+      },
+      {
+        "date": null,
+        "dateLabel": "2025-12",
+        "datePrecision": "month",
+        "text": "O Ministério Público junto do Tribunal Administrativo e Fiscal de Sintra arquiva o procedimento em que ponderou propor a perda de mandato."
+      },
+      {
+        "date": null,
+        "dateLabel": "2026-10",
+        "datePrecision": "month",
+        "text": "O município celebra novo contrato de serviços de psicologia com a Purechoice."
+      },
+      {
+        "date": "2026-11-23",
+        "dateLabel": "2026-11-23",
+        "datePrecision": "day",
+        "text": "Isaltino Morais nega ter participado na contratação. A RTP divulga a sua posição."
+      },
+      {
+        "date": "2026-11-28",
+        "dateLabel": "2026-11-28",
+        "datePrecision": "day",
+        "text": "O Observador distingue o arquivamento administrativo do inquérito criminal e noticia diligências da PJ."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Observador · inquérito criminal e despacho de arquivamento administrativo, 28-11-2026",
+        "href": "https://observador.pt/especiais/caso-papa-estou-a-trabalhar-la-na-camara-investigado-pela-pj-isaltino-disse-que-tinha-sido-fechado-mas-confundiu-com-caso-administrativo/",
+        "kind": "Imprensa nacional"
+      },
+      {
+        "label": "Município de Oeiras · contrato com a Purechoice, Outubro de 2026",
+        "href": "https://p1-media-uploads.s3-accelerate.amazonaws.com/2026/11/2640440-1.pdf",
+        "kind": "Documento contratual"
+      },
+      {
+        "label": "PÁGINA UM · contrato e requerimento municipal, 13-11-2026",
+        "href": "https://www.paginaum.pt/2026/11/13/camara-de-oeiras-sustenta-a-empresa-da-filha-de-isaltino-morais",
+        "kind": "Imprensa nacional · documentação"
+      },
+      {
+        "label": "RTP · declarações de Isaltino Morais sobre a contratação, 23-11-2026",
+        "href": "https://www.rtp.pt/noticias/politica/ministerio-publico-investiga-contratos-entre-camara-de-oeiras-e-filha-de-isaltino-autarca-nega-participacao_n1781137",
+        "kind": "Imprensa nacional · contraditório"
+      },
+      {
+        "label": "Observador · reeleição pelo movimento Inovar Oeiras, 13-10-2025",
+        "href": "https://observador.pt/2025/10/13/isaltino-morais-celebra-vitoria-extraordinaria-em-oeiras-queria-ter-a-certeza-e-e-assim-esta-e-a-minha-11-a-eleicao/",
+        "kind": "Imprensa nacional · eleição autárquica"
       }
     ],
     "mandate": null,

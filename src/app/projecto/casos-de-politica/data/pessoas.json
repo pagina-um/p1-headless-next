@@ -2445,7 +2445,8 @@
       "isaltino-fiscal",
       "isaltino-oeiras-refeicoes-2017-2024",
       "oeiras-isaltino-ppp-mrg",
-      "oeiras-isaltino-dirigentes-tdc"
+      "oeiras-isaltino-dirigentes-tdc",
+      "oeiras-inquerito-contratos-psicologia"
     ],
     "source": {
       "label": "RTP / Lusa · liberdade condicional e condenação",
@@ -6835,6 +6836,76 @@
     "source": {
       "label": "RTP / Lusa · resultados autárquicos em Coruche, 09-10-2005",
       "href": "https://www.rtp.pt/noticias/pais/dionisio-mendes-ps-reeleito-presidente-cm-de-coruche_n18383"
+    },
+    "portrait": null
+  },
+  {
+    "id": "martinho-magno-martins",
+    "name": "Martinho Martins",
+    "fullNames": ["Martinho Magno Martins"],
+    "recordIds": ["vinhais-martinho-martins-responsabilidade-financeira"],
+    "source": {
+      "label": "Município de Vinhais · designação como vice-presidente, 29-11-2021",
+      "href": "https://www.cm-vinhais.pt/cmvinhais/uploads/document/file/1608/ata_4_a.pdf"
+    },
+    "portrait": null
+  },
+  {
+    "id": "paulo-silva-mesao-frio",
+    "name": "Paulo Silva",
+    "fullNames": ["Paulo Jorge Peres Teixeira da Silva"],
+    "recordIds": ["mesao-frio-responsabilidade-financeira-2026"],
+    "source": {
+      "label": "Município de Mesão Frio · executivo municipal",
+      "href": "https://www.cm-mesaofrio.pt/pages/817"
+    },
+    "portrait": null
+  },
+  {
+    "id": "manuel-fernando-mesquita-correia",
+    "name": "Manuel Correia",
+    "fullNames": ["Manuel Fernando Mesquita Correia"],
+    "recordIds": ["mesao-frio-responsabilidade-financeira-2026"],
+    "source": {
+      "label": "Município de Mesão Frio · executivo municipal",
+      "href": "https://www.cm-mesaofrio.pt/pages/817"
+    },
+    "portrait": null
+  },
+  {
+    "id": "diogo-miguel-figueiredo-rocha",
+    "name": "Diogo Rocha",
+    "fullNames": ["Diogo Miguel Figueiredo Rocha"],
+    "recordIds": ["mesao-frio-responsabilidade-financeira-2026"],
+    "source": {
+      "label": "Município de Mesão Frio · executivo municipal",
+      "href": "https://www.cm-mesaofrio.pt/pages/817"
+    },
+    "portrait": null
+  },
+  {
+    "id": "mario-luis-mendes-sousa-pinto",
+    "name": "Mário Pinto",
+    "fullNames": ["Mário Luís Mendes de Sousa Pinto"],
+    "recordIds": ["mesao-frio-responsabilidade-financeira-2026"],
+    "source": {
+      "label": "Município de Mesão Frio · executivo municipal",
+      "href": "https://www.cm-mesaofrio.pt/pages/817"
+    },
+    "portrait": null
+  },
+  {
+    "id": "justina-alexandra-de-sousa-teixeira",
+    "name": "Justina Teixeira",
+    "fullNames": [
+      "Justina Alexandra de Sousa Teixeira"
+    ],
+    "recordIds": [
+      "mesao-frio-responsabilidade-financeira-2026"
+    ],
+    "source": {
+      "label": "Câmara de Mesão Frio · acta da reunião de 5 de Janeiro de 2024",
+      "href": "https://www.cm-mesaofrio.pt/cmmesaofrio/uploads/document/file/1884/ata_1_de_2024.pdf"
     },
     "portrait": null
   }
