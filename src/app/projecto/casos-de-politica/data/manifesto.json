@@ -1,7 +1,7 @@
 {
   "title": "Casos de Política",
   "extractedAt": "2026-11-20",
-  "checkedAt": "2026-11-27",
+  "checkedAt": "2026-12-02",
   "source": {
     "label": "Protótipo Casos de Política · versão 21",
     "href": "https://arquivo-politico-pav.pav-1969.chatgpt.site"
@@ -10,10 +10,10 @@
   "caseAliases": {
     "alipio-dias-bcp-cmvm": "bcp-cmvm-teixeira-pinto-alipio-dias"
   },
-  "coverage": "Selecção parcial. Actualizações de 27-11-2026, incluindo o varrimento da imprensa local e regional. Cada processo conserva a sua própria data de consulta.",
-  "cases": 490,
+  "coverage": "Selecção parcial. Revisão de 2 de Dezembro de 2026 com dados do Tribunal de Contas, do Ministério Público, dos municípios e da imprensa. Cada ficha indica a data da sua última consulta.",
+  "cases": 494,
   "documents": 1,
-  "people": 566,
+  "people": 572,
   "currentParties": 24,
   "historicalParties": 4,
   "photographs": 27

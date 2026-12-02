@@ -48,7 +48,7 @@ export function GET(request: NextRequest) {
         format === "csv"
           ? "text/csv; charset=utf-8"
           : "application/json; charset=utf-8",
-      "Content-Disposition": `attachment; filename="casos-de-politica-${entity}-${manifest.extractedAt}.${format}"`,
+      "Content-Disposition": `attachment; filename="casos-de-politica-${entity}-${manifest.checkedAt}.${format}"`,
       "X-Content-Type-Options": "nosniff",
     },
   });
