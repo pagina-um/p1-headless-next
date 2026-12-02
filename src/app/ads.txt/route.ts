@@ -6,6 +6,16 @@ import { NextResponse } from "next/server";
 // would go stale.
 const SOURCE_URL = "https://cdn4.buysellads.net/pub/paginaum.ads.txt";
 
+// Sellers the site authorises itself, outside the BuySellAds list. Served
+// first, ahead of the mirrored copy.
+const OWN_LINES = [
+  "# Página UM",
+  // Google Ad Manager account for Google AdX, added December 2026.
+  "google.com, pub-3123066549600102, DIRECT, f08c47fec0942fa0",
+  "",
+  "# BuySellAds",
+].join("\n");
+
 const ONE_HOUR = 3600;
 const ONE_DAY = 86400;
 
@@ -34,7 +44,7 @@ export async function GET() {
     });
   }
 
-  return new NextResponse(await res.text(), {
+  return new NextResponse(`${OWN_LINES}\n${await res.text()}`, {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": `public, s-maxage=${ONE_HOUR}, stale-while-revalidate=${ONE_DAY}`,
