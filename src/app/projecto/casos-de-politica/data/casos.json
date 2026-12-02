@@ -8538,17 +8538,17 @@
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
-    "status": "Leitura do acórdão marcada para 2 de Dezembro de 2026",
+    "status": "Leitura do acórdão anunciada para 3 de Dezembro de 2026",
     "date": "2026-12-01",
     "dateLabel": "2026-12-01",
     "datePrecision": "day",
-    "dateKind": "Notícia da nova marcação da leitura do acórdão",
+    "dateKind": "Data da notícia corrigida sobre a leitura do acórdão",
     "year": 2026,
-    "title": "Barcelos — leitura do acórdão no caso GProtect marcada para 2 de Dezembro",
-    "summary": "Depois de a greve dos funcionários judiciais impedir a leitura de 20 de Novembro, O MINHO anunciou que o Tribunal de Braga marcou a leitura do acórdão para 2 de Dezembro.",
-    "detail": "A acusação sustenta favorecimento da GProtect através de ajustes directos e imputa prevaricação e abuso de poder. A decisão de pronúncia noticiada em 2022 identifica contratos de segurança na Câmara e na Escola de Tecnologia e Gestão, da Empresa Municipal de Educação e Cultura de Barcelos (EMEC), entre 2010 e 2017. Alexandre Maciel, arguido neste processo e antigo vereador, integrou também o conselho de administração da EMEC empossado em 14 de Outubro de 2013, segundo a relação oficial dos órgãos sociais. A documentação consultada não permite imputar-lhe individualmente todos os contratos do processo nem antecipa uma condenação. O caso é distinto dos contratos para eventos, do concurso das luminárias e do processo individual de deslocações de outro antigo presidente da EMEC. Em Outubro de 2026, a leitura já tinha sido adiada após a comunicação de uma alteração não substancial dos factos e um pedido de prazo pela defesa.",
+    "title": "Barcelos — leitura do acórdão do caso GProtect anunciada para 3 de Dezembro",
+    "summary": "O MINHO corrigiu a data da leitura do acórdão no processo dos contratos de segurança de Barcelos. O jornal indica quinta-feira, 3 de Dezembro, depois de a greve dos funcionários judiciais ter impedido a leitura de 20 de Novembro.",
+    "detail": "A acusação sustenta favorecimento da GProtect através de ajustes directos e imputa prevaricação e abuso de poder. A decisão de pronúncia noticiada em 2022 identifica contratos de segurança na Câmara e na Escola de Tecnologia e Gestão, da Empresa Municipal de Educação e Cultura de Barcelos (EMEC), entre 2010 e 2017. Alexandre Maciel, arguido neste processo e antigo vereador, integrou também o conselho de administração da EMEC empossado em 14 de Outubro de 2013, segundo a relação oficial dos órgãos sociais. A documentação consultada não permite imputar-lhe individualmente todos os contratos do processo nem antecipa uma condenação. O caso é distinto dos contratos para eventos, do concurso das luminárias e do processo individual de deslocações de outro antigo presidente da EMEC. Em Outubro de 2026, a leitura já tinha sido adiada após a comunicação de uma alteração não substancial dos factos e um pedido de prazo pela defesa. Miguel Costa Gomes negou o favorecimento imputado pela acusação.",
     "affiliation": "Antigos responsáveis do executivo eleito pelo PS, incluindo Costa Gomes, Domingos Pereira, Maria Armandina Saleiro e Alexandre Maciel. A militância pessoal de Alexandre Maciel está comprovada: um comunicado do secretariado concelhio do PS, reproduzido pelo Diário do Minho em 3 de Março de 2021, identifica-o como militante. A fonte de 2021 não fixa a data de inscrição no partido. O acórdão 698/2023 do Tribunal Constitucional identifica Miguel Jorge Costa Gomes como militante do PS e antigo presidente da concelhia; esta prova é histórica e não afirma militância actual após a expulsão discutida nesse acórdão.",
-    "finality": "Na madrugada de 2 de Dezembro de 2026, o último elemento confirmado era a nova marcação. O resultado da leitura ficou por apurar.",
+    "finality": "Em 2 de Dezembro de 2026, a última informação localizada era a marcação da leitura para o dia seguinte.",
     "penalty": "",
     "amount": null,
     "caseNumber": "",
@@ -8556,10 +8556,10 @@
     "location": "Barcelos",
     "topic": "",
     "procedureType": "",
-    "reference": "O MINHO · nova marcação da leitura do acórdão, 01-12-2026",
+    "reference": "O MINHO · marcação corrigida às 21h54 de 1 de Dezembro",
     "sourceName": "Imprensa regional",
     "source": {
-      "label": "O MINHO · nova marcação da leitura do acórdão, 01-12-2026",
+      "label": "O MINHO · marcação corrigida às 21h54 de 1 de Dezembro",
       "href": "https://ominho.pt/ex-autarca-de-barcelos-conhece-sentenca-por-ajustes-a-firma-de-seguranca-esta-quarta-feira/"
     },
     "checkedAt": "2026-12-02",
@@ -8636,12 +8636,12 @@
         "date": "2026-12-01",
         "dateLabel": "2026-12-01",
         "datePrecision": "day",
-        "text": "O MINHO noticia que a leitura do acórdão ficou marcada para 2 de Dezembro."
+        "text": "Às 21h54, O MINHO corrige a data anunciada para a leitura do acórdão. A notícia passa a indicar quinta-feira, 3 de Dezembro."
       }
     ],
     "sources": [
       {
-        "label": "O MINHO · nova marcação da leitura do acórdão, 01-12-2026",
+        "label": "O MINHO · marcação corrigida às 21h54 de 1 de Dezembro",
         "href": "https://ominho.pt/ex-autarca-de-barcelos-conhece-sentenca-por-ajustes-a-firma-de-seguranca-esta-quarta-feira/",
         "kind": "Imprensa regional"
       },
@@ -11125,35 +11125,37 @@
   },
   {
     "id": "taveira-arroios-peculato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
-    "status": "Condenação em primeira instância",
-    "date": "2020-02-21",
-    "dateLabel": "2020-02-21",
+    "status": "Condenação confirmada pela Relação e recurso para o Supremo rejeitado",
+    "date": "2021-05-19",
+    "dateLabel": "2021-05-19",
     "datePrecision": "day",
-    "dateKind": "Leitura do acórdão",
-    "year": 2020,
-    "title": "Arroios: João Taveira condenado por peculato; Rodrigo Neiva Lopes absolvido",
-    "summary": "O antigo presidente de São Jorge de Arroios foi condenado a oito anos de prisão por seis crimes de peculato.",
-    "detail": "O processo abrangeu despesas entre 2005 e 2009, incluindo bolsas, avenças, aquisições e restauração. Rodrigo Neiva Lopes foi absolvido por não se provar que exercia funções públicas nos factos relevantes. A defesa de Taveira anunciou que analisaria um recurso.",
+    "dateKind": "Data do acórdão do Supremo Tribunal de Justiça",
+    "year": 2021,
+    "title": "São Jorge de Arroios — oito anos de prisão para João Taveira confirmados em recurso",
+    "summary": "A Relação de Lisboa confirmou a condenação de João Taveira por seis crimes de peculato. O Supremo rejeitou o recurso do antigo presidente da junta. Rodrigo Neiva Lopes tinha sido absolvido no julgamento.",
+    "detail": "Entre 2005 e 2009, a junta suportou despesas com a Casa da Lusofonia, bolsas de estudo, um posto médico, avenças, restaurantes e aquisições. O colectivo de Lisboa absolveu Rodrigo Neiva Lopes por não se ter provado que exercia funções públicas à data dos factos. A Relação manteve a decisão impugnada por Taveira. O Supremo rejeitou o novo recurso porque a Relação confirmara a condenação e a pena única não excedia oito anos de prisão.",
     "affiliation": "PSD · executivo de São Jorge de Arroios no mandato de 2005–2009.",
-    "finality": "As fontes documentam a primeira instância. Não foi localizado desfecho de recurso ou trânsito em julgado; a notícia de 2026 recorda a decisão de 2020.",
-    "penalty": "Oito anos de prisão e 860 dias de multa à taxa diária de cinco euros.",
+    "finality": "O Supremo Tribunal de Justiça assinala o acórdão de 19 de Maio de 2021 como transitado em julgado. O registo público não indica o dia do trânsito.",
+    "penalty": "Oito anos de prisão e 260 dias de multa a cinco euros por dia (1.300 euros). O tribunal declarou a perda de vantagens a favor do Estado no valor de 316.699,56 euros.",
     "amount": null,
-    "caseNumber": "",
-    "court": "Tribunal Central Criminal de Lisboa · Juiz 4",
+    "caseNumber": "9518/10.6TDLSB.L1.S1",
+    "court": "Supremo Tribunal de Justiça, 3.ª Secção Criminal",
     "location": "São Jorge de Arroios, Lisboa",
     "topic": "",
     "procedureType": "",
-    "reference": "RTP / Lusa · condenação e absolvição",
-    "sourceName": "Imprensa · Lusa",
+    "reference": "Supremo Tribunal de Justiça · acórdão de 19-05-2021, com menção de trânsito",
+    "sourceName": "Decisão judicial",
     "source": {
-      "label": "RTP / Lusa · condenação e absolvição",
-      "href": "https://www.rtp.pt/noticias/pais/antigo-autarca-lisboeta-condenado-a-oito-anos-de-prisao-por-crimes-de-peculato_n1206878"
+      "label": "Supremo Tribunal de Justiça · acórdão de 19-05-2021, com menção de trânsito",
+      "href": "https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/155519728b34a60a802586e6004d229c"
     },
-    "checkedAt": "2026-11-20",
+    "checkedAt": "2026-12-02",
     "researchBatch": "history-2026-11-20",
     "related": [],
     "partyOutcomes": {},
@@ -11179,9 +11181,26 @@
         "dateLabel": "2020-02-21",
         "datePrecision": "day",
         "text": "Leitura do acórdão."
+      },
+      {
+        "date": "2020-11-10",
+        "dateLabel": "2020-11-10",
+        "datePrecision": "day",
+        "text": "A Relação de Lisboa confirma a decisão da primeira instância."
+      },
+      {
+        "date": "2021-05-19",
+        "dateLabel": "2021-05-19",
+        "datePrecision": "day",
+        "text": "O Supremo rejeita o recurso do antigo presidente da junta por inadmissibilidade."
       }
     ],
     "sources": [
+      {
+        "label": "Supremo Tribunal de Justiça · acórdão de 19-05-2021, com menção de trânsito",
+        "href": "https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/155519728b34a60a802586e6004d229c",
+        "kind": "Decisão judicial"
+      },
       {
         "label": "RTP / Lusa · condenação e absolvição",
         "href": "https://www.rtp.pt/noticias/pais/antigo-autarca-lisboeta-condenado-a-oito-anos-de-prisao-por-crimes-de-peculato_n1206878",
@@ -19885,7 +19904,9 @@
   },
   {
     "id": "rio-mouro-filipe-santos-peculato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -19899,7 +19920,7 @@
     "summary": "O antigo presidente da junta recebeu três anos e meio de prisão suspensa, multa de €500 e obrigação de devolver cerca de €29 mil. Seis antigos membros do executivo receberam igualmente penas suspensas.",
     "detail": "O caso envolveu recebimentos de verbas públicas a título de deslocações, refeições e outras despesas. A Relação confirmou a sentença. Existe processo financeiro sobre pagamentos sobrepostos, ligado abaixo; as duas decisões não devem ser somadas como prejuízos independentes.",
     "affiliation": "Filipe Gonçalo Faria dos Santos foi presidente da junta pelo PSD. É distinto do homónimo ligado à Junta de Sacavém.",
-    "finality": "A sentença do TdC certifica o trânsito da decisão penal; a data de trânsito apresenta gralha e não é reproduzida.",
+    "finality": "A condenação penal transitou em julgado em 26 de Novembro de 2015. Dois acórdãos da Relação proferidos em 2023, em incidentes sobre custas do mesmo processo, confirmam a data.",
     "penalty": "Filipe Santos: três anos e meio de prisão suspensa, €500 de multa e restituição de cerca de €29 mil.",
     "amount": null,
     "caseNumber": "3645/08.7TASNT.L1",
@@ -19913,9 +19934,11 @@
       "label": "RTP / Lusa · condenações penais",
       "href": "https://www.rtp.pt/noticias/pais/pena-suspensa-de-tres-anos-e-meio-para-ex-autarca-de-rio-de-mouro-sintra_n784850"
     },
-    "checkedAt": "2026-11-20",
+    "checkedAt": "2026-12-02",
     "researchBatch": "",
-    "related": ["rio-mouro-filipe-santos-financeiro"],
+    "related": [
+      "rio-mouro-filipe-santos-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -19952,6 +19975,12 @@
         "dateLabel": "2015-10-22",
         "datePrecision": "day",
         "text": "Relação de Lisboa confirma a sentença."
+      },
+      {
+        "date": "2015-11-26",
+        "dateLabel": "2015-11-26",
+        "datePrecision": "day",
+        "text": "Trânsito em julgado da condenação penal, documentado pela Relação de Lisboa."
       }
     ],
     "sources": [
@@ -19963,6 +19992,16 @@
       {
         "label": "Tribunal de Contas · sentença 4/2016",
         "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2016/st004-2016-3s.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "Relação de Lisboa · incidente sobre custas de 12-10-2023",
+        "href": "https://diariodarepublica.pt/dr/detalhe/acordao/3645-2023-878251075",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "Relação de Lisboa · incidente sobre custas de 14-11-2023",
+        "href": "https://diariodarepublica.pt/dr/detalhe/acordao/3645-2023-878236675",
         "kind": "Decisão judicial"
       }
     ],
@@ -44508,7 +44547,9 @@
     },
     "checkedAt": "2026-11-27",
     "researchBatch": "imprensa-local-2026-11-27",
-    "related": [],
+    "related": [
+      "fatima-casa-mortuaria-arrendamento"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -45116,6 +45157,1962 @@
         "label": "Observador · reeleição pelo movimento Inovar Oeiras, 13-10-2025",
         "href": "https://observador.pt/2025/10/13/isaltino-morais-celebra-vitoria-extraordinaria-em-oeiras-queria-ter-a-certeza-e-e-assim-esta-e-a-minha-11-a-eleicao/",
         "kind": "Imprensa nacional · eleição autárquica"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "pinhel-ventura-peculato-de-uso-2025",
+    "parties": [
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Criminal",
+    "phase": "Condenações criminais",
+    "status": "Condenação em recurso e perda do mandato decretada",
+    "date": "2025-07-08",
+    "dateLabel": "2025-07-08",
+    "datePrecision": "day",
+    "dateKind": "Acórdão da Relação",
+    "year": 2025,
+    "title": "Pinhel: Relação condena Rui Ventura por peculato de uso e decreta a perda de mandato",
+    "summary": "A utilização da viatura e da Via Verde municipais para uma reunião do Conselho Nacional do PSD valeu ao presidente da Câmara uma multa de 1.200 euros. A Relação manteve a absolvição quanto a sete outros crimes.",
+    "detail": "A viagem entre Lisboa e Setúbal ocorreu em Dezembro de 2018. A defesa invocou a participação do autarca no Conselho Nacional por inerência do cargo. O tribunal considerou a deslocação de interesse pessoal. Em Janeiro de 2025, o Juízo Central Cível e Criminal da Guarda aplicou 60 dias de multa, à taxa de 12 euros, e afastou a perda do mandato. A Relação julgou improcedente o recurso do arguido e acolheu em parte o do Ministério Público. Aumentou a taxa diária para 20 euros e declarou a perda do mandato que o autarca detinha à data da decisão.",
+    "affiliation": "Rui Ventura foi eleito presidente da Câmara de Pinhel pelo PSD.",
+    "finality": "Em 11 de Julho de 2025 a Procuradoria-Geral Regional de Coimbra informou que o acórdão ainda não tinha transitado. A defesa anunciou novo recurso. Até 2 de Dezembro de 2026 ficaram por confirmar a interposição, eventual decisão posterior, o trânsito e a execução da perda de mandato. Ventura já tinha suspendido funções quando a Relação decidiu.",
+    "penalty": "60 dias de multa a 20 euros, num total de 1.200 euros, e perda de mandato decretada em recurso.",
+    "amount": null,
+    "caseNumber": "20/19.1T9PNH.C1",
+    "court": "Juízo Central Cível e Criminal da Guarda, Juiz 4, e Tribunal da Relação de Coimbra",
+    "location": "Pinhel",
+    "topic": "Deslocação partidária em viatura municipal",
+    "procedureType": "",
+    "reference": "Relação de Coimbra · acórdão de 8 de Julho de 2025",
+    "sourceName": "Decisão judicial",
+    "source": {
+      "label": "Relação de Coimbra · acórdão de 8 de Julho de 2025",
+      "href": "https://diariodarepublica.pt/dr/detalhe/acordao/20-2025-930006575"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "rui-ventura",
+        "name": "Rui Ventura",
+        "fullName": "",
+        "role": "Presidente da Câmara de Pinhel. Condenado por um crime de peculato de uso e absolvido de três crimes de peculato na forma tentada e quatro de peculato de uso.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2025-01-09",
+        "dateLabel": "2025-01-09",
+        "datePrecision": "day",
+        "text": "O tribunal da Guarda condena por um crime, absolve de sete e fixa a multa em 720 euros."
+      },
+      {
+        "date": "2025-07-08",
+        "dateLabel": "2025-07-08",
+        "datePrecision": "day",
+        "text": "A Relação eleva a multa para 1.200 euros e declara a perda de mandato."
+      },
+      {
+        "date": "2025-07-11",
+        "dateLabel": "2025-07-11",
+        "datePrecision": "day",
+        "text": "O Ministério Público divulga o acórdão e indica que ainda não tinha transitado."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Relação de Coimbra · acórdão de 8 de Julho de 2025",
+        "href": "https://diariodarepublica.pt/dr/detalhe/acordao/20-2025-930006575",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "Procuradoria-Geral Regional de Coimbra · comunicado de 11 de Julho de 2025",
+        "href": "https://pgreg-coimbra.ministeriopublico.pt/destaque/crime-de-peculato-de-uso-perda-de-mandato-presidente-de-camara-mp-tribunal-da-relacao-de",
+        "kind": "Comunicado oficial"
+      },
+      {
+        "label": "Correio da Beira Serra · identificação, contraditório e recurso anunciado",
+        "href": "https://correiodabeiraserra.com/relacao-de-coimbra-declara-perda-de-mandato-de-rui-ventura-presidente-da-camara-de-pinhel-com-funcoes-suspensas/",
+        "kind": "Imprensa regional"
+      },
+      {
+        "label": "O Interior · perda de mandato decretada em recurso",
+        "href": "https://www.ointerior.pt/premium/tribunal-da-relacao-declara-perda-de-mandato-de-rui-ventura/",
+        "kind": "Imprensa regional"
+      }
+    ],
+    "mandate": {
+      "jurisdiction": "criminal",
+      "outcome": "decreed",
+      "decisionDate": "2025-07-08",
+      "decisionDateLabel": "2025-07-08",
+      "finality": "Em 11 de Julho de 2025 a Procuradoria-Geral Regional de Coimbra informou que o acórdão ainda não tinha transitado. A defesa anunciou novo recurso. Até 2 de Dezembro de 2026 ficaram por confirmar a interposição, eventual decisão posterior, o trânsito e a execução da perda de mandato. Ventura já tinha suspendido funções quando a Relação decidiu.",
+      "court": "Juízo Central Cível e Criminal da Guarda, Juiz 4, e Tribunal da Relação de Coimbra",
+      "proceedings": "",
+      "reason": "Condenação por peculato de uso.",
+      "scope": "Mandato de presidente da Câmara de Pinhel.",
+      "decisionSource": "https://diariodarepublica.pt/dr/detalhe/acordao/20-2025-930006575"
+    },
+    "entityCases": []
+  },
+  {
+    "id": "mogadouro-seguranca-absolvicao-2026",
+    "parties": [
+      "PS"
+    ],
+    "category": "Casos",
+    "nature": "Criminal",
+    "phase": "Absolvições",
+    "status": "Oito absolvições em primeira instância",
+    "date": "2026-09-18",
+    "dateLabel": "2026-09-18",
+    "datePrecision": "day",
+    "dateKind": "Data da decisão",
+    "year": 2026,
+    "title": "Mogadouro: tribunal absolve oito arguidos no processo dos contratos de segurança",
+    "summary": "O Tribunal de Bragança absolveu o ex-presidente Francisco Guimarães, o ex-vice-presidente Evaristo Neves, a ex-vereadora Joana Silva e os restantes cinco arguidos. O colectivo não deu como provada a intenção de favorecer terceiros.",
+    "detail": "O Ministério Público questionou ajustes directos e consultas prévias entre 2014 e 2018 para a segurança de recintos municipais. A acusação atribuiu aos contratos um valor próximo de 200 mil euros e alegou que as duas empresas contratadas actuavam em benefício de uma terceira. No julgamento, o colectivo considerou a prova insuficiente para demonstrar que os arguidos conheciam a articulação entre as empresas ou queriam favorecer terceiros. À saída do tribunal, Francisco Guimarães manifestou satisfação por todos terem sido absolvidos.",
+    "affiliation": "A lista do PS à Câmara de Mogadouro em 2013 elegeu Francisco Guimarães, Evaristo Neves e Joana Silva, conforme o mapa da CNE e a acta de instalação do executivo.",
+    "finality": "Absolvição de todos os arguidos em 18 de Setembro de 2026. Não se localizou notícia de recurso ou certidão de trânsito.",
+    "penalty": "",
+    "amount": null,
+    "caseNumber": "",
+    "court": "Tribunal de Bragança",
+    "location": "Mogadouro",
+    "topic": "Contratação de serviços de segurança privada",
+    "procedureType": "",
+    "reference": "Mensageiro de Bragança · reportagem de Glória Lopes sobre a leitura do acórdão",
+    "sourceName": "Imprensa regional",
+    "source": {
+      "label": "Mensageiro de Bragança · reportagem de Glória Lopes sobre a leitura do acórdão",
+      "href": "https://www.mdb.pt/noticia/ex-autarca-de-mogadouro-absolvido-de-tres-crimes-de-prevaricacao"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "francisco-guimaraes",
+        "name": "Francisco Guimarães",
+        "fullName": "Francisco José Mateus Albuquerque Guimarães",
+        "role": "Presidente da Câmara de Mogadouro entre 2013 e 2021. Absolvido de três crimes de prevaricação.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "evaristo-neves",
+        "name": "Evaristo Neves",
+        "fullName": "Evaristo António Neves",
+        "role": "Antigo vice-presidente. Absolvido de um crime de prevaricação.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "joana-silva-mogadouro",
+        "name": "Joana Silva",
+        "fullName": "Joana Filipa Vicente da Silva",
+        "role": "Antiga vereadora. Absolvida de dois crimes de prevaricação.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2026-01-12",
+        "dateLabel": "2026-01-12",
+        "datePrecision": "day",
+        "text": "Começa o julgamento em Bragança."
+      },
+      {
+        "date": "2026-09-18",
+        "dateLabel": "2026-09-18",
+        "datePrecision": "day",
+        "text": "O tribunal absolve os oito arguidos."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Mensageiro de Bragança · reportagem de Glória Lopes sobre a leitura do acórdão",
+        "href": "https://www.mdb.pt/noticia/ex-autarca-de-mogadouro-absolvido-de-tres-crimes-de-prevaricacao",
+        "kind": "Imprensa regional"
+      },
+      {
+        "label": "A Voz de Trás-os-Montes · contratos, arguidos e fundamento da absolvição",
+        "href": "https://www.avozdetrasosmontes.pt/ex-autarcas-absolvidos-de-prevaricacao/",
+        "kind": "Imprensa regional"
+      },
+      {
+        "label": "CNE · mapa de eleitos à Câmara de Mogadouro em 2013, p. 227 do PDF",
+        "href": "https://www.cne.pt/sites/default/files/dl/al_2013_mapa_resultados.pdf#page=227",
+        "kind": "Documento eleitoral oficial"
+      },
+      {
+        "label": "Município de Mogadouro · acta de instalação de 18 de Outubro de 2013",
+        "href": "https://www.mogadouro.pt/cmmogadouro/uploads/document/file/347/Ata_de_posse_N__01_de_18_10_2013_.pdf",
+        "kind": "Acta municipal"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "tondela-nandufe-combustiveis-2020",
+    "parties": [
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Criminal",
+    "phase": "Condenações criminais",
+    "status": "Condenação transitada em julgado",
+    "date": "2020-07-02",
+    "dateLabel": "2020-07-02",
+    "datePrecision": "day",
+    "dateKind": "Trânsito em julgado",
+    "year": 2020,
+    "title": "Tondela e Nandufe: penas suspensas por despesas de combustível e outros encargos das juntas",
+    "summary": "O Tribunal de Viseu condenou José Manuel Pereira Mendes a quatro anos e três meses de prisão suspensa por peculato. O antigo tesoureiro da União de Freguesias recebeu uma pena única de quatro anos suspensos por três crimes.",
+    "detail": "Entre Agosto de 2005 e Fevereiro de 2014, o presidente imputou à antiga Junta de Tondela e depois à União de Freguesias combustível abastecido nas suas viaturas particulares. O acórdão fixou em 26.876,77 euros o montante a devolver. A condenação do antigo tesoureiro abrangeu, entre outros factos, quilómetros cobrados à junta e combustível pago a um treinador de futebol. O relatório do Tribunal de Contas regista também a condenação do antigo secretário e do antigo tesoureiro da extinta Junta de Nandufe por participação económica em negócio. Estes dois últimos foram absolvidos do pedido de perda de vantagens patrimoniais.",
+    "affiliation": "A CNE identifica José Manuel Pereira Mendes e Carlos Alberto Henriques Antunes Santos entre os eleitos da lista PPD/PSD para a União de Freguesias em 2013. O historial da junta confirma os cargos e a grafia do nome de Carlos Alberto Henriques Antunes dos Santos.",
+    "finality": "O relatório 9/2021 da 2.ª Secção do Tribunal de Contas reproduz a decisão criminal e indica o trânsito em 2 de Julho de 2020.",
+    "penalty": "José Manuel Pereira Mendes: quatro anos e três meses suspensos, multa de 1.000 euros e pagamento de 26.876,77 euros à junta. Carlos Alberto Henriques Antunes dos Santos: quatro anos suspensos, multa de 1.100 euros e pagamento de 722,40 euros à junta.",
+    "amount": null,
+    "caseNumber": "378/14.9T9VIS",
+    "court": "Tribunal Judicial da Comarca de Viseu, Juízo Central Criminal, Juiz 2",
+    "location": "Tondela e Nandufe, Tondela",
+    "topic": "Combustível e despesas das juntas de freguesia",
+    "procedureType": "",
+    "reference": "Tribunal de Contas · relatório 9/2021 da 2.ª Secção, decisão penal e trânsito",
+    "sourceName": "Relatório oficial",
+    "source": {
+      "label": "Tribunal de Contas · relatório 9/2021 da 2.ª Secção, decisão penal e trânsito",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosVerificacaoInternaContas/Documents/2021/vic-dgtc-rel009-2021-2s.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "jose-manuel-pereira-mendes",
+        "name": "José Manuel Pereira Mendes",
+        "fullName": "",
+        "role": "Presidente da antiga Junta de Tondela e depois da União de Freguesias de Tondela e Nandufe. Condenado por peculato.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "carlos-alberto-henriques-antunes-dos-santos",
+        "name": "Carlos Alberto Henriques Antunes dos Santos",
+        "fullName": "",
+        "role": "Presidente da extinta Junta de Nandufe e depois tesoureiro da União de Freguesias. Condenado por peculato, participação económica em negócio e falsificação agravada de documento.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2020-03-11",
+        "dateLabel": "2020-03-11",
+        "datePrecision": "day",
+        "text": "O Juízo Central Criminal de Viseu profere o acórdão."
+      },
+      {
+        "date": "2020-07-02",
+        "dateLabel": "2020-07-02",
+        "datePrecision": "day",
+        "text": "A decisão penal transita em julgado, segundo o registo do Tribunal de Contas."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · relatório 9/2021 da 2.ª Secção, decisão penal e trânsito",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosVerificacaoInternaContas/Documents/2021/vic-dgtc-rel009-2021-2s.pdf",
+        "kind": "Relatório oficial"
+      },
+      {
+        "label": "União das Freguesias de Tondela e Nandufe · titulares e mandatos",
+        "href": "https://uniaodasfreguesiastondelanandufe.pt/historial-presidentes/",
+        "kind": "Arquivo autárquico"
+      },
+      {
+        "label": "CNE · eleitos de 2013, p. 465 do PDF",
+        "href": "https://www.cne.pt/sites/default/files/dl/al_2013_mapa_resultados.pdf#page=465",
+        "kind": "Documento eleitoral oficial"
+      },
+      {
+        "label": "Interior do Avesso · identificação de José Manuel Mendes e reacção do PSD",
+        "href": "https://interiordoavesso.pt/interior-do-avesso/psd-de-tondela-pede-a-substituicao-de-candidato-condenado-por-subtracao-de-dinheiro-a-junta-de-freguesia/",
+        "kind": "Imprensa regional"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "viseu-atraso-adicionais-multas-2025",
+    "parties": [
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Condenações financeiras",
+    "status": "Multas confirmadas ou reduzidas em recurso",
+    "date": "2025-02-26",
+    "dateLabel": "2025-02-26",
+    "datePrecision": "day",
+    "dateKind": "Decisão do recurso",
+    "year": 2025,
+    "title": "Viseu: Tribunal de Contas reduz as multas de dois presidentes e mantém as dezoito do vice-presidente",
+    "summary": "O plenário da 3.ª Secção manteve os 9.180 euros de multa aplicados a João Paulo Gouveia pelo envio tardio de adicionais a empreitadas. Reduziu para 510 euros cada as multas de Fernando Ruas e Conceição Azevedo.",
+    "detail": "A fiscalização abrangia contratos adicionais de obras municipais, entre elas a requalificação do Centro de Operações de Mobilidade de Viseu. Em Outubro de 2024, o Tribunal de Contas aplicou ao vice-presidente dezoito multas de 510 euros e onze multas do mesmo valor a cada um dos dois presidentes. Em recurso, a 3.ª Secção qualificou os incumprimentos de Fernando Ruas e de Conceição Azevedo como uma infracção continuada por pessoa. Manteve integralmente as dezoito multas do vice-presidente.",
+    "affiliation": "Os três exerceram os cargos em executivos municipais eleitos pelo PSD. Conceição Azevedo substituiu Almeida Henriques na presidência em 2021.",
+    "finality": "O acórdão 6/2025 da 3.ª Secção está assinalado pelo Tribunal de Contas como transitado em julgado.",
+    "penalty": "Fernando Ruas e Conceição Azevedo foram multados em 510 euros cada. João Paulo Gouveia foi multado em 9.180 euros. Acrescem emolumentos.",
+    "amount": null,
+    "caseNumber": "Acórdão 6/2025, ROM 03/2024, PAM 4 a 11/2024",
+    "court": "Tribunal de Contas, plenário da 3.ª Secção",
+    "location": "Viseu",
+    "topic": "Envio tardio de adicionais a contratos de empreitada",
+    "procedureType": "",
+    "reference": "Tribunal de Contas · acórdão 6/2025, plenário da 3.ª Secção",
+    "sourceName": "Decisão judicial",
+    "source": {
+      "label": "Tribunal de Contas · acórdão 6/2025, plenário da 3.ª Secção",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2025/ac006-2025-3s.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "fernando-ruas",
+        "name": "Fernando Ruas",
+        "fullName": "Fernando de Carvalho Ruas",
+        "role": "Presidente da Câmara de Viseu. Multa reduzida em recurso de 5.610 para 510 euros.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "conceicao-azevedo",
+        "name": "Conceição Azevedo",
+        "fullName": "Maria da Conceição Rodrigues de Azevedo",
+        "role": "Presidente da Câmara em suplência em 2021. Multa reduzida em recurso de 5.610 para 510 euros.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "joao-paulo-gouveia",
+        "name": "João Paulo Gouveia",
+        "fullName": "João Paulo Lopes Gouveia",
+        "role": "Vice-presidente da Câmara com competência delegada para remeter os contratos adicionais. O plenário manteve as dezoito multas.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2024-10-29",
+        "dateLabel": "2024-10-29",
+        "datePrecision": "day",
+        "text": "A 1.ª Secção profere a sentença 36/2024 nos processos de multa."
+      },
+      {
+        "date": "2025-02-26",
+        "dateLabel": "2025-02-26",
+        "datePrecision": "day",
+        "text": "O plenário mantém as multas do vice-presidente e reduz as de Fernando Ruas e Conceição Azevedo."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · acórdão 6/2025, plenário da 3.ª Secção",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2025/ac006-2025-3s.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "Tribunal de Contas · sentença nominal 36/2024 da 1.ª Secção",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/1s/Documents/2024/st036-2024-1s.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "Diário de Viseu / Lusa · multas em primeira instância",
+        "href": "https://www.diarioviseu.pt/2025/01/20/autarcas-de-viseu-condenados-a-pagar-multas-por-atrasos-no-envio-de-documentos/",
+        "kind": "Imprensa regional"
+      },
+      {
+        "label": "Viseu Now · sucessão na presidência e percurso político",
+        "href": "https://viseunow.pt/ruas-como-candidato-pelo-psd-viseu/",
+        "kind": "Imprensa regional"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "mangualde-processos-contraordenacao-2014",
+    "parties": [
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Criminal",
+    "phase": "Condenações criminais",
+    "status": "Condenação em primeira instância",
+    "date": "2014-02-14",
+    "dateLabel": "2014-02-14",
+    "datePrecision": "day",
+    "dateKind": "Data da decisão",
+    "year": 2014,
+    "title": "Mangualde: antigo presidente condenado por reter processos de contra-ordenação",
+    "summary": "António Soares Marques recebeu uma pena de três anos e três meses de prisão suspensa por subtracção agravada de documentos e prevaricação. O antigo encarregado-geral de obras, José Ferrinho da Fonseca, foi absolvido.",
+    "detail": "Segundo a reportagem da Lusa sobre o acórdão, o ex-presidente reteve documentos no seu gabinete e em casa, impedindo a tramitação de processos municipais. Dez dos doze processos originais de contra-ordenação retirados à secção respeitavam à sociedade Diverdaire e envolviam 15.445 euros em custas e coimas. O tribunal considerou provada a intenção de beneficiar os visados e referiu não se ter apurado intenção de obter proveito próprio. Quanto ao encarregado-geral, que também guardava documentos em casa, o colectivo não deu como provada a intenção de prejudicar o município ou de subtrair a documentação.",
+    "affiliation": "O mapa eleitoral da CNE identifica António Soares Marques como eleito pelo PPD/PSD. José Ferrinho da Fonseca era funcionário municipal.",
+    "finality": "Decisão de 14 de Fevereiro de 2014 documentada pela Lusa. Não se localizou decisão de recurso ou certidão de trânsito.",
+    "penalty": "Três anos e três meses de prisão, com execução suspensa, para António Soares Marques.",
+    "amount": null,
+    "caseNumber": "",
+    "court": "",
+    "location": "Mangualde",
+    "topic": "Retenção de processos de contra-ordenação",
+    "procedureType": "",
+    "reference": "RTP / Lusa · leitura do acórdão, 14 de Fevereiro de 2014",
+    "sourceName": "Imprensa · Lusa",
+    "source": {
+      "label": "RTP / Lusa · leitura do acórdão, 14 de Fevereiro de 2014",
+      "href": "https://www.rtp.pt/noticias/pais/antigo-presidente-da-camara-de-mangualde-condenado-a-pena-suspensa-de-prisao_n716922"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [
+      "mangualde-extincao-pagamento-multas-2009"
+    ],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "antonio-soares-marques",
+        "name": "António Soares Marques",
+        "fullName": "",
+        "role": "Antigo presidente da Câmara de Mangualde. Condenado por subtracção agravada de documentos e prevaricação.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2014-02-14",
+        "dateLabel": "2014-02-14",
+        "datePrecision": "day",
+        "text": "É conhecida a condenação de Soares Marques e a absolvição do encarregado-geral José Ferrinho da Fonseca."
+      }
+    ],
+    "sources": [
+      {
+        "label": "RTP / Lusa · leitura do acórdão, 14 de Fevereiro de 2014",
+        "href": "https://www.rtp.pt/noticias/pais/antigo-presidente-da-camara-de-mangualde-condenado-a-pena-suspensa-de-prisao_n716922",
+        "kind": "Imprensa · Lusa"
+      },
+      {
+        "label": "Diário da República · identificação nominal do presidente em 2006",
+        "href": "https://diariodarepublica.pt/dr/detalhe/aviso/1464-2006-3594769",
+        "kind": "Documento oficial"
+      },
+      {
+        "label": "CNE · eleitos de Mangualde nas autárquicas de 2009, p. 326 do PDF",
+        "href": "https://www.cne.pt/sites/default/files/dl/eleitos.pdf#page=326",
+        "kind": "Documento eleitoral oficial"
+      },
+      {
+        "label": "Diário de Notícias · sucessão política na Câmara em 2009",
+        "href": "https://www.dn.pt/arquivo/diario-de-noticias/mangualde-socialista-joao-azevedo-rouba-autarquia-ao-psd.html",
+        "kind": "Imprensa nacional"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "mangualde-extincao-pagamento-multas-2009",
+    "parties": [
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Prescrições e extinções",
+    "status": "Procedimento extinto por pagamento voluntário",
+    "date": "2009-07-16",
+    "dateLabel": "2009-07-16",
+    "datePrecision": "day",
+    "dateKind": "Data da decisão",
+    "year": 2009,
+    "title": "Mangualde: pagamento das multas extingue processo financeiro contra presidente e vereador",
+    "summary": "O Tribunal de Contas declarou extinto o procedimento contra António Soares Marques e António Agnelo de Figueiredo depois de ambos pagarem as multas pedidas pelo Ministério Público.",
+    "detail": "O Ministério Público requereu o julgamento do presidente e do vereador por alegadas infracções financeiras sancionatórias no exercício de funções em 2007. Dentro do prazo para contestar, ambos pediram guias para pagar as multas. Os pagamentos ocorreram em 8 e 9 de Julho de 2009. A sentença de 16 de Julho declarou extinto o procedimento e dispensou emolumentos. O texto publicado não especifica o montante das multas nem descreve a conduta material que originou o pedido de julgamento.",
+    "affiliation": "António Soares Marques presidiu à Câmara pelo PPD/PSD. O mapa eleitoral de 2005 também identifica António Agnelo de Figueiredo como eleito pelo PPD/PSD no concelho. A sentença identifica-o como vereador em 2007.",
+    "finality": "A sentença 3/2009 da 3.ª Secção do Tribunal de Contas está assinalada como transitada em julgado.",
+    "penalty": "",
+    "amount": null,
+    "caseNumber": "03-JRF/2009",
+    "court": "Tribunal de Contas, 3.ª Secção",
+    "location": "Mangualde",
+    "topic": "Responsabilidade financeira sancionatória",
+    "procedureType": "",
+    "reference": "Tribunal de Contas · sentença nominal 3/2009, de 16 de Julho",
+    "sourceName": "Decisão judicial",
+    "source": {
+      "label": "Tribunal de Contas · sentença nominal 3/2009, de 16 de Julho",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2009/st003-2009-3s.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [
+      "mangualde-processos-contraordenacao-2014"
+    ],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "antonio-soares-marques",
+        "name": "António Soares Marques",
+        "fullName": "",
+        "role": "Presidente da Câmara à data dos factos. Pagou a multa pedida pelo Ministério Público.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "antonio-agnelo-de-figueiredo",
+        "name": "António Agnelo de Figueiredo",
+        "fullName": "António Agnelo Almeida Esteves de Figueiredo",
+        "role": "Vereador da Câmara à data dos factos. Pagou a multa pedida pelo Ministério Público.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2009-07-16",
+        "dateLabel": "2009-07-16",
+        "datePrecision": "day",
+        "text": "O Tribunal de Contas declara extinto o procedimento contra ambos os demandados."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · sentença nominal 3/2009, de 16 de Julho",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2009/st003-2009-3s.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "CNE · eleitos de Mangualde nas autárquicas de 2005, p. 665 do PDF",
+        "href": "https://www.cne.pt/sites/default/files/dl/resultados_al_2005.pdf#page=665",
+        "kind": "Documento eleitoral oficial"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "alijo-marco-rodrigues-perda-mandato",
+    "parties": [
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Administrativo",
+    "phase": "Perdas de mandato",
+    "status": "Perda de mandato decretada e executada",
+    "date": "2015-11-06",
+    "dateLabel": "2015-11-06",
+    "datePrecision": "day",
+    "dateKind": "Sentença de perda de mandato",
+    "year": 2015,
+    "title": "Alijó: falta de prestação de contas custa a presidência da junta a Marco Rodrigues",
+    "summary": "O Tribunal Administrativo e Fiscal de Mirandela retirou a Marco Rodrigues o mandato de presidente da União das Freguesias de Castedo e Cotas. O autarca cessou funções em 2 de Dezembro de 2015.",
+    "detail": "O processo teve origem no incumprimento das notificações do Tribunal de Contas a propósito das contas de Castedo. A sentença financeira n.º 18/2017 identifica o processo administrativo e confirma a data em que a perda de mandato produziu efeitos. O secretário da junta assumiu a presidência, segundo o VivaDouro.",
+    "affiliation": "Marco Rodrigues foi eleito pelo PSD em Castedo, em 2009, e em 2013 passou a presidir à União das Freguesias de Castedo e Cotas. A associação partidária corresponde à candidatura.",
+    "finality": "Perda efectivada em 2 de Dezembro de 2015, segundo o Tribunal de Contas. A defesa anunciou que pretendia contestar. A data de trânsito da sentença administrativa ficou por confirmar.",
+    "penalty": "Perda de mandato.",
+    "amount": null,
+    "caseNumber": "543/15.1BEMDL",
+    "court": "Tribunal Administrativo e Fiscal de Mirandela",
+    "location": "Castedo e Cotas, Alijó",
+    "topic": "Omissão de prestação de contas",
+    "procedureType": "Acção administrativa de perda de mandato",
+    "reference": "Tribunal de Contas · sentença n.º 18/2017, 2.ª Secção, factos provados e dispositivo",
+    "sourceName": "Decisão judicial",
+    "source": {
+      "label": "Tribunal de Contas · sentença n.º 18/2017, 2.ª Secção, factos provados e dispositivo",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/2s/Documents/2017/st018-2017-2s.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [
+      "alijo-castedo-contas-gerencia-2011",
+      "alijo-marco-rodrigues-desobediencia-2017",
+      "alijo-castedo-contas-gerencia-2012",
+      "alijo-castedo-cotas-contas-gerencia-2014"
+    ],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "marco-paulo-cardoso-rodrigues",
+        "name": "Marco Rodrigues",
+        "fullName": "Marco Paulo Cardoso Rodrigues",
+        "role": "Presidente da União das Freguesias de Castedo e Cotas que perdeu o mandato.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2015-11-06",
+        "dateLabel": "2015-11-06",
+        "datePrecision": "day",
+        "text": "O TAF de Mirandela decreta a perda de mandato."
+      },
+      {
+        "date": "2015-12-02",
+        "dateLabel": "2015-12-02",
+        "datePrecision": "day",
+        "text": "A perda de mandato produz efeitos."
+      },
+      {
+        "date": "2016-01-08",
+        "dateLabel": "2016-01-08",
+        "datePrecision": "day",
+        "text": "O VivaDouro noticia a substituição e a intenção de contestar anunciada pelo autarca."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · sentença n.º 18/2017, 2.ª Secção, factos provados e dispositivo",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/2s/Documents/2017/st018-2017-2s.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "VivaDouro · eleição, perda de mandato e substituição, 08-01-2016",
+        "href": "https://vivadouro.org/noticias/tribunal-retira-mandato-a-presidente-de-junta-por-falta-de-apresentacao-de-contas",
+        "kind": "Imprensa regional"
+      }
+    ],
+    "mandate": {
+      "jurisdiction": "administrative",
+      "outcome": "effective",
+      "decisionDate": "2015-11-06",
+      "decisionDateLabel": "2015-11-06",
+      "finality": "Perda efectivada em 2 de Dezembro de 2015, segundo o Tribunal de Contas. A defesa anunciou que pretendia contestar. A data de trânsito da sentença administrativa ficou por confirmar.",
+      "court": "Tribunal Administrativo e Fiscal de Mirandela",
+      "proceedings": "543/15.1BEMDL",
+      "reason": "Falta de apresentação de documentos de prestação de contas.",
+      "scope": "Presidência da União das Freguesias de Castedo e Cotas, Alijó.",
+      "decisionSource": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/2s/Documents/2017/st018-2017-2s.pdf"
+    },
+    "entityCases": []
+  },
+  {
+    "id": "alijo-marco-rodrigues-desobediencia-2017",
+    "parties": [
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Criminal",
+    "phase": "Condenações criminais",
+    "status": "Condenação em processo sumaríssimo documentada pelo Tribunal de Contas",
+    "date": "2017-02-20",
+    "dateLabel": "2017-02-20",
+    "datePrecision": "day",
+    "dateKind": "Sentença da comarca de Vila Real",
+    "year": 2017,
+    "title": "Castedo: Marco Rodrigues condenado por desobediência qualificada",
+    "summary": "O Tribunal Judicial da Comarca de Vila Real aplicou 140 dias de multa ao antigo presidente da junta de Castedo pela desobediência associada à entrega das contas da gerência de 2011.",
+    "detail": "O Ministério Público de Alijó deduziu acusação em processo sumaríssimo. A sentença n.º 18/2017 do Tribunal de Contas reproduz a identificação da decisão penal e a duração da multa. O montante pecuniário fica por confirmar na sentença criminal original.",
+    "affiliation": "Marco Rodrigues foi eleito pelo PSD em Castedo, em 2009, e em 2013 passou a presidir à União das Freguesias de Castedo e Cotas. A associação partidária corresponde à candidatura.",
+    "finality": "Condenação documentada no ponto 32 da matéria de facto da sentença financeira. Não foi localizada a certidão de trânsito da decisão penal.",
+    "penalty": "140 dias de multa.",
+    "amount": null,
+    "caseNumber": "6/16.8T9ALJ",
+    "court": "Tribunal Judicial da Comarca de Vila Real",
+    "location": "Castedo, Alijó",
+    "topic": "Desobediência qualificada",
+    "procedureType": "Processo penal sumaríssimo",
+    "reference": "Tribunal de Contas · sentença n.º 18/2017, 2.ª Secção, factos provados e dispositivo",
+    "sourceName": "Decisão judicial",
+    "source": {
+      "label": "Tribunal de Contas · sentença n.º 18/2017, 2.ª Secção, factos provados e dispositivo",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/2s/Documents/2017/st018-2017-2s.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [
+      "alijo-marco-rodrigues-perda-mandato",
+      "alijo-castedo-contas-gerencia-2011",
+      "alijo-castedo-contas-gerencia-2012"
+    ],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "marco-paulo-cardoso-rodrigues",
+        "name": "Marco Rodrigues",
+        "fullName": "Marco Paulo Cardoso Rodrigues",
+        "role": "Antigo presidente da Junta de Castedo condenado por desobediência qualificada.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2017-01-19",
+        "dateLabel": "2017-01-19",
+        "datePrecision": "day",
+        "text": "A Procuradoria de Alijó requer a condenação em processo sumaríssimo."
+      },
+      {
+        "date": "2017-02-20",
+        "dateLabel": "2017-02-20",
+        "datePrecision": "day",
+        "text": "O tribunal condena o arguido a 140 dias de multa."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · sentença n.º 18/2017, 2.ª Secção, factos provados e dispositivo",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/2s/Documents/2017/st018-2017-2s.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "VivaDouro · eleição, perda de mandato e substituição, 08-01-2016",
+        "href": "https://vivadouro.org/noticias/tribunal-retira-mandato-a-presidente-de-junta-por-falta-de-apresentacao-de-contas",
+        "kind": "Imprensa regional"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "alijo-castedo-contas-gerencia-2011",
+    "parties": [
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Condenações financeiras",
+    "status": "Duas multas · decisão transitada em julgado",
+    "date": "2013-10-25",
+    "dateLabel": "2013-10-25",
+    "datePrecision": "day",
+    "dateKind": "Sentença do Tribunal de Contas",
+    "year": 2013,
+    "title": "Castedo: duas multas pela falta das contas de 2011 e pela desobediência à ordem de entrega",
+    "summary": "O Tribunal de Contas aplicou ao presidente da Junta de Castedo duas multas de 714 euros. Uma incidiu sobre a omissão das contas e a outra sobre o incumprimento da intimação para enviar os documentos.",
+    "detail": "As contas deviam ter sido entregues até 30 de Abril de 2012. Em Junho de 2013 o autarca recebeu ordem para enviar a documentação em dez dias úteis. O tribunal apurou que ficou por cumprir tanto a obrigação inicial como a intimação.",
+    "affiliation": "Marco Rodrigues foi eleito pelo PSD em Castedo, em 2009, e em 2013 passou a presidir à União das Freguesias de Castedo e Cotas. A associação partidária corresponde à candidatura.",
+    "finality": "O trânsito em julgado consta do ponto 28 da matéria de facto da sentença n.º 18/2017.",
+    "penalty": "Duas multas de 714 euros cada, acrescidas de 214,20 euros de emolumentos.",
+    "amount": null,
+    "caseNumber": "23/2013-PAM",
+    "court": "Tribunal de Contas · 2.ª Secção",
+    "location": "Castedo, Alijó",
+    "topic": "Prestação de contas da gerência de 2011",
+    "procedureType": "Processo autónomo de multa",
+    "reference": "Tribunal de Contas · sentença n.º 48/2013, 2.ª Secção",
+    "sourceName": "Decisão judicial",
+    "source": {
+      "label": "Tribunal de Contas · sentença n.º 48/2013, 2.ª Secção",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/2s/Documents/2013/st048-2013-2s.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [
+      "alijo-marco-rodrigues-perda-mandato",
+      "alijo-marco-rodrigues-desobediencia-2017",
+      "alijo-castedo-contas-gerencia-2012",
+      "alijo-castedo-cotas-contas-gerencia-2014"
+    ],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "marco-paulo-cardoso-rodrigues",
+        "name": "Marco Rodrigues",
+        "fullName": "Marco Paulo Cardoso Rodrigues",
+        "role": "Presidente da Junta de Castedo condenado em duas multas.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2012-04-30",
+        "dateLabel": "2012-04-30",
+        "datePrecision": "day",
+        "text": "Expira o prazo de entrega das contas de 2011."
+      },
+      {
+        "date": "2013-06-19",
+        "dateLabel": "2013-06-19",
+        "datePrecision": "day",
+        "text": "O presidente é citado para remeter os documentos."
+      },
+      {
+        "date": "2013-10-25",
+        "dateLabel": "2013-10-25",
+        "datePrecision": "day",
+        "text": "O Tribunal de Contas condena o presidente pelas duas omissões."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · sentença n.º 48/2013, 2.ª Secção",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/2s/Documents/2013/st048-2013-2s.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "Tribunal de Contas · sentença n.º 18/2017, 2.ª Secção, factos provados e dispositivo",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/2s/Documents/2017/st018-2017-2s.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "VivaDouro · eleição, perda de mandato e substituição, 08-01-2016",
+        "href": "https://vivadouro.org/noticias/tribunal-retira-mandato-a-presidente-de-junta-por-falta-de-apresentacao-de-contas",
+        "kind": "Imprensa regional"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "alijo-castedo-contas-gerencia-2012",
+    "parties": [
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Condenações financeiras",
+    "status": "Multa · decisão transitada em julgado",
+    "date": "2017-10-31",
+    "dateLabel": "2017-10-31",
+    "datePrecision": "day",
+    "dateKind": "Sentença do Tribunal de Contas",
+    "year": 2017,
+    "title": "Castedo: contas de 2012 entregues sem assinaturas nem acta de aprovação",
+    "summary": "O Tribunal de Contas multou Marco Rodrigues em 2.856 euros pela entrega tardia e gravemente deficiente das contas de 2012 da extinta Junta de Castedo.",
+    "detail": "Os documentos recebidos em Julho de 2016 careciam de assinaturas e da acta de apreciação pelo executivo. O tribunal qualificou a conduta do presidente como dolo eventual. Os procedimentos relativos ao antigo secretário e à antiga tesoureira extinguiram-se após o pagamento voluntário de 510 euros por cada um.",
+    "affiliation": "Marco Rodrigues foi eleito pelo PSD em Castedo, em 2009, e em 2013 passou a presidir à União das Freguesias de Castedo e Cotas. A associação partidária corresponde à candidatura.",
+    "finality": "A versão publicada da sentença indica trânsito em julgado.",
+    "penalty": "Multa de 2.856 euros e emolumentos de 343,28 euros para o ex-presidente.",
+    "amount": null,
+    "caseNumber": "3/2015-PAM",
+    "court": "Tribunal de Contas · 2.ª Secção",
+    "location": "Castedo, Alijó",
+    "topic": "Prestação de contas da gerência de 2012",
+    "procedureType": "Processo autónomo de multa",
+    "reference": "Tribunal de Contas · sentença n.º 18/2017, 2.ª Secção, factos provados e dispositivo",
+    "sourceName": "Decisão judicial",
+    "source": {
+      "label": "Tribunal de Contas · sentença n.º 18/2017, 2.ª Secção, factos provados e dispositivo",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/2s/Documents/2017/st018-2017-2s.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [
+      "alijo-castedo-contas-gerencia-2011",
+      "alijo-castedo-cotas-contas-gerencia-2014",
+      "alijo-marco-rodrigues-perda-mandato",
+      "alijo-marco-rodrigues-desobediencia-2017"
+    ],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "marco-paulo-cardoso-rodrigues",
+        "name": "Marco Rodrigues",
+        "fullName": "Marco Paulo Cardoso Rodrigues",
+        "role": "Presidente da Junta de Castedo na gerência de 2012, condenado em multa.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2016-07-28",
+        "dateLabel": "2016-07-28",
+        "datePrecision": "day",
+        "text": "O Tribunal de Contas recebe documentação sem assinaturas."
+      },
+      {
+        "date": "2017-10-31",
+        "dateLabel": "2017-10-31",
+        "datePrecision": "day",
+        "text": "A sentença condena o antigo presidente em multa."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · sentença n.º 18/2017, 2.ª Secção, factos provados e dispositivo",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/2s/Documents/2017/st018-2017-2s.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "VivaDouro · eleição, perda de mandato e substituição, 08-01-2016",
+        "href": "https://vivadouro.org/noticias/tribunal-retira-mandato-a-presidente-de-junta-por-falta-de-apresentacao-de-contas",
+        "kind": "Imprensa regional"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "alijo-castedo-cotas-contas-gerencia-2014",
+    "parties": [
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Condenações financeiras",
+    "status": "Multa · decisão transitada em julgado",
+    "date": "2017-06-29",
+    "dateLabel": "2017-06-29",
+    "datePrecision": "day",
+    "dateKind": "Data da assinatura da sentença",
+    "year": 2017,
+    "title": "Castedo e Cotas: multa de 1.836 euros pelo atraso nas contas de 2014",
+    "summary": "O Tribunal de Contas condenou Marco Rodrigues por negligência no envio fora de prazo das contas da União das Freguesias de Castedo e Cotas, relativas a 2014.",
+    "detail": "A sentença n.º 9/2017 incide sobre a união de freguesias criada em 2013. As anteriores sanções referentes à Junta de Castedo respeitam a outro órgão e a outros exercícios.",
+    "affiliation": "Marco Rodrigues foi eleito pelo PSD em Castedo, em 2009, e em 2013 passou a presidir à União das Freguesias de Castedo e Cotas. A associação partidária corresponde à candidatura.",
+    "finality": "A versão publicada da sentença indica trânsito em julgado.",
+    "penalty": "Multa de 1.836 euros e 275 euros de emolumentos.",
+    "amount": null,
+    "caseNumber": "15/2015-PAM",
+    "court": "Tribunal de Contas · 2.ª Secção",
+    "location": "Castedo e Cotas, Alijó",
+    "topic": "Prestação de contas da gerência de 2014",
+    "procedureType": "Processo autónomo de multa",
+    "reference": "Tribunal de Contas · sentença n.º 9/2017, 2.ª Secção, assinada em 29-06-2017",
+    "sourceName": "Decisão judicial",
+    "source": {
+      "label": "Tribunal de Contas · sentença n.º 9/2017, 2.ª Secção, assinada em 29-06-2017",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/2s/Documents/2017/st009-2017-2s.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [
+      "alijo-castedo-contas-gerencia-2011",
+      "alijo-castedo-contas-gerencia-2012",
+      "alijo-marco-rodrigues-perda-mandato"
+    ],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "marco-paulo-cardoso-rodrigues",
+        "name": "Marco Rodrigues",
+        "fullName": "Marco Paulo Cardoso Rodrigues",
+        "role": "Presidente da união das freguesias na gerência de 2014, condenado em multa.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2017-06-29",
+        "dateLabel": "2017-06-29",
+        "datePrecision": "day",
+        "text": "O Tribunal de Contas condena o antigo presidente pelo atraso nas contas da união de freguesias."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · sentença n.º 9/2017, 2.ª Secção, assinada em 29-06-2017",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/2s/Documents/2017/st009-2017-2s.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "VivaDouro · eleição, perda de mandato e substituição, 08-01-2016",
+        "href": "https://vivadouro.org/noticias/tribunal-retira-mandato-a-presidente-de-junta-por-falta-de-apresentacao-de-contas",
+        "kind": "Imprensa regional"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "fatima-casa-mortuaria-arrendamento",
+    "parties": [
+      "PSD",
+      "CDS"
+    ],
+    "category": "Casos",
+    "nature": "Criminal",
+    "phase": "Acusações e julgamentos",
+    "status": "Pronúncia e recurso noticiados · decisão do recurso por localizar",
+    "date": "2026-01-08",
+    "dateLabel": "2026-01-08",
+    "datePrecision": "day",
+    "dateKind": "Publicação das declarações à Assembleia de Freguesia",
+    "year": 2026,
+    "title": "Fátima: contrato da casa mortuária leva antigo executivo da junta à instrução criminal",
+    "summary": "O MIRANTE noticiou a pronúncia por peculato e a interposição de recurso para a Relação de Évora no processo da casa mortuária. Em Janeiro de 2026, Carlos Ferreira Neves confirmou em assembleia que os membros do executivo de 2017–2021 tinham sido constituídos arguidos.",
+    "detail": "A acta de 27 de Dezembro de 2019 reproduz o arrendamento por vinte anos, a contar de Fevereiro de 2020, com renda mensal de 1.500 euros e caução prevista em três parcelas, no total de 360 mil euros. A controvérsia incidiu na escolha do procedimento e na autorização da Assembleia de Freguesia. Carlos Neves, vogal quando o executivo deliberou, declarou ter assinado actas e documentos e rejeitou intervenção directa no negócio. Os montantes referidos são condições do contrato.",
+    "affiliation": "Os três autarcas identificados foram eleitos pela coligação Ourém Sempre (PPD/PSD–CDS/PP), segundo o registo de tomada de posse de 2017. Os partidos indicados identificam a coligação eleitoral. A decisão respeita às pessoas identificadas na ficha.",
+    "finality": "A pronúncia e o recurso foram noticiados em Dezembro de 2025. Não foram localizados o acórdão desse recurso nem sentença de julgamento até 2 de Dezembro de 2026. A decisão de Junho de 2026 no processo Filstone incide sobre bilhetes de futebol.",
+    "penalty": "",
+    "amount": null,
+    "caseNumber": "",
+    "court": "Juízo de Instrução Criminal de Santarém · recurso para o Tribunal da Relação de Évora noticiado",
+    "location": "Fátima, Ourém",
+    "topic": "Peculato imputado na gestão da casa mortuária",
+    "procedureType": "Processo penal",
+    "reference": "O MIRANTE · pronúncia, recurso e posição de Carlos Neves, 06-12-2025",
+    "sourceName": "Imprensa regional",
+    "source": {
+      "label": "O MIRANTE · pronúncia, recurso e posição de Carlos Neves, 06-12-2025",
+      "href": "https://omirante.pt/sociedade/2025-12-06-autarcas-do-anterior-executivo-da-junta-de-fatima-sao-arguidos-no-caso-da-casa-mortuaria-8c3b56fe"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [
+      "fatima-humberto-silva-filstone"
+    ],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "humberto-silva-fatima",
+        "name": "Humberto Silva",
+        "fullName": "Humberto António Figueira da Silva",
+        "role": "Antigo presidente do executivo abrangido pela pronúncia noticiada por O MIRANTE.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "carlos-ferreira-neves",
+        "name": "Carlos Ferreira Neves",
+        "fullName": "",
+        "role": "Vogal no mandato em causa. Identificado na pronúncia noticiada, confirmou ter sido constituído arguido e rejeitou intervenção directa no negócio.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "antonio-jorge-neves-oliveira",
+        "name": "António Jorge Neves Oliveira",
+        "fullName": "",
+        "role": "Vogal eleito em 2017, identificado por O MIRANTE entre os membros do executivo abrangidos pela pronúncia.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2019-12-27",
+        "dateLabel": "2019-12-27",
+        "datePrecision": "day",
+        "text": "O executivo delibera celebrar o arrendamento e transcreve o contrato em acta."
+      },
+      {
+        "date": "2025-12-06",
+        "dateLabel": "2025-12-06",
+        "datePrecision": "day",
+        "text": "O MIRANTE noticia pronúncia e recurso para a Relação de Évora."
+      },
+      {
+        "date": "2026-01-08",
+        "dateLabel": "2026-01-08",
+        "datePrecision": "day",
+        "text": "O Notícias de Fátima publica as declarações do presidente da junta sobre a constituição dos arguidos."
+      }
+    ],
+    "sources": [
+      {
+        "label": "O MIRANTE · pronúncia, recurso e posição de Carlos Neves, 06-12-2025",
+        "href": "https://omirante.pt/sociedade/2025-12-06-autarcas-do-anterior-executivo-da-junta-de-fatima-sao-arguidos-no-caso-da-casa-mortuaria-8c3b56fe",
+        "kind": "Imprensa regional"
+      },
+      {
+        "label": "Notícias de Fátima · declarações de Carlos Neves à Assembleia de Freguesia, 08-01-2026",
+        "href": "https://www.noticiasdefatima.pt/sociedade/presidente-da-junta-esclarece-assembleia-de-freguesia",
+        "kind": "Imprensa local"
+      },
+      {
+        "label": "Junta de Freguesia de Fátima · acta n.º 63, de 27-12-2019, e transcrição do contrato",
+        "href": "https://www.freguesiadefatima.pt/files/_ata_63_27122019_5ecbd62feeb1b.pdf",
+        "kind": "Contrato e acta autárquica"
+      },
+      {
+        "label": "Junta de Freguesia de Fátima · tomada de posse da coligação em 2017",
+        "href": "https://www.freguesiadefatima.pt/pt/noticias/tomada-de-posse-da-junta-e-assembleia-de-freguesia-de-fatima",
+        "kind": "Fonte institucional · eleição"
+      },
+      {
+        "label": "Assembleia Municipal de Ourém · ficha de Humberto Silva, PSD",
+        "href": "https://am-ourem-v1.assembleiasonline.pt/pagina/deputado?deputy_id=24",
+        "kind": "Fonte institucional"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "faro-bacalhau-terceira-circular-adicional",
+    "parties": [
+      "PSD",
+      "CDS",
+      "IL",
+      "MPT",
+      "PPM"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Condenações financeiras",
+    "status": "Multa · trânsito em julgado em 6 de Fevereiro de 2024",
+    "date": "2024-02-06",
+    "dateLabel": "2024-02-06",
+    "datePrecision": "day",
+    "dateKind": "Trânsito em julgado certificado",
+    "year": 2024,
+    "title": "Faro: presidente multado por atraso no envio de um adicional da Terceira Circular",
+    "summary": "O Tribunal de Contas aplicou a Rogério Bacalhau uma multa de 510 euros. Atribuiu ao então presidente da Câmara de Faro 79 dos 105 dias de atraso no envio do primeiro adicional à empreitada entre a Avenida 25 de Abril e a Estrada da Penha.",
+    "detail": "O primeiro adicional previa trabalhos complementares de 55.296,78 euros, sem IVA. A documentação chegou ao tribunal em 28 de Dezembro de 2022. Após a publicação da delegação de competências, o prazo passou a correr sob responsabilidade da directora de departamento. O tribunal atribuiu-lhe os restantes 26 dias e dispensou-a de multa. Quanto ao segundo adicional, o tribunal aceitou a data corrigida de início dos trabalhos e considerou a entrega tempestiva.",
+    "affiliation": "Rogério Bacalhau presidia à Câmara por eleição da coligação PPD/PSD–CDS-PP–IL–MPT–PPM em 2021. O despacho n.º 13408/2022 citado na sentença identifica o presidente que delegou a competência. Os partidos indicados identificam a coligação eleitoral. A decisão respeita às pessoas identificadas na ficha.",
+    "finality": "A sentença publicada indica trânsito em julgado em 6 de Fevereiro de 2024.",
+    "penalty": "Multa de 510 euros ao presidente. A directora de departamento foi dispensada de multa.",
+    "amount": null,
+    "caseNumber": "3/2023-PAM",
+    "court": "Tribunal de Contas · 1.ª Secção",
+    "location": "Faro",
+    "topic": "Remessa tardia de documentação de empreitada",
+    "procedureType": "Processo autónomo de multa",
+    "reference": "Tribunal de Contas · sentença n.º 3/2024, 1.ª Secção",
+    "sourceName": "Decisão judicial",
+    "source": {
+      "label": "Tribunal de Contas · sentença n.º 3/2024, 1.ª Secção",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/1s/Documents/2024/st003-2024-1s.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "rogerio-bacalhau",
+        "name": "Rogério Bacalhau",
+        "fullName": "Rogério Conceição Bacalhau Coelho",
+        "role": "Presidente da Câmara de Faro condenado em multa.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2022-12-28",
+        "dateLabel": "2022-12-28",
+        "datePrecision": "day",
+        "text": "O município envia os dois adicionais à empreitada."
+      },
+      {
+        "date": "2024-01-16",
+        "dateLabel": "2024-01-16",
+        "datePrecision": "day",
+        "text": "A 1.ª Secção condena o presidente e dispensa a directora de multa."
+      },
+      {
+        "date": "2024-02-06",
+        "dateLabel": "2024-02-06",
+        "datePrecision": "day",
+        "text": "A sentença transita em julgado."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · sentença n.º 3/2024, 1.ª Secção",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/1s/Documents/2024/st003-2024-1s.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "Diário da República · despacho n.º 13408/2022, delegação assinada pelo presidente de Faro",
+        "href": "https://files.dre.pt/2s/2022/11/222000000/0029000290.pdf",
+        "kind": "Despacho municipal"
+      },
+      {
+        "label": "Barlavento · troço da Terceira Circular e inauguração, Outubro de 2022",
+        "href": "https://www.barlavento.pt/terceira-circular-de-faro-avanca-com-a-nova-avenida-25-de-abril/",
+        "kind": "Imprensa regional · obra pública"
+      },
+      {
+        "label": "Postal do Algarve · nome e coligação do presidente eleito, 27-09-2021",
+        "href": "https://postal.pt/politica/eis-a-lista-dos-presidentes-de-camara-eleitos-ha-dois-novos-no-algarve/",
+        "kind": "Imprensa regional · eleição"
+      },
+      {
+        "label": "PSD · candidatura de Rogério Bacalhau à Câmara de Faro",
+        "href": "https://www.psd.pt/pt/rogerio-bacalhau-faro",
+        "kind": "Fonte partidária"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "caldas-santo-onofre-despesas-representacao",
+    "parties": [
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Responsabilidade relevada",
+    "status": "Infracção verificada · responsabilidade relevada com trânsito em julgado",
+    "date": "2022-04-05",
+    "dateLabel": "2022-04-05",
+    "datePrecision": "day",
+    "dateKind": "Sentença do Tribunal de Contas",
+    "year": 2022,
+    "title": "Santo Onofre: Tribunal de Contas dispensa herdeiros de autarca de repor despesas de representação",
+    "summary": "A Junta de Santo Onofre pagou 5.066,16 euros em despesas de representação ao presidente, Abílio Camacho, em 2009 e 2010. O Tribunal de Contas verificou a infracção e dispensou os herdeiros da restituição pedida pelo Ministério Público.",
+    "detail": "O autarca autorizou o pagamento do suplemento a si próprio apesar de exercer o mandato em regime formal de meio tempo. O tribunal considerou provado que, na prática, trabalhava em exclusividade, de manhã e de tarde, e usava a sua viatura e combustível ao serviço da junta. Reconheceu negligência e deu como não provado que o autarca soubesse estar a lesar o património público. Após a morte do presidente, os seus dois filhos sucederam-lhe no processo. A sentença ponderou a gravidade da infracção, o grau de culpa e o tempo decorrido e relevou a responsabilidade financeira. Os herdeiros intervieram como sucessores do demandado original.",
+    "affiliation": "Os mapas oficiais das autárquicas de 2005 e de 2009 identificam Abílio Maria Camacho como eleito em Santo Onofre pela lista do PPD/PSD. A tabela de julgamentos do Tribunal de Contas identifica-o pelo nome e pelo cargo no processo relativo às gerências de 2009 e 2010.",
+    "finality": "A sentença publicada pelo Tribunal de Contas indica trânsito em julgado. Nenhuma quantia de reposição foi imposta aos herdeiros.",
+    "penalty": "Responsabilidade financeira relevada. O Ministério Público pedira a reposição de 5.066,16 euros, acrescidos de juros.",
+    "amount": null,
+    "caseNumber": "17/2019-JRF",
+    "court": "Tribunal de Contas · 3.ª Secção",
+    "location": "Santo Onofre, Caldas da Rainha",
+    "topic": "Despesas de representação de eleito local a meio tempo",
+    "procedureType": "Processo de julgamento de responsabilidades financeiras",
+    "reference": "Tribunal de Contas · sentença n.º 4/2022, factos provados, trânsito e dispositivo",
+    "sourceName": "Decisão judicial",
+    "source": {
+      "label": "Tribunal de Contas · sentença n.º 4/2022, factos provados, trânsito e dispositivo",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2022/st004-2022-3s.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "abilio-maria-camacho",
+        "name": "Abílio Camacho",
+        "fullName": "Abílio Maria Camacho",
+        "role": "Presidente da Junta de Santo Onofre nas gerências examinadas, demandado originário. Faleceu na pendência da acção.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2019-04-04",
+        "dateLabel": "2019-04-04",
+        "datePrecision": "day",
+        "text": "O Tribunal de Contas recusa a homologação das contas e remete o relatório ao Ministério Público."
+      },
+      {
+        "date": "2019-05-21",
+        "dateLabel": "2019-05-21",
+        "datePrecision": "day",
+        "text": "O Ministério Público dá entrada da acção de responsabilidade financeira."
+      },
+      {
+        "date": "2022-04-05",
+        "dateLabel": "2022-04-05",
+        "datePrecision": "day",
+        "text": "A sentença reconhece a infracção e dispensa os dois herdeiros de qualquer reposição."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · sentença n.º 4/2022, factos provados, trânsito e dispositivo",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2022/st004-2022-3s.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "Tribunal de Contas · tabela de julgamentos, identificação do demandado no processo n.º 17/2019-JRF",
+        "href": "https://www.tcontas.pt/pt-pt/Transparencia/TabelasJulgamentos/Paginas/tabelas-de-julgamentos-outros-anos.aspx",
+        "kind": "Fonte primária · identidade do autarca"
+      },
+      {
+        "label": "Tribunal de Contas · relatório VIC n.º 4/2019, contas de 2009 e 2010",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosVerificacaoInternaContas/Documents/2019/vic-dgtc-rel004-2019-2s.pdf",
+        "kind": "Fiscalização financeira"
+      },
+      {
+        "label": "Comissão Nacional de Eleições · eleitos em 2009, Santo Onofre, p. 173",
+        "href": "https://www.cne.pt/sites/default/files/dl/eleitos.pdf#page=173",
+        "kind": "Registo eleitoral oficial"
+      },
+      {
+        "label": "Diário da República · mapa dos eleitos das autárquicas de 2005, Santo Onofre",
+        "href": "https://files.diariodarepublica.pt/1s/2006/02/026b01/00020731.pdf#page=346",
+        "kind": "Registo eleitoral oficial"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "funchal-albuquerque-atraso-informacao-participadas-2012",
+    "parties": [
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Condenações financeiras",
+    "status": "Multa pessoal de 735 euros transitada em julgado",
+    "date": "2012-10-12",
+    "dateLabel": "2012-10-12",
+    "datePrecision": "day",
+    "dateKind": "Sentença de aplicação de multa",
+    "year": 2012,
+    "title": "Funchal — Miguel Albuquerque multado pelo atraso na entrega de informação sobre as participadas",
+    "summary": "O Tribunal de Contas aplicou uma multa pessoal de 735 euros ao então presidente da Câmara do Funchal. A informação anual sobre as entidades participadas só deu entrada em 24 de Maio de 2012.",
+    "detail": "A Câmara devia entregar os elementos até 30 de Abril. Em 21 de Maio, o Tribunal de Contas interpelou Miguel Albuquerque para os remeter e justificar o atraso. O autarca explicou que os serviços municipais pediam os dados às participadas em Fevereiro e que algumas não respondiam a tempo. O juiz considerou que o presidente devia ter assegurado a recolha atempada da informação e que a demora era imputável a negligência.",
+    "affiliation": "PSD · Miguel Albuquerque foi reeleito presidente da Câmara do Funchal em 2009 pelo PSD.",
+    "finality": "O exemplar oficial da sentença está assinalado como transitado em julgado.",
+    "penalty": "Multa pessoal de 735 euros e emolumentos de 110,25 euros.",
+    "amount": null,
+    "caseNumber": "7/2012-M · Sentença 17/2012-SRMTC",
+    "court": "Tribunal de Contas · Secção Regional da Madeira",
+    "location": "Funchal, Madeira",
+    "topic": "",
+    "procedureType": "",
+    "reference": "Tribunal de Contas · sentença 17/2012, com menção de trânsito",
+    "sourceName": "Decisão judicial",
+    "source": {
+      "label": "Tribunal de Contas · sentença 17/2012, com menção de trânsito",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/srmtc/Documents/2012/st017-2012-srmtc.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "miguel-albuquerque",
+        "name": "Miguel Albuquerque",
+        "fullName": "Miguel Filipe Machado de Albuquerque",
+        "role": "Presidente da Câmara Municipal do Funchal. Condenado por ter remetido fora de prazo a informação obrigatória.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2012-04-30",
+        "dateLabel": "2012-04-30",
+        "datePrecision": "day",
+        "text": "Terminou o prazo para entregar a informação anual."
+      },
+      {
+        "date": "2012-05-21",
+        "dateLabel": "2012-05-21",
+        "datePrecision": "day",
+        "text": "O Tribunal solicitou os elementos e uma justificação para o atraso."
+      },
+      {
+        "date": "2012-05-24",
+        "dateLabel": "2012-05-24",
+        "datePrecision": "day",
+        "text": "A informação deu entrada no Tribunal."
+      },
+      {
+        "date": "2012-10-12",
+        "dateLabel": "2012-10-12",
+        "datePrecision": "day",
+        "text": "A sentença aplicou multa pessoal e emolumentos."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · sentença 17/2012, com menção de trânsito",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/srmtc/Documents/2012/st017-2012-srmtc.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "PSD · biografia e mandatos de Miguel Albuquerque",
+        "href": "https://www.psd.pt/pt/miguel-albuquerque",
+        "kind": "Fonte partidária"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "funchal-canto-do-muro-sociohabita-2021",
+    "parties": [],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Responsabilidade relevada",
+    "status": "Tribunal relevou a responsabilidade financeira dos dois autarcas",
+    "date": "2021-09-22",
+    "dateLabel": "2021-09-22",
+    "datePrecision": "day",
+    "dateKind": "Decisão sobre responsabilidade financeira em auditoria",
+    "year": 2021,
+    "title": "Funchal — Tribunal de Contas censurou o financiamento das obras do Canto do Muro e relevou a responsabilidade dos autarcas",
+    "summary": "A Câmara do Funchal assumiu uma empreitada de 364.005,87 euros, sem IVA, para reabilitar dois blocos sob gestão exclusiva da empresa municipal de habitação. O Tribunal de Contas considerou que a Câmara concedera à empresa um subsídio ao investimento proibido por lei.",
+    "detail": "O Município era proprietário dos edifícios, mas confiara a sua gestão à SociohabitaFunchal. Em 2019, contratou a obra por sua conta. A Secção Regional da Madeira recusou o visto. Uma alteração legislativa passou a isentar o contrato de fiscalização prévia e extinguiu o recurso por inutilidade superveniente. Na auditoria subsequente, o Tribunal manteve o juízo sobre a ilegalidade do financiamento. Relevou a responsabilidade sancionatória do presidente da Câmara e da vereadora que administrava a empresa, considerando a negligência, a ausência de recomendação prévia sobre a matéria e o facto de ser a primeira ocorrência destes responsáveis.",
+    "affiliation": "Miguel Silva Gouveia e Madalena Nunes foram eleitos pela coligação Confiança. A Lusa identifica Silva Gouveia como independente. A ficha regista a coligação sem atribuir filiação pessoal aos seus eleitos.",
+    "finality": "O relatório de 22 de Setembro de 2021 relevou a responsabilidade financeira e emitiu uma recomendação ao Município.",
+    "penalty": "Sem multa pessoal. Os 364.005,87 euros correspondem ao preço contratual, sem IVA.",
+    "amount": null,
+    "caseNumber": "01/20-Aud/ARF · Relatório 6/2021-FP/SRMTC · Decisão 22/FP/2020",
+    "court": "Tribunal de Contas · Secção Regional da Madeira",
+    "location": "Funchal, Madeira",
+    "topic": "",
+    "procedureType": "",
+    "reference": "Tribunal de Contas · relatório 6/2021, decisão e anexo sobre o visto",
+    "sourceName": "Documento primário",
+    "source": {
+      "label": "Tribunal de Contas · relatório 6/2021, decisão e anexo sobre o visto",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosAuditoria/Documents/2021/rel006-2021-srmtc.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "miguel-silva-gouveia",
+        "name": "Miguel Silva Gouveia",
+        "fullName": "Miguel Sérgio Camacho Silva Gouveia",
+        "role": "Presidente da Câmara Municipal do Funchal à data do contrato. Responsabilidade financeira relevada.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "madalena-nunes",
+        "name": "Madalena Nunes",
+        "fullName": "Maria Madalena Caetano Sacramento Nunes",
+        "role": "Vereadora e administradora única da SociohabitaFunchal. Responsabilidade financeira relevada.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2019-11-11",
+        "dateLabel": "2019-11-11",
+        "datePrecision": "day",
+        "text": "Município celebrou o contrato de empreitada."
+      },
+      {
+        "date": "2020-03-11",
+        "dateLabel": "2020-03-11",
+        "datePrecision": "day",
+        "text": "Secção Regional recusou o visto ao contrato."
+      },
+      {
+        "date": "2020-07-31",
+        "dateLabel": "2020-07-31",
+        "datePrecision": "day",
+        "text": "O recurso do Município foi extinto por inutilidade superveniente após a alteração da lei."
+      },
+      {
+        "date": "2021-09-22",
+        "dateLabel": "2021-09-22",
+        "datePrecision": "day",
+        "text": "Tribunal relevou a responsabilidade financeira e recomendou à Câmara que respeitasse as regras de financiamento das empresas municipais."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · relatório 6/2021, decisão e anexo sobre o visto",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosAuditoria/Documents/2021/rel006-2021-srmtc.pdf",
+        "kind": "Documento primário"
+      },
+      {
+        "label": "Diário de Notícias da Madeira · obras do Canto do Muro e recomendação",
+        "href": "https://www.dnoticias.pt/2021/10/28/282856-tribunal-de-contas-faz-recomendacao-a-cmf",
+        "kind": "Imprensa regional"
+      },
+      {
+        "label": "Câmara do Funchal · acta identifica a vereadora da Confiança",
+        "href": "https://cmfdoc.funchal.pt/media/k2/attachments/Acta_05_2019.pdf",
+        "kind": "Documento primário"
+      },
+      {
+        "label": "Lusa / Observador · percurso e condição de independente de Miguel Silva Gouveia",
+        "href": "https://observador.pt/2021/06/13/funchal-presidente-estreia-se-como-cabeca-de-lista-com-coligacao-de-seis-partidos/",
+        "kind": "Imprensa"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "horta-jose-leonardo-associacao-mar-visto-2019",
+    "parties": [
+      "PS"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Responsabilidade relevada",
+    "status": "Responsabilidade financeira relevada, sem multa",
+    "date": "2024-05-08",
+    "dateLabel": "2024-05-08",
+    "datePrecision": "day",
+    "dateKind": "Decisão sobre responsabilidade financeira em auditoria",
+    "year": 2024,
+    "title": "Horta — Câmara tornou-se fundadora de associação antes do visto do Tribunal de Contas",
+    "summary": "José Leonardo Silva assinou, em nome da Câmara da Horta, a escritura de fundação da Associação para o Desenvolvimento e Formação do Mar dos Açores quando o pedido de visto ainda estava em apreciação. O Tribunal de Contas relevou a responsabilidade do antigo presidente.",
+    "detail": "A Câmara submeteu a adesão a fiscalização prévia em 20 de Março de 2019. Duas semanas depois, o presidente assinou a escritura. O Município continuou a responder ao Tribunal sem comunicar que a adesão se consumara. José Leonardo Silva chegou a integrar a administração da associação, pediu a exoneração em Dezembro de 2019 e diligenciou para que a Câmara não pagasse quotas. O Tribunal tomou em conta a tentativa de reverter os efeitos da adesão, a ausência de pagamentos e a inexistência de recomendações anteriores. A assembleia geral da associação formalizou a saída do Município em Dezembro de 2024.",
+    "affiliation": "PS · José Leonardo Silva foi reeleito presidente da Câmara da Horta pelo PS em 2017, mandato durante o qual assinou a escritura.",
+    "finality": "A Secção Regional dos Açores relevou a eventual responsabilidade sancionatória em 8 de Maio de 2024. A posterior desvinculação consta do Jornal Oficial.",
+    "penalty": "Sem multa. O Município não pagou quotas à associação.",
+    "amount": null,
+    "caseNumber": "Fiscalização prévia 42/2019 · Relatório 2/2024-FS/SRATC",
+    "court": "Tribunal de Contas · Secção Regional dos Açores",
+    "location": "Horta, Faial, Açores",
+    "topic": "",
+    "procedureType": "",
+    "reference": "Tribunal de Contas · relatório 2/2024, apuramento de responsabilidade financeira",
+    "sourceName": "Documento primário",
+    "source": {
+      "label": "Tribunal de Contas · relatório 2/2024, apuramento de responsabilidade financeira",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosApuramentoResponsabilidades/Documents/2024/arf-sratc-rel002-2024.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "jose-leonardo-silva",
+        "name": "José Leonardo Silva",
+        "fullName": "José Leonardo Goulart da Silva",
+        "role": "Presidente da Câmara da Horta à data da escritura de constituição da associação. O Tribunal relevou a sua eventual responsabilidade financeira.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2019-03-20",
+        "dateLabel": "2019-03-20",
+        "datePrecision": "day",
+        "text": "O Município submeteu a adesão a fiscalização prévia."
+      },
+      {
+        "date": "2019-04-03",
+        "dateLabel": "2019-04-03",
+        "datePrecision": "day",
+        "text": "José Leonardo Silva assinou a escritura pela autarquia."
+      },
+      {
+        "date": "2019-12-20",
+        "dateLabel": "2019-12-20",
+        "datePrecision": "day",
+        "text": "O autarca pediu a exoneração do conselho de administração da associação."
+      },
+      {
+        "date": "2023-10-12",
+        "dateLabel": "2023-10-12",
+        "datePrecision": "day",
+        "text": "O Tribunal extinguiu o processo de visto por desistência do pedido e determinou uma auditoria."
+      },
+      {
+        "date": "2024-05-08",
+        "dateLabel": "2024-05-08",
+        "datePrecision": "day",
+        "text": "A Secção Regional dos Açores relevou a eventual responsabilidade financeira."
+      },
+      {
+        "date": "2024-12-18",
+        "dateLabel": "2024-12-18",
+        "datePrecision": "day",
+        "text": "A assembleia geral da associação deliberou a desvinculação do Município."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · relatório 2/2024, apuramento de responsabilidade financeira",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosApuramentoResponsabilidades/Documents/2024/arf-sratc-rel002-2024.pdf",
+        "kind": "Documento primário"
+      },
+      {
+        "label": "Jornal Oficial dos Açores · desvinculação do Município, p. 145",
+        "href": "https://jo.azores.gov.pt/pdf/jornais/II-2025-055-S0.pdf",
+        "kind": "Documento primário"
+      },
+      {
+        "label": "Açoriano Oriental · eleição de José Leonardo Silva pelo PS em 2013 e 2017",
+        "href": "https://www.acorianooriental.pt/noticia/jose-leonardo-silva-recandidata-se-a-camara-municipal-da-horta-pelo-ps-326529",
+        "kind": "Imprensa regional"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "porto-moniz-farinha-correia-progressoes-2016",
+    "parties": [
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Absolvições",
+    "status": "Absolvições dos dois antigos presidentes, com recurso julgado quanto a Valter Correia",
+    "date": "2016-09-21",
+    "dateLabel": "2016-09-21",
+    "datePrecision": "day",
+    "dateKind": "Acórdão do Tribunal de Contas em recurso",
+    "year": 2016,
+    "title": "Porto Moniz — Tribunal de Contas absolveu dois antigos presidentes no processo das progressões salariais",
+    "summary": "Gabriel Farinha e Valter Correia foram absolvidos dos pedidos de reposição e multa relativos às progressões remuneratórias de trabalhadores municipais. O Ministério Público recorreu apenas quanto a Correia. O plenário manteve a absolvição.",
+    "detail": "Os despachos de 2009 e 2010 autorizaram a subida de posição remuneratória de trabalhadores da Câmara. A administração regional e a administração central divergiam sobre a interpretação das regras de avaliação. A primeira instância absolveu os dois antigos presidentes. No recurso relativo a Valter Correia, o plenário tomou em consideração uma sentença do Tribunal Administrativo e Fiscal do Funchal que anulara o despacho posterior destinado a reverter as progressões. O julgamento financeiro concluiu que faltava o elemento objectivo da infracção imputada.",
+    "affiliation": "PSD · Gabriel Farinha e Valter Correia presidiram à Câmara eleitos pelo PSD nos respectivos mandatos. A candidatura independente de Farinha em 2017 foi posterior aos factos.",
+    "finality": "O acórdão de 21 de Setembro de 2016, respeitante ao recurso do Ministério Público quanto a Valter Correia, transitou em 10 de Outubro de 2016. O Ministério Público não recorreu da absolvição de Farinha.",
+    "penalty": "Absolvidos dos pedidos de reposição e multa.",
+    "amount": null,
+    "caseNumber": "3/2015-JRF-SRMTC · Sentença 37/2015 · 10-RO-SRM/2015 · Acórdão 17/2016",
+    "court": "Tribunal de Contas · Secção Regional da Madeira e Plenário da 3.ª Secção",
+    "location": "Porto Moniz, Madeira",
+    "topic": "",
+    "procedureType": "",
+    "reference": "Tribunal de Contas · acórdão 17/2016, com data de trânsito",
+    "sourceName": "Decisão judicial",
+    "source": {
+      "label": "Tribunal de Contas · acórdão 17/2016, com data de trânsito",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac017-2016-3s.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "gabriel-de-lima-farinha",
+        "name": "Gabriel Farinha",
+        "fullName": "Gabriel de Lima Farinha",
+        "role": "Presidente da Câmara entre 2005 e 2009, no mandato em causa. Absolvido em primeira instância. A absolvição não foi objecto do recurso do Ministério Público.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "edegar-valter-castro-correia",
+        "name": "Valter Correia",
+        "fullName": "Edegar Valter Castro Correia",
+        "role": "Presidente no mandato de 2009 a 2013. Absolvido em primeira instância. O plenário negou provimento ao recurso do Ministério Público.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2009-04-13",
+        "dateLabel": "2009-04-13",
+        "datePrecision": "day",
+        "text": "Despacho de Gabriel Farinha sobre progressões remuneratórias."
+      },
+      {
+        "date": "2010-04-09",
+        "dateLabel": "2010-04-09",
+        "datePrecision": "day",
+        "text": "Despacho de Valter Correia sobre as progressões do ano seguinte."
+      },
+      {
+        "date": "2015-09-22",
+        "dateLabel": "2015-09-22",
+        "datePrecision": "day",
+        "text": "Primeira instância absolveu ambos os demandados."
+      },
+      {
+        "date": "2016-09-21",
+        "dateLabel": "2016-09-21",
+        "datePrecision": "day",
+        "text": "Plenário rejeitou o recurso quanto a Valter Correia."
+      },
+      {
+        "date": "2016-10-10",
+        "dateLabel": "2016-10-10",
+        "datePrecision": "day",
+        "text": "Trânsito do acórdão de recurso certificado na decisão."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · acórdão 17/2016, com data de trânsito",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac017-2016-3s.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "Tribunal de Contas · sentença 37/2015",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/srmtc/Documents/2015/st037-2015-srmtc.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "Diário de Notícias da Madeira · eleição de Valter Correia pelo PSD, p. 16",
+        "href": "https://static-storage.dnoticias.pt/www-assets.dnoticias.pt/documents/16Diario300913.pdf",
+        "kind": "Imprensa regional"
+      },
+      {
+        "label": "Lusa / Diário de Notícias · mandatos de Farinha pelo PSD",
+        "href": "https://www.dn.pt/arquivo/diario-de-noticias/autarquicas-gabriel-farinha-independente-quer-uma-verdadeira-democracia-no-porto-moniz-8762353.html",
+        "kind": "Imprensa"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "amism-parecer-defesa-ricardo-silva-2013",
+    "parties": [
+      "PS"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Condenações financeiras",
+    "status": "Reposição e multa confirmadas em recurso · trânsito documentado",
+    "date": "2018-11-28",
+    "dateLabel": "2018-11-28",
+    "datePrecision": "day",
+    "dateKind": "Acórdão do Tribunal de Contas em recurso",
+    "year": 2018,
+    "title": "São Miguel — Ricardo Silva condenado a devolver os 8.700 euros de um parecer pago pela associação de municípios",
+    "summary": "O presidente da Associação de Municípios da Ilha de São Miguel autorizou o pagamento de um parecer jurídico usado na defesa pessoal dos responsáveis pelas senhas de presença. O Tribunal de Contas confirmou a reposição dos 8.700 euros, com juros, e uma multa de 2.652 euros.",
+    "detail": "Durante uma auditoria às senhas de presença, os titulares dos órgãos da associação responderam em conjunto através de advogado. Juntaram à resposta um parecer de Eduardo Paz Ferreira e Ana Perestrelo de Oliveira, datado de 9 de Outubro de 2013. A própria associação não exerceu o contraditório institucional. Ricardo Silva defendeu em recurso que o parecer servira a associação. O tribunal considerou provado que os beneficiários tinham sido os visados pela auditoria e que a despesa não teve contrapartida para a entidade pública.",
+    "affiliation": "PS · Ricardo Silva foi eleito presidente da Câmara da Ribeira Grande pelo PS e presidiu ao conselho de administração da associação de municípios. O processo refere-se a actos praticados nesta segunda função.",
+    "finality": "O exemplar oficial do acórdão de 28 de Novembro de 2018 está assinalado como transitado em julgado.",
+    "penalty": "Reposição de 8.700 euros, acrescida de juros de mora desde 4 de Novembro de 2013, e multa de 2.652 euros. O tribunal dispensou a multa por outra infracção do mesmo processo.",
+    "amount": null,
+    "caseNumber": "2/2017-JRF-SRATC · Recurso ordinário 8/2018 · Acórdão 15/2018",
+    "court": "Tribunal de Contas · Secção Regional dos Açores e Plenário da 3.ª Secção",
+    "location": "São Miguel, Açores",
+    "topic": "",
+    "procedureType": "",
+    "reference": "Tribunal de Contas · acórdão 15/2018, com menção de trânsito",
+    "sourceName": "Decisão judicial",
+    "source": {
+      "label": "Tribunal de Contas · acórdão 15/2018, com menção de trânsito",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2018/ac015-2018-3s.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [
+      "amism-senhas-presenca-sao-miguel-2004"
+    ],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "ricardo-silva",
+        "name": "Ricardo Silva",
+        "fullName": "Ricardo José Moniz da Silva",
+        "role": "Presidente do conselho de administração da Associação de Municípios da Ilha de São Miguel. Autorizou o pagamento do parecer e foi condenado a repor o seu custo e a pagar multa.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2013-10-09",
+        "dateLabel": "2013-10-09",
+        "datePrecision": "day",
+        "text": "Os autores emitiram o parecer sobre as senhas de presença."
+      },
+      {
+        "date": "2013-10-18",
+        "dateLabel": "2013-10-18",
+        "datePrecision": "day",
+        "text": "Os responsáveis juntaram o parecer à resposta conjunta em contraditório individual."
+      },
+      {
+        "date": "2013-11-04",
+        "dateLabel": "2013-11-04",
+        "datePrecision": "day",
+        "text": "A associação pagou 8.700 euros, incluindo IVA, após autorização de Ricardo Silva."
+      },
+      {
+        "date": "2018-11-28",
+        "dateLabel": "2018-11-28",
+        "datePrecision": "day",
+        "text": "O plenário julgou o recurso improcedente e manteve a condenação."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · acórdão 15/2018, com menção de trânsito",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2018/ac015-2018-3s.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "Tribunal de Contas · relatório 6/2017 sobre a associação",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosAuditoria/Documents/2017/rel006-2017-sratc.pdf",
+        "kind": "Documento primário"
+      },
+      {
+        "label": "Açoriano Oriental · candidatura de Ricardo Silva pelo PS à Câmara da Ribeira Grande",
+        "href": "https://www.acorianooriental.pt/noticia/ps-entrega-listas-na-ribeira-grande-190841",
+        "kind": "Imprensa regional"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "amism-senhas-presenca-sao-miguel-2004",
+    "parties": [
+      "PS",
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Condenações financeiras",
+    "status": "Condenações financeiras confirmadas · recurso constitucional sem alteração das condenações",
+    "date": "2018-07-26",
+    "dateLabel": "2018-07-26",
+    "datePrecision": "day",
+    "dateKind": "Notícia da RTP Açores sobre o desfecho dos recursos e declaração de Bolieiro",
+    "year": 2018,
+    "title": "São Miguel — doze autarcas condenados a devolver senhas de presença da associação de municípios",
+    "summary": "O Tribunal de Contas manteve as reposições impostas a doze autarcas da Associação de Municípios da Ilha de São Miguel. As quantias individuais vão de 2.700 a 58.134 euros. Seis dos responsáveis receberam ainda multas de 1.530 euros cada.",
+    "detail": "A auditoria identificou pagamentos de 401.250 euros entre Março de 2004 e Dezembro de 2012 a 18 eleitos. O montante abrange mais pessoas e pagamentos do que as reposições decretadas contra os doze recorrentes. A assembleia intermunicipal chegou a fixar senhas de 800 euros por reunião. Os autarcas alegaram que a associação tinha natureza privada e invocaram pareceres jurídicos favoráveis. O Tribunal de Contas considerou que a associação era uma entidade pública e que os eleitos locais em regime de permanência não podiam acumular as remunerações. Em Julho de 2018, José Manuel Bolieiro declarou à Antena 1 Açores que já devolvera a totalidade das senhas que tinha recebido.",
+    "affiliation": "PS e PSD · entre os condenados encontram-se Ricardo Silva, eleito pelo PS na Ribeira Grande, e José Manuel Bolieiro, eleito pelo PSD em Ponta Delgada. A decisão individualiza a responsabilidade de cada autarca.",
+    "finality": "O Tribunal Constitucional, em 17 de Maio de 2018, não conheceu de duas das questões suscitadas e julgou constitucionais as normas processuais impugnadas na terceira. A obrigação de reposição subsistiu, como noticiou a RTP Açores em Julho. Não foi localizada certidão de trânsito.",
+    "penalty": "Reposições individuais entre 2.700 e 58.134 euros. Multa de 1.530 euros a António Cordeiro, Fernando Sousa, João Ponte, José Manuel Bolieiro, Nina Pinto e Ricardo Silva.",
+    "amount": null,
+    "caseNumber": "1/2015-PRF-SRATC · Sentença 1/2016 · Recurso ordinário 4/2016-SRA · Acórdão 25/2016 · TC 255/2018 (proc. 183/17)",
+    "court": "Tribunal de Contas · Secção Regional dos Açores e Plenário da 3.ª Secção · Tribunal Constitucional",
+    "location": "São Miguel, Açores",
+    "topic": "",
+    "procedureType": "",
+    "reference": "Tribunal de Contas · acórdão 25/2016, com sanções individualizadas",
+    "sourceName": "Decisão judicial",
+    "source": {
+      "label": "Tribunal de Contas · acórdão 25/2016, com sanções individualizadas",
+      "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac025-2016-3s.pdf"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "imprensa-regional-arquivos-2026-12-02",
+    "related": [
+      "amism-parecer-defesa-ricardo-silva-2013"
+    ],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "joao-ferreira-ponte",
+        "name": "João Ponte",
+        "fullName": "João António Ferreira Ponte",
+        "role": "Presidente da Câmara da Lagoa ao tempo dos factos. Reposição de 58.134 euros e multa de 1.530 euros.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "rui-camara-melo",
+        "name": "Rui Melo",
+        "fullName": "Rui António Dias da Câmara Carvalho e Melo",
+        "role": "Membro dos órgãos da AMISM. Reposição de 47.234 euros.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "antonio-paixao-melo-borges",
+        "name": "António Borges",
+        "fullName": "António Luís da Paixão Melo Borges",
+        "role": "Membro dos órgãos da AMISM. Reposição de 38.900 euros.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "ricardo-silva",
+        "name": "Ricardo Silva",
+        "fullName": "Ricardo José Moniz da Silva",
+        "role": "Membro da administração da AMISM e presidente da Câmara da Ribeira Grande. Reposição de 30.667 euros e multa de 1.530 euros.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "jose-manuel-bolieiro",
+        "name": "José Manuel Bolieiro",
+        "fullName": "José Manuel Cabral Dias Bolieiro",
+        "role": "Autarca de Ponta Delgada e membro dos órgãos da AMISM. Reposição de 26.535 euros e multa de 1.530 euros. Declarou à Antena 1 Açores em 2018 já ter restituído as senhas recebidas.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "antonio-raposo-cordeiro",
+        "name": "António Cordeiro",
+        "fullName": "António Fernando Raposo Cordeiro",
+        "role": "Membro da assembleia intermunicipal. Reposição de 4.000 euros e multa de 1.530 euros.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "fernando-moniz-sousa",
+        "name": "Fernando Sousa",
+        "fullName": "Fernando Moniz Sousa",
+        "role": "Membro da assembleia intermunicipal. Reposição de 3.500 euros e multa de 1.530 euros.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "nina-rodrigues-pinto",
+        "name": "Nina Pinto",
+        "fullName": "Nina Márcia Pacheco Rodrigues Pinto",
+        "role": "Membro da assembleia intermunicipal. Reposição de 3.500 euros e multa de 1.530 euros.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "francisco-da-silva-alvares",
+        "name": "Francisco Álvares",
+        "fullName": "Francisco da Silva Álvares",
+        "role": "Membro dos órgãos da AMISM. Reposição de 3.300 euros.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "gualberto-pimentel-bento",
+        "name": "Gualberto Bento",
+        "fullName": "Gualberto Pimentel Bento",
+        "role": "Membro dos órgãos da AMISM. Reposição de 3.600 euros.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "jaime-costa-rita",
+        "name": "Jaime Rita",
+        "fullName": "Jaime Manuel Serpa Costa Rita",
+        "role": "Membro dos órgãos da AMISM. Reposição de 2.700 euros.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "jose-daniel-medeiros-raposo",
+        "name": "José Raposo",
+        "fullName": "José Daniel de Medeiros Raposo",
+        "role": "Membro dos órgãos da AMISM. Reposição de 3.300 euros.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2009-11-17",
+        "dateLabel": "2009-11-17",
+        "datePrecision": "day",
+        "text": "A assembleia intermunicipal fixou em 800 euros as senhas por reunião."
+      },
+      {
+        "date": "2013-02-14",
+        "dateLabel": "2013-02-14",
+        "datePrecision": "day",
+        "text": "A assembleia intermunicipal revogou a atribuição de senhas."
+      },
+      {
+        "date": "2016-02-25",
+        "dateLabel": "2016-02-25",
+        "datePrecision": "day",
+        "text": "Sentença de primeira instância condenou os doze recorrentes."
+      },
+      {
+        "date": "2016-12-21",
+        "dateLabel": "2016-12-21",
+        "datePrecision": "day",
+        "text": "O plenário do Tribunal de Contas rejeitou o recurso."
+      },
+      {
+        "date": "2018-05-17",
+        "dateLabel": "2018-05-17",
+        "datePrecision": "day",
+        "text": "O Tribunal Constitucional decidiu o recurso sobre as regras do julgamento, sem alterar a condenação financeira."
+      },
+      {
+        "date": "2018-07-26",
+        "dateLabel": "2018-07-26",
+        "datePrecision": "day",
+        "text": "A RTP Açores noticiou a manutenção das reposições após recurso e recolheu a posição de Bolieiro."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · acórdão 25/2016, com sanções individualizadas",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac025-2016-3s.pdf",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "Tribunal Constitucional · acórdão 255/2018, recurso dos doze autarcas",
+        "href": "https://www.tribunalconstitucional.pt/tc/acordaos/20180255.html",
+        "kind": "Decisão judicial"
+      },
+      {
+        "label": "RTP Açores · desfecho e posição de Bolieiro, 26 de Julho de 2018",
+        "href": "https://acores.rtp.pt/local/autarcas-de-sao-miguel-obrigados-a-devolver-dinheiro-ao-estado/",
+        "kind": "Imprensa regional"
+      },
+      {
+        "label": "Tribunal de Contas · auditoria ao estatuto remuneratório dos órgãos da AMISM",
+        "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosAuditoria/Documents/2014/rel004-2014-sratc.pdf",
+        "kind": "Documento primário"
+      },
+      {
+        "label": "Açoriano Oriental · escolha de Bolieiro para Ponta Delgada pelo PSD",
+        "href": "https://www.acorianooriental.pt/noticia/lista-dos-presidentes-de-camara-eleitos-nos-acores-282329",
+        "kind": "Imprensa regional"
+      },
+      {
+        "label": "Açoriano Oriental · candidatura de Ricardo Silva pelo PS à Câmara da Ribeira Grande",
+        "href": "https://www.acorianooriental.pt/noticia/ps-entrega-listas-na-ribeira-grande-190841",
+        "kind": "Imprensa regional"
       }
     ],
     "mandate": null,
