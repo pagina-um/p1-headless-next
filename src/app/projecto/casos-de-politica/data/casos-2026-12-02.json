@@ -1,0 +1,292 @@
+[
+  {
+    "id": "funchal-sao-pedro-antonio-gomes-peculato",
+    "parties": [
+      "PS"
+    ],
+    "category": "Casos",
+    "nature": "Criminal",
+    "phase": "Acusações e julgamentos",
+    "status": "Acusação do Ministério Público",
+    "date": "2026-10-30",
+    "dateLabel": "2026-10-30",
+    "datePrecision": "day",
+    "dateKind": "Dedução da acusação",
+    "year": 2026,
+    "title": "São Pedro, Funchal: antigo presidente acusado de 29 crimes de peculato",
+    "summary": "O Ministério Público acusou António Gomes, antigo presidente da Junta de São Pedro, e outros três membros do executivo por alegado uso de verbas públicas em proveito próprio e alheio.",
+    "detail": "A acusação, deduzida em 30 de Outubro de 2026, abrange factos entre 2017 e 2021 e refere despesas com passeios, refeições, deslocações e estadias. O comunicado do Ministério Público descreve nove crimes de peculato em co-autoria com um membro entretanto falecido, 19 crimes em autoria material e um crime imputado em co-autoria aos quatro arguidos. O DIÁRIO da Madeira identifica António Gomes e a Junta de São Pedro. Os restantes arguidos não são identificados nesta ficha. Uma notícia do Correio da Manhã atribuiu o mesmo comunicado a outro ex-autarca e a outra freguesia. Perante essa divergência, a identificação aqui usada assenta no órgão regional e conserva-se expressamente a necessidade de confirmação pelo processo.",
+    "affiliation": "António Gomes foi eleito presidente da Junta de São Pedro pela coligação Mudança/Confiança, que integrava o PS. A fonte contemporânea de 2021 identifica-o também como presidente da junta e eleito pela coligação Confiança.",
+    "finality": "Acusação, não condenação. Não foi localizada decisão instrutória ou sentença até 2 de Dezembro de 2026. A identidade deve ser reconfirmada no processo 375/19.8T9FNC por existir divergência entre duas notícias.",
+    "penalty": "",
+    "amount": null,
+    "caseNumber": "375/19.8T9FNC",
+    "court": "DIAP da Comarca da Madeira · 1.ª Secção do Funchal",
+    "location": "São Pedro, Funchal, Madeira",
+    "topic": "Uso alegadamente indevido de verbas da freguesia",
+    "procedureType": "Processo penal",
+    "reference": "Ministério Público · acusação de 30-10-2026",
+    "sourceName": "Ministério Público",
+    "source": {
+      "label": "Ministério Público · acusação de 30-10-2026",
+      "href": "https://comarca-madeira.ministeriopublico.pt/destaque/peculato-de-titular-de-cargo-politico-participacao-economica-em-negocio-de-titular-de"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "actualizacao-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "antonio-gomes-sao-pedro",
+        "name": "António Gomes",
+        "fullName": "",
+        "role": "Antigo presidente da Junta de Freguesia de São Pedro, no Funchal. Identificado pela imprensa regional como arguido acusado.",
+        "proceduralStatus": {
+          "code": "acusado",
+          "label": "Acusado pelo Ministério Público",
+          "asOf": "2026-10-30",
+          "source": {
+            "label": "Ministério Público · acusação de 30-10-2026",
+            "href": "https://comarca-madeira.ministeriopublico.pt/destaque/peculato-de-titular-de-cargo-politico-participacao-economica-em-negocio-de-titular-de"
+          }
+        }
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2020-03-06",
+        "dateLabel": "2020-03-06",
+        "datePrecision": "day",
+        "text": "A imprensa regional noticia buscas da Polícia Judiciária na Junta de São Pedro por suspeitas de prevaricação."
+      },
+      {
+        "date": "2026-10-30",
+        "dateLabel": "2026-10-30",
+        "datePrecision": "day",
+        "text": "O Ministério Público deduz acusação contra quatro arguidos."
+      },
+      {
+        "date": "2026-11-05",
+        "dateLabel": "2026-11-05",
+        "datePrecision": "day",
+        "text": "O DIÁRIO da Madeira identifica António Gomes, antigo presidente de São Pedro, como o ex-autarca acusado de 29 crimes."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Ministério Público · acusação de 30-10-2026",
+        "href": "https://comarca-madeira.ministeriopublico.pt/destaque/peculato-de-titular-de-cargo-politico-participacao-economica-em-negocio-de-titular-de",
+        "kind": "Documento primário"
+      },
+      {
+        "label": "DIÁRIO da Madeira · identificação de António Gomes, 05-11-2026",
+        "href": "https://www.dnoticias.pt/app/2026/11/5/511656-ex-autarca-de-sao-pedro-acusado-de-peculato/",
+        "kind": "Imprensa regional · identificação"
+      },
+      {
+        "label": "DIÁRIO da Madeira / Lusa · buscas na Junta de São Pedro, 06-03-2020",
+        "href": "https://www.dnoticias.pt/casos-do-dia/pj-investiga-junta-de-freguesia-de-sao-pedro-por-prevaricacao-JJ5874812/",
+        "kind": "Imprensa regional · Lusa"
+      },
+      {
+        "label": "Correio da Manhã / Lusa · identificação divergente, 03-11-2026",
+        "href": "https://www.cmjornal.pt/portugal/detalhe/ex-presidente-e-tres-membros-de-junta-de-freguesia-acusados-de-peculato-na-madeira",
+        "kind": "Imprensa nacional · divergência registada"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "vinhais-martinho-martins-responsabilidade-financeira",
+    "parties": [
+      "PS"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Acusações e julgamentos",
+    "status": "Julgamento de responsabilidade financeira · decisão não localizada",
+    "date": "2026-09-30",
+    "dateLabel": "2026-09-30",
+    "datePrecision": "day",
+    "dateKind": "Audiência de julgamento",
+    "year": 2026,
+    "title": "Vinhais: vereador Martinho Martins em julgamento de responsabilidade financeira",
+    "summary": "O Tribunal de Contas marcou para 30 de Setembro de 2026 a audiência do processo financeiro em que o vereador Martinho Magno Martins é demandado.",
+    "detail": "A distribuição oficial identifica o processo 2/2026-JRF, originado no processo 12/2024-ROCI da 2.ª Secção, e o Município de Vinhais como entidade fiscalizada. A tabela de julgamentos confirma a audiência de primeira instância. As páginas públicas consultadas não descrevem os factos imputados nem apresentam uma sentença. Por isso, a ficha não presume infracção, condenação ou o resultado da audiência.",
+    "affiliation": "Martinho Magno Martins foi eleito vereador pelo PS e exerceu a vice-presidência da Câmara de Vinhais. A lista oficial do executivo publicada pelo município e o guia autárquico regional documentam o cargo e a força política.",
+    "finality": "Processo de responsabilidade financeira em primeira instância. Não foi localizada sentença até 2 de Dezembro de 2026.",
+    "penalty": "",
+    "amount": null,
+    "caseNumber": "2/2026-JRF · processo 12/2024-ROCI da 2.ª Secção",
+    "court": "Tribunal de Contas · 3.ª Secção",
+    "location": "Vinhais, Bragança",
+    "topic": "Responsabilidade financeira municipal · objecto não descrito na listagem pública",
+    "procedureType": "Julgamento de responsabilidade financeira",
+    "reference": "Tribunal de Contas · tabela de julgamentos de 2026",
+    "sourceName": "Tribunal de Contas",
+    "source": {
+      "label": "Tribunal de Contas · tabela de julgamentos de 2026",
+      "href": "https://www.tcontas.pt/pt-pt/Transparencia/TabelasJulgamentos/Paginas/tabelas-de-julgamentos.aspx"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "actualizacao-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "martinho-magno-martins",
+        "name": "Martinho Martins",
+        "fullName": "Martinho Magno Martins",
+        "role": "Vereador e antigo vice-presidente da Câmara de Vinhais. Demandado no processo de responsabilidade financeira.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2026-02-06",
+        "dateLabel": "2026-02-06",
+        "datePrecision": "day",
+        "text": "Entrada do processo 2/2026-JRF no Tribunal de Contas."
+      },
+      {
+        "date": "2026-02-09",
+        "dateLabel": "2026-02-09",
+        "datePrecision": "day",
+        "text": "Distribuição do processo na 3.ª Secção."
+      },
+      {
+        "date": "2026-09-30",
+        "dateLabel": "2026-09-30",
+        "datePrecision": "day",
+        "text": "Data marcada para a audiência de julgamento de primeira instância."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · distribuição de processos da 3.ª Secção em 2026",
+        "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx",
+        "kind": "Documento primário"
+      },
+      {
+        "label": "Tribunal de Contas · tabela de julgamentos de 2026",
+        "href": "https://www.tcontas.pt/pt-pt/Transparencia/TabelasJulgamentos/Paginas/tabelas-de-julgamentos.aspx",
+        "kind": "Documento primário"
+      },
+      {
+        "label": "Município de Vinhais · designação de Martinho Martins como vice-presidente, 29-11-2021",
+        "href": "https://www.cm-vinhais.pt/cmvinhais/uploads/document/file/1608/ata_4_a.pdf",
+        "kind": "Fonte oficial · cargo"
+      },
+      {
+        "label": "Município de Vinhais · tomada de posse do executivo eleito pelo PS em 2017",
+        "href": "https://www.cm-vinhais.pt/cmvinhais/uploads/document/file/1105/Boletim_Municipal_Viver_Vinhais_Edi__o_N_8_-_2017.pdf",
+        "kind": "Fonte oficial · força política"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "mesao-frio-responsabilidade-financeira-2026",
+    "parties": [
+      "PS",
+      "PSD"
+    ],
+    "category": "Casos",
+    "nature": "Financeira",
+    "phase": "Acusações e julgamentos",
+    "status": "Processo de responsabilidade financeira distribuído",
+    "date": "2026-11-16",
+    "dateLabel": "2026-11-16",
+    "datePrecision": "day",
+    "dateKind": "Distribuição do processo na 3.ª Secção",
+    "year": 2026,
+    "title": "Mesão Frio: cinco responsáveis demandados em processo financeiro",
+    "summary": "O Tribunal de Contas distribuiu o processo 11/2026-JRF, com cinco demandados e o Município de Mesão Frio como entidade fiscalizada.",
+    "detail": "A listagem oficial identifica Paulo Silva, Manuel Fernando Mesquita Correia, Diogo Miguel Figueiredo Rocha, Justina Alexandra de Sousa Teixeira e Mário Luís Mendes de Sousa Pinto como demandados. A ficha individualiza os quatro responsáveis com cargos políticos documentados e não cria uma ficha pessoal para Justina Teixeira, cuja ligação política não foi comprovada. A distribuição remete para o Relatório 11/2026-VIC da 2.ª Secção, mas o relatório e o objecto concreto da acção não foram localizados nas páginas públicas consultadas. Não se presume qualquer infracção nem condenação.",
+    "affiliation": "Paulo Silva e Manuel Correia integram o executivo pelo PS. Diogo Rocha é vereador pelo PSD. Mário Pinto foi eleito pelo PSD como independente e foi militante do PS entre 1993 e 2015, segundo as biografias publicadas pelo município.",
+    "finality": "Processo de julgamento de responsabilidade financeira distribuído. Não foram localizadas marcação de audiência ou decisão de mérito até 2 de Dezembro de 2026.",
+    "penalty": "",
+    "amount": null,
+    "caseNumber": "11/2026-JRF · Relatório 11/2026-VIC da 2.ª Secção",
+    "court": "Tribunal de Contas · 3.ª Secção",
+    "location": "Mesão Frio, Vila Real",
+    "topic": "Responsabilidade financeira municipal · objecto não descrito na distribuição pública",
+    "procedureType": "Julgamento de responsabilidade financeira",
+    "reference": "Tribunal de Contas · distribuição de 16-11-2026",
+    "sourceName": "Tribunal de Contas",
+    "source": {
+      "label": "Tribunal de Contas · distribuição de 16-11-2026",
+      "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx"
+    },
+    "checkedAt": "2026-12-02",
+    "researchBatch": "actualizacao-2026-12-02",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "paulo-silva-mesao-frio",
+        "name": "Paulo Silva",
+        "fullName": "Paulo Jorge Peres Teixeira da Silva",
+        "role": "Presidente da Câmara de Mesão Frio pelo PS. Demandado no processo de responsabilidade financeira.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "manuel-fernando-mesquita-correia",
+        "name": "Manuel Correia",
+        "fullName": "Manuel Fernando Mesquita Correia",
+        "role": "Vice-presidente da Câmara de Mesão Frio pelo PS. Demandado no processo de responsabilidade financeira.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "diogo-miguel-figueiredo-rocha",
+        "name": "Diogo Rocha",
+        "fullName": "Diogo Miguel Figueiredo Rocha",
+        "role": "Vereador da Câmara de Mesão Frio pelo PSD. Demandado no processo de responsabilidade financeira.",
+        "proceduralStatus": null
+      },
+      {
+        "id": "mario-luis-mendes-sousa-pinto",
+        "name": "Mário Pinto",
+        "fullName": "Mário Luís Mendes de Sousa Pinto",
+        "role": "Vereador independente eleito pelo PSD. Demandado no processo de responsabilidade financeira.",
+        "proceduralStatus": null
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2026-11-12",
+        "dateLabel": "2026-11-12",
+        "datePrecision": "day",
+        "text": "Entrada do processo 11/2026-JRF no Tribunal de Contas."
+      },
+      {
+        "date": "2026-11-16",
+        "dateLabel": "2026-11-16",
+        "datePrecision": "day",
+        "text": "Distribuição do processo na 3.ª Secção, com cinco demandados."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tribunal de Contas · distribuição de 16-11-2026",
+        "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx",
+        "kind": "Documento primário"
+      },
+      {
+        "label": "Município de Mesão Frio · composição, forças políticas e biografias do executivo",
+        "href": "https://www.cm-mesaofrio.pt/pages/817",
+        "kind": "Fonte oficial · cargos e forças políticas"
+      },
+      {
+        "label": "Diário da República · delegação de competências em Manuel Correia, 12-05-2026",
+        "href": "https://diariodarepublica.pt/dr/detalhe/despacho/6087-2026-1119817837",
+        "kind": "Fonte oficial · cargo"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  }
+]
+

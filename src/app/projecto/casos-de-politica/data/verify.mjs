@@ -27,7 +27,7 @@ const {
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const read = (name) =>
   JSON.parse(fs.readFileSync(path.join(dir, name + ".json"), "utf8"));
-const cases = read("casos"),
+const cases = [...read("casos"), ...read("casos-2026-12-02")],
   documents = read("documentos"),
   people = read("pessoas"),
   parties = read("partidos"),
@@ -71,9 +71,9 @@ for (const party of parties) {
     verifyDisplayDate(party.extinguished, `${party.id}.extinguished`);
 }
 
-assert.equal(cases.length, 490);
+assert.equal(cases.length, 493);
 assert.equal(documents.length, 1);
-assert.equal(people.length, 566);
+assert.equal(people.length, 572);
 assert.equal(parties.filter((p) => !p.historical).length, 24);
 assert.equal(parties.filter((p) => p.historical).length, 4);
 const ids = new Set(records.map((r) => r.id));
