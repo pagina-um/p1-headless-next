@@ -94,7 +94,6 @@ export interface CaseRecord extends Dated {
 }
 export interface Portrait {
   caption?: string;
-  governmentPortalCredit?: boolean;
   src: string;
   credit: string;
   license: string;

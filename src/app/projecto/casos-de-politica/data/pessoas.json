@@ -88,20 +88,12 @@
       "label": "RTP / Lusa · absolvição em primeira instância",
       "href": "https://www.rtp.pt/noticias/pais/tribunal-absolve-ex-deputado-agostinho-branquinho-e-mais-nove-arguidos_n1354348"
     },
-    "portraitSource": null,
-    "portrait": {
-      "src": "/projectos/casos-de-politica/fotografias/agostinho-branquinho.jpg",
-      "credit": "Governo da República Portuguesa",
-      "license": "Uso público sem fins lucrativos ou ofensivos, mediante indicação da fonte e logótipo com hiperligação",
-      "source": {
-        "label": "Retrato oficial · XX Governo Constitucional",
-        "href": "https://www.historico.portugal.gov.pt/pt/o-governo/arquivo-historico/governos-constitucionais/gc20/os-ministerios/msess/conheca-a-equipa/secretario-estado/agostinho-branquinho.aspx"
-      },
-      "licenseUrl": "https://www.historico.portugal.gov.pt/pt/avisos-legais/avisos-legais.aspx",
-      "position": 45,
-      "approval": "Retrato oficial disponibilizado para descarga na biografia do secretário de Estado da Solidariedade e da Segurança Social. A identificação do portal acompanha o crédito da fotografia.",
-      "governmentPortalCredit": true
-    }
+    "portraitSource": {
+      "label": "Fonte · Assembleia da República",
+      "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?ID=2065",
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=2065&type=deputado"
+    },
+    "portrait": null
   },
   {
     "id": "alberto-joao-jardim",
@@ -4207,20 +4199,12 @@
       "label": "PGR · informação de 5 de Novembro de 2026",
       "href": "https://www.ministeriopublico.pt/sites/default/files/2026-11/nota-para-a-comunicacao-social-operacao-influencer-informacao.pdf"
     },
-    "portraitSource": null,
-    "portrait": {
-      "src": "/projectos/casos-de-politica/fotografias/joao-tiago-silveira.jpg",
-      "credit": "Governo da República Portuguesa",
-      "license": "Uso público sem fins lucrativos ou ofensivos, mediante indicação da fonte e logótipo com hiperligação",
-      "source": {
-        "label": "XVII Governo Constitucional · composição do executivo",
-        "href": "https://www.historico.portugal.gov.pt/pt/o-governo/arquivo-historico/governos-constitucionais/gc17/composicao.aspx"
-      },
-      "licenseUrl": "https://www.historico.portugal.gov.pt/pt/avisos-legais/avisos-legais.aspx",
-      "position": 45,
-      "approval": "O Governo identifica João Tiago Silveira pelo nome, pelo cargo de secretário de Estado da Justiça e pelo retrato no elenco oficial.",
-      "governmentPortalCredit": true
-    }
+    "portraitSource": {
+      "label": "Fonte · Centro de Investigação de Direito Público",
+      "href": "https://lisbonpubliclaw.pt/investigadores/joao-tiago-silveira/",
+      "imageUrl": "https://lisbonpubliclaw.pt/wp-content/uploads/2023/06/JTS_2.png"
+    },
+    "portrait": null
   },
   {
     "id": "joao-vargas-lopes",
