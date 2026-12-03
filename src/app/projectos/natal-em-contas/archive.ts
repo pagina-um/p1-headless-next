@@ -1,4 +1,6 @@
 import source from "./data/levantamento.json";
+import additions from "./data/novos.json";
+import review from "./data/reparticoes.json";
 
 export const slug = "natal-em-contas";
 export const base = `/projectos/${slug}`;
@@ -9,7 +11,33 @@ export const nav = [
   { label: "Pesquisar contratos", href: catalog },
   { label: "Metodologia e fontes", href: `${base}/metodo` },
 ];
-export const { edition, date, method } = source;
+export const { edition, date } = source;
+
+export const method = [
+  ...source.method,
+  ["Repartição por edição", review.method],
+];
+type Allocation = {
+  kind: string;
+  base: number | null;
+  editions: number | null;
+  documented: number | null;
+  note: string;
+  source: string | null;
+};
+const allocations: Partial<Record<string, Allocation>> = review.contracts;
+export const allocationLabels: Record<string, string> = {
+  season: "Média estimada para a quadra",
+  package: "Média por ciclo do programa completo",
+  option: "Média condicionada à prorrogação",
+  exact: "Parcela documentada da quadra",
+  annual: "Preço anual do conjunto de eventos",
+  limit: "Limite do caderno de encargos",
+  review: "Repartição por edição",
+};
+export function mean(a?: Allocation | null) {
+  return a?.base != null && a.editions ? Math.round(a.base / a.editions) : null;
+}
 const municipalPrefix =
   /^(?:munic[ií]pio|c[âa]mara municipal)\s+(?:de|d[ao]s?)\s+/i;
 
@@ -41,11 +69,22 @@ const pieces = new Set([
   "Contrato e caderno de encargos",
   "Minuta publicada",
 ]);
-export const records = source.records.map((row) => {
+const supplement = additions;
+const revisedIds = new Set(supplement.map((r) => r.id));
+const dataset = [
+  ...source.records.filter((r) => !revisedIds.has(r.id)),
+  ...supplement,
+];
+export const records = dataset.map((row) => {
+  const allocation = allocations[row.id] ?? null;
   const places = distinct(row.municipalities.map(municipality));
   const procedure = row.procedure || "Por apurar";
   return {
     ...row,
+    allocation,
+    seasonAmount: allocation?.documented ?? row.seasonAmount,
+    seasonBasis:
+      allocation?.documented != null ? allocation.note : row.seasonBasis,
     places,
     procedure,
     routeKey: row.key.replace(/\//g, "-"),
@@ -61,6 +100,8 @@ export const records = source.records.map((row) => {
         row.artists,
         row.note,
         row.locator,
+        allocation?.note,
+        allocation && allocationLabels[allocation.kind],
         row.category,
         row.scope,
         row.cpv,
@@ -98,6 +139,13 @@ export function formatDate(value: string | null) {
 export function seasonAmount(r: Contract) {
   if (r.group !== "indexado" || r.scope === "Apoio social") return null;
   return r.scope === "Quadra" ? r.amount : r.seasonAmount;
+}
+export function seasonEstimate(r: Contract) {
+  return r.group === "indexado" &&
+    r.scope === "Misto/plurianual" &&
+    r.allocation?.kind === "season"
+    ? mean(r.allocation)
+    : null;
 }
 export function countsForTown(r: Contract) {
   return (
@@ -199,6 +247,7 @@ export function labelledSources(r: Contract) {
         ? "Ficha no Portal BASE"
         : r.documentType || "Documento consultado",
     ],
+    [r.allocation?.source ?? null, "Fonte da repartição por edição"],
     [r.additionalUrl, "Fonte complementar"],
     [r.baseUrl, "Ficha no Portal BASE"],
     [r.source, "Fonte consultada"],

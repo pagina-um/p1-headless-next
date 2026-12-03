@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectoShell } from "@/components/projectos/ProjectoShell";
 import {
+  allocationLabels,
+  mean,
   catalog,
   edition,
   euros,
@@ -81,10 +83,26 @@ export default async function Page({ params, searchParams }: Props) {
             <dd className="mt-1 font-serif text-2xl font-bold">
               {euros(r.seasonAmount)}
             </dd>
-            {r.seasonBasis && <dd className="mt-2">{r.seasonBasis}</dd>}
+            {r.seasonBasis && r.allocation?.kind !== "season" && (
+              <dd className="mt-2">{r.seasonBasis}</dd>
+            )}
           </div>
         )}
       </dl>
+      {r.allocation && r.allocation.kind !== "exact" && (
+        <section className="mt-6 max-w-3xl border-l-4 border-stone-300 px-4">
+          <h3>{allocationLabels[r.allocation.kind]}</h3>
+          {mean(r.allocation) != null && (
+            <p>
+              <strong>
+                {euros(r.allocation.base)} ÷ {r.allocation.editions} ={" "}
+                {euros(mean(r.allocation))}
+              </strong>
+            </p>
+          )}
+          <p>{r.allocation.note}</p>
+        </section>
+      )}
       <dl className="mt-6 max-w-3xl divide-y divide-gray-200">
         {fields
           .filter(([, v]) => v)
@@ -104,7 +122,7 @@ export default async function Page({ params, searchParams }: Props) {
             <strong>{r.evidence}</strong>
           </p>
         )}
-        {r.note && <p>{r.note}</p>}
+        {r.note && r.note !== r.allocation?.note && <p>{r.note}</p>}
         {r.locator && <p>{r.locator}</p>}
         <ul>
           {labelledSources(r).map((s) => (

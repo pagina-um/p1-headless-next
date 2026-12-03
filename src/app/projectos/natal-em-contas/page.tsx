@@ -15,6 +15,7 @@ import {
   pending,
   rankingByTown,
   seasonAmount,
+  seasonEstimate,
   slug,
   sorted,
   sum,
@@ -49,7 +50,7 @@ export default async function Page({
   ).slice(0, 10);
   const metrics = [
     [
-      "Valor atribuído à quadra",
+      "Valor documentado da quadra",
       euros(sum(indexed, seasonAmount)),
       `${base}/metodo`,
     ],
@@ -85,6 +86,20 @@ export default async function Page({
           </div>
         ))}
       </dl>
+      <p>
+        As médias de {indexed.filter((r) => seasonEstimate(r) != null).length}{" "}
+        contratos plurianuais acrescentam{" "}
+        <strong>{euros(sum(indexed, seasonEstimate))}</strong> ao valor
+        documentado. O total com estimativas é de{" "}
+        <strong>
+          {euros(sum(indexed, seasonAmount) + sum(indexed, seasonEstimate))}
+        </strong>
+        .{" "}
+        <Link href={base + "/metodo#reparticoes"}>
+          Ver os cálculos por contrato
+        </Link>
+        .
+      </p>
       <p>
         <Link href={catalog}>Pesquisar contratos</Link> ·{" "}
         <Link href={href(catalog, { ano: "anteriores" })}>

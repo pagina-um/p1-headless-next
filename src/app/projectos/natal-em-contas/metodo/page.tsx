@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { ProjectoShell } from "@/components/projectos/ProjectoShell";
 import {
+  allocationLabels,
+  mean,
+  records,
   catalog,
   date,
   distinct,
@@ -74,7 +77,29 @@ export default function Page() {
             );
           })}
         </ul>
-        {method.map(([title, text]) => (
+        <section id="reparticoes" className="mt-8">
+          <h3>Repartições verificadas por contrato</h3>
+          <p>{method[method.length - 1][1]}</p>
+          <ul className="divide-y divide-stone-200">
+            {records
+              .filter((r) => r.allocation != null)
+              .map((r) => (
+                <li key={r.key} className="py-2">
+                  <Link href={catalog + "/" + r.routeKey} className="underline">
+                    {r.subject}
+                  </Link>
+                  <span className="block">
+                    {allocationLabels[r.allocation!.kind]}
+                    {mean(r.allocation) != null &&
+                      ` · ${euros(r.allocation!.base)} ÷ ${r.allocation!.editions} = ${euros(mean(r.allocation))}`}
+                    {r.allocation!.kind === "exact" &&
+                      ` · ${euros(r.allocation!.documented)}`}
+                  </span>
+                </li>
+              ))}
+          </ul>
+        </section>
+        {method.slice(0, -1).map(([title, text]) => (
           <section key={title} className="mt-5">
             <h3>{title}</h3>
             <p className="break-words">

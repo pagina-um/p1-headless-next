@@ -1,0 +1,253 @@
+{
+  "method": "Usamos primeiro o preço que o contrato ou a proposta adjudicada atribui à edição de 2026/27. Se faltar, dividimos o preço dos serviços natalícios confirmados pelo número de edições abrangidas. Se uma componente tiver preço próprio, somamo-la uma única vez à média das restantes prestações elegíveis. As médias são estimativas de valor contratual por edição, arredondadas ao cêntimo. A passagem de Dezembro para Janeiro conta como uma só edição. Nos programas que também abrangem outras festas, indicamos a média do conjunto quando conhecemos o número de ciclos. Essa média, as opções por exercer, os preços base e os limites máximos do concurso sem correspondência demonstrada no preço adjudicado ficam fora do total da quadra. As fichas identificam a base da divisão, o divisor e as fontes. O levantamento tem a data de 3 de Dezembro de 2026.",
+  "contracts": {
+    "11983074": {
+      "kind": "exact",
+      "base": null,
+      "editions": null,
+      "documented": 5080000,
+      "note": "Cláusula 2.ª, n.º 1, alínea c), p. 2. Preço adjudicado do lote 3, expressamente destinado às Festas de Natal e Fim do Ano 2026/2027.",
+      "source": "https://www.base.gov.pt/Base4/pt/resultados/?type=doc_documentos&id=2420807&ext=.pdf"
+    },
+    "14663749": {
+      "kind": "exact",
+      "base": null,
+      "editions": null,
+      "documented": 2050000,
+      "note": "Cláusula 4.ª, n.º 2, alíneas c) e d), p. 5. Soma das duas prestações exclusivamente destinadas ao Natal de 2026/27.",
+      "source": "https://www.base.gov.pt/Base4/pt/resultados/?type=doc_documentos&id=2498871&ext=.pdf"
+    },
+    "15076445": {
+      "kind": "exact",
+      "base": null,
+      "editions": null,
+      "documented": 1735000,
+      "note": "Soma dos lotes 2 e 3 do contrato: 3.900 € da sessão de Natal e 13.450 € da sessão de fim de ano. O lote 1 é o São Pedro.",
+      "source": "https://www.base.gov.pt/Base4/pt/resultados/?type=doc_documentos&id=2524305&ext=.pdf"
+    },
+    "15227457": {
+      "kind": "exact",
+      "base": null,
+      "editions": null,
+      "documented": 1290000,
+      "note": "A cláusula 4.ª atribui 12.900 € ao lote 2 (passagem de ano) e 56.160 € ao lote 1 (festas da cidade e de Nossa Senhora do Amparo).",
+      "source": "https://www.base.gov.pt/Base4/pt/resultados/?type=doc_documentos&id=2545278&ext=.pdf"
+    },
+    "11991330": {
+      "kind": "exact",
+      "base": null,
+      "editions": null,
+      "documented": 121269600,
+      "note": "A cláusula 2.ª, n.º 1.2, atribui 1.212.696 € ao lote 2 de 2026/27, repartidos por Funchal (1.115.730 €) e Porto Santo (96.966 €).",
+      "source": "https://www.base.gov.pt/Base4/pt/resultados/?type=doc_documentos&id=2421880&ext=.pdf"
+    },
+    "14593403": {
+      "kind": "exact",
+      "base": null,
+      "editions": null,
+      "documented": 1240000,
+      "note": "A cláusula 5.ª, n.º 2, alínea c), atribui 12.400 € sem IVA à fase III (final de ano).",
+      "source": "https://www.base.gov.pt/Base4/pt/resultados/?type=doc_documentos&id=2496558&ext=.pdf"
+    },
+    "11339065": {
+      "kind": "exact",
+      "base": null,
+      "editions": null,
+      "documented": 1060000,
+      "note": "Cláusulas 1.ª e 2.ª, p. 2. Cláusula 3.ª, pp. 2–4, discriminação do Natal de 2026 na p. 4.",
+      "source": "https://www.base.gov.pt/Base4/pt/resultados/?type=doc_documentos&id=2245299&ext=.pdf"
+    },
+    "12223016": {
+      "kind": "exact",
+      "base": null,
+      "editions": null,
+      "documented": 700000,
+      "note": "Cláusulas 1.ª e 2.ª, p. 2, incluindo a alínea b) do n.º 1 da cláusula 2.ª.",
+      "source": "https://www.base.gov.pt/Base4/pt/resultados/?type=doc_documentos&id=2441407&ext=.pdf"
+    },
+    "10987073": {
+      "kind": "exact",
+      "base": null,
+      "editions": null,
+      "documented": 17300000,
+      "note": "O caderno exige um preço anual fixo. No lote I, o contrato escreve 75.000 € por extenso e 98.000 € em algarismos para 2026. O preço por extenso coincide com o total do lote dividido pelas três edições (225.000 € ÷ 3). O lote II fixa 98.000 € anuais. As prestações iniciais da quadra somam 173.000 €. O aditamento de 15.000 € refere-se a 2024. Os 19.250 € do segundo aditamento remuneram intervenções pontuais, sem repartição conhecida por edição.",
+      "source": "https://diariodarepublica.pt/dr/detalhe/anuncio-procedimento/14194-2024-871759770"
+    },
+    "15943043": {
+      "kind": "season",
+      "base": 45201000,
+      "editions": 2,
+      "documented": 4292500,
+      "note": "O caderno (anexo técnico, pontos 22, 23 e 27) reserva cinco peças para o primeiro ano. O BASE regista 76.925 € em artigos decorativos, dos quais 34.000 € correspondem à opção de compra em 2027. Restam 42.925 € documentados para 2026, valor que coincide com o compromisso de investimento na p. 3 do contrato. Os serviços de iluminação das duas edições somam 452.010 €. A média de 226.005 € estima a componente de serviços. Com as peças de 2026, a estimativa para a quadra é de 268.930 €. O compromisso de serviços do exercício civil de 2026 só cobre parte da primeira edição.",
+      "source": "https://dados.gov.pt/datasets/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026"
+    },
+    "12479808": {
+      "kind": "season",
+      "base": 1108533,
+      "editions": 2,
+      "documented": null,
+      "note": "A cláusula 2.ª do contrato n.º 74/2025 fixa 11.085,33 €, a que acresce IVA, pelos dois convívios de Natal de 2025 e 2026. O preço de cada convívio ficou por discriminar. A média exacta é 5.542,665 €, arredondada ao cêntimo para a edição apresentada.",
+      "source": "https://www.base.gov.pt/Base4/pt/resultados/?type=doc_documentos&id=2444872&ext=.pdf"
+    },
+    "15538302": {
+      "kind": "package",
+      "base": 34541700,
+      "editions": 2,
+      "documented": null,
+      "note": "O calendário do caderno, pp. 24–26, distingue oito prestações nas épocas de 2026 e 2027. Duas são natalícias. A lista de artigos indica quantidades sem preços por evento. Os trabalhos de Janeiro de 2028 concluem a segunda edição. A média de 172.708,50 € abrange o programa completo e fica fora da soma natalícia.",
+      "source": "https://ted.europa.eu/pt/notice/-/detail/597927-2026"
+    },
+    "15543938": {
+      "kind": "season",
+      "base": 137362950,
+      "editions": 2,
+      "documented": null,
+      "note": "Os seis lotes das iluminações decorativas do Funchal abrangem apenas os Natais de 2026/27 e 2027/28. A cláusula 2.ª, n.º 1, pp. 2–3, fixa o preço de cada lote pelas duas edições. O n.º 2 distribui a facturação em 10%, 20% e 20% até à desmontagem da primeira edição e os restantes 50% na segunda. O contrato não autonomiza preços por Natal. As dotações do contrato por exercício civil são 137.362,95 € em 2026, 824.177,70 € em 2027 e 412.088,85 € em 2028 (cláusula 5.ª e portarias dos lotes).",
+      "source": "https://diariodarepublica.pt/dr/detalhe/anuncio-procedimento/10008-2026-1086826761"
+    },
+    "11852037": {
+      "kind": "option",
+      "base": 16500000,
+      "editions": 3,
+      "documented": null,
+      "note": "O mapa de quantidades (programa, pp. 16–18) indica que os preços cobrem os três anos possíveis. O contrato do Mercado do Bolhão tem 12 meses iniciais e duas prorrogações facultativas de 12 meses. A cláusula 12.ª do caderno condiciona o pagamento à prorrogação. Falta comprovar o seu exercício para o Natal de 2026. A média teórica de 55.000 € fica fora dos totais.",
+      "source": "https://diariodarepublica.pt/dr/detalhe/anuncio-procedimento/22192-2025-932687978"
+    },
+    "15818383": {
+      "kind": "season",
+      "base": 3000000,
+      "editions": 3,
+      "documented": null,
+      "note": "A ficha do BASE identifica três Natais e um preço de 30.000 €. Indica dispensa de redução a escrito e não discrimina os anos. A média estimada para 2026 é de 10.000 € (30.000 € ÷ 3). O aluguer da estrutura foi contratado em separado. O programa municipal situa a bola na Alameda 5 de Outubro.",
+      "source": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=15818383"
+    },
+    "15890682": {
+      "kind": "exact",
+      "base": null,
+      "editions": null,
+      "documented": 4000000,
+      "note": "O artigo 9.º do caderno fixa 40.000 € por ano de aluguer, 120.000 € no triénio, e 4.000 € pelo eventual exercício da opção de compra no terceiro ano. O total adjudicado coincide com o preço base de 124.000 €. À quadra de 2026/27 cabem 40.000 €. O artigo 10.º prevê três prestações anuais.",
+      "source": "https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE0OTg3OQ"
+    },
+    "15948491": {
+      "kind": "season",
+      "base": 63300000,
+      "editions": 3,
+      "documented": null,
+      "note": "O preço adjudicado de 633.000 € abrange a locação, transporte, montagem, assistência e desmontagem das iluminações por um máximo de 36 meses. O caderno fixa o funcionamento entre 20 de Novembro e 6 de Janeiro e não discrimina o valor por edição. A média estimada é de 211.000 € por Natal (633.000 € ÷ 3).",
+      "source": "https://www.anogov.com/cm-smfeira/decryptservlet?papId=13701&docId=303464&fichId=372766&lang=en"
+    },
+    "15985207": {
+      "kind": "exact",
+      "base": null,
+      "editions": null,
+      "documented": 3520000,
+      "note": "O contrato assinado e o caderno afectam 64% do preço adjudicado ao Natal e 36% às festas de Nossa Senhora da Graça de 2027. Sobre 55.000 €, são 35.200 € para o Natal e 19.800 € para as festas de Agosto. A iluminação de Natal esteve prevista de 27 de Novembro até à desmontagem em Janeiro.",
+      "source": "https://www.base.gov.pt/Base4/pt/resultados/?type=doc_documentos&id=2651181&ext=.pdf"
+    },
+    "15779883": {
+      "kind": "season",
+      "base": 382200,
+      "editions": 2,
+      "documented": null,
+      "note": "O contrato abrange os lotes 2 a 6. Os cinco limites somam 157.387 €, o preço adjudicado. O lote 5 destina no máximo 3.822 € a 98 refeições nas duas passagens de ano abrangidas até Fevereiro de 2028. A média anual estimada é de 1.911 € (3.822 € ÷ 2). Atingir o limite depende das quantidades encomendadas e só as refeições efectivamente fornecidas podem ser facturadas.",
+      "source": "https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTA3MTcwMw"
+    },
+    "11331721": {
+      "kind": "annual",
+      "base": null,
+      "editions": null,
+      "documented": null,
+      "note": "O anexo I prevê uma tenda de 45 × 15 metros para a Passagem de Ano na Praça D. Manuel de Castro, de 25 de Dezembro de 2026 a 2 de Janeiro de 2027. O contrato assinado fixa 156.580 €, repartidos em 78.290 € por ano para seis festas. A ficha do BASE publica 175.720 €, também o preço base. As peças consultadas não isolam o preço da tenda desta festa.",
+      "source": "https://www.base.gov.pt/Base4/pt/resultados/?type=doc_documentos&id=2243581&ext=.pdf"
+    },
+    "15800119": {
+      "kind": "package",
+      "base": 269794728,
+      "editions": 2,
+      "documented": null,
+      "note": "Os dois ciclos incluem Natal e Carnaval. A soma de 10%, 20% e 20% com o primeiro relatório e de 20%, 20% e 10% até ao relatório final confirma a média conjunta por ciclo. A Portaria n.º 585/2026 reparte os encargos globais pelos três exercícios económicos. O calendário civil e o encargo de cada evento são grandezas diferentes. As folhas de preços dos anexos VI e VII do programa são modelos por preencher. Encargos por exercício na portaria: 2026 (269 794,73 €), 2027 (1 618 768,37 €), 2028 (809 384,18 €). Contrato n.º 16/2026/SRTAC/DRT, cláusula 2.ª, n.os 1 e 2, p. 2. Portaria n.º 585/2026, n.º 1, JORAM, I série, n.º 184, p. 2, de 13 de Outubro.",
+      "source": "https://joram.madeira.gov.pt/joram/1serie/Ano%20de%202026/ISerie-184-2026-10-13.pdf"
+    },
+    "15929987": {
+      "kind": "package",
+      "base": 5316461,
+      "editions": 2,
+      "documented": null,
+      "note": "O contrato fixa o total de dois Natais e dois Carnavais. Para cada Natal, as duas prestações são 50% do preço desse evento por relatório. Para cada Carnaval, o relatório final desencadeia o pagamento integral dessa festa. Os únicos montantes específicos encontrados são limites do concurso. A folha de preços do anexo I do programa, publicitada com o concurso, é um modelo por preencher. A média do pacote não mede o preço de cada Natal. Limites do concurso por edição: 2026/27 (33 896,58 €), 2027/28 (35 575,98 €). Contrato n.º 35/2026/SRTAC/DRT, cláusula 2.ª, n.os 1 e 2, p. 2. Caderno de encargos, cláusula 2.ª, n.º 3, alíneas a)–d), pp. 2–3.",
+      "source": "https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE1OTI4Nw"
+    },
+    "15934997": {
+      "kind": "limit",
+      "base": null,
+      "editions": null,
+      "documented": null,
+      "note": "O programa reparte-se pelo Natal de 2026/27, Carnaval, Festa da Flor e Festival do Atlântico de 2027, além de outras iniciativas. Há apenas uma edição natalícia. Os 46 510 € constituem o máximo base do concurso para a quadra. Atribuir metade do valor global com base na viragem do ano, ou metade por cada prestação de Natal, não mede a rubrica natalícia. O anexo III da lista de preços do concurso contém rubricas por preencher. Limites do concurso por edição: 2026/27 (46 510,00 €). Contrato n.º 31/2026/SRTAC/DRT, cláusula 2.ª, n.os 1 a 3, pp. 2–3. Caderno de encargos, cláusula 2.ª, n.º 1, alínea a), p. 2.",
+      "source": "https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE0NTAwMg"
+    },
+    "15679931": {
+      "kind": "package",
+      "base": 16475006,
+      "editions": 2,
+      "documented": null,
+      "note": "O contrato cobre dois Natais e dois Carnavais. A impressão para Flor, Atlântico, Vinho e outros festivais integra apenas o programa de 2027. Há ainda materiais promocionais e outras iniciativas em três anos civis. Uma divisão do máximo global pelos dois Natais inclui materiais alheios à quadra e programas diferentes em cada período. Os limites públicos para os materiais de cada Natal constam do caderno. O anexo III da lista de preços publicitada é um modelo por preencher. Limites do concurso por edição: 2026/27 (6 644,00 €), 2027/28 (6 773,00 €). Contrato n.º 23/2026/SRTAC/DRT, cláusula 2.ª, n.os 1 e 3, pp. 2–3, e cláusula 3.ª, p. 4. Caderno de encargos, cláusula 2.ª, n.º 1, alíneas b) e l), p. 2.",
+      "source": "https://diariodarepublica.pt/dr/detalhe/anuncio-procedimento/19506-2026-1153501949"
+    },
+    "11995131": {
+      "kind": "package",
+      "base": 4763575,
+      "editions": 3,
+      "documented": null,
+      "note": "A cláusula 1.ª confirma três Natais, três Carnavais, três Festas da Flor e outras iniciativas nos três ciclos. A cláusula 2.ª define um máximo estimado pago mediante fornecimentos efectivamente solicitados. A média por ciclo do conjunto não corresponde aos lanches do Natal. A execução atravessa quatro anos civis. Contrato de lanches, cláusulas 1.ª e 2.ª, n.os 1, 3 e 4, p. 2. Datas por evento na cláusula 4.ª, p. 4.",
+      "source": "https://www.base.gov.pt/Base4/pt/resultados/?type=doc_documentos&id=2422126&ext=.pdf"
+    },
+    "14709217": {
+      "kind": "package",
+      "base": 7937276,
+      "editions": 2,
+      "documented": null,
+      "note": "Para a quadra de 2026/27, o caderno prevê 1 196 horas de promotoras na Placa Central do Funchal. Fixa um máximo base de 13 770 € para essa edição e 14 069 € para a seguinte. O preço adjudicado de 79 372,76 € abrange ainda a Festa da Flor, os Clássicos na Magnólia, o Festival da Natureza, o Carnaval e outras iniciativas. Os dois Natais integram um programa que também compreende três Festas da Flor. A média do pacote por dois períodos com Natal inclui esses outros eventos e deve aparecer apenas separadamente do gasto natalício. Limites do concurso por edição: 2026/27 (13 770,00 €), 2027/28 (14 069,00 €). Procedimento 4/2026/SRTAC/DRT. Caderno de encargos, cláusula 4.ª, n.º 1, alíneas d) e j), pp. 3–4. Quadro 4 das especificações, p. 25.",
+      "source": "https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTA3MzAxNQ"
+    },
+    "15473128": {
+      "kind": "package",
+      "base": 8250203,
+      "editions": 2,
+      "documented": null,
+      "note": "O caderno prevê 514 horas de vigilância no Largo da Restauração para a quadra de 2026/27 e um máximo base de 12 513 €. A edição de 2027/28 tem um limite de 14 344,50 €. O preço global adjudicado inclui também Festa da Flor, Festival do Atlântico, Carnaval e outras iniciativas. Os dois Natais integram um programa que também compreende três Festas da Flor. A média do pacote por dois períodos com Natal inclui esses outros eventos e deve aparecer apenas separadamente do gasto natalício. Limites do concurso por edição: 2026/27 (12 513,00 €), 2027/28 (14 344,50 €). Procedimento 5/2026/SRTAC/DRT. Caderno de encargos, cláusula 4.ª, n.º 1, alíneas c) e h), p. 4, e quadro 3 das especificações, p. 28.",
+      "source": "https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTA3Mjk1MA"
+    },
+    "15760522": {
+      "kind": "exact",
+      "base": null,
+      "editions": null,
+      "documented": 2830000,
+      "note": "O lote 2 atribui 28 300 €, sem IVA, a três sessões no Anfiteatro do Jardim Municipal do Funchal, previstas para 4, 5 e 6 de Dezembro de 2026. O contrato atribui os outros quatro lotes aos festivais da Natureza, da Flor, do Vinho e de Colombo. Ajuste directo n.º 46/2026/DRT. Cláusula 1.ª, alínea b), cláusula 2.ª, n.º 1, alínea b), p. 2, e cláusula 4.ª, n.os 1 e 2, alínea b), pp. 5–6.",
+      "source": "https://www.base.gov.pt/Base4/pt/resultados/?type=doc_documentos&id=2635668&ext=.pdf"
+    },
+    "14807445": {
+      "kind": "review",
+      "base": null,
+      "editions": null,
+      "documented": null,
+      "note": "O objecto aprovado identifica produção, realização e transmissão da Festa da Flor, Festival Colombo, festas de Natal e fim do ano e Carnaval. A ficha do BASE publica um preço para o conjunto. O preço da quadra de 2026/27 permanece por apurar. Ficha do Portal BASE, campos «Objecto do contrato», «Preço contratual» e «Local de execução».",
+      "source": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=14807445"
+    },
+    "14871237": {
+      "kind": "review",
+      "base": null,
+      "editions": null,
+      "documented": null,
+      "note": "A certificação «Evento mais Sustentável» inclui os mercadinhos da Festa da Flor, Festival do Atlântico, Natal e Carnaval. O registo identifica um preço único para as quatro intervenções. O preço da quadra de 2026/27 permanece por apurar. Ficha do Portal BASE, campos «Objecto do contrato», «Preço contratual» e «Local de execução».",
+      "source": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=14871237"
+    },
+    "15002060": {
+      "kind": "review",
+      "base": null,
+      "editions": null,
+      "documented": null,
+      "note": "O objecto regista a elaboração e o acompanhamento do plano de segurança contra incêndio, procedimentos de emergência e a colocação provisória de extintores. Abrange Festa da Flor, Atlântico, Natal de 2026/27 e Carnaval. O BASE indica a dispensa de redução do contrato a escrito. O preço da quadra de 2026/27 permanece por apurar. Ficha do Portal BASE, campos «Objecto do contrato», «Preço contratual» e «Local de execução».",
+      "source": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=15002060"
+    }
+  }
+}

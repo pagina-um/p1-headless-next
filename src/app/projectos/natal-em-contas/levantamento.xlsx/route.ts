@@ -1,5 +1,9 @@
 import { crc32, deflateRawSync } from "node:zlib";
 import {
+  allocationLabels,
+  mean,
+  records,
+  seasonEstimate,
   date,
   edition,
   indexed,
@@ -173,8 +177,51 @@ export function GET() {
           "Valor atribuído à quadra, excluindo apoio social (€)",
           eur(sum(indexed, seasonAmount)),
         ],
+        [
+          "Médias estimadas imputáveis à quadra (€)",
+          eur(sum(indexed, seasonEstimate)),
+        ],
+        [
+          "Total com estimativas (€)",
+          eur(sum(indexed, seasonAmount) + sum(indexed, seasonEstimate)),
+        ],
       ],
       [59, 29]
+    ),
+    Repartições: sheet(
+      [
+        [
+          "Identificador BASE",
+          "Concelho ou entidade",
+          "Objecto",
+          "Tipo de repartição",
+          "Valor global indicado (€)",
+          "Base da divisão (€)",
+          "N.º de edições ou ciclos",
+          "Média por edição ou ciclo (€)",
+          "Parcela documentada da quadra (€)",
+          "Estimativa incluída na quadra (€)",
+          "Fundamento",
+          "Fonte",
+        ],
+        ...records
+          .filter((r) => r.allocation != null)
+          .map((r) => [
+            r.id,
+            r.places.join(", ") || r.buyer,
+            r.subject,
+            allocationLabels[r.allocation!.kind],
+            eur(r.amount),
+            eur(r.allocation!.base),
+            r.allocation!.editions,
+            eur(mean(r.allocation)),
+            eur(seasonAmount(r)),
+            eur(seasonEstimate(r)),
+            r.allocation!.note,
+            r.allocation!.source || r.document || r.baseUrl,
+          ]),
+      ],
+      [20, 32, 75, 38, 22, 22, 22, 28, 28, 28, 115, 80]
     ),
     Contratos: contractSheet(indexed),
     "Por validar": contractSheet(pending),
