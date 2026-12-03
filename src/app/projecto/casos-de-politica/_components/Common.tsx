@@ -132,6 +132,7 @@ export function Portrait({
           </span>
           {person.portraitSource?.imageUrl && (
             <InstitutionalPortrait
+              localSrc={person.portraitSource.localSrc}
               src={person.portraitSource.imageUrl}
               archiveSrc={person.portraitSource.archiveImageUrl}
               name={person.name}
