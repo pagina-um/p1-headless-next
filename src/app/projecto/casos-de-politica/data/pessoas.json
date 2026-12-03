@@ -4363,7 +4363,18 @@
       "label": "Correio da Manhã · Luís Coelho condenado, 20-04-2010",
       "href": "https://www.cmjornal.pt/portugal/detalhe/luis-coelho-condenado"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/luis-coelho.jpg",
+      "credit": "Município de Faro",
+      "license": "Reprodução autorizada com indicação da fonte",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://arquivo.pt/wayback/20011123211040/https://cm-faro.pt/pub/boletim/fev01/editorial.asp"
+      },
+      "licenseUrl": "https://www.cm-faro.pt/pt/menu/1394/termos-e-condicoes-de-utilizacao.aspx",
+      "position": 50,
+      "approval": "Retrato junto do editorial assinado pelo presidente Luís Coelho no boletim municipal de Fevereiro de 2001, preservado pelo Arquivo.pt. O Município de Faro permite a reprodução com indicação da fonte."
+    }
   },
   {
     "id": "luis-correia",
