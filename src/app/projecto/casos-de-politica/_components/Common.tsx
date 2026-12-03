@@ -62,10 +62,10 @@ export function Portrait({
       {p ? (
         <Image
           src={p.src}
-          alt={`Retrato de ${person.name}`}
+          alt={p.caption || `Retrato de ${person.name}`}
           width={160}
           height={192}
-          className="aspect-[5/6] w-full rounded-md object-cover"
+          className={`aspect-[5/6] w-full rounded-md ${p.license.includes("BY-ND") ? "object-contain" : "object-cover"}`}
           style={{ objectPosition: `50% ${p.position}%` }}
           unoptimized
         />
@@ -85,6 +85,7 @@ export function Portrait({
         <figcaption className="mt-2 text-sm text-stone-600">
           {p ? (
             <>
+              {p.caption && <span className="block">{p.caption}</span>}
               {p.credit} ·{" "}
               {p.licenseUrl ? (
                 <a

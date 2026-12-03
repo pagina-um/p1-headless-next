@@ -218,6 +218,9 @@ export function PeopleDirectory({ people }: { people: Person[] }) {
               </Link>
               {p.portrait && (
                 <p className="text-xs text-stone-500">
+                  {p.portrait.caption && (
+                    <span className="block">{p.portrait.caption}</span>
+                  )}
                   Foto: {p.portrait.credit} · créditos e licença na ficha
                 </p>
               )}
