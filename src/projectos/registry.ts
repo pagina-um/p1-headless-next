@@ -53,6 +53,18 @@ export interface Projecto {
 
 export const PROJECTOS: Projecto[] = [
   {
+    slug: "natal-em-contas",
+    title: "Natal em Contas",
+    kicker: "Contratação pública do Natal e da passagem de ano",
+    description:
+      "Quanto foi contratado para as festas de 2026/27? Pesquise por concelho, procedimento ou temática e consulte os documentos que sustentam cada valor.",
+    icon: "bar-chart",
+    color: "#7043AC",
+    colorDark: "#4E2D7C",
+    publishedAt: "2026-12-03",
+    credits: "PÁGINA UM",
+  },
+  {
     slug: "casos-de-politica",
     title: "Casos de Política",
     kicker: "Políticos, processos e decisões da Justiça",
