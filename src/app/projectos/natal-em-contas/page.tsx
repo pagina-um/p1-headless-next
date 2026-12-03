@@ -7,6 +7,7 @@ import {
   date,
   distinct,
   euros,
+  edition,
   excel,
   formatDate,
   href,
@@ -48,12 +49,12 @@ export default async function Page({
     indexed.filter((r) => r.scope === "Quadra" && r.amount != null),
     "valor"
   ).slice(0, 10);
+  const documented = sum(indexed, seasonAmount);
+  const estimated = sum(indexed, seasonEstimate);
+  const estimatedCount = indexed.filter(
+    (r) => seasonEstimate(r) != null
+  ).length;
   const metrics = [
-    [
-      "Valor documentado da quadra",
-      euros(sum(indexed, seasonAmount)),
-      `${base}/metodo`,
-    ],
     ["Contratos indexados", indexed.length, catalog],
     [
       "Concelhos representados",
@@ -69,11 +70,39 @@ export default async function Page({
   return (
     <ProjectoShell slug={slug} nav={nav}>
       <p>
-        Levantamento até {formatDate(date)}. O valor atribuído à quadra soma os
-        contratos exclusivos e as parcelas documentadas de contratos mistos. O
-        apoio social é apresentado em separado.
+        Levantamento até {formatDate(date)}. Os valores abrangem o Natal e a
+        passagem de ano de {edition}. O apoio social é apresentado em separado.
       </p>
       <dl className="my-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="min-w-0 rounded-md border border-gray-200 bg-white p-4">
+          <dt className="text-sm text-stone-600">
+            Total da quadra com estimativas
+          </dt>
+          <dd className="mt-1 whitespace-nowrap font-serif text-2xl font-bold tabular-nums">
+            {euros(documented + estimated)}
+          </dd>
+          <dd className="mt-3 border-t border-gray-200 pt-2 text-sm text-stone-700">
+            <span className="block">
+              Valor documentado ·{" "}
+              <strong className="whitespace-nowrap">{euros(documented)}</strong>
+            </span>
+            <span className="mt-1 block">
+              Parcela estimada ·{" "}
+              <strong className="whitespace-nowrap">{euros(estimated)}</strong>{" "}
+              ({estimatedCount}{" "}
+              {estimatedCount === 1
+                ? "contrato plurianual"
+                : "contratos plurianuais"}
+              )
+            </span>
+            <Link
+              href={base + "/metodo#reparticoes"}
+              className="mt-1 inline-block py-1 underline"
+            >
+              Ver os cálculos por contrato
+            </Link>
+          </dd>
+        </div>
         {metrics.map(([label, value, url]) => (
           <div
             key={label}
@@ -86,23 +115,6 @@ export default async function Page({
           </div>
         ))}
       </dl>
-      <p>
-        As médias de {indexed.filter((r) => seasonEstimate(r) != null).length}{" "}
-        contratos plurianuais acrescentam{" "}
-        <strong>{euros(sum(indexed, seasonEstimate))}</strong> ao valor
-        documentado. O total com estimativas é de{" "}
-        <strong>
-          {euros(sum(indexed, seasonAmount) + sum(indexed, seasonEstimate))}
-        </strong>
-        .{" "}
-        <Link
-          href={base + "/metodo#reparticoes"}
-          className="inline-block py-1 underline"
-        >
-          Ver os cálculos por contrato
-        </Link>
-        .
-      </p>
       <p>
         <Link href={catalog}>Pesquisar contratos</Link> ·{" "}
         <Link href={href(catalog, { ano: "anteriores" })}>
