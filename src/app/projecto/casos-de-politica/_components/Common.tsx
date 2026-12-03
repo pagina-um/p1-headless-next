@@ -86,16 +86,16 @@ export function PortraitAttribution({ person }: { person: Person }) {
   const photo = person.portrait;
   if (photo) {
     return (
-      <p className="text-xs text-stone-500">
+      <div className="text-xs text-stone-500">
         {photo.caption && <span className="block">{photo.caption}</span>}
         Foto: <PortraitCredit portrait={photo} /> · créditos e licença na ficha
-      </p>
+      </div>
     );
   }
   return person.portraitSource ? (
-    <p className="mt-1 text-xs">
+    <div className="mt-1 text-xs">
       <PortraitSources source={person.portraitSource} />
-    </p>
+    </div>
   ) : null;
 }
 
@@ -141,7 +141,7 @@ export function Portrait({
         </div>
       )}
       {!compact && (
-        <figcaption className="mt-2 text-sm text-stone-600">
+        <figcaption className="mt-2 text-xs text-stone-600">
           {p ? (
             <>
               {p.caption && <span className="block">{p.caption}</span>}
