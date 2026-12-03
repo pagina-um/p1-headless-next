@@ -236,8 +236,12 @@ const root = path.resolve(dir, "../../../../..");
 for (const person of people.filter((p) => p.portraitSource)) {
   assert.equal(person.portrait, null, person.id);
   assert(person.portraitSource.label, person.id);
-  if (person.portraitSource.imageUrl) {
-    assert.equal(new URL(person.portraitSource.imageUrl).protocol, "https:", person.id);
+  const image = person.portraitSource.imageUrl;
+  if (image?.startsWith("/")) {
+    assert.match(image, /^\/projectos\/casos-de-politica\/fotografias\/[a-z0-9-]+\.webp$/, person.id);
+    assert(fs.statSync(path.join(root, "public", image)).isFile(), person.id);
+  } else if (image) {
+    assert.equal(new URL(image).protocol, "https:", person.id);
   }
   if (person.portraitSource.additionalSource) {
     const source = person.portraitSource.additionalSource;

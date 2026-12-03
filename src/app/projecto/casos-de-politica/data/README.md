@@ -5,7 +5,7 @@ Imported on 2026-11-20 from the published prototype, version 21, source commit
 
 - `casos.json`: 514 cases (464 imported and 50 added in subsequent editorial reviews), including 7 party-account decisions.
 - `documentos.json`: 1 reference document, excluded from case totals.
-- `pessoas.json`: 602 people (535 imported and 67 added in subsequent editorial reviews); 326 records display a photograph.
+- `pessoas.json`: 602 people (535 imported and 67 added in subsequent editorial reviews); 445 records display a photograph.
 - `partidos.json`: 24 current and 4 historical parties, with registration sources and symbol provenance.
 - `manifesto.json`: edition metadata, coverage and the preserved case alias.
 
