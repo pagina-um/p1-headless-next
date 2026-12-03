@@ -73,7 +73,8 @@ for (const party of parties) {
 
 assert.equal(cases.length, 514);
 assert.equal(documents.length, 1);
-assert.equal(people.length, 602);
+assert.equal(people.length, 603);
+assert.equal(people.length, manifest.people);
 assert.equal(parties.filter((p) => !p.historical).length, 24);
 assert.equal(parties.filter((p) => p.historical).length, 4);
 const ids = new Set(records.map((r) => r.id));
@@ -146,6 +147,17 @@ for (const r of records) {
     )
   )
     assert.notEqual(r.phase, "Perdas de mandato", r.id);
+}
+const louleCase = "loule-piscinas-quarteira";
+const pedrogaoCase = "pedrogao-incendios-absolvicoes";
+for (const [personId, caseId, unrelatedCase] of [
+  ["jose-manuel-valente-graca", louleCase, pedrogaoCase],
+  ["jose-antunes-graca", pedrogaoCase, louleCase],
+]) {
+  const person = people.find((p) => p.id === personId);
+  assert(person?.recordIds.includes(caseId), personId);
+  assert(!person.recordIds.includes(unrelatedCase), personId);
+  assert(!cases.find((r) => r.id === caseId).related.includes(unrelatedCase), caseId);
 }
 const rows = summaryRows(index, parties);
 for (const row of rows) {
