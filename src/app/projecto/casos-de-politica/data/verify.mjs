@@ -236,6 +236,9 @@ const root = path.resolve(dir, "../../../../..");
 for (const person of people.filter((p) => p.portraitSource)) {
   assert.equal(person.portrait, null, person.id);
   assert(person.portraitSource.label, person.id);
+  if (person.portraitSource.imageUrl) {
+    assert.equal(new URL(person.portraitSource.imageUrl).protocol, "https:", person.id);
+  }
   assert.equal(new URL(person.portraitSource.href).protocol, "https:", person.id);
 }
 for (const person of people.filter((p) => p.portrait)) {
@@ -250,7 +253,10 @@ for (const person of people.filter((p) => p.portrait)) {
     person.id
   );
 }
-assert.equal(people.filter((p) => p.portrait).length, manifest.photographs);
+assert.equal(
+  people.filter((p) => p.portrait || p.portraitSource?.imageUrl).length,
+  manifest.photographs
+);
 for (const p of parties)
   assert(fs.existsSync(path.join(root, "public", p.logo.src)), p.id);
 const caseProps = {
