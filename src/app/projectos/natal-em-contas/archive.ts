@@ -1,5 +1,6 @@
 import source from "./data/levantamento.json";
 import additions from "./data/novos.json";
+import update from "./data/actualizacao-dezembro.json";
 import review from "./data/reparticoes.json";
 
 export const slug = "natal-em-contas";
@@ -13,8 +14,13 @@ export const nav = [
 ];
 export const { edition, date } = source;
 
+const methodUpdates: Record<string, string> = update.methodUpdates;
 export const method = [
-  ...source.method,
+  ...source.method.map(([title, detail]) => [
+    title,
+    methodUpdates[title] ?? detail,
+  ]),
+  update.method,
   ["Repartição por edição", review.method],
 ];
 type Allocation = {
@@ -53,7 +59,7 @@ export function municipality(name: string) {
     .trim()
     .toLocaleLowerCase("pt-PT")
     .replace(/[a-zà-öø-ÿ]+/gi, (word) =>
-      /^(?:de|d[ao]s?|e)$/.test(word)
+      /^(?:de|d[ao]s?|[ao]s?|e)$/.test(word)
         ? word
         : word[0].toLocaleUpperCase("pt-PT") + word.slice(1)
     );
@@ -71,9 +77,14 @@ const pieces = new Set([
 ]);
 const supplement = additions;
 const revisedIds = new Set(supplement.map((r) => r.id));
-const dataset = [
+const previous = [
   ...source.records.filter((r) => !revisedIds.has(r.id)),
   ...supplement,
+];
+const replacedKeys = new Set(update.replacedKeys);
+const dataset = [
+  ...previous.filter((r) => !replacedKeys.has(r.key)),
+  ...update.records,
 ];
 export const records = dataset.map((row) => {
   const allocation = allocations[row.id] ?? null;
