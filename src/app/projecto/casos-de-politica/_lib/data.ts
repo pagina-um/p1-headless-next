@@ -1,7 +1,9 @@
+import { createHash } from "node:crypto";
 import casesJSON from "../data/casos.json";
 import documentsJSON from "../data/documentos.json";
 import partiesJSON from "../data/partidos.json";
 import peopleJSON from "../data/pessoas.json";
+import localImages from "../data/fotografias-locais.json";
 import manifestJSON from "../data/manifesto.json";
 import type { CaseRecord, Party, Person } from "./types";
 import { buildIndex, summaryRows } from "./archive";
@@ -11,7 +13,17 @@ export const cases = casesJSON as CaseRecord[];
 export const documents = documentsJSON as CaseRecord[];
 export const records = [...cases, ...documents];
 export const parties = partiesJSON as Party[];
-export const people = peopleJSON as Person[];
+const cachedImages = new Set(localImages);
+export const people: Person[] = (peopleJSON as Person[]).map((person) => {
+  const source = person.portraitSource;
+  if (!source?.imageUrl) return person;
+  const key = createHash("sha256").update(source.imageUrl).digest("hex").slice(0, 24);
+  if (!cachedImages.has(key)) return person;
+  return {
+    ...person,
+    portraitSource: { ...source, localSrc: `/projectos/casos-de-politica/fotografias/${key}.webp` },
+  };
+});
 export const manifest = manifestJSON;
 export const index = buildIndex(records, parties);
 export const rows = summaryRows(index, parties);

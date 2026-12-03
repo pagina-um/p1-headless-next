@@ -110,7 +110,7 @@ export interface Person {
   recordIds: string[];
   source: Source;
   portrait: Portrait | null;
-  portraitSource: (Source & { imageUrl?: string; archiveImageUrl?: string; additionalSource?: Source }) | null;
+  portraitSource: (Source & { localSrc?: string; imageUrl?: string; archiveImageUrl?: string; additionalSource?: Source }) | null;
 }
 export interface Party {
   id: string;

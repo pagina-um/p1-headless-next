@@ -4,17 +4,19 @@ import Image from "next/image";
 import { useState } from "react";
 
 export function InstitutionalPortrait({
+  localSrc,
   src,
   archiveSrc,
   name,
 }: {
+  localSrc?: string;
   src: string;
   archiveSrc?: string;
   name: string;
 }) {
   const [failedUrls, setFailedUrls] = useState<string[]>([]);
-  const currentSrc = failedUrls.includes(src) ? archiveSrc : src;
-  if (!currentSrc || failedUrls.includes(currentSrc)) return null;
+  const currentSrc = [localSrc, src, archiveSrc].find((url) => url && !failedUrls.includes(url));
+  if (!currentSrc) return null;
   return (
     <Image
       key={currentSrc}
