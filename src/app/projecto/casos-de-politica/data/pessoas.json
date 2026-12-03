@@ -161,7 +161,11 @@
       "label": "Novum Canal · decisão do STJ noticiada em 26-02-2026",
       "href": "https://novumcanal.pt/2026/02/supremo-tribunal-de-justica-rejeita-recurso-e-mantem-condenacao-doo-presidente-da-camara-de-paredes/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Câmara Municipal de Paredes",
+      "href": "https://www.cm-paredes.pt/municipio/mensagem-do-presidente",
+      "imageUrl": "https://www.cm-paredes.pt/thumbs/cmparedes/uploads/writer_file/image/7554/presidente_cm_paredes_alexandre_almeida_1_1024_2500.jpg"
+    },
     "portrait": null
   },
   {
@@ -174,8 +178,9 @@
       "href": "https://www.acorianooriental.pt/noticia/alegacoes-finais-do-processo-nortada-marcadas-para-dia-24-de-novembro-381503"
     },
     "portraitSource": {
-      "label": "Ver fotografia · Governo Regional dos Açores",
-      "href": "https://ccarquivos.azores.gov.pt/index.php/image-02-206"
+      "label": "Fonte · Associação Portuguesa de Mentoring",
+      "href": "https://www.apmentor.org/mentor/alexandre-gaudencio-2/",
+      "imageUrl": "https://www.apmentor.org/wp-content/uploads/listing-uploads/logo/2025/12/foto2-1.jpg"
     },
     "portrait": null
   },
@@ -200,7 +205,11 @@
       "label": "Sete Jornal · 09-11-2026",
       "href": "https://setejornal.pt/cinco-arguidos-absolvidos-no-processo-de-adjudicacao-da-iluminacao-publica-de-barcelos/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Câmara Municipal de Barcelos",
+      "href": "https://www.cm-barcelos.pt/municipio/camara-municipal/alexandre-maciel/",
+      "imageUrl": "https://www.cm-barcelos.pt/wp-content/uploads/2022/09/Alexandre-Maciel.jpg"
+    },
     "portrait": null
   },
   {
@@ -236,7 +245,11 @@
       "label": "Jornal Económico · processo consultado pelo NOVO",
       "href": "https://jornaleconomico.sapo.pt/noticias/ps-seixal-pede-destituicao-do-presidente-da-assembleia-municipal/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · CDU · arquivo das eleições autárquicas",
+      "href": "https://www.cdu.pt/2013/Set%C3%BAbal/Seixalb639.html?%24Path=%2F&%24Version=1&page=1",
+      "imageUrl": "https://www.cdu.pt/2013/sites/default/files/imagecache/pag_concelho_candidato/%252Fimages/candidatos/seixal_am_alfredo_monteiro.jpg"
+    },
     "portrait": null
   },
   {
@@ -362,7 +375,11 @@
       "label": "Diário da República · STA 37472, 18 Maio 1995, pp. 4515–4520",
       "href": "https://files.dre.pt/gratuitos/acordaos/1995/32122.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Assembleia Municipal de Lisboa",
+      "href": "https://www.am-lisboa.pt/1998-2013/partidos/ppdpsd/deputados.html",
+      "imageUrl": "https://www.am-lisboa.pt/1998-2013/uploads/RTEmagicC_ana_campos_01.jpg.jpg"
+    },
     "portrait": null
   },
   {
@@ -487,7 +504,11 @@
       "label": "Tribunal de Contas · sentença 38/2024",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2024/st038-2024-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Partido Socialista",
+      "href": "https://ps.pt/os-candidatos-em-vila-real-2/",
+      "imageUrl": "https://ps.pt/wp-content/uploads/2021/02/612_VIS_LAMEGO.jpg"
+    },
     "portrait": null
   },
   {
@@ -499,7 +520,11 @@
       "label": "TdC · Sentença 9/2022; §§2 e dispositivo",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2022/st009-2022-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · CDU · arquivo das eleições autárquicas",
+      "href": "https://www.cdu.pt/2013/%C3%A9vora.html",
+      "imageUrl": "https://www.cdu.pt/2013/sites/default/files/imagecache/candidato_pag_distrito_candidato/%252Fimages/candidatos/reguengos_monsaraz_cm_anibal_rosado.jpg"
+    },
     "portrait": null
   },
   {
@@ -753,7 +778,11 @@
       "label": "24 Notícias / Lusa · absolvição na Relação",
       "href": "https://24noticias.sapo.pt/atualidade/artigos/recurso-absolve-ex-autarca-de-benavente-de-prevaricacao-de-titular-de-cargo-politico"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · CDU · arquivo das eleições autárquicas",
+      "href": "https://www.cdu.pt/2013/Santar%C3%A9m/Benavente7593-2.html",
+      "imageUrl": "https://www.cdu.pt/2013/sites/default/files/imagecache/pag_concelho_candidato/%252Fimages/candidatos/benavente_am_antonio_jose_ganhao.jpg"
+    },
     "portrait": null
   },
   {
@@ -831,7 +860,11 @@
       "label": "Tribunal de Contas · sentença 11/2024",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2024/st011-2024-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Câmara Municipal de Belmonte",
+      "href": "https://www.cm-belmonte.pt/municipio/camara-municipal/executivo/",
+      "imageUrl": "https://www.cm-belmonte.pt/wp-content/uploads/2025/11/ANTONIO-LUIS-BEITES-SOARES.png"
+    },
     "portrait": null
   },
   {
@@ -855,7 +888,10 @@
       "label": "Tribunal de Contas · sentença 13/2023",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2023/st013-2023-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Ver fotografia · Partido Socialista · autárquicas de 2021",
+      "href": "https://ps.pt/wp-content/uploads/2021/08/Candidatos-Autarquicos-Todos-os-Distritos-V2.pdf#page=129"
+    },
     "portrait": null
   },
   {
@@ -1109,7 +1145,11 @@
       "label": "DN Madeira · retrospectiva de 15/07/2024",
       "href": "https://www.dnoticias.pt/2024/7/15/412992-perda-de-mandato-de-autarca-e-rara-e-passa-sempre-por-um-juiz/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · CDU · arquivo das eleições autárquicas",
+      "href": "https://www.cdu.pt/2017/candidatos/madeira/funchal.html",
+      "imageUrl": "https://www.cdu.pt/2017/images/imagecache/220_220/candidatos/funchal_c.jpg"
+    },
     "portrait": null
   },
   {
@@ -1157,7 +1197,11 @@
       "label": "Diário de Trás-os-Montes / Lusa · sentença de 08-04-2024",
       "href": "https://www.diariodetrasosmontes.com/noticia/ex-presidente-de-miranda-do-douro-absolvido-de-participacao-economica-e-prevaricacao"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Partido Socialista",
+      "href": "https://ps.pt/os-candidatos-no-distrito-de-braga/",
+      "imageUrl": "https://ps.pt/wp-content/uploads/2021/02/601_BRAGANCA_MIRANDA.jpg"
+    },
     "portrait": null
   },
   {
@@ -1332,8 +1376,9 @@
       "href": "https://www.policiajudiciaria.pt/operacao-imergente-buscas-em-autarquias-por-crimes-de-prevaricacao/"
     },
     "portraitSource": {
-      "label": "Ver fotografia · Junta de Freguesia da Misericórdia",
-      "href": "https://www.jf-misericordia.pt/jfmisericordia/uploads/writer_file/document/1101/revista_misericordia27_200x250mm_site.pdf#page=23"
+      "label": "Fonte · Pedro Ruas / Grupo Municipal do PS na Assembleia Municipal de Lisboa",
+      "href": "https://psamlisboa.pt/carla-almeida",
+      "imageUrl": "https://psamlisboa.pt/wp-content/uploads/2026/01/@directedbyruas_260120_AML-2_a.JPG-scaled.jpeg"
     },
     "portrait": null
   },
@@ -1347,8 +1392,9 @@
       "href": "https://www.policiajudiciaria.pt/operacao-imergente-buscas-em-autarquias-por-crimes-de-prevaricacao/"
     },
     "portraitSource": {
-      "label": "Ver fotografia · Câmara Municipal de Lisboa",
-      "href": "https://www.lisboa.pt/municipio/camara-municipal/executivo/carla-madeira"
+      "label": "Fonte · Grupo Municipal do PS na Assembleia Municipal de Lisboa",
+      "href": "https://psamlisboa.pt/carla-madeira",
+      "imageUrl": "https://psamlisboa.pt/wp-content/uploads/2020/03/Carla-Madeira-e1584467855493.jpg"
     },
     "portrait": null
   },
@@ -1541,7 +1587,11 @@
       "label": "Correio da Manhã / Lusa · absolvições, penas individuais e pagamentos a instituições, 11-06-2013",
       "href": "https://www.cmjornal.pt/economia/amp/ctt-horta-e-costa-absolvido"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Associação Portuguesa Contra a Leucemia",
+      "href": "https://apcl.pt/pt/sobre-apcl/organizacao",
+      "imageUrl": "https://apcl.pt/ficheiros/dinamicos/multimedia/imagem/conteudos-areas/__fmhidden__038412b1b9ec761b3b6a53e74467821c/10f93b02beaf2c99c7d6ed2557d41fb9.jpg"
+    },
     "portrait": null
   },
   {
@@ -3040,7 +3090,11 @@
       "label": "Acórdão n.º 702/2025",
       "href": "https://www.tribunalconstitucional.pt/tc/acordaos/20250702.html"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Luís Ponte / Câmara Municipal de Lisboa · arquivo do PS",
+      "href": "https://ps.pt/legislativas-2019-hugo-xambre-e-o-mandatario-nacional-financeiro/",
+      "imageUrl": "https://ps.pt/wp-content/uploads/2019/07/LFP_2180VHugoPereira-Alvalade-PS.jpg"
+    },
     "portrait": null
   },
   {
@@ -3084,8 +3138,9 @@
       "href": "https://www.cmjornal.pt/politica/detalhe/arquivado-inquerito-a-damasceno"
     },
     "portraitSource": {
-      "label": "Ver fotografia · CCDR Centro",
-      "href": "https://www.ccdrc.pt/pt/announcement/isabel-damasceno-vieira-de-campos-costa/"
+      "label": "Fonte · Fundação Francisco Manuel dos Santos",
+      "href": "https://ffms.pt/pt-pt/autores/isabel-damasceno",
+      "imageUrl": "https://ffms.pt/sites/default/files/styles/autor_profile/public/2022-07/IsabelDamasceno.jpg.webp?h=55541bb6&itok=UJizOZ2i"
     },
     "portrait": null
   },
@@ -3280,7 +3335,11 @@
       "label": "Todas as Beiras · reclamação eleitoral e resposta do PS, 27-08-2025",
       "href": "https://todasasbeiras.pt/2025/08/27/ps-ja-respondeu-a-reclamacao-do-psd-da-covilha-que-questionou-a-elegibilidade-de-dois-elementos-da-lista-socialista-a-camara-municipal/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Águas da Covilhã, EM",
+      "href": "https://www.aguasdacovilha.pt/?cix=955&curr=2&ixf=seccao&lang=1",
+      "imageUrl": "https://www.aguasdacovilha.pt/img.php?ix=db/imagens/955.1.1666177587.1&s=320x320&t.png"
+    },
     "portrait": null
   },
   {
@@ -3504,7 +3563,11 @@
       "label": "Relação de Évora · 25-07-2025, processo 2/22.6TXEVR-G.E1",
       "href": "https://www.dgsi.pt/jtre.nsf/134973db04f39bf2802579bf005f080b/0888c5494658243b80258d0e002de3f3?OpenDocument="
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Câmara Municipal do Alandroal",
+      "href": "https://www.cm-alandroal.pt/wp-content/uploads/2020/07/vereador-joao-nabais.jpg",
+      "imageUrl": "https://www.cm-alandroal.pt/wp-content/uploads/2020/07/vereador-joao-nabais.jpg"
+    },
     "portrait": null
   },
   {
@@ -3607,7 +3670,11 @@
       "label": "Jornal do Centro · condenações, 21 de Março de 2022",
       "href": "https://www.jornaldocentro.pt/antigo-autarca-de-tabuaco-condenado-a-mais-de-cinco-anos-de-prisao/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Partido Socialista",
+      "href": "https://ps.pt/os-candidatos-em-vila-real-2/",
+      "imageUrl": "https://ps.pt/wp-content/uploads/2021/02/612_VIS_TABUACO.jpg"
+    },
     "portrait": null
   },
   {
@@ -3679,7 +3746,11 @@
       "label": "RTP / Lusa · condenação e absolvição",
       "href": "https://www.rtp.pt/noticias/pais/antigo-autarca-lisboeta-condenado-a-oito-anos-de-prisao-por-crimes-de-peculato_n1206878"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Assembleia Municipal de Lisboa",
+      "href": "https://www.am-lisboa.pt/1998-2013/partidos/ppdpsd/deputados.html",
+      "imageUrl": "https://www.am-lisboa.pt/1998-2013/uploads/RTEmagicC_joao_martins_01.jpg.jpg"
+    },
     "portrait": null
   },
   {
@@ -3849,8 +3920,9 @@
       "href": "https://jornaleconomico.sapo.pt/noticias/ps-seixal-pede-destituicao-do-presidente-da-assembleia-municipal/"
     },
     "portraitSource": {
-      "label": "Ver fotografia · Boletim Municipal do Seixal",
-      "href": "https://www.cm-seixal.pt/sites/default/files/documents/sbm_756.pdf#page=3"
+      "label": "Fonte · CDU · arquivo das eleições autárquicas",
+      "href": "https://www.cdu.pt/2013/Set%C3%BAbal/Seixalb639.html?%24Path=%2F&%24Version=1&page=1",
+      "imageUrl": "https://www.cdu.pt/2013/sites/default/files/imagecache/pag_concelho_candidato/%252Fimages/candidatos/seixal_cm_joaquim_santos.jpg"
     },
     "portrait": null
   },
@@ -4114,7 +4186,11 @@
       "label": "Tribunal Constitucional · Acórdão 99/2018",
       "href": "https://www.tribunalconstitucional.pt/tc/acordaos/20180099.html"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Partido Socialista",
+      "href": "https://ps.pt/os-candidatos-no-distrito-de-faro/",
+      "imageUrl": "https://ps.pt/wp-content/uploads/2021/02/605_FARO_ALJEZUR.jpg"
+    },
     "portrait": null
   },
   {
@@ -4407,7 +4483,11 @@
       "label": "TdC · Sentença 9/2022; §§2 e dispositivo",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2022/st009-2022-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Daniel Pestana / Câmara Municipal de Reguengos de Monsaraz",
+      "href": "https://www.cm-reguengos-monsaraz.pt/jose-calixto-vai-receber-o-premio-personalidade-do-ano-da-associacao-de-municipios-portugueses-do-vinho-2/",
+      "imageUrl": "https://www.cm-reguengos-monsaraz.pt/wp-content/uploads/2021/06/josecalixto.jpg"
+    },
     "portrait": null
   },
   {
@@ -4566,7 +4646,10 @@
       "label": "Tribunal de Contas · sentença 10/2024",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2024/st010-2024-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Ver fotografia · Partido Socialista · autárquicas de 2021",
+      "href": "https://ps.pt/wp-content/uploads/2021/08/Candidatos-Autarquicos-Todos-os-Distritos-V2.pdf#page=279"
+    },
     "portrait": null
   },
   {
@@ -5113,7 +5196,11 @@
       "label": "Tribunal Constitucional · Acórdão 418/2020",
       "href": "https://www.tribunalconstitucional.pt/tc/acordaos/20200418.html"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Partido Socialista",
+      "href": "https://ps.pt/os-candidatos-no-distrito-de-castelo-branco/",
+      "imageUrl": "https://ps.pt/wp-content/uploads/2021/02/602_CB_CASTELO.jpg"
+    },
     "portrait": null
   },
   {
@@ -5303,7 +5390,11 @@
       "label": "Tribunal de Contas · sentença 27/2023",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2023/st027-2023-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Partido Socialista",
+      "href": "https://ps.pt/os-candidatos-em-vila-real/",
+      "imageUrl": "https://ps.pt/wp-content/uploads/2021/02/611_VR_SANTAMARTA.jpg"
+    },
     "portrait": null
   },
   {
@@ -5327,7 +5418,10 @@
       "label": "CM / Lusa · penas confirmadas pela Relação",
       "href": "https://www.cmjornal.pt/politica/detalhe/relacao-de-coimbra-confirma-condenacao-de-ex-eurodeputado-do-psd-alvaro-amaro"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Ver fotografia · Câmara Municipal de Gouveia · Revista Municipal, pág. 18",
+      "href": "https://www.cm-gouveia.pt/wp-content/uploads/2022/01/REVISTA-MUNICIPAL-31-DEZEMBRO-2021.pdf#page=18"
+    },
     "portrait": null
   },
   {
@@ -5512,7 +5606,11 @@
       "label": "Diário do Alentejo / Lusa · absolvição em recurso",
       "href": "https://diariodoalentejo.pt/pt/noticias/9623/tribunal-da-relacao-absolve-autarcas-de-vila-vicosa.aspx"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Câmara Municipal de Vila Viçosa",
+      "href": "https://www.cm-vilavicosa.pt/wp-content/uploads/2020/11/Manuel-Condenado.png",
+      "imageUrl": "https://www.cm-vilavicosa.pt/wp-content/uploads/2020/11/Manuel-Condenado.png"
+    },
     "portrait": null
   },
   {
@@ -5536,7 +5634,10 @@
       "label": "Tribunal de Contas · Acórdão 4/2015 e certificação do trânsito",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2015/ac004-2015-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Ver fotografia · Câmara Municipal de Portimão",
+      "href": "https://www.cm-portimao.pt/menus/autarquia/camara-municipal/presidentes-de-camara"
+    },
     "portrait": null
   },
   {
@@ -5647,7 +5748,10 @@
       "label": "TdC · Sentença 9/2022; §§2 e dispositivo",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2022/st009-2022-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Ver fotografia · Partido Socialista · autárquicas de 2021",
+      "href": "https://ps.pt/wp-content/uploads/2021/08/Candidatos-Autarquicos-Todos-os-Distritos-V2.pdf#page=120"
+    },
     "portrait": null
   },
   {
@@ -5699,7 +5803,11 @@
       "label": "Observador / Lusa · absolvição no lar de Selmes",
       "href": "https://observador.pt/2026/11/06/tribunal-de-beja-absolve-ex-autarcas-de-vidigueira-por-causa-de-lar-de-selmes/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · CDU · arquivo das eleições autárquicas",
+      "href": "https://www.cdu.pt/2013/beja/vidigueira.html",
+      "imageUrl": "https://www.cdu.pt/2013/sites/default/files/imagecache/pag_concelho_candidato/%252Fimages/candidatos/vidigueira_cm_manuel_narra.jpg"
+    },
     "portrait": null
   },
   {
@@ -5849,7 +5957,10 @@
       "label": "Diário da República / DGSI · acórdão integral",
       "href": "https://diariodarepublica.pt/dr/detalhe/acordao/2390-2024-877896975"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Ver fotografia · Câmara Municipal de Arouca",
+      "href": "https://www.cm-arouca.pt/municipio/executivo/membros/margarida-belem/"
+    },
     "portrait": null
   },
   {
@@ -6259,7 +6370,11 @@
       "label": "Tribunal de Contas · sentença 1/2025",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2025/st001-2025-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Grupo Municipal do PS na Assembleia Municipal de Lisboa",
+      "href": "https://psamlisboa.pt/mario-patricio",
+      "imageUrl": "https://psamlisboa.pt/wp-content/uploads/2020/03/Mario-Patricio-e1584466771128.jpg"
+    },
     "portrait": null
   },
   {
@@ -6486,7 +6601,10 @@
       "label": "STA · acórdão de 22-04-2004, processo 0248/04",
       "href": "https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/234fa5df66df64fd80256e9000357af5"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Ver fotografia · Partido Socialista · autárquicas de 2021",
+      "href": "https://ps.pt/wp-content/uploads/2021/08/Candidatos-Autarquicos-Todos-os-Distritos-V2.pdf#page=223"
+    },
     "portrait": null
   },
   {
@@ -6498,7 +6616,11 @@
       "label": "MP · acusação, NUIPC 14630/19.3T9PRT",
       "href": "https://pgreg-porto.ministeriopublico.pt/destaque/participacao-economica-em-negocio-corrupcao-outros-acusacao-ministerio-publico-no-diap"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Aqua Publica Europea · Miguel Lemos Rodrigues, à direita",
+      "href": "https://www.aquapublica.eu/article/news/event-blue-new-deal-waters-role-sustainable-and-fair-future",
+      "imageUrl": "https://www.aquapublica.eu/sites/default/files/inline-images/photo5852855237268846346.jpg"
+    },
     "portrait": null
   },
   {
@@ -6679,7 +6801,10 @@
       "label": "TdC · Sentença 46/2025; §§87–94 e dispositivo",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2025/st046-2025-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Ver fotografia · Partido Socialista · autárquicas de 2021",
+      "href": "https://ps.pt/wp-content/uploads/2021/08/Candidatos-Autarquicos-Todos-os-Distritos-V2.pdf#page=152"
+    },
     "portrait": null
   },
   {
@@ -6691,7 +6816,11 @@
       "label": "Tribunal de Contas · Acórdão 15/2014, 26 de Junho, transitado",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2014/ac015-2014-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Governo Regional dos Açores · Secretaria Regional da Agricultura e Alimentação",
+      "href": "https://agricultura.azores.gov.pt/apresentacao-e-organica/secretaria-regional-da-agricultura-e-alimentacao/anteriores-secretarios-regionais/",
+      "imageUrl": "https://agricultura.azores.gov.pt/wp-content/uploads/2021/10/noerodrigues.jpg"
+    },
     "portrait": null
   },
   {
@@ -6776,7 +6905,11 @@
       "label": "Diário de Coimbra · confirmação em recurso e posição do visado",
       "href": "https://www.diariocoimbra.pt/2024/09/11/nuno-moita-avanca-com-recurso-para-o-tribunal-constitucional/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Partido Socialista",
+      "href": "https://ps.pt/os-candidatos-no-distrito-de-coimbra/",
+      "imageUrl": "https://ps.pt/wp-content/uploads/2021/02/603_COIMBRA_COND.jpg"
+    },
     "portrait": null
   },
   {
@@ -6867,7 +7000,11 @@
       "label": "O Gaiense · leitura do acórdão",
       "href": "https://www.ogaiense.pt/noticias/noticiario/em-atualizacao-tribunal-da-como-provado-que-patrocinio-azevedo-recebeu-dinheiro"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Partido Socialista · Patrocínio Azevedo ao microfone, em Gaia",
+      "href": "https://ps.pt/wp-content/uploads/2017/03/Patrocinio-Azevedo-e1488652375603.jpg",
+      "imageUrl": "https://ps.pt/wp-content/uploads/2017/03/Patrocinio-Azevedo-e1488652375603.jpg"
+    },
     "portrait": null
   },
   {
@@ -6919,7 +7056,11 @@
       "label": "O MIRANTE · condenação",
       "href": "https://omirante.pt/semanario/2010-06-02/sociedade/2010-06-02-autarca-do-cartaxo-condenado-a-multa"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Instituto Superior de Gestão",
+      "href": "https://www.isg.pt/home/oferta-formativa/docentes/biografia-professor-doutor-paulo-caldas/",
+      "imageUrl": "https://www.isg.pt/wp-content/uploads/2025/10/Paulo-Caldas.jpg"
+    },
     "portrait": null
   },
   {
@@ -7069,7 +7210,11 @@
       "label": "Ministério Público · decisão nominal de 18-01-2013 e distinção dos processos",
       "href": "https://pgreg-lisboa.ministeriopublico.pt/destaque/caso-bcp-processo-de-contra-ordenacao-divulgacao-de-informacao-nao-verdadeira-mp-no"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · RTP Arquivos · Diga Lá Excelência, 10 de Junho de 2007",
+      "href": "https://arquivos.rtp.pt/conteudos/paulo-teixeira-pinto-2/",
+      "imageUrl": "https://cdn-images.rtp.pt/arquivo/2021/02/paulo.jpg?crop=top&fit=crop&h=286&ixlib=php-1.1.0&w=524"
+    },
     "portrait": null
   },
   {
@@ -7206,7 +7351,11 @@
       "label": "Jornal de Cá · confirmação em recurso",
       "href": "https://jornaldeca.pt/pedro-ribeiro-perde-recurso-no-tribunal-de-evora/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Partido Socialista",
+      "href": "https://ps.pt/os-candidatos-em-santarem/",
+      "imageUrl": "https://ps.pt/wp-content/uploads/2021/02/609_SANTAREM_cartaxo.jpg"
+    },
     "portrait": null
   },
   {
@@ -7346,7 +7495,11 @@
       "label": "O MINHO · adiamento de 20-05-2026",
       "href": "https://ominho.pt/adiado-julgamento-do-ex-presidente-da-camara-de-fafe-por-prevaricacao/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Partido Socialista",
+      "href": "https://ps.pt/os-candidatos-no-distrito-de-beja-2/",
+      "imageUrl": "https://ps.pt/wp-content/uploads/2021/02/600_BRAGA_FAFE.jpg"
+    },
     "portrait": null
   },
   {
@@ -7454,8 +7607,9 @@
       "href": "https://www.acorianooriental.pt/noticia/relacao-condena-antigo-presidente-e-vice-da-camara-da-ribeira-grande-364365"
     },
     "portraitSource": {
-      "label": "Ver fotografia · Governo Regional dos Açores",
-      "href": "https://ccarquivos.azores.gov.pt/index.php/image-191"
+      "label": "Fonte · IROA, S.A. · Instituto Regional de Ordenamento Agrário",
+      "href": "https://www.iroa.pt/2021/08/23/governo-comunica-reconducao-de-ricardo-silva-na-presidencia-da-iroa/",
+      "imageUrl": "https://www.iroa.pt/wp-content/uploads/2021/08/Governo-comunica-reconducao-de-Ricardo-Silva-na-presidencia-da-IROA.jpg"
     },
     "portrait": null
   },
@@ -8308,7 +8462,11 @@
       "label": "Tribunal de Contas · sentença 7/2026, de 7 de Abril",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2026/st007-2026-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Partido Socialista",
+      "href": "https://ps.pt/os-candidatos-no-distrito-de-lisboa/",
+      "imageUrl": "https://ps.pt/wp-content/uploads/2021/02/607_LISBOA_LOURES.jpg"
+    },
     "portrait": null
   },
   {
@@ -8449,7 +8607,11 @@
       "label": "Tribunal de Contas · Acórdão n.º 11/2010, de 17-11-2010",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2010/ac011-2010-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · CDU · arquivo das eleições autárquicas",
+      "href": "https://www.cdu.pt/2013/%C3%A9vora.html",
+      "imageUrl": "https://www.cdu.pt/2013/sites/default/files/imagecache/candidato_pag_distrito_candidato/%252Fimages/candidatos/vendas_novas_am_jose_filipe_barradas.jpg"
+    },
     "portrait": null
   },
   {
@@ -8867,7 +9029,11 @@
       "label": "Relação de Coimbra · acórdão de 8 de Julho de 2025",
       "href": "https://diariodarepublica.pt/dr/detalhe/acordao/20-2025-930006575"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Câmara Municipal de Pinhel",
+      "href": "https://www.cm-pinhel.pt/executivo-municipal/rui_ventura/",
+      "imageUrl": "https://www.cm-pinhel.pt/wp-content/uploads/2014/10/Rui_Ventura.jpg"
+    },
     "portrait": null
   },
   {
