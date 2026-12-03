@@ -239,6 +239,17 @@ for (const person of people.filter((p) => p.portraitSource)) {
   if (person.portraitSource.imageUrl) {
     assert.equal(new URL(person.portraitSource.imageUrl).protocol, "https:", person.id);
   }
+  if (person.portraitSource.additionalSource) {
+    const source = person.portraitSource.additionalSource;
+    assert(source.label, person.id);
+    assert.equal(new URL(source.href).protocol, "https:", person.id);
+  }
+  if (person.portraitSource.archiveImageUrl) {
+    assert(person.portraitSource.imageUrl, person.id);
+    const archive = new URL(person.portraitSource.archiveImageUrl);
+    assert.equal(archive.origin, "https://arquivo.pt", person.id);
+    assert(archive.pathname.startsWith("/noFrame/replay/"), person.id);
+  }
   assert.equal(new URL(person.portraitSource.href).protocol, "https:", person.id);
 }
 for (const person of people.filter((p) => p.portrait)) {

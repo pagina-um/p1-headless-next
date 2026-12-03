@@ -71,6 +71,34 @@ export function PortraitCredit({ portrait }: { portrait: PortraitData }) {
     </a>
   );
 }
+function PortraitSources({ source }: { source: NonNullable<Person["portraitSource"]> }) {
+  return (
+    <>
+      <SourceLink source={source} />
+      {source.additionalSource && (
+        <span className="block"><SourceLink source={source.additionalSource} /></span>
+      )}
+    </>
+  );
+}
+
+export function PortraitAttribution({ person }: { person: Person }) {
+  const photo = person.portrait;
+  if (photo) {
+    return (
+      <p className="text-xs text-stone-500">
+        {photo.caption && <span className="block">{photo.caption}</span>}
+        Foto: <PortraitCredit portrait={photo} /> · créditos e licença na ficha
+      </p>
+    );
+  }
+  return person.portraitSource ? (
+    <p className="mt-1 text-xs">
+      <PortraitSources source={person.portraitSource} />
+    </p>
+  ) : null;
+}
+
 export function Portrait({
   person,
   compact = false,
@@ -105,6 +133,7 @@ export function Portrait({
           {person.portraitSource?.imageUrl && (
             <InstitutionalPortrait
               src={person.portraitSource.imageUrl}
+              archiveSrc={person.portraitSource.archiveImageUrl}
               name={person.name}
             />
           )}
@@ -136,7 +165,7 @@ export function Portrait({
               )}
             </>
           ) : person.portraitSource ? (
-            <SourceLink source={person.portraitSource} />
+            <PortraitSources source={person.portraitSource} />
           ) : (
             "Fotografia por acrescentar"
           )}

@@ -6,8 +6,8 @@ import type {
   Evidence,
   Participant,
 } from "../_lib/types";
-import { parties } from "../_lib/data";
-import { ContextNote, Downloads, SourceLink } from "./Common";
+import { parties, personById } from "../_lib/data";
+import { ContextNote, Downloads, Portrait, PortraitAttribution, SourceLink } from "./Common";
 
 export function EvidenceList({ evidence }: { evidence: Evidence[] }) {
   return (
@@ -262,26 +262,35 @@ export function RecordDetails({ record: r }: { record: CaseRecord }) {
       {r.people.length > 0 && (
         <section className="mt-8 max-w-3xl">
           <h3>Pessoas e respectivos papéis</h3>
-          {r.people.map((p) => (
-            <div
-              key={p.id}
-              className="mt-4 rounded-md border border-gray-200 bg-white p-5"
-            >
-              <Link
-                href={`${BASE}/pessoas/${p.id}`}
-                className="font-semibold text-primary underline"
+          {r.people.map((p) => {
+            const profile = personById(p.id);
+            return (
+              <div
+                key={p.id}
+                className="mt-4 flex items-start gap-4 rounded-md border border-gray-200 bg-white p-5"
               >
-                {p.name}
-              </Link>
-              {p.fullName && (
-                <p className="text-sm text-stone-500">
-                  Nome no documento: {p.fullName}
-                </p>
-              )}
-              <p>{p.role}</p>
-              <ProceduralNote person={p} />
-            </div>
-          ))}
+                {profile && (profile.portrait || profile.portraitSource?.imageUrl) && (
+                  <Portrait person={profile} compact />
+                )}
+                <div className="min-w-0">
+                  <Link
+                    href={`${BASE}/pessoas/${p.id}`}
+                    className="font-semibold text-primary underline"
+                  >
+                    {p.name}
+                  </Link>
+                  {p.fullName && (
+                    <p className="text-sm text-stone-500">
+                      Nome no documento: {p.fullName}
+                    </p>
+                  )}
+                  <p>{p.role}</p>
+                  {profile && <PortraitAttribution person={profile} />}
+                  <ProceduralNote person={p} />
+                </div>
+              </div>
+            );
+          })}
         </section>
       )}
       {r.entityCases.length > 0 && (
