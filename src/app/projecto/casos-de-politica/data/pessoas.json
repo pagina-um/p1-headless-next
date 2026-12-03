@@ -961,8 +961,9 @@
       "href": "https://www.dnoticias.pt/2026/11/3/511406-caso-dos-dois-milhoes-volta-hoje-a-julgamento-no-funchal/"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Foto · M. Nicolau / Diário de Notícias da Madeira",
-      "href": "https://static-storage.dnoticias.pt/www-assets.dnoticias.pt/documents/Diario.27.07.1997.pdf#page=94"
+      "label": "Foto · M. Nicolau / Diário de Notícias da Madeira",
+      "href": "https://static-storage.dnoticias.pt/www-assets.dnoticias.pt/documents/Diario.27.07.1997.pdf#page=94",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/antonio-manuel-gois.webp"
     },
     "portrait": null
   },
@@ -1452,8 +1453,13 @@
       "href": "https://comarcas.csm.org.pt/leiria/blog/2025/05/26/pedrogao-grande-tribunal-constitucional-rejeita-recurso-no-processo-da-reconstrucao-das-casas/"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · A Comarca / Biblioteca Municipal de Figueiró dos Vinhos",
-      "href": "https://www.bmfigueirodosvinhos.com.pt/images/pdfs/imprensa_local/A_Comarca_1991_2013/2013/comarcaN0397_20130731.pdf#page=7"
+      "label": "Fonte · A Comarca, Biblioteca Municipal de Figueiró dos Vinhos, pág. 7",
+      "href": "https://www.bmfigueirodosvinhos.com.pt/images/pdfs/imprensa_local/A_Comarca_1991_2013/2013/comarcaN0397_20130731.pdf#page=7",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/bruno-gomes.webp",
+      "additionalSource": {
+        "label": "A Comarca · identificação de Bruno Miguel Antunes Gomes, pág. 5",
+        "href": "https://www.bmfigueirodosvinhos.com.pt/images/pdfs/imprensa_local/A_Comarca_1991_2013/2009/comarcaN0333_20090215.pdf#page=5"
+      }
     },
     "portrait": null
   },
@@ -2051,8 +2057,9 @@
       "href": "https://www.dnoticias.pt/2021/2/24/251851-sessoes-de-hemato-oncologia-no-hospital-aumentaram-41"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Diário de Notícias da Madeira, via Pravda Ilhéu",
-      "href": "https://pravdailheu.blogspot.com/2021/01/mais-um-caso-de-vira-casaquismo-desta.html"
+      "label": "Foto · Arquivo do Diário de Notícias da Madeira, via Pravda Ilhéu",
+      "href": "https://pravdailheu.blogspot.com/2021/01/mais-um-caso-de-vira-casaquismo-desta.html",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/catia-pestana.webp"
     },
     "portrait": null
   },
@@ -3940,8 +3947,9 @@
       "href": "https://www.dn.pt/arquivo/diario-de-noticias/ex-dirigente-do-ps-condenado-por-abuso-sexual.html"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Fotografia · Duarte Roriz / Correio da Manhã",
-      "href": "https://www.cmjornal.pt/portugal/detalhe/pj_apanha_advogado_pedofilo_em_fuga"
+      "label": "Foto · Duarte Roriz / Correio da Manhã",
+      "href": "https://www.cmjornal.pt/portugal/detalhe/pj_apanha_advogado_pedofilo_em_fuga",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/joao-marcelino-rodrigues.webp"
     },
     "portrait": null
   },
@@ -5012,8 +5020,9 @@
       "href": "https://setejornal.pt/cinco-arguidos-absolvidos-no-processo-de-adjudicacao-da-iluminacao-publica-de-barcelos/"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Sete Jornal",
-      "href": "https://setejornal.pt/cinco-arguidos-absolvidos-no-processo-de-adjudicacao-da-iluminacao-publica-de-barcelos/"
+      "label": "Fonte · Sete Jornal",
+      "href": "https://setejornal.pt/cinco-arguidos-absolvidos-no-processo-de-adjudicacao-da-iluminacao-publica-de-barcelos/",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/jose-gomes-pereira.webp"
     },
     "portrait": null
   },
@@ -7795,7 +7804,10 @@
       "label": "Tribunal de Contas · sentença integral",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2011/st004-2011-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Ver fotografia na publicação · Associação de Futebol do Algarve, pág. 15",
+      "href": "https://afalgarve.pt/wp-content/uploads/2022/01/4.pdf#page=15"
+    },
     "portrait": null
   },
   {
@@ -8494,8 +8506,9 @@
       "href": "https://www.rtp.pt/noticias/pais/relacao-reduz-pena-a-ex-autarcas-condenados-por-queda-de-palmeira-no-porto-santo_n698917"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Diário de Notícias da Madeira",
-      "href": "https://static-storage.dnoticias.pt/www-assets.dnoticias.pt/documents/Diario.22.08.1998.pdf#page=48"
+      "label": "Fonte · Diário de Notícias da Madeira",
+      "href": "https://static-storage.dnoticias.pt/www-assets.dnoticias.pt/documents/Diario.22.08.1998.pdf#page=48",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/roberto-silva.webp"
     },
     "portrait": null
   },
@@ -8509,8 +8522,9 @@
       "href": "https://www.rtp.pt/noticias/pais/antigo-autarca-lisboeta-condenado-a-oito-anos-de-prisao-por-crimes-de-peculato_n1206878"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Fotografia · Vítor Mota / Correio da Manhã",
-      "href": "https://www.cmjornal.pt/portugal/detalhe/ex-vogal-de-junta-de-lisboa-acusado-de-desviar-316-mil-euros-assume-falta-de-zelo"
+      "label": "Foto · Vítor Mota / Correio da Manhã",
+      "href": "https://www.cmjornal.pt/portugal/detalhe/ex-vogal-de-junta-de-lisboa-acusado-de-desviar-316-mil-euros-assume-falta-de-zelo",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/rodrigo-neiva-lopes.webp"
     },
     "portrait": null
   },
@@ -8689,8 +8703,13 @@
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2017/ac005-2017-3s.pdf"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Imagem · RTP Madeira",
-      "href": "https://madeira.rtp.pt/sociedade/rui-moises-vai-ser-o-novo-diretor-pedagogico-da-escola-hoteleira-da-madeira/"
+      "label": "Fonte · Roteiro Turístico de Santana, pág. 5",
+      "href": "https://santanamadeirabiosfera.pt/images/Visitar/Atividades/Roteiro_Turistico/roteiro-turistico-de-santana.pdf#page=5",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/rui-moises-fernandes-de-ascensao.webp",
+      "additionalSource": {
+        "label": "RTP Madeira · Rui Moisés",
+        "href": "https://madeira.rtp.pt/sociedade/rui-moises-vai-ser-o-novo-diretor-pedagogico-da-escola-hoteleira-da-madeira/"
+      }
     },
     "portrait": null
   },
@@ -8809,8 +8828,9 @@
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2011/ac004-2011-3s.pdf"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Funchal Notícias",
-      "href": "https://funchalnoticias.net/2021/04/03/a-minha-confissao-politica/"
+      "label": "Fonte · Funchal Notícias",
+      "href": "https://funchalnoticias.net/2021/04/03/a-minha-confissao-politica/",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/rui-rodrigues-olim-marote.webp"
     },
     "portrait": null
   },
@@ -9283,7 +9303,11 @@
       "label": "RTP / Lusa · condenações penais",
       "href": "https://www.rtp.pt/noticias/pais/pena-suspensa-de-tres-anos-e-meio-para-ex-autarca-de-rio-de-mouro-sintra_n784850"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Jornal de Sintra, pág. 3",
+      "href": "https://www.jornaldesintra.com/wp-content/uploads/2013/06/JornaldeSintra_210613.pdf#page=3",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/vitor-pinto-branquinho.webp"
+    },
     "portrait": null
   },
   {
@@ -9365,7 +9389,15 @@
       "label": "Observador / Lusa · 17 Novembro 2026",
       "href": "https://observador.pt/2026/11/17/relacao-confirma-absolvicao-de-antigo-vereador-de-vila-real-por-prevaricacao/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · PSD, candidatos pelo círculo de Vila Real, pág. 2",
+      "href": "https://www.psd.pt/sites/default/files/2022-01/Vila%20Real.pdf#page=2",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/miguel-esteves.webp",
+      "additionalSource": {
+        "label": "A Voz de Trás-os-Montes · identificação do antigo vereador",
+        "href": "https://www.avozdetrasosmontes.pt/ex-vereador-da-camara-acusado-de-beneficiar-empreiteiro/"
+      }
+    },
     "portrait": null
   },
   {
