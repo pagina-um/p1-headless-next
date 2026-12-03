@@ -5,7 +5,7 @@ Imported on 2026-11-20 from the published prototype, version 21, source commit
 
 - `casos.json`: 514 cases (464 imported and 50 added in subsequent editorial reviews), including 7 party-account decisions.
 - `documentos.json`: 1 reference document, excluded from case totals.
-- `pessoas.json`: 602 people (535 imported and 67 added in subsequent editorial reviews); 27 publicly published portraits with credits/licences.
+- `pessoas.json`: 602 people (535 imported and 67 added in subsequent editorial reviews); 94 publicly published portraits with credits/licences.
 - `partidos.json`: 24 current and 4 historical parties, with registration sources and symbol provenance.
 - `manifesto.json`: edition metadata, coverage and the preserved case alias.
 
@@ -26,6 +26,8 @@ workflow, pending proposals, account data, private audit log and credentials
 were not copied. New proposals still go to the prototype's moderated service.
 The imported Rui Cristina image was already publicly approved there and marked
 as authorised. The remaining 26 images retain the source's licence references.
+The December 2026 portrait update adds editorial photographs with an identified
+subject, source, credit and reuse terms. The manifest counts people with a portrait.
 
 Reproduce from a trusted copy of the prototype source:
 

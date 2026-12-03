@@ -223,7 +223,18 @@
       "label": "CM / Lusa · penas confirmadas pela Relação",
       "href": "https://www.cmjornal.pt/politica/detalhe/relacao-de-coimbra-confirma-condenacao-de-ex-eurodeputado-do-psd-alvaro-amaro"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/alvaro-amaro.jpg",
+      "credit": "© União Europeia, 2019 — Parlamento Europeu",
+      "license": "Reutilização com indicação da fonte",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://www.europarl.europa.eu/meps/pt/197746/_/history/9"
+      },
+      "licenseUrl": "https://www.europarl.europa.eu/legal-notice/pt",
+      "position": 50,
+      "approval": "Retrato identificado na ficha oficial do deputado. Reutilização prevista no aviso legal do Parlamento Europeu."
+    }
   },
   {
     "id": "alvaro-damaso",
@@ -333,7 +344,18 @@
       "label": "TdC · Acórdão 7/2026; decisão pp.14–15",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2026/ac007-2026-3s.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/anabela-freitas.jpg",
+      "credit": "União Europeia / Comité das Regiões Europeu",
+      "license": "CC BY 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://www.cor.europa.eu/en/members/anabela-gaspar-de-freitas"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "position": 50,
+      "approval": "Retrato institucional identificado pelo Comité das Regiões Europeu. Reutilização nos termos do aviso legal do Comité (CC BY 4.0). Imagem redimensionada."
+    }
   },
   {
     "id": "anabela-soares-perdigao",
@@ -511,7 +533,18 @@
       "label": "PGR · informação de 5 de Novembro de 2026",
       "href": "https://www.ministeriopublico.pt/sites/default/files/2026-11/nota-para-a-comunicacao-social-operacao-influencer-informacao.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/antonio-costa.jpg",
+      "credit": "Frédéric Sierakowski - European Council · © European Union, 1998 – 2026",
+      "license": "Reutilização com menção da origem",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Antonio_Costa_Portrait_2024_(cropped).jpg"
+      },
+      "licenseUrl": "https://www.consilium.europa.eu/pt/about-site/legal-notice/",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "antonio-domingos-silva-tiago",
@@ -558,7 +591,18 @@
       "label": "Correio da Manhã · absolvição no Supremo",
       "href": "https://www.cmjornal.pt/portugal/detalhe/supremo-anula-pena-de-prisao-para-jose-manuel-coelho"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/antonio-garcia-pereira.jpg",
+      "credit": "movimentolusofono",
+      "license": "CC BY 3.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Garcia_Pereira_advogado_e_pol%C3%ADtico_portugu%C3%AAs.png"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "position": 50,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "antonio-goncalo-peco-jardim",
@@ -718,7 +762,18 @@
       "label": "PGR · acusação EDP/CMEC",
       "href": "https://www.ministeriopublico.pt/sites/default/files/2024-10/nota-para-a-comunicacao-social-caso-edp_cmec-acusacao.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/antonio-mexia.jpg",
+      "credit": "Horasis",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://www.flickr.com/photos/50021861@N06/22499484266"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "position": 15,
+      "approval": "A organização do encontro de Cascais de 2015 identifica António Mexia como presidente executivo da EDP. Pormenor da imagem original."
+    }
   },
   {
     "id": "antonio-mira",
@@ -971,7 +1026,18 @@
       "label": "Tribunal de Contas · acórdão 17/2022",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2022/ac017-2022-3s.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/ascenso-simoes.jpg",
+      "credit": "Ascenso Luís Simões",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:CABG4203.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "position": 50,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "avelino-ferreira-torres",
@@ -1158,7 +1224,18 @@
       "label": "Tribunal de Contas · sentença 16/2023",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2023/st016-2023-3s.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/carlos-andre-teles-paulo-de-carvalho.jpg",
+      "credit": "União Europeia — Comité das Regiões Europeu",
+      "license": "CC BY 4.0",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://www.cor.europa.eu/en/members/carlos-carvalho"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "position": 50,
+      "approval": "Retrato identificado na ficha oficial do Comité das Regiões Europeu. Reutilização ao abrigo da advertência jurídica da instituição. Imagem adaptada ao formato da ficha."
+    }
   },
   {
     "id": "carlos-baia",
@@ -1169,7 +1246,18 @@
       "label": "Tribunal de Contas · sentença 18/2024 e indicação de trânsito",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2024/st018-2024-3s.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/carlos-baia.jpg",
+      "credit": "Município de Faro",
+      "license": "Reprodução autorizada com indicação da fonte",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://arquivo.pt/wayback/20200827221142/https://cm-faro.pt/pt/55/carlos-baia.aspx"
+      },
+      "licenseUrl": "https://www.cm-faro.pt/pt/menu/1394/termos-e-condicoes-de-utilizacao.aspx",
+      "position": 50,
+      "approval": "Retrato identificado na ficha oficial do executivo municipal, conservada pelo Arquivo.pt. O Município de Faro permite a reprodução com indicação da fonte."
+    }
   },
   {
     "id": "carlos-bernardes",
@@ -1191,7 +1279,18 @@
       "label": "Tribunal de Contas · acórdão 7/2025",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2025/ac007-2025-3s.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/carlos-carreiras.jpg",
+      "credit": "Horasis",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://www.flickr.com/photos/50021861@N06/40305246610"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "position": 50,
+      "approval": "A legenda da organização identifica Carlos Carreiras, presidente da Câmara de Cascais, no encontro de 2018. Pormenor da imagem original."
+    }
   },
   {
     "id": "carlos-correia",
@@ -1400,7 +1499,18 @@
       "label": "Observador · confirmação da absolvição pela Relação",
       "href": "https://observador.pt/especiais/como-a-camara-de-lisboa-pode-perder-mais-300-milhoes-para-a-bragaparques/"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/carmona-rodrigues.jpg",
+      "credit": "PÁGINA UM",
+      "license": "Arquivo fotográfico do PÁGINA UM",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://www.paginaum.pt/2024/11/15/sou-e-serei-sempre-com-muito-orgulho-independente"
+      },
+      "licenseUrl": "https://www.paginaum.pt/2024/11/15/sou-e-serei-sempre-com-muito-orgulho-independente",
+      "position": 15,
+      "approval": "Fotografia do arquivo do PÁGINA UM. A legenda identifica António Carmona Rodrigues na sede do jornal. Pormenor da imagem original."
+    }
   },
   {
     "id": "carolina-amelia-brites-cerdeiral",
@@ -1524,7 +1634,18 @@
       "label": "Observador / Lusa · anulação pela Relação",
       "href": "https://observador.pt/2026/06/04/tribunal-da-relacao-manda-repetir-julgamento-de-cristina-rodrigues-no-caso-do-apagao-de-e-mails-do-pan/"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/cristina-rodrigues.jpg",
+      "credit": "Duke of Winterfell",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://commons.wikimedia.org/wiki/File:Cristina_Rodrigues_-_CHEGA_Plen%C3%A1rio.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "cruz-silva",
@@ -1546,7 +1667,18 @@
       "label": "Público · decisões no Funchal e na Relação, edição de 17/12/2012",
       "href": "https://clubedejornalistas.pt/wp-content/uploads/2012/12/20121217-jardim.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/daniel-oliveira.jpg",
+      "credit": "MALUCO BELEZA ( http://malucobeleza.tv/ )",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Daniel_Oliveira_(jornalista).png"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "position": 50,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "dario-anastacio",
@@ -1758,7 +1890,18 @@
       "label": "RTP / Lusa · não pronúncia confirmada",
       "href": "https://www.rtp.pt/noticias/lusa/atropelamento-na-a6-relacao-de-evora-decide-que-eduardo-cabrita-nao-vai-a-julgamento_n1580082"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/eduardo-cabrita.jpg",
+      "credit": "Kiril Konstantinov / EU2018BG",
+      "license": "CC BY 2.0 · recorte",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://www.flickr.com/photos/eu2018bg/28107524869/"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "position": 50,
+      "approval": "A legenda da fonte identifica a pessoa e o seu cargo. A fotografia foi recortada para a ficha do arquivo."
+    }
   },
   {
     "id": "eduardo-jorge-cristovao-dias",
@@ -1795,7 +1938,18 @@
       "label": "Observador / Lusa · rejeição do último incidente no Constitucional",
       "href": "https://observador.pt/2025/09/30/ex-autarca-de-gaia-eduardo-vitor-rodrigues-perde-ultimo-recurso-no-constitucional/"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/eduardo-vitor-rodrigues.jpg",
+      "credit": "Autor não identificado na fonte",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Eduardovitorrodrigues.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "position": 50,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "eduardo-welsh",
@@ -1833,7 +1987,18 @@
       "label": "Diário de Notícias · perdas de mandato noticiadas em Julho de 2007",
       "href": "https://www.dn.pt/arquivo/diario-de-noticias/vereadores-perderam-mandatos.html"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/emanuel-camara.jpg",
+      "credit": "Virgílio Gomes / Arquipélagos",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Emanuel_C%C3%A2mara_nas_cerim%C3%B3nias_do_Dia_da_Cidade_-_2018-08-21_-_Image_152000_(cropped).jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "position": 50,
+      "approval": "Retrato identificado na fonte, com licença de reutilização e autoria documentadas. Reprodução redimensionada para o arquivo."
+    }
   },
   {
     "id": "emilia-cerqueira",
@@ -1844,7 +2009,18 @@
       "label": "Sábado / Lusa · acórdão da Relação",
       "href": "https://www.sabado.pt/portugal/detalhe/20220715-1832-relacao-confirma-absolvicoes-dos-deputados-do-psd-jose-silvano-e-emilia-cerqueira"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/emilia-cerqueira.jpg",
+      "credit": "Saulo Cruz / Agência Senado",
+      "license": "CC BY 2.0",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://www.flickr.com/photos/49143546@N06/54122287545"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "position": 15,
+      "approval": "A legenda da Agência Senado identifica a deputada portuguesa Emília Cerqueira na tribuna do Fórum Parlamentar do G20 em Brasília. Pormenor da imagem original."
+    }
   },
   {
     "id": "estevao-de-jesus-alves-rodrigues",
@@ -2001,7 +2177,18 @@
       "label": "MP · pronúncia de 19 de Outubro de 2026",
       "href": "https://diap-lisboa.ministeriopublico.pt/destaque/processo-tutti-frutti-pronuncia-mp-tribunal-central-de-instrucao-criminal"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/fernando-medina.jpg",
+      "credit": "Agência Lusa",
+      "license": "CC BY 3.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Ministro_das_Finan%C3%A7as_Fernando_Medina_2023.png"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "fernando-melo",
@@ -2055,7 +2242,18 @@
       "label": "Diário da República · STA, 3 Setembro 1997, recurso 42.794",
       "href": "https://diariodarepublica.pt/dr/detalhe/acordao-sta/32130-2001-4056888"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/fernando-ruas.jpg",
+      "credit": "© União Europeia, 2014 — Parlamento Europeu",
+      "license": "Reutilização com indicação da fonte",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://www.europarl.europa.eu/meps/pt/124730/_/history/8"
+      },
+      "licenseUrl": "https://www.europarl.europa.eu/legal-notice/pt",
+      "position": 50,
+      "approval": "Retrato identificado na ficha oficial do deputado. Reutilização prevista no aviso legal do Parlamento Europeu."
+    }
   },
   {
     "id": "fernando-sousa",
@@ -2102,7 +2300,18 @@
       "label": "Observador/Lusa · fundamentos do arquivamento",
       "href": "https://observador.pt/2023/11/13/tribunal-de-braga-arquiva-processo-de-jantar-comicio-de-ventura-na-pandemia/"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/filipe-melo.jpg",
+      "credit": "Duke of Winterfell",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://commons.wikimedia.org/wiki/File:Filipe_Melo_-_Chega.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "filipe-santos",
@@ -2127,7 +2336,18 @@
       "label": "Diário de Notícias / Lusa · ofício e resposta documentada do deputado",
       "href": "https://www.dn.pt/pol%C3%ADtica/ministrio-publico-indicia-deputado-filipe-sousa-do-jpp-por-suspeita-de-recebimento-indevido-de-vantagem"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/filipe-sousa.jpg",
+      "credit": "PÁGINA UM",
+      "license": "Arquivo fotográfico do PÁGINA UM",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://www.paginaum.pt/2025/05/06/as-pessoas-estao-cansadas-de-ataques-e-casos-querem-solucoes-ideias"
+      },
+      "licenseUrl": "https://www.paginaum.pt/2025/05/06/as-pessoas-estao-cansadas-de-ataques-e-casos-querem-solucoes-ideias",
+      "position": 15,
+      "approval": "Fotografia do arquivo do PÁGINA UM. A legenda identifica Filipe Sousa na redacção em Lisboa e credita o jornal. Pormenor da imagem original."
+    }
   },
   {
     "id": "fontao-de-carvalho",
@@ -2149,7 +2369,18 @@
       "label": "DCIAP · fundamentos e papéis processuais, 15 Setembro 2025",
       "href": "https://dciap.ministeriopublico.pt/destaque/arquivamento-certidao-extraida-do-processo-influencer"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/francisco-andre.jpg",
+      "credit": "Jacqueline Orozco / Secretaría de Cultura de la Ciudad de México",
+      "license": "CC BY 2.0",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://www.flickr.com/photos/113756879@N03/54506946767"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "position": 50,
+      "approval": "Francisco André, antigo secretário de Estado e então embaixador da União Europeia no México. Fotografia da inauguração de 7 de Maio de 2025. Pormenor da imagem original."
+    }
   },
   {
     "id": "francisco-casimiro",
@@ -2245,7 +2476,18 @@
       "label": "Lusa / Diário de Notícias · decisão da Relação e posição das partes",
       "href": "https://www.dn.pt/arquivo/diario-de-noticias/relacao-anula-decisao-que-obrigava-jardim-a-pagar-indemnizacao-a-deputado-9950572.html"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/gil-canha.jpg",
+      "credit": "Hélder Santos / ASpress, via Ordem dos Contabilistas Certificados",
+      "license": "CC BY-ND 2.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://www.flickr.com/photos/58289494@N08/16321950124"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "position": 50,
+      "approval": "A legenda e a placa da tribuna identificam Gil Canha, então do PND, no Funchal a 27 de Fevereiro de 2015. Fotografia integral."
+    }
   },
   {
     "id": "gilberto-vieira",
@@ -2605,7 +2847,18 @@
       "label": "Diário de Notícias da Madeira · decisão de arquivamento",
       "href": "https://www.dnoticias.pt/2017/5/15/192038-divida-oculta-da-madeira-volta-a-ser-arquivada/"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/joao-cunha-e-silva.jpg",
+      "credit": "Georges Boulougouris / Serviço Audiovisual da Comissão Europeia, © União Europeia, 2013",
+      "license": "CC BY 4.0",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://commons.wikimedia.org/wiki/File:Visit_of_the_Presidents_and_Vice-Presidents_of_the_Outermost_Regions_to_the_EC_(P-023548-00-29).jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "position": 15,
+      "approval": "A Comissão Europeia identifica o então vice-presidente do Governo da Madeira como o quarto participante da direita para a esquerda na mesa. Pormenor da fotografia original, reenquadrado pelo PÁGINA UM."
+    }
   },
   {
     "id": "joao-da-silva-batista",
@@ -2660,7 +2913,18 @@
       "label": "PGR · informação de 5 de Novembro de 2026",
       "href": "https://www.ministeriopublico.pt/sites/default/files/2026-11/nota-para-a-comunicacao-social-operacao-influencer-informacao.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/joao-galamba.jpg",
+      "credit": "Agência Lusa",
+      "license": "CC BY 3.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Galamba,_Ag%C3%AAncia_Lusa_30-04-2023_(cropped).png"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "joao-isidoro-goncalves",
@@ -2766,7 +3030,18 @@
       "label": "Diário da República · STA 38289, 9 Agosto 1995, pp. 6651–6663",
       "href": "https://files.dre.pt/gratuitos/acordaos/1995/32130.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/joao-nicolau-de-melo-breyner-lopes.jpg",
+      "credit": "Science Office",
+      "license": "CC BY 3.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:NicolauBreyner.png"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "position": 50,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "joao-osorio",
@@ -2975,7 +3250,18 @@
       "label": "Tribunal de Contas · sentença 30/2025",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2025/st030-2025-3s.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/joaquim-estevao-miguel-judas.jpg",
+      "credit": "ALMADAFORMA Centro de Formação",
+      "license": "CC BY 3.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Joaquim_Judas.png"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "joaquim-mota-e-silva",
@@ -3066,7 +3352,18 @@
       "label": "Observador · acompanhamento de 15 Novembro 2026",
       "href": "https://observador.pt/especiais/isaltino-morais-o-novo-partido-os-tres-julgamentos-a-vista-e-uma-longa-historia-de-casos-que-passam-pela-suica-e-pela-prisao/"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/jorge-barreto-xavier.jpg",
+      "credit": "Carlos Ramos",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Jorge_Barreto_Xavier_1.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "position": 50,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "jorge-bonito",
@@ -3143,7 +3440,18 @@
       "label": "Rádio Onda Livre · confirmação da absolvição, 24-10-2014",
       "href": "https://ondalivrefm.net/2014/10/24/ex-autarca-de-braganca-absolvido-no-caso-do-aerodromo-da-cidade/"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/jorge-nunes.jpg",
+      "credit": "Dmrodv",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Jorge_Nunes_1.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "jorge-oliveira",
@@ -3168,7 +3476,18 @@
       "label": "Tribunal de Contas · sentença 31/2025",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2025/st031-2025-3s.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/jose-agostinho-ribau-esteves.jpg",
+      "credit": "União Europeia / Comité das Regiões Europeu",
+      "license": "CC BY 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://www.cor.europa.eu/en/members/jose-ribau-esteves"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "position": 50,
+      "approval": "Retrato institucional identificado pelo Comité das Regiões Europeu. Reutilização nos termos do aviso legal do Comité (CC BY 4.0). Imagem redimensionada."
+    }
   },
   {
     "id": "jose-alberto-goncalves",
@@ -3515,7 +3834,18 @@
       "label": "PGR do Porto · acusação, processo 938/16.3T9PRD",
       "href": "https://pgreg-porto.ministeriopublico.pt/destaque/prevaricacao-de-titular-de-cargo-politico-corrupcao-acusacao-ministerio-publico-na-comarca"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/jose-luis-gaspar.jpg",
+      "credit": "Assim Portugal",
+      "license": "CC BY 3.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Lu%C3%ADs_Gaspar,_Presidente_da_C%C3%A2mara_de_Amarante.png"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "position": 50,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "jose-luis-lopes-da-mota",
@@ -3526,7 +3856,18 @@
       "label": "CSMP · boletim de Dezembro de 2009",
       "href": "https://www.ministeriopublico.pt/sites/default/files/documentos/pdf/boletim_csmp_168_2009.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/jose-luis-lopes-da-mota.jpg",
+      "credit": "Sipa Press, Etienne Ansotte · © European Union, 2008",
+      "license": "CC BY 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Lu%C3%ADs_Lopes_da_Mota_(P-014259-00-02)_(cropped).jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "jose-manuel-azenha-santos",
@@ -3554,7 +3895,18 @@
       "label": "PSD/Açores · história dos congressos e composição dos órgãos internos",
       "href": "https://psdacores.pt/wp-content/uploads/2022/07/A.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/jose-manuel-bolieiro.jpg",
+      "credit": "União Europeia / Comité das Regiões Europeu",
+      "license": "CC BY 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://www.cor.europa.eu/en/members/jose-manuel-cabral-dias-bolieiro"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "position": 50,
+      "approval": "Retrato institucional identificado pelo Comité das Regiões Europeu. Reutilização nos termos do aviso legal do Comité (CC BY 4.0). Imagem redimensionada."
+    }
   },
   {
     "id": "jose-manuel-borges-da-silva",
@@ -3624,7 +3976,18 @@
       "label": "Tribunal de Contas · sentença 31/2024",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2024/st031-2024-3s.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/jose-manuel-monteiro-de-carvalho-e-silva.jpg",
+      "credit": "Mmmcsilva",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Manuel_Monteiro_de_Carvalho_e_Silva.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "position": 50,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "jose-manuel-ribeiro",
@@ -3635,7 +3998,18 @@
       "label": "Valongo Online · sentença e comunicado da defesa",
       "href": "https://valongonline.com/presidente-da-camara-de-valongo-condenado-a-perda-de-mandato-e-vai-recorrer/"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/jose-manuel-ribeiro.jpg",
+      "credit": "Edda Dietrich / Democracy International",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://www.flickr.com/photos/122178414@N07/52404095461"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "position": 50,
+      "approval": "Pessoa e cargo identificados na legenda do autor. Recorte do retrato para a ficha."
+    }
   },
   {
     "id": "jose-maria-garcia-da-costa",
@@ -3671,7 +4045,18 @@
       "label": "DN Madeira · edição de 04/06/1989 · Martins Júnior desmente perda de mandato",
       "href": "https://static-storage.dnoticias.pt/www-assets.dnoticias.pt/documents/PT-ABM-COLJOR-DN_19890604.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/jose-martins-junior.jpg",
+      "credit": "Ribeira Seca",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Martins_J%C3%BAnior.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "jose-miranda-granja",
@@ -3737,7 +4122,18 @@
       "label": "Observador · cumprimento de pena e libertação em 2026",
       "href": "https://observador.pt/2026/09/22/armando-vara-foi-libertado-pela-segunda-vez-a-16-de-julho-deste-ano/"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/jose-penedos.jpg",
+      "credit": "José Goulão from Lisbon, Portugal",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Penedos.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "jose-pires",
@@ -3895,7 +4291,18 @@
       "label": "Tribunal Constitucional · Acórdão 122/2000",
       "href": "https://www.tribunalconstitucional.pt/tc/acordaos/20000122.html"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/leonor-beleza.jpg",
+      "credit": "Jennifer Jacquemart / European Commission · © European Union, 2026",
+      "license": "CC BY 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Leonor_Beleza.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "position": 50,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "lino-abreu",
@@ -3956,7 +4363,18 @@
       "label": "Correio da Manhã · Luís Coelho condenado, 20-04-2010",
       "href": "https://www.cmjornal.pt/portugal/detalhe/luis-coelho-condenado"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/luis-coelho.jpg",
+      "credit": "Município de Faro",
+      "license": "Reprodução autorizada com indicação da fonte",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://arquivo.pt/wayback/20011123211040/https://cm-faro.pt/pub/boletim/fev01/editorial.asp"
+      },
+      "licenseUrl": "https://www.cm-faro.pt/pt/menu/1394/termos-e-condicoes-de-utilizacao.aspx",
+      "position": 50,
+      "approval": "Retrato junto do editorial assinado pelo presidente Luís Coelho no boletim municipal de Fevereiro de 2001, preservado pelo Arquivo.pt. O Município de Faro permite a reprodução com indicação da fonte."
+    }
   },
   {
     "id": "luis-correia",
@@ -4081,7 +4499,18 @@
       "label": "DCIAP · arquivamento, 17 Dezembro 2025",
       "href": "https://dciap.ministeriopublico.pt/destaque/averiguacao-preventiva-spinumviva-arquivamento"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/luis-montenegro.jpg",
+      "credit": "European Union · © European Union, 1998 – 2026",
+      "license": "Reutilização com menção da origem",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Lu%C3%ADs_Montenegro,_2025.06.26_(01)_(cropped).jpg"
+      },
+      "licenseUrl": "https://www.consilium.europa.eu/pt/about-site/legal-notice/",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "luis-moura",
@@ -4205,7 +4634,18 @@
       "label": "MP · acusação de 22-11-2023",
       "href": "https://pgreg-porto.ministeriopublico.pt/destaque/corrupcao-ativa-e-passiva-prevaricacao-acusacao-ministerio-publico-no-diap-regional-do-1"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/luisa-salgueiro.jpg",
+      "credit": "União Europeia / Comité das Regiões Europeu",
+      "license": "CC BY 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://www.cor.europa.eu/en/members/luisa-salgueiro"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "position": 50,
+      "approval": "Retrato institucional identificado pelo Comité das Regiões Europeu. Reutilização nos termos do aviso legal do Comité (CC BY 4.0). Imagem redimensionada."
+    }
   },
   {
     "id": "macario-correia",
@@ -4216,7 +4656,18 @@
       "label": "Jornal do Algarve · condenação e percurso político",
       "href": "https://jornaldoalgarve.pt/macario-correia-condenado-a-quatro-anos-e-meio-de-prisao/"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/macario-correia.jpg",
+      "credit": "Município de Faro",
+      "license": "Reprodução autorizada com indicação da fonte",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://arquivo.pt/wayback/20110126162451/https://cm-faro.pt/portal_autarquico/faro/v_pt-pt/menu_municipe/orgaos_autarquicos/camara_municipal/presidente/mensagem"
+      },
+      "licenseUrl": "https://www.cm-faro.pt/pt/menu/1394/termos-e-condicoes-de-utilizacao.aspx",
+      "position": 15,
+      "approval": "Retrato identificado na ficha oficial do executivo municipal, conservada pelo Arquivo.pt. O Município de Faro permite a reprodução com indicação da fonte."
+    }
   },
   {
     "id": "mamadou-ba",
@@ -4227,7 +4678,18 @@
       "label": "RTP · anulação da condenação",
       "href": "https://www.rtp.pt/noticias/pais/relacao-anula-condenacao-de-mamadou-ba_v1564071"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/mamadou-ba.jpg",
+      "credit": "Cody Glenn / Web Summit via Sportsfile",
+      "license": "CC BY 2.0",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://www.flickr.com/photos/74711243@N06/51649887379"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "position": 50,
+      "approval": "Mamadou Ba, identificado pelo Web Summit na mesa-redonda de 2 de Novembro de 2021, em Lisboa. Pormenor da imagem original."
+    }
   },
   {
     "id": "manuel-antonio-correia",
@@ -4241,7 +4703,18 @@
       "label": "Diário de Notícias da Madeira · sentença absolutória",
       "href": "https://www.dnoticias.pt/2021/1/26/248280-manuel-antonio-absolvido-no-caso-da-venda-de-licencas-de-pesca/"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/manuel-antonio-correia.jpg",
+      "credit": "Marsílio Faria Aguiar",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Manuel_Antonio_Correia.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "position": 15,
+      "approval": "Retrato identificado na fonte, com licença de reutilização e autoria documentadas. Reprodução redimensionada para o arquivo."
+    }
   },
   {
     "id": "manuel-antonio-pereira",
@@ -4513,7 +4986,18 @@
       "label": "RTP / Lusa · acusação, defesa e distinção dos outros processos, 26 Maio 2025",
       "href": "https://www.rtp.pt/noticias/pais/manuel-salgado-garante-que-agiu-a-bem-de-lisboa-e-vai-pedir-instrucao-de-nova-acusacao_n1657684"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/manuel-salgado.jpg",
+      "credit": "Transportes em Revista",
+      "license": "CC BY 3.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Arqt._Manuel_Salgado_-_Transportes_em_Revista_(cropped).png"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "position": 50,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "manuel-travessa-de-matos",
@@ -4612,7 +5096,18 @@
       "label": "RTP · buscas e correcção sobre constituição de arguida",
       "href": "https://www.rtp.pt/noticias/pais/pj-faz-buscas-na-camara-de-setubal-sobre-pagamento-de-ajudas-de-custo-e-viagens_n1708685"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/maria-das-dores-meira.jpg",
+      "credit": "Ordem dos Contabilistas Certificados",
+      "license": "CC BY-ND 2.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://www.flickr.com/photos/58289494@N08/6834853245"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "position": 50,
+      "approval": "A legenda do encontro em Setúbal identifica a então presidente da autarquia, Maria das Dores Meira. Fotografia integral."
+    }
   },
   {
     "id": "maria-das-merces-borges",
@@ -4678,7 +5173,18 @@
       "label": "Tribunal de Contas · Sentença 3/2015, transitada em julgado",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2015/st003-2015-3s.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/maria-do-ceu-albuquerque.jpg",
+      "credit": "Agência Lusa",
+      "license": "CC BY 3.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Maria_do_C%C3%A9u_Antunes,_Ministra_da_Agricultura,_Bruxelas_2023_(Ag%C3%AAncia_Lusa),_cropped.png"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "maria-dos-anjos-sequeira",
@@ -4968,7 +5474,18 @@
       "label": "O Minho · decisão sobre a reclamação",
       "href": "https://ominho.pt/tribunal-constitucional-confirma-condenacao-de-mesquita-machado/"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/mesquita-machado.jpg",
+      "credit": "Joseolgon",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Braga_Romana_2011_Mesquita_Machado.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "miguel-albuquerque",
@@ -5044,7 +5561,19 @@
       "label": "E24 · 05-11-2026",
       "href": "https://e24.pt/barcelos-ex-autarcas-absolvidos-contratos-eventos/"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/miguel-costa-gomes.jpg",
+      "credit": "Ordem dos Contabilistas Certificados",
+      "license": "CC BY-ND 2.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://www.flickr.com/photos/58289494@N08/8946210581"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "position": 50,
+      "approval": "A legenda identifica Miguel Costa Gomes, então presidente da Câmara de Barcelos. O autarca surge em primeiro plano, à direita, a intervir na conferência. Fotografia integral.",
+      "caption": "Miguel Costa Gomes, à direita, ao microfone."
+    }
   },
   {
     "id": "miguel-felix-paulo",
@@ -5113,7 +5642,18 @@
       "label": "MP · acusação de 10 Julho 2023",
       "href": "https://pgreg-porto.ministeriopublico.pt/destaque/corrupcao-ativa-e-passiva-prevaricacao-acusacao-ministerio-publico-no-diap-regional-do-0"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/miguel-reis.jpg",
+      "credit": "EspinhoTV",
+      "license": "CC BY 3.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Miguel_Reis,_Presidente_da_C%C3%A2mara_Municipal_de_Espinho.png"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "position": 50,
+      "approval": "Retrato e condições de reutilização confirmados na página do ficheiro."
+    }
   },
   {
     "id": "miguel-relvas",
@@ -5256,7 +5796,18 @@
       "label": "Tribunal de Contas · sentença 17/2023",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2023/st017-2023-3s.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/nuno-jose-goncalves-mascarenhas.jpg",
+      "credit": "União Europeia — Comité das Regiões Europeu",
+      "license": "CC BY 4.0",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://www.cor.europa.eu/fr/membres/nuno-mascarenhas"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "position": 50,
+      "approval": "Retrato identificado na ficha oficial do Comité das Regiões Europeu. Reutilização ao abrigo da advertência jurídica da instituição. Imagem adaptada ao formato da ficha."
+    }
   },
   {
     "id": "nuno-mocinha",
@@ -5337,7 +5888,18 @@
       "label": "Diário da República · Parecer 37/2009 integral e nominal, pp. 62056–62061",
       "href": "https://files.diariodarepublica.pt/gratuitos/2s/2010/12/2S246A0000S00.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/otelo-saraiva-de-carvalho.jpg",
+      "credit": "Manuelvbotelho",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Otelo_Saraiva_de_Carvalho_1976_b.tif"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "patrocinio-azevedo",
@@ -5587,7 +6149,18 @@
       "label": "Tribunal de Contas · acórdão 9/2017",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2017/ac009-2017-3s.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/pedro-calado.jpg",
+      "credit": "CPMR - Conference of Peripheral Maritime Regions",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Pedro_Calado_(cropped).jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "position": 15,
+      "approval": "Retrato identificado na fonte, com licença de reutilização e autoria documentadas. Reprodução redimensionada para o arquivo."
+    }
   },
   {
     "id": "pedro-filipe-santos-goncalves-fonseca",
@@ -5657,7 +6230,18 @@
       "label": "Acórdão n.º 855/2026",
       "href": "https://diariodarepublica.pt/dr/detalhe/acordao/855-2026-1192521091"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/pedro-manuel-bastos-rodrigues-soares.jpg",
+      "credit": "Esquerda.net",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://commons.wikimedia.org/wiki/File:XIII_Conven%C3%A7%C3%A3o_do_Bloco,_Lisboa,_Maio_2023_(52929502759).jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "pedro-matos",
@@ -5701,7 +6285,18 @@
       "label": "DCIAP · arquivamento, 18 Junho 2025",
       "href": "https://dciap.ministeriopublico.pt/destaque/averiguacao-preventiva-pedro-nuno-santos-arquivamento"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/pedro-nuno-santos.jpg",
+      "credit": "Esquerda.net",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Debate_com_PS,_legislativas_2025_(54439465391)(cropped_2).jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "pedro-passos-coelho",
@@ -5734,7 +6329,18 @@
       "label": "O MINHO · adiamento de 20-05-2026",
       "href": "https://ominho.pt/adiado-julgamento-do-ex-presidente-da-camara-de-fafe-por-prevaricacao/"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/pompeu-martins.jpg",
+      "credit": "pmm",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Pmmlogo.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "position": 50,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "raul-cunha",
@@ -5792,7 +6398,18 @@
       "label": "O Minho · fundamentos do arquivamento, 07-03-2021",
       "href": "https://ominho.pt/nao-ha-indicios-de-ilegalidade-no-prolongamento-do-tunel-da-av-da-liberdade-em-braga/"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/ricardo-rio.jpg",
+      "credit": "União Europeia / Comité das Regiões Europeu",
+      "license": "CC BY 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://www.cor.europa.eu/en/members/ricardo-rio"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "position": 50,
+      "approval": "Retrato institucional identificado pelo Comité das Regiões Europeu. Reutilização nos termos do aviso legal do Comité (CC BY 4.0). Imagem redimensionada."
+    }
   },
   {
     "id": "ricardo-rodrigues",
@@ -5806,7 +6423,18 @@
       "label": "Diário de Notícias · acórdão e data",
       "href": "https://www.dn.pt/arquivo/diario-de-noticias/relacao-confirma-condenacao-no-caso-dos-gravadores.html"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/ricardo-rodrigues.jpg",
+      "credit": "Cobertura",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Ricardo_Rodrigues.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "position": 50,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "ricardo-silva",
@@ -6070,7 +6698,18 @@
       "label": "SÁBADO · estado das investigações em Maio de 2026",
       "href": "https://www.sabado.pt/portugal/detalhe/os-politicos-alvos-de-buscas-nos-ultimos-anos-e-em-que-ponto-estao-as-investigacoes"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/rui-rio.jpg",
+      "credit": "European People's Party",
+      "license": "CC BY 2.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:EPP_Summit,_22_March_2018_(27083908678)_(cropped,_Rui_Rio).jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "rui-rodrigues-olim-marote",
@@ -6216,7 +6855,18 @@
       "label": "Diário da República · Acórdão 525/2025 do TC",
       "href": "https://diariodarepublica.pt/dr/detalhe/acordao/620-2025-932209775"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/tiago-mayan-goncalves.jpg",
+      "credit": "Agência LUSA",
+      "license": "CC BY 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Tiago_Mayan.png"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "torres-couto",
@@ -6227,7 +6877,18 @@
       "label": "PGR · nota de 2 Dezembro 1998, início do inquérito e data da acusação",
       "href": "https://www.ministeriopublico.pt/sites/default/files/documentos/pdf/nota_17_1998.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/torres-couto.jpg",
+      "credit": "© José Manuel Torres Couto — Parlamento Europeu",
+      "license": "Reutilização com indicação da fonte",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://www.europarl.europa.eu/meps/pt/1199/_/history/4"
+      },
+      "licenseUrl": "https://www.europarl.europa.eu/legal-notice/pt",
+      "position": 50,
+      "approval": "Retrato identificado na ficha oficial do deputado. Reutilização prevista no aviso legal do Parlamento Europeu."
+    }
   },
   {
     "id": "valdemar-alves",
@@ -6311,7 +6972,18 @@
       "label": "Tribunal de Contas · Acórdão 23/2013, absolvição de Ventura Garcês",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2013/ac023-2013-3s.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/ventura-garces.jpg",
+      "credit": "Ordem dos Contabilistas Certificados",
+      "license": "CC BY-ND 2.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://www.flickr.com/photos/58289494@N08/14665177649"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "position": 50,
+      "approval": "Identidade e licença identificadas na fonte da fotografia."
+    }
   },
   {
     "id": "viriato-da-graca-oliva",
@@ -6449,7 +7121,18 @@
       "label": "Município da Nazaré · certidão judicial, sentença e acórdão, processo 650/19.1BELRA",
       "href": "https://www.cm-nazare.pt/cmnazare/uploads/document/file/6553/641___estatuto_dos_eleitos_locais___pagamento_despesas.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/walter-chicharro.jpg",
+      "credit": "AlenkerkinAzores",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Walter_Chicharro.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "position": 50,
+      "approval": "Retrato e condições de reutilização confirmados na página do ficheiro."
+    }
   },
   {
     "id": "miguel-esteves",
@@ -6629,7 +7312,18 @@
       "label": "PÁGINA UM · 23-11-2026",
       "href": "https://paginaum.pt/2026/11/23/gouveia-e-melo-tribunal-da-relacao-afunda-derradeira-tentativa-de-condenar-o-pagina-um"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/henrique-gouveia-e-melo.jpg",
+      "credit": "Joseluisbolina",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:VALM_Gouveia_e_Melo.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "position": 15,
+      "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+    }
   },
   {
     "id": "carlos-dos-santos-teixeira",
@@ -7127,7 +7821,18 @@
       "label": "Tribunal de Contas · sentença n.º 3/2024, 1.ª Secção",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/1s/Documents/2024/st003-2024-1s.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/rogerio-bacalhau.jpg",
+      "credit": "União Europeia / Comité das Regiões Europeu",
+      "license": "CC BY 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://www.cor.europa.eu/en/members/rogerio-bacalhau"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "position": 50,
+      "approval": "Retrato institucional identificado pelo Comité das Regiões Europeu. Reutilização nos termos do aviso legal do Comité (CC BY 4.0). Imagem redimensionada."
+    }
   },
   {
     "id": "abilio-maria-camacho",
@@ -7157,7 +7862,18 @@
       "label": "Tribunal de Contas · relatório 6/2021, decisão e anexo sobre o visto",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosAuditoria/Documents/2021/rel006-2021-srmtc.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/miguel-silva-gouveia.jpg",
+      "credit": "Canal Madeira",
+      "license": "CC BY 3.0",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://commons.wikimedia.org/wiki/File:Apresenta%C3%A7%C3%A3o_da_Associa%C3%A7%C3%A3o_do_Caminho_Real_da_Madeira.webm"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "position": 50,
+      "approval": "Fotograma da entrevista ao presidente da Associação do Caminho Real da Madeira, identificado em legenda. Excerto aos 6 min 15 s, reenquadrado pelo PÁGINA UM."
+    }
   },
   {
     "id": "madalena-nunes",
@@ -7172,7 +7888,18 @@
       "label": "Tribunal de Contas · relatório 6/2021, decisão e anexo sobre o visto",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosAuditoria/Documents/2021/rel006-2021-srmtc.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/madalena-nunes.jpg",
+      "credit": "Virgílio Gomes / Arquipélagos",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "label": "Fotografia de origem (pormenor reproduzido)",
+        "href": "https://commons.wikimedia.org/wiki/File:Paulo_Cafofo_e_elementos_da_verea%C3%A7%C3%A3o_camar%C3%A1ria_do_Funchal_na_apresenta%C3%A7%C3%A3o_do_livro_Um_olhar_sobre_as_Obras_e_Provid%C3%AAncias_de_Reinaldo_Oudinot_-_2018-02-20_-_Image_145618.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "position": 50,
+      "approval": "Pormenor da vereadora do Funchal na apresentação do livro sobre Reinaldo Oudinot, em 2018. Fotografia identificada no arquivo e reenquadrada pelo PÁGINA UM."
+    }
   },
   {
     "id": "jose-leonardo-silva",
@@ -7232,7 +7959,18 @@
       "label": "Tribunal de Contas · acórdão 25/2016, com sanções individualizadas",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac025-2016-3s.pdf"
     },
-    "portrait": null
+    "portrait": {
+      "src": "/projectos/casos-de-politica/fotografias/joao-ferreira-ponte.jpg",
+      "credit": "Francisco Cymbron",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "label": "Fotografia de origem",
+        "href": "https://commons.wikimedia.org/wiki/File:Photo_Joao_Antonio_Ferreira_Ponte.jpg"
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "position": 15,
+      "approval": "Retrato e condições de reutilização confirmados na página do ficheiro."
+    }
   },
   {
     "id": "rui-camara-melo",

@@ -196,9 +196,9 @@ export default function Page() {
         <section className="mt-8">
           <h3>Fotografias e participação</h3>
           <p>
-            Foram transportadas {manifest.photographs} fotografias publicadas,
-            com os créditos, as licenças ou a autorização constantes do arquivo
-            de origem. A falta de fotografia é assinalada.
+            O arquivo publica {manifest.photographs} fotografias. A ficha de
+            cada pessoa identifica a origem do retrato, os créditos e as
+            condições de utilização.
           </p>
           <p>
             A recepção e validação de novas fotografias continua na área de

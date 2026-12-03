@@ -93,6 +93,7 @@ export interface CaseRecord extends Dated {
   entityCases: EntityCase[];
 }
 export interface Portrait {
+  caption?: string;
   src: string;
   credit: string;
   license: string;

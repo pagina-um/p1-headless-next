@@ -245,7 +245,7 @@ for (const person of people.filter((p) => p.portrait)) {
     person.id
   );
 }
-assert.equal(people.filter((p) => p.portrait).length, 27);
+assert.equal(people.filter((p) => p.portrait).length, manifest.photographs);
 for (const p of parties)
   assert(fs.existsSync(path.join(root, "public", p.logo.src)), p.id);
 const caseProps = {
