@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { InstitutionalPortrait } from "./InstitutionalPortrait.client";
 import { BASE, PROTOTYPE } from "../_lib/archive";
 import type { Person, Portrait as PortraitData, Source } from "../_lib/types";
 
@@ -92,14 +93,21 @@ export function Portrait({
         />
       ) : (
         <div
-          className="flex aspect-[5/6] items-center justify-center rounded-md bg-gray-100 font-serif text-3xl text-stone-500"
-          aria-hidden="true"
+          className="relative flex aspect-[5/6] items-center justify-center overflow-hidden rounded-md bg-gray-100 font-serif text-3xl text-stone-500"
         >
-          {person.name
-            .split(" ")
-            .map((s) => s[0])
-            .slice(0, 2)
-            .join("")}
+          <span aria-hidden="true">
+            {person.name
+              .split(" ")
+              .map((s) => s[0])
+              .slice(0, 2)
+              .join("")}
+          </span>
+          {person.portraitSource?.imageUrl && (
+            <InstitutionalPortrait
+              src={person.portraitSource.imageUrl}
+              name={person.name}
+            />
+          )}
         </div>
       )}
       {!compact && (
