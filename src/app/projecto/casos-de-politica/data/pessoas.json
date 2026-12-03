@@ -5018,15 +5018,35 @@
     "portrait": null
   },
   {
-    "id": "jose-graca",
-    "name": "José Graça",
-    "fullNames": [],
-    "recordIds": ["loule-piscinas-quarteira", "pedrogao-incendios-absolvicoes"],
+    "id": "jose-manuel-valente-graca",
+    "name": "José Graça (Loulé)",
+    "fullNames": ["José Manuel Valente Graça"],
+    "recordIds": ["loule-piscinas-quarteira"],
     "source": {
-      "label": "Tribunal de Contas · sentença integral",
+      "label": "Tribunal de Contas · sentença n.º 4/2011",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2011/st004-2011-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Folha do Domingo",
+      "href": "https://folhadodomingo.pt/jose-graca-e-candidato-pelo-psd-a-loule-apos-desistencia-de-joaquim-guerreiro/",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/jose-manuel-valente-graca.webp"
+    },
+    "portrait": null
+  },
+  {
+    "id": "jose-antunes-graca",
+    "name": "José Graça (Pedrógão Grande)",
+    "fullNames": ["José Antunes Graça"],
+    "recordIds": ["pedrogao-incendios-absolvicoes"],
+    "source": {
+      "label": "Câmara Municipal de Pedrógão Grande · acta de 11 de Maio de 2017",
+      "href": "https://www.cm-pedrogaogrande.pt/cmpedrogaogrande/uploads/document/file/504/ata11maio2017_1_.pdf#page=2"
+    },
+    "portraitSource": {
+      "label": "Fonte · A Comarca, Biblioteca Municipal de Figueiró dos Vinhos, pág. 11",
+      "href": "https://www.bmfigueirodosvinhos.com.pt/images/pdfs/imprensa_local/A_Comarca_1991_2013/2009/comarcaN0347_20091117.pdf#page=11",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/jose-antunes-graca.webp"
+    },
     "portrait": null
   },
   {

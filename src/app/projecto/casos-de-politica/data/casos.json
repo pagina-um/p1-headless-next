@@ -10962,9 +10962,9 @@
       "label": "Tribunal de Contas · sentença integral",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2011/st004-2011-3s.pdf"
     },
-    "checkedAt": "2026-11-20",
+    "checkedAt": "2026-12-03",
     "researchBatch": "history-2026-11-20",
-    "related": ["pedrogao-incendios-absolvicoes"],
+    "related": [],
     "partyOutcomes": {},
     "people": [
       {
@@ -10975,10 +10975,10 @@
         "proceduralStatus": null
       },
       {
-        "id": "jose-graca",
-        "name": "José Graça",
-        "fullName": "",
-        "role": "Vice-presidente; multado.",
+        "id": "jose-manuel-valente-graca",
+        "name": "José Graça (Loulé)",
+        "fullName": "José Manuel Valente Graça",
+        "role": "Vice-presidente da Câmara de Loulé. O Tribunal de Contas aplicou-lhe uma multa de 800 euros.",
         "proceduralStatus": null
       },
       {
@@ -22698,9 +22698,9 @@
       "label": "Jornal de Leiria / Lusa · acórdão da Relação",
       "href": "https://jornaldeleiria.pt/index.php/noticia/pedrogao-grande-tribunal-da-relacao-confirma-absolvicao-dos-arguidos-no-processo-dos-incendios"
     },
-    "checkedAt": "2026-11-20",
+    "checkedAt": "2026-12-03",
     "researchBatch": "",
-    "related": ["pedrogao-reconstrucao-casas", "loule-piscinas-quarteira"],
+    "related": ["pedrogao-reconstrucao-casas"],
     "partyOutcomes": {},
     "people": [
       {
@@ -22725,10 +22725,10 @@
         "proceduralStatus": null
       },
       {
-        "id": "jose-graca",
-        "name": "José Graça",
-        "fullName": "",
-        "role": "Antigo vice-presidente de Pedrógão Grande.",
+        "id": "jose-antunes-graca",
+        "name": "José Graça (Pedrógão Grande)",
+        "fullName": "José Antunes Graça",
+        "role": "Vice-presidente da Câmara de Pedrógão Grande à data dos incêndios. A Relação de Coimbra confirmou a sua absolvição.",
         "proceduralStatus": null
       }
     ],
@@ -22761,6 +22761,11 @@
         "label": "A Comarca · candidaturas de Valdemar Alves e José Graça pelo PSD em 2013",
         "href": "https://www.bmfigueirodosvinhos.com.pt/images/pdfs/imprensa_local/A_Comarca_1991_2013/2013/comarcaN0397_20130731.pdf",
         "kind": "Imprensa regional · arquivo municipal"
+      },
+      {
+        "label": "Câmara Municipal de Pedrógão Grande · acta de 11 de Maio de 2017",
+        "href": "https://www.cm-pedrogaogrande.pt/cmpedrogaogrande/uploads/document/file/504/ata11maio2017_1_.pdf#page=2",
+        "kind": "Documento municipal"
       }
     ],
     "mandate": null,
