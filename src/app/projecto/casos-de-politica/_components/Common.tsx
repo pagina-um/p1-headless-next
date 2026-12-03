@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { InstitutionalPortrait } from "./InstitutionalPortrait.client";
 import { BASE, PROTOTYPE } from "../_lib/archive";
-import type { Person, Portrait as PortraitData, Source } from "../_lib/types";
+import type { Person, Source } from "../_lib/types";
 
 export const control =
   "min-w-0 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-stone-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
@@ -50,27 +50,6 @@ export function Downloads({ query = "" }: { query?: string }) {
     </div>
   );
 }
-export function PortraitCredit({ portrait }: { portrait: PortraitData }) {
-  if (!portrait.governmentPortalCredit) return <>{portrait.credit}</>;
-  return (
-    <a
-      href="https://www.historico.portugal.gov.pt/"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-primary underline"
-    >
-      <Image
-        src="/projectos/casos-de-politica/logotipos/portal-historico-governo.jpg"
-        alt="Portal Histórico do Governo"
-        width={148}
-        height={32}
-        className="block h-auto max-w-full"
-        unoptimized
-      />
-      {portrait.credit}
-    </a>
-  );
-}
 function PortraitSources({ source }: { source: NonNullable<Person["portraitSource"]> }) {
   return (
     <>
@@ -82,18 +61,20 @@ function PortraitSources({ source }: { source: NonNullable<Person["portraitSourc
   );
 }
 
+const portraitCaptionSize = "text-[0.625rem] leading-[0.875rem]";
+
 export function PortraitAttribution({ person }: { person: Person }) {
   const photo = person.portrait;
   if (photo) {
     return (
-      <div className="text-xs text-stone-500">
+      <div className={`${portraitCaptionSize} text-stone-500`}>
         {photo.caption && <span className="block">{photo.caption}</span>}
-        Foto: <PortraitCredit portrait={photo} /> · créditos e licença na ficha
+        Foto: {photo.credit} · créditos e licença na ficha
       </div>
     );
   }
   return person.portraitSource ? (
-    <div className="mt-1 text-xs">
+    <div className={`mt-1 ${portraitCaptionSize}`}>
       <PortraitSources source={person.portraitSource} />
     </div>
   ) : null;
@@ -141,11 +122,11 @@ export function Portrait({
         </div>
       )}
       {!compact && (
-        <figcaption className="mt-2 text-xs text-stone-600">
+        <figcaption className={`mt-2 ${portraitCaptionSize} text-stone-600`}>
           {p ? (
             <>
               {p.caption && <span className="block">{p.caption}</span>}
-              <PortraitCredit portrait={p} /> ·{" "}
+              {p.credit} ·{" "}
               {p.licenseUrl ? (
                 <a
                   href={p.licenseUrl}
@@ -172,7 +153,7 @@ export function Portrait({
           )}
           <br />
           <a
-            className="text-primary underline"
+            className="text-xs text-primary underline"
             href={`${PROTOTYPE}/#fotografias?person=${encodeURIComponent(person.id)}`}
             target="_blank"
             rel="noopener noreferrer"
