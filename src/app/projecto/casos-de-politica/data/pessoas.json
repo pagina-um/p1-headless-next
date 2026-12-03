@@ -329,8 +329,13 @@
       "href": "https://diariodarepublica.pt/dr/detalhe/tipo/2008-4064993"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Caminha2000",
-      "href": "https://www.caminha2000.com/jornal/n234/ultimasnoticias.html"
+      "label": "Fonte · Caminha 2000, apresentação da candidatura de Amílcar Lousa",
+      "href": "https://www.caminha2000.com/jornal/n234/ultimasnoticias.html",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/amilcar-guedes-lousa.webp",
+      "additionalSource": {
+        "label": "Candidatura autárquica de 2005 · Caminha 2000",
+        "href": "https://www.caminha2000.com/jornal/n258/cmch.html"
+      }
     },
     "portrait": null
   },
@@ -431,8 +436,9 @@
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2024/st011-2024-3s.pdf"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Jornal de Oleiros",
-      "href": "https://arquivo.pt/wayback/20171207143558/https://jornaldeoleiros.com/2017/12/06/castelo-branco/penamacor/anabela-campos-integra-o-executivo-municipal-de-penamacor.html"
+      "label": "Fonte · Jornal de Oleiros, via Arquivo.pt",
+      "href": "https://arquivo.pt/wayback/20171207143558/https://jornaldeoleiros.com/2017/12/06/castelo-branco/penamacor/anabela-campos-integra-o-executivo-municipal-de-penamacor.html",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/anabela-campos.webp"
     },
     "portrait": null
   },
@@ -1110,8 +1116,13 @@
       "href": "https://www.rtp.pt/noticias/economia/processo-em-que-montepio-foi-multado-em-1me-transitou-em-julgado_n1439715"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · SÁBADO / Associação Mutualista Montepio",
-      "href": "https://www.montepio.org/wp-content/uploads/2017/01/Entrevista_Presidente_Antonio_Tomas_Correia_20170120.pdf#page=2"
+      "label": "Fonte · Montepio Associação Mutualista, relatório e contas de 2016, pág. 9",
+      "href": "https://www.montepio.org/wp-content/uploads/2018/01/R%26C_2016_web.pdf#page=9",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/antonio-tomas-correia.webp",
+      "additionalSource": {
+        "label": "Ver fotografia na publicação · SÁBADO / Associação Mutualista Montepio",
+        "href": "https://www.montepio.org/wp-content/uploads/2017/01/Entrevista_Presidente_Antonio_Tomas_Correia_20170120.pdf#page=2"
+      }
     },
     "portrait": null
   },
@@ -1455,7 +1466,11 @@
       "label": "Tribunal de Contas · relatório 4/2022, pontos 44–48",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosApuramentoResponsabilidades/Documents/2022/arf-dgtc-rel004-2022-2s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Jornal das Autarquias, distrito de Viseu, pág. 38",
+      "href": "https://www.jornaldasautarquias.pt/edicoes/aveiro-viseu/this/Autarquias_Viseu_2026-222.pdf#page=38",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/bruno-jose-ladeiras-da-silva.webp"
+    },
     "portrait": null
   },
   {
@@ -2835,8 +2850,13 @@
       "href": "https://jornaldeleiria.pt/index.php/noticia/pedrogao-grande-tribunal-da-relacao-confirma-absolvicao-dos-arguidos-no-processo-dos-incendios"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · A Comarca / Biblioteca Municipal de Figueiró dos Vinhos",
-      "href": "https://www.bmfigueirodosvinhos.com.pt/images/pdfs/imprensa_local/A_Comarca_1991_2013/2008/comarcaN0316_20080406.pdf#page=5"
+      "label": "Fonte · A Comarca, Biblioteca Municipal de Figueiró dos Vinhos",
+      "href": "https://www.bmfigueirodosvinhos.com.pt/images/pdfs/imprensa_local/A_Comarca_1991_2013/2009/comarcaN0345_20090930.pdf#page=12",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/fernando-lopes.webp",
+      "additionalSource": {
+        "label": "Ver fotografia na publicação · A Comarca / Biblioteca Municipal de Figueiró dos Vinhos",
+        "href": "https://www.bmfigueirodosvinhos.com.pt/images/pdfs/imprensa_local/A_Comarca_1991_2013/2008/comarcaN0316_20080406.pdf#page=5"
+      }
     },
     "portrait": null
   },
@@ -3719,8 +3739,13 @@
       "href": "https://www.rtp.pt/noticias/pais/presidente-da-camara-de-esposende-diz-se-absolvido-de-acusacao-de-violacao-do-pdm_n11010"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Fotografia · Manuel Azevedo / Brisa de Mar",
-      "href": "https://aqualibri.cimcavado.pt/bitstream/20.500.12940/3037/1/343.pdf#page=8"
+      "label": "Fonte · Cartaz da candidatura de João Cepa, Biblioteca Digital do Cávado",
+      "href": "https://aqualibri.cimcavado.pt/bitstream/20.500.12940/19066/1/40%20ANOS%20DO%20PODER%20LOCAL%20Livro19x23.pdf#page=203",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/joao-cepa.webp",
+      "additionalSource": {
+        "label": "Ver fotografia na publicação · Fotografia · Manuel Azevedo / Brisa de Mar",
+        "href": "https://aqualibri.cimcavado.pt/bitstream/20.500.12940/3037/1/343.pdf#page=8"
+      }
     },
     "portrait": null
   },
@@ -4034,8 +4059,13 @@
       "href": "https://www.abola.pt/noticias/tribunal-confirma-condenacao-de-antigo-diretor-geral-do-sc-braga-2024121820284940069"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Chega Braga, via Cheganos",
-      "href": "https://cheganos.com/deputado-municipal-e-lider-da-concelhia-do-chega-em-braga-foi-condenado-por-tentativa-de-extorsao-a-3-anos-e-meia-de-prisao/"
+      "label": "Fotografia · Chega, via Braga TV",
+      "href": "https://bragatv.pt/joao-gomes-e-o-numero-2-da-lista-do-chega-a-camara-de-braga/",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/joao-pereira-gomes.webp",
+      "additionalSource": {
+        "label": "Ver fotografia na publicação · Chega Braga, via Cheganos",
+        "href": "https://cheganos.com/deputado-municipal-e-lider-da-concelhia-do-chega-em-braga-foi-condenado-por-tentativa-de-extorsao-a-3-anos-e-meia-de-prisao/"
+      }
     },
     "portrait": null
   },
@@ -4256,8 +4286,9 @@
       "href": "https://observador.pt/2023/06/13/relacao-de-guimaraes-absolve-antigo-autarca-de-terras-de-bouro-joaquim-cracel/"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Geresão / Aqualibri, CIM do Cávado",
-      "href": "https://aqualibri.cimcavado.pt/bitstream/20.500.12940/1599/1/ANO%20XXVI_N%20276_Dezembro_2015.pdf#page=28"
+      "label": "Fonte · Geresão, Biblioteca Digital do Cávado",
+      "href": "https://aqualibri.cimcavado.pt/bitstream/20.500.12940/1599/1/ANO%20XXVI_N%20276_Dezembro_2015.pdf#page=28",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/joaquim-cracel.webp"
     },
     "portrait": null
   },
@@ -6221,11 +6252,12 @@
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2015/ac004-2015-3s.pdf"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Edições Colibri, via Barlavento",
-      "href": "https://www.barlavento.pt/manuel-da-luz-lanca-novo-livro-em-nome-do-filho/",
+      "label": "Fonte · Câmara Municipal de Portimão",
+      "href": "https://www.cm-portimao.pt/menus/autarquia/camara-municipal/presidentes-de-camara",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/manuel-da-luz.webp",
       "additionalSource": {
-        "label": "Ver fotografia · Câmara Municipal de Portimão",
-        "href": "https://www.cm-portimao.pt/menus/autarquia/camara-municipal/presidentes-de-camara"
+        "label": "Ver fotografia na publicação · Edições Colibri, via Barlavento",
+        "href": "https://www.barlavento.pt/manuel-da-luz-lanca-novo-livro-em-nome-do-filho/"
       }
     },
     "portrait": null
@@ -6541,8 +6573,9 @@
       "href": "https://files.diariodarepublica.pt/acordaos/1996/sta1s32/0547705485.pdf"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Geresão / Biblioteca Digital do Cávado",
-      "href": "https://aqualibri.cimcavado.pt/bitstream/20.500.12940/877/1/ANO%20XII_N%20124_Fevereiro_2002.pdf#page=16"
+      "label": "Fonte · Geresão, Biblioteca Digital do Cávado",
+      "href": "https://aqualibri.cimcavado.pt/bitstream/20.500.12940/877/1/ANO%20XII_N%20124_Fevereiro_2002.pdf#page=16",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/manuel-travessa-de-matos.webp"
     },
     "portrait": null
   },
@@ -6809,8 +6842,9 @@
       "href": "https://omirante.pt/semanario/2019-06-13/sociedade/2019-06-12-Relacao-revoga-condenacao-de-vereadora-de-Almeirim-por-e-mail-ameacador-a-empresario"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Obrigado Professor",
-      "href": "https://www.obrigadoprofessor.pt/pt/galeria/go/publicacao-maria-em-lia-moreira---vereadora-da-educa-o-da-cm-de-almeirim1"
+      "label": "Imagem · Entrevista ao projecto Obrigado Professor",
+      "href": "https://www.obrigadoprofessor.pt/pt/galeria/go/publicacao-maria-em-lia-moreira---vereadora-da-educa-o-da-cm-de-almeirim1",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/maria-emilia-moreira.webp"
     },
     "portrait": null
   },
@@ -7014,8 +7048,9 @@
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2024/st008-2024-3s.pdf"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Campeão das Províncias / candidatura de Mário Garcia",
-      "href": "https://www.campeaoprovincias.pt/2021/04/22/candidato-do-ps-mario-garcia-desiste-em-gois-por-razoes-de-saude/"
+      "label": "Fonte · Candidatura do PS em Góis, via Campeão das Províncias",
+      "href": "https://www.campeaoprovincias.pt/2021/04/22/candidato-do-ps-mario-garcia-desiste-em-gois-por-razoes-de-saude/",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/mario-barata-garcia.webp"
     },
     "portrait": null
   },
@@ -8089,8 +8124,9 @@
       "href": "https://noticiasdocentro.wordpress.com/2014/01/22/relacao-salva-da-prisao-ex-deputado-socialista-condenado-por-corrupcao/"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · A Comarca / Biblioteca Municipal de Figueiró dos Vinhos",
-      "href": "https://www.bmfigueirodosvinhos.com.pt/images/pdfs/imprensa_local/A_Comarca_1991_2013/2013/comarcaN0391_20130122.pdf#page=5"
+      "label": "Fonte · A Comarca, Biblioteca Municipal de Figueiró dos Vinhos",
+      "href": "https://www.bmfigueirodosvinhos.com.pt/images/pdfs/imprensa_local/A_Comarca_1991_2013/2013/comarcaN0391_20130122.pdf#page=5",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/pedro-lopes.webp"
     },
     "portrait": null
   },
@@ -9039,7 +9075,11 @@
       "label": "Jornal Económico · processo consultado pelo NOVO",
       "href": "https://jornaleconomico.sapo.pt/noticias/ps-seixal-pede-destituicao-do-presidente-da-assembleia-municipal/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Assembleia da República, audição sobre competências na educação",
+      "href": "https://app.parlamento.pt/webutils/docs/doc.pdf?Inline=true&fich=94218bbc-9477-4d38-8bf6-69e161c8c20a.pdf&path=6148523063446f764c324679626d56304c334e706447567a4c31684a53556c4d5a5763765130394e4c7a684452554d765231524256454e464c305276593356745a57353062334e4259335270646d6c6b5957526c5132397461584e7a595738764f5451794d546869596d4d744f5451334e7930305a444d344c5468695a6a59744e6a6c6c4d545978597a686a4d6a42684c6e426b5a673d3d",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/vanessa-silva.webp"
+    },
     "portrait": null
   },
   {
@@ -9625,7 +9665,11 @@
       "label": "Tribunal de Contas · Acórdão n.º 22/2014, de 14-11-2014",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2014/ac022-2014-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Candidatura do PSD em Caminha, via Caminha 2000",
+      "href": "https://www.caminha2000.com/jornal/n258/cmcl.html",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/jose-bento-armada-lourenco-do-chao.webp"
+    },
     "portrait": null
   },
   {
@@ -9639,7 +9683,11 @@
       "label": "Tribunal de Contas · Acórdão n.º 22/2014, de 14-11-2014",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2014/ac022-2014-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Candidatura do PS em Caminha, via Caminha 2000",
+      "href": "https://www.caminha2000.com/jornal/n258/cmch.html",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/luis-pedro-portela-saraiva.webp"
+    },
     "portrait": null
   },
   {
@@ -9653,7 +9701,15 @@
       "label": "Tribunal de Contas · Acórdão n.º 22/2014, de 14-11-2014",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2014/ac022-2014-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Candidatura do PS em Caminha, via Caminha 2000",
+      "href": "https://www.caminha2000.com/jornal/n459/cmch.html",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/jorge-paulo-aires-miranda.webp",
+      "additionalSource": {
+        "label": "Candidatura autárquica de 2005 · Caminha 2000",
+        "href": "https://www.caminha2000.com/jornal/n258/cmch.html"
+      }
+    },
     "portrait": null
   },
   {
@@ -10111,8 +10167,9 @@
       "href": "https://www.rtp.pt/noticias/pais/antigo-presidente-da-camara-de-mangualde-condenado-a-pena-suspensa-de-prisao_n716922"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Made in Viseu, cartaz da candidatura de António Soares Marques",
-      "href": "https://madeinviseu.blogspot.com/2009/08/acima-de-mangualde-so-deus.html?m=0"
+      "label": "Fonte · Cartaz da candidatura de António Soares Marques, via Made in Viseu",
+      "href": "https://madeinviseu.blogspot.com/2009/08/acima-de-mangualde-so-deus.html?m=0",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/antonio-soares-marques.webp"
     },
     "portrait": null
   },
@@ -10235,8 +10292,9 @@
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2022/st004-2022-3s.pdf"
     },
     "portraitSource": {
-      "label": "Ver fotografia na publicação · Foto · Marques Valentim / Jornal Bombeiros de Portugal",
-      "href": "https://lbp.pt/wp-content/uploads/2022/02/JBP_Jul_2020.pdf#page=10"
+      "label": "Fotografia · Marques Valentim, Jornal Bombeiros de Portugal",
+      "href": "https://lbp.pt/wp-content/uploads/2022/02/JBP_Jul_2020.pdf#page=10",
+      "imageUrl": "/projectos/casos-de-politica/fotografias/abilio-maria-camacho.webp"
     },
     "portrait": null
   },
