@@ -233,6 +233,11 @@ assert.equal(
   "bcp-cmvm-teixeira-pinto-alipio-dias"
 );
 const root = path.resolve(dir, "../../../../..");
+for (const person of people.filter((p) => p.portraitSource)) {
+  assert.equal(person.portrait, null, person.id);
+  assert(person.portraitSource.label, person.id);
+  assert.equal(new URL(person.portraitSource.href).protocol, "https:", person.id);
+}
 for (const person of people.filter((p) => p.portrait)) {
   assert(
     fs.existsSync(path.join(root, "public", person.portrait.src)),

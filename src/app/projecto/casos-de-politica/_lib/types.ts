@@ -94,6 +94,7 @@ export interface CaseRecord extends Dated {
 }
 export interface Portrait {
   caption?: string;
+  governmentPortalCredit?: boolean;
   src: string;
   credit: string;
   license: string;
@@ -109,6 +110,7 @@ export interface Person {
   recordIds: string[];
   source: Source;
   portrait: Portrait | null;
+  portraitSource: Source | null;
 }
 export interface Party {
   id: string;

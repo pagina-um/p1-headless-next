@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { BASE, formatDate, normalize } from "../_lib/archive";
 import type { Party, Person } from "../_lib/types";
-import { Portrait, SourceLink, control } from "./Common";
+import { Portrait, PortraitCredit, SourceLink, control } from "./Common";
 
 export function PartyDirectory({
   parties,
@@ -221,7 +221,12 @@ export function PeopleDirectory({ people }: { people: Person[] }) {
                   {p.portrait.caption && (
                     <span className="block">{p.portrait.caption}</span>
                   )}
-                  Foto: {p.portrait.credit} · créditos e licença na ficha
+                  Foto: <PortraitCredit portrait={p.portrait} /> · créditos e licença na ficha
+                </p>
+              )}
+              {!p.portrait && p.portraitSource && (
+                <p className="mt-1 text-xs">
+                  <SourceLink source={p.portraitSource} />
                 </p>
               )}
             </div>
