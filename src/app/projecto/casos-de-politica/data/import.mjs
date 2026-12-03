@@ -183,6 +183,7 @@ for (const r of records)
         recordIds: [],
         source: r.source,
         portrait: null,
+        portraitSource: null,
       });
     const person = people.get(p.id);
     if (person.name !== p.name)

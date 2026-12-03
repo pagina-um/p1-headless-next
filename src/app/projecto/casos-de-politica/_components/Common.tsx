@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { BASE, PROTOTYPE } from "../_lib/archive";
-import type { Person, Source } from "../_lib/types";
+import type { Person, Portrait as PortraitData, Source } from "../_lib/types";
 
 export const control =
   "min-w-0 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-stone-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
@@ -49,6 +49,27 @@ export function Downloads({ query = "" }: { query?: string }) {
     </div>
   );
 }
+export function PortraitCredit({ portrait }: { portrait: PortraitData }) {
+  if (!portrait.governmentPortalCredit) return <>{portrait.credit}</>;
+  return (
+    <a
+      href="https://www.historico.portugal.gov.pt/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-primary underline"
+    >
+      <Image
+        src="/projectos/casos-de-politica/logotipos/portal-historico-governo.jpg"
+        alt="Portal Histórico do Governo"
+        width={148}
+        height={32}
+        className="block h-auto max-w-full"
+        unoptimized
+      />
+      {portrait.credit}
+    </a>
+  );
+}
 export function Portrait({
   person,
   compact = false,
@@ -72,7 +93,7 @@ export function Portrait({
       ) : (
         <div
           className="flex aspect-[5/6] items-center justify-center rounded-md bg-gray-100 font-serif text-3xl text-stone-500"
-          aria-label="Fotografia ainda não disponível"
+          aria-hidden="true"
         >
           {person.name
             .split(" ")
@@ -86,7 +107,7 @@ export function Portrait({
           {p ? (
             <>
               {p.caption && <span className="block">{p.caption}</span>}
-              {p.credit} ·{" "}
+              <PortraitCredit portrait={p} /> ·{" "}
               {p.licenseUrl ? (
                 <a
                   href={p.licenseUrl}
@@ -106,6 +127,8 @@ export function Portrait({
                 </>
               )}
             </>
+          ) : person.portraitSource ? (
+            <SourceLink source={person.portraitSource} />
           ) : (
             "Fotografia por acrescentar"
           )}
