@@ -95,7 +95,10 @@ export default async function Page({
           {euros(sum(indexed, seasonAmount) + sum(indexed, seasonEstimate))}
         </strong>
         .{" "}
-        <Link href={base + "/metodo#reparticoes"}>
+        <Link
+          href={base + "/metodo#reparticoes"}
+          className="inline-block py-1 underline"
+        >
           Ver os cálculos por contrato
         </Link>
         .

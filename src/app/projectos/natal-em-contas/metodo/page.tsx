@@ -85,7 +85,10 @@ export default function Page() {
               .filter((r) => r.allocation != null)
               .map((r) => (
                 <li key={r.key} className="py-2">
-                  <Link href={catalog + "/" + r.routeKey} className="underline">
+                  <Link
+                    href={catalog + "/" + r.routeKey}
+                    className="inline-block py-1 underline"
+                  >
                     {r.subject}
                   </Link>
                   <span className="block">
