@@ -20,7 +20,11 @@
       "label": "RTP/Lusa · absolvição em primeira instância",
       "href": "https://www.rtp.pt/noticias/pais/absolvidos-todos-os-arguidos-do-caso-portucale_n544300"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · Manuel Moreira / Correio da Manhã",
+      "href": "https://www.cmjornal.pt/economia/detalhe/abel-pinheiro-fez-ligacao-a-governo",
+      "imageUrl": "https://cdn.cmjornal.pt/images/2009-09/img_932x621uu2009-09-15-23-46-00-110977.jpg"
+    },
     "portrait": null
   },
   {
@@ -340,7 +344,11 @@
       "label": "O MIRANTE · confirma arquivamento em 2013",
       "href": "https://omirante.pt/politica/2017-05-12-Anita-volta-a-liderar-lista-do-BE-em-Salvaterra-de-Magos"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · O MIRANTE",
+      "href": "https://omirante.pt/politica/2017-05-12-Anita-volta-a-liderar-lista-do-BE-em-Salvaterra-de-Magos",
+      "imageUrl": "https://images.impresa.pt/mirante/2017-05-13-Ana-Cristina-Ribeiro-Anita.jpg"
+    },
     "portrait": null
   },
   {
@@ -450,7 +458,10 @@
       "label": "União das Freguesias · comunicado de 13-03-2023",
       "href": "https://www.uniaof-malagueirahfigueiras.pt/ficheiros/fic451_1679046094.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Ver fotografia na entrevista · União das Freguesias da Malagueira e Horta das Figueiras",
+      "href": "https://www.uniaof-malagueirahfigueiras.pt/index.php/autarquia/noticias/436-entrevista_com_ananias_quintano_presidente_da_uniao_das_freguesias_da_malagueira_e_horta_das_figueiras_ao_diario_do_sul"
+    },
     "portrait": null
   },
   {
@@ -523,7 +534,8 @@
     "portraitSource": {
       "label": "Fonte · CDU · arquivo das eleições autárquicas",
       "href": "https://www.cdu.pt/2013/%C3%A9vora.html",
-      "imageUrl": "https://www.cdu.pt/2013/sites/default/files/imagecache/candidato_pag_distrito_candidato/%252Fimages/candidatos/reguengos_monsaraz_cm_anibal_rosado.jpg"
+      "imageUrl": "https://www.cdu.pt/2013/sites/default/files/imagecache/candidato_pag_distrito_candidato/%252Fimages/candidatos/reguengos_monsaraz_cm_anibal_rosado.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20170225224404id_/http://www.cdu.pt/2013/sites/default/files/imagecache/candidato_pag_distrito_candidato/%252Fimages/candidatos/reguengos_monsaraz_cm_anibal_rosado.jpg"
     },
     "portrait": null
   },
@@ -599,7 +611,11 @@
       "label": "STA / Diário da República · acórdão de 04/03/1997, identificação nominal e dispositivo",
       "href": "https://files.diariodarepublica.pt/acordaos/1997/sta1s13/0171901733.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · RTP Arquivos",
+      "href": "https://arquivos.rtp.pt/conteudos/escandalo-autarquico-em-vila-verde/",
+      "imageUrl": "https://cdn-images.rtp.pt/arquivo/2019/10/António-Cerqueira.png?ixlib=php-1.1.0"
+    },
     "portrait": null
   },
   {
@@ -687,7 +703,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=1977",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1977&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1977&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20220501152704id_/https://app.parlamento.pt/webutils/getimage.aspx?id=1977&type=deputado"
     },
     "portrait": null
   },
@@ -741,7 +758,8 @@
     "portraitSource": {
       "label": "Fonte · Câmara Municipal da Maia",
       "href": "https://www.cm-maia.pt/institucional/assembleia-municipal/composicao/mesa-da-assembleia-municipal-da-maia",
-      "imageUrl": "https://www.cm-maia.pt/thumbs/cmmaia/uploads/writer_file/image/10835/braganca_fernandes_1_1024_2500.JPG"
+      "imageUrl": "https://www.cm-maia.pt/thumbs/cmmaia/uploads/writer_file/image/10835/braganca_fernandes_1_1024_2500.JPG",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20260207195120id_/https://www.cm-maia.pt/thumbs/cmmaia/uploads/writer_file/image/10835/braganca_fernandes_1_1024_2500.JPG"
     },
     "portrait": null
   },
@@ -754,7 +772,12 @@
       "label": "A Voz de Trás-os-Montes · 24-01-2024",
       "href": "https://www.avozdetrasosmontes.pt/concelhia-do-ps-retira-confianca-politica-a-antonio-fernandes/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · A Voz de Trás-os-Montes",
+      "href": "https://www.avozdetrasosmontes.pt/concelhia-do-ps-retira-confianca-politica-a-antonio-fernandes/",
+      "imageUrl": "https://www.avozdetrasosmontes.pt/wp-content/uploads/2024/01/Antonio-Fernandes_presidente-JF-Vila-Cha.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20241128044315id_/https://www.avozdetrasosmontes.pt/wp-content/uploads/2024/01/Antonio-Fernandes_presidente-JF-Vila-Cha.jpg"
+    },
     "portrait": null
   },
   {
@@ -781,7 +804,8 @@
     "portraitSource": {
       "label": "Fonte · CDU · arquivo das eleições autárquicas",
       "href": "https://www.cdu.pt/2013/Santar%C3%A9m/Benavente7593-2.html",
-      "imageUrl": "https://www.cdu.pt/2013/sites/default/files/imagecache/pag_concelho_candidato/%252Fimages/candidatos/benavente_am_antonio_jose_ganhao.jpg"
+      "imageUrl": "https://www.cdu.pt/2013/sites/default/files/imagecache/pag_concelho_candidato/%252Fimages/candidatos/benavente_am_antonio_jose_ganhao.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20170226012212id_/http://www.cdu.pt/2013/sites/default/files/imagecache/pag_concelho_candidato/%252Fimages/candidatos/benavente_am_antonio_jose_ganhao.jpg"
     },
     "portrait": null
   },
@@ -953,7 +977,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=1147",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1147&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1147&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20220202205948id_/https://app.parlamento.pt/webutils/getimage.aspx?id=1147&type=deputado"
     },
     "portrait": null
   },
@@ -1034,7 +1059,11 @@
       "label": "PGD do Porto · confirmação em recurso",
       "href": "https://www.pgdporto.pt/proc-web/news.jsf?newsItemId=2035"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Câmara Municipal de Vila Verde (ao microfone, à direita)",
+      "href": "https://www.cm-vilaverde.pt/tomada-de-posse-discurso-do-presidente-da-camara-municipal-de-vila-verde-dr-antonio-vilela/?lang=en",
+      "imageUrl": "https://www.cm-vilaverde.pt/wp-content/uploads/2017/10/315011_presidenteemail.jpg"
+    },
     "portrait": null
   },
   {
@@ -1049,7 +1078,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=305",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=305&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=305&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20210118191932id_/https://app.parlamento.pt/webutils/getimage.aspx?id=305&type=deputado"
     },
     "portrait": null
   },
@@ -1096,7 +1126,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=158",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=158&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=158&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20220125204754id_/https://app.parlamento.pt/webutils/getimage.aspx?id=158&type=deputado"
     },
     "portrait": null
   },
@@ -1148,7 +1179,8 @@
     "portraitSource": {
       "label": "Fonte · CDU · arquivo das eleições autárquicas",
       "href": "https://www.cdu.pt/2017/candidatos/madeira/funchal.html",
-      "imageUrl": "https://www.cdu.pt/2017/images/imagecache/220_220/candidatos/funchal_c.jpg"
+      "imageUrl": "https://www.cdu.pt/2017/images/imagecache/220_220/candidatos/funchal_c.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20190421235416id_/https://www.cdu.pt/2017/images/imagecache/220_220/candidatos/funchal_c.jpg"
     },
     "portrait": null
   },
@@ -1173,7 +1205,12 @@
       "label": "O MINHO / Lusa · confirmação pelo Supremo",
       "href": "https://ominho.pt/supremo-confirma-condenacao-de-ex-autarcas-transmontanos/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · Miguel Cartageno / O MINHO",
+      "href": "https://ominho.pt/supremo-confirma-condenacao-de-ex-autarcas-transmontanos/",
+      "imageUrl": "https://ominho.pt/wp-content/uploads/2024/02/artur-cascarejo.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20240220211721id_/https://ominho.pt/wp-content/uploads/2024/02/artur-cascarejo.jpg"
+    },
     "portrait": null
   },
   {
@@ -1248,7 +1285,12 @@
       "label": "RTP · prescrição da pena em 2011",
       "href": "https://www.rtp.pt/noticias/pais/prescreveu-condenacao-de-dois-anos-de-prisao-de-avelino-ferreira-torres_v440886"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Câmara Municipal de Marco de Canaveses",
+      "href": "https://www.cm-marco-canaveses.pt/2019/10/08/faleceu-avelino-ferreira-torres-presidente-da-camara-municipal-do-marco-de-canaveses-entre-1982-e-2005/",
+      "imageUrl": "https://www.cm-marco-canaveses.pt/wp-content/uploads/2019/10/2551-1.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20191218153351id_/https://www.cm-marco-canaveses.pt/wp-content/uploads/2019/10/2551-1.jpg"
+    },
     "portrait": null
   },
   {
@@ -1263,7 +1305,8 @@
     "portraitSource": {
       "label": "Fonte · Câmara Municipal de Macedo de Cavaleiros",
       "href": "https://www.cm-macedodecavaleiros.pt/municipio/camara-municipal/executivo-municipal",
-      "imageUrl": "https://www.cm-macedodecavaleiros.pt/imgcrop/cmmacedocavaleiros/uploads/writer_file/image/874/presidente_1_180_213.jpg"
+      "imageUrl": "https://www.cm-macedodecavaleiros.pt/imgcrop/cmmacedocavaleiros/uploads/writer_file/image/874/presidente_1_180_213.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20241009135054id_/https://www.cm-macedodecavaleiros.pt/imgcrop/cmmacedocavaleiros/uploads/writer_file/image/874/presidente_1_180_213.jpg"
     },
     "portrait": null
   },
@@ -1276,7 +1319,11 @@
       "label": "Jornal da Vila de Prado · edição 128 de 10/11/1997, página 14, decisão e fundamentos",
       "href": "https://aqualibri.cimcavado.pt/bitstream/20.500.12940/7070/1/Jornal%20da%20Vila%20de%20Prado_0128_1997-11-10.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Diário do Minho (à direita)",
+      "href": "https://www.diariodominho.pt/noticias/regiao/bento-morais-toma-posse-como-provedor-da-misericordia-de-vila-verde-255827",
+      "imageUrl": "https://www.diariodominho.pt/old_site/wp-content/uploads/2022/12/Provedor-Bento-Morais.jpg"
+    },
     "portrait": null
   },
   {
@@ -1337,8 +1384,13 @@
       "href": "https://observador.pt/2026/02/18/prostituta-e-sopeirita-bruno-mascarenhas-vereador-do-chega-em-lisboa-condenado-por-injurias-a-ex-mulher/"
     },
     "portraitSource": {
-      "label": "Ver fotografia · Câmara Municipal de Lisboa",
-      "href": "https://www.lisboa.pt/municipio/camara-municipal/executivo/bruno-mascarenhas"
+      "label": "Foto · João Porfírio / Observador",
+      "href": "https://observador.pt/2026/02/18/prostituta-e-sopeirita-bruno-mascarenhas-vereador-do-chega-em-lisboa-condenado-por-injurias-a-ex-mulher/",
+      "imageUrl": "https://bordalo.observador.pt/v2/q:60/rs:fill:980/c:4096:2303:nowe:0:213/plain/https://s3.observador.pt/wp-content/uploads/2025/09/19115339/jporfirio-debate-radio-observador-cmlisboa-autarquicas-19-09-01-43-scaled.jpg",
+      "additionalSource": {
+        "label": "Ver fotografia · Câmara Municipal de Lisboa",
+        "href": "https://www.lisboa.pt/municipio/camara-municipal/executivo/bruno-mascarenhas"
+      }
     },
     "portrait": null
   },
@@ -1407,7 +1459,11 @@
       "label": "O MINHO · 17-09-2025",
       "href": "https://ominho.pt/arcos-de-valdevez-ex-presidente-da-junta-absolvida-em-caso-de-ajustes-diretos/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · O MINHO",
+      "href": "https://ominho.pt/arcos-de-valdevez-ex-presidente-da-junta-absolvida-em-caso-de-ajustes-diretos/",
+      "imageUrl": "https://media.ominho.pt/wp-content/uploads/2025/09/Carla-Rodrigues-1160x630.jpg"
+    },
     "portrait": null
   },
   {
@@ -1419,7 +1475,11 @@
       "label": "Todas as Beiras · sentença e contraditório, 7 Outubro 2025",
       "href": "https://todasasbeiras.pt/2025/10/07/vereadora-carla-sequeira-da-camara-de-meda-foi-condenada-a-perda-de-mandato-mas-permanece-em-funcoes/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Todas as Beiras",
+      "href": "https://todasasbeiras.pt/2025/10/07/vereadora-carla-sequeira-da-camara-de-meda-foi-condenada-a-perda-de-mandato-mas-permanece-em-funcoes/",
+      "imageUrl": "https://todasasbeiras.pt/wp-content/uploads/2025/10/IMG_5968-696x696.jpeg"
+    },
     "portrait": null
   },
   {
@@ -1590,7 +1650,8 @@
     "portraitSource": {
       "label": "Fonte · Associação Portuguesa Contra a Leucemia",
       "href": "https://apcl.pt/pt/sobre-apcl/organizacao",
-      "imageUrl": "https://apcl.pt/ficheiros/dinamicos/multimedia/imagem/conteudos-areas/__fmhidden__038412b1b9ec761b3b6a53e74467821c/10f93b02beaf2c99c7d6ed2557d41fb9.jpg"
+      "imageUrl": "https://apcl.pt/ficheiros/dinamicos/multimedia/imagem/conteudos-areas/__fmhidden__038412b1b9ec761b3b6a53e74467821c/10f93b02beaf2c99c7d6ed2557d41fb9.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20251203174000id_/https://apcl.pt/ficheiros/dinamicos/multimedia/imagem/conteudos-areas/__fmhidden__038412b1b9ec761b3b6a53e74467821c/10f93b02beaf2c99c7d6ed2557d41fb9.jpg"
     },
     "portrait": null
   },
@@ -1653,7 +1714,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=2261",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=2261&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=2261&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20200223151911id_/http://app.parlamento.pt/webutils/getimage.aspx?id=2261&type=deputado"
     },
     "portrait": null
   },
@@ -1681,7 +1743,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=33",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=33&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=33&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20200221165235id_/http://app.parlamento.pt/webutils/getimage.aspx?id=33&type=deputado"
     },
     "portrait": null
   },
@@ -1717,7 +1780,8 @@
     "portraitSource": {
       "label": "Fonte · Câmara Municipal do Nordeste",
       "href": "https://cmnordeste.pt/municipio/contactos/contatos-da-autarquia/carlos-mendonca-redim-2/",
-      "imageUrl": "https://cmnordeste.pt/municipio/wp-content/uploads/sites/3/2014/07/carlos-mendonca-redim1.jpg"
+      "imageUrl": "https://cmnordeste.pt/municipio/wp-content/uploads/sites/3/2014/07/carlos-mendonca-redim1.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20170812213838id_/https://cmnordeste.pt/municipio/wp-content/uploads/sites/3/2014/07/carlos-mendonca-redim1.jpg"
     },
     "portrait": null
   },
@@ -1746,7 +1810,11 @@
       "label": "Tribunal Constitucional · processo 1091/13",
       "href": "https://www.pgdlisboa.pt/jurel/cst_main.php?ficha=435&nid=11524&pagina=13"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · Rui Marote / Funchal Notícias",
+      "href": "https://funchalnoticias.net/2017/08/14/o-psd-esta-chateado-porque-vou-tirar-votos-quero-la-saber-disso/",
+      "imageUrl": "https://i0.wp.com/funchalnoticias.net/wp-content/uploads/2017/08/carlos-pereira-santana-04.jpg?resize=723%2C1090&ssl=1"
+    },
     "portrait": null
   },
   {
@@ -1926,7 +1994,12 @@
       "label": "Correio da Manhã · acompanhamento de 29 de Outubro",
       "href": "https://www.cmjornal.pt/portugal/detalhe/problema-tecnico-na-audicao-de-escuta-telefonica-atrasa-julgamento-de-caso-de-corrupcao-em-vila-real-de-santo-antonio"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Postal do Algarve",
+      "href": "https://postal.pt/politica/vrsa-conceicao-cabrita-apresenta-demissao-e-partidos-ja-reagiram/",
+      "imageUrl": "https://images.impresa.pt/postal/2021-04-13-Conceicao-Cabrita.jpeg-ee0c8397",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20211110040344id_/https://images.impresa.pt/postal/2021-04-13-Conceicao-Cabrita.jpeg-ee0c8397"
+    },
     "portrait": null
   },
   {
@@ -1950,7 +2023,11 @@
       "label": "Diário da República · TC 674/99, texto integral com identificação nominal",
       "href": "https://files.diariodarepublica.pt/2s/2000/02/047000000/0385603875.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · RTP Arquivos (à direita)",
+      "href": "https://arquivos.rtp.pt/person/costa-freire/",
+      "imageUrl": "https://cdn-images.rtp.pt/arquivo/2018/05/Costa-Freire.png?crop=top&fit=crop&h=286&ixlib=php-1.1.0&w=524"
+    },
     "portrait": null
   },
   {
@@ -1988,7 +2065,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=1558",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1558&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1558&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20210118191441id_/https://app.parlamento.pt/webutils/getimage.aspx?id=1558&type=deputado"
     },
     "portrait": null
   },
@@ -2060,7 +2138,11 @@
       "label": "O MIRANTE · condenação de Diamantino Vicente e retrospectiva da sentença",
       "href": "https://omirante.pt/politica/2021-09-11-PS-de-Santarem-candidata-ex-presidente-de-junta-do-PSD-condenado-por-desviar-dinheiro-da-autarquia-881c5d53"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · João Nuno Pepino / Correio da Manhã",
+      "href": "https://www.cmjornal.pt/portugal/detalhe/autarca-rouba-para-cruzeiro",
+      "imageUrl": "https://cdn.cmjornal.pt/images/2011-05/img_932x621uu2011-05-30-23-46-00-82023.jpg"
+    },
     "portrait": null
   },
   {
@@ -2077,7 +2159,12 @@
       "label": "Mais Guimarães · edição 490, 19-02-2025, página 11",
       "href": "https://maisguimaraes.pt/wp-content/uploads/2025/02/MG490.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · O MINHO",
+      "href": "https://ominho.pt/ex-autarca-de-vizela-e-empreiteiro-julgados-por-1-milhao-em-ajustes-diretos/",
+      "imageUrl": "https://ominho.pt/wp-content/uploads/2022/03/Dinis-Costa-presidente-da-Camara-de-Vizela-960x600_crop_1200x630.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20240509012523id_/https://ominho.pt/wp-content/uploads/2022/03/Dinis-Costa-presidente-da-Camara-de-Vizela-960x600_crop_1200x630.jpg"
+    },
     "portrait": null
   },
   {
@@ -2089,7 +2176,11 @@
       "label": "Jornal de Leiria · relato da sentença",
       "href": "https://www.jornaldeleiria.pt/noticia/diogo-mateus-condenado-a-quatro-anos-de-pena-suspensa-pelo-crime-de-peculato"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · Joaquim Dâmaso / Região de Leiria",
+      "href": "https://www.regiaodeleiria.pt/2020/06/vereadores-sem-pelouro-retiram-competencias-a-diogo-mateus/",
+      "imageUrl": "https://www.regiaodeleiria.pt/wp-content/uploads/2020/06/covid-virus-diogo-mateus-pombal-fotos-Joaquim-Dâmaso_1280.jpg?x98864"
+    },
     "portrait": null
   },
   {
@@ -2101,7 +2192,11 @@
       "label": "Município de Aveiro · contencioso de Junho–Agosto de 2018, página 3",
       "href": "https://www.cm-aveiro.pt/cmaveiro/uploads/document/file/9004/contencioso31ago.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Diário de Aveiro",
+      "href": "https://www.diarioaveiro.pt/2026/05/05/diogo-machado-fica-com-pelouro-da-protecao-civil/",
+      "imageUrl": "https://www.diarioaveiro.pt/wp-content/uploads/sites/6/2026/03/Diogo-soares-machado-scaled-e1772649074121.webp"
+    },
     "portrait": null
   },
   {
@@ -2125,7 +2220,11 @@
       "label": "Observador · cumprimento de pena e libertação em 2026",
       "href": "https://observador.pt/2026/09/22/armando-vara-foi-libertado-pela-segunda-vez-a-16-de-julho-deste-ano/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · Ana Martingo / Observador (quarto a contar da esquerda)",
+      "href": "https://observador.pt/especiais/face-oculta-tres-condenados-em-liberdade-quando-sentenca-transitou-em-julgado-ha-cerca-de-um-ano/",
+      "imageUrl": "https://bordalo.observador.pt/v2/q:60/rs:fill:1440/c:1280:640:nowe:0:0/plain/https://s3.observador.pt/wp-content/uploads/2020/11/14152148/1280-juiz-carlos-alexande-e-paulo-lalanda-castro-1.jpg"
+    },
     "portrait": null
   },
   {
@@ -2146,7 +2245,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=5529",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=5529&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=5529&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20200209184410id_/http://app.parlamento.pt/webutils/getimage.aspx?id=5529&type=deputado"
     },
     "portrait": null
   },
@@ -2159,7 +2259,11 @@
       "label": "Rádio Vizela · absolvição de 11-07-2024, notícia de 17-07",
       "href": "https://www.radiovizela.pt/noticia-dinis-costa-e-dora-gaspar-ilibados-das-acusacoes-do-mp"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Rádio Vizela (à direita)",
+      "href": "https://www.radiovizela.pt/noticia-dinis-costa-e-dora-gaspar-ilibados-das-acusacoes-do-mp",
+      "imageUrl": "https://radiovizela.pt/gestao/img_noticias/f5362a8b273aa8c5b5c2f46adbb648ec.jpg"
+    },
     "portrait": null
   },
   {
@@ -2174,7 +2278,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=40",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=40&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=40&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20220520183628id_/https://app.parlamento.pt/webutils/getimage.aspx?id=40&type=deputado"
     },
     "portrait": null
   },
@@ -2190,7 +2295,11 @@
       "label": "Tribunal de Contas · sentença 9/2025",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2025/st009-2025-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Mensageiro de Bragança",
+      "href": "https://www.mdb.pt/noticia/justica-mantem-condenacao-duarte-moreno-devido-ao-licenciamento-da-corrica-de-luxo",
+      "imageUrl": "https://www.mdb.pt/sites/default/files/styles/w900/public/2020-01/duarte-moreno-facebook.jpg?itok=0viyv9-Y"
+    },
     "portrait": null
   },
   {
@@ -2425,7 +2534,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=1022",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1022&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1022&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20200214070947id_/http://app.parlamento.pt/webutils/getimage.aspx?id=1022&type=deputado"
     },
     "portrait": null
   },
@@ -2438,7 +2548,11 @@
       "label": "RTP · evolução dos recursos e absolvição",
       "href": "https://www.rtp.pt/noticias/politica/relao-absolve-ftima-felgueiras_n558736"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · RTP",
+      "href": "https://www.rtp.pt/noticias/politica/relao-absolve-ftima-felgueiras_n558736",
+      "imageUrl": "https://cdn-images.rtp.pt/icm/noticias/images/fd/fd059178b86c5f3e92809bf503ea53d3?w=620&q=90&rect=0,0,960,526"
+    },
     "portrait": null
   },
   {
@@ -2493,7 +2607,11 @@
       "label": "DN · decisão cautelar de 18-11-2026",
       "href": "https://www.dn.pt/sociedade/violncia-domstica-deputado-municipal-no-porto-proibido-de-se-aproximar-e-de-contactar-a-vtima"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · Câmara Municipal do Porto / Já Chega!",
+      "href": "https://jachega.org/pessoas/fernando-cardoso/",
+      "imageUrl": "https://jachega.org/fotos/miniaturas/fernando-cardoso-retrato-cmp.jpg"
+    },
     "portrait": null
   },
   {
@@ -2595,7 +2713,12 @@
       "label": "Tribunal de Contas · sentença 21/2014 transitada",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2014/st021-2014-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · A Voz de Ermesinde",
+      "href": "https://www.avozdeermesinde.com/noticia.asp?Action=noticia&id=5699&idEdicao=173&idSeccao=1725",
+      "imageUrl": "https://www.avozdeermesinde.com/fotos/173/5768.JPG",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20140505041735id_/http://www.avozdeermesinde.com/fotos/173/5768.JPG"
+    },
     "portrait": null
   },
   {
@@ -2675,7 +2798,8 @@
     "portraitSource": {
       "label": "Fonte · Câmara Municipal de Tomar",
       "href": "https://www.cm-tomar.pt/municipio/camara-municipal/executivo",
-      "imageUrl": "https://www.cm-tomar.pt/images/CMT/municipio/imagens/Executivo/2025-2029/6-FFernandes-a.png"
+      "imageUrl": "https://www.cm-tomar.pt/images/CMT/municipio/imagens/Executivo/2025-2029/6-FFernandes-a.png",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20251204020541id_/https://cm-tomar.pt/images/CMT/municipio/imagens/Executivo/2025-2029/6-FFernandes-a.png"
     },
     "portrait": null
   },
@@ -2971,7 +3095,11 @@
       "label": "TdC · Acórdão 7/2026; decisão pp.14–15",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2026/ac007-2026-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Tomar na Rede",
+      "href": "https://tomarnarede.pt/destaque/helder-henriques-ps-nomeado-vereador-a-meio-tempo/",
+      "imageUrl": "https://tomarnarede.wdh-cdn.eu/wp-content/uploads/2023/04/helder-4740681_3194322512297059859_n.jpg"
+    },
     "portrait": null
   },
   {
@@ -3049,7 +3177,8 @@
     "portraitSource": {
       "label": "Fonte · Câmara Municipal da Maia",
       "href": "https://www.cm-maia.pt/institucional/camara-municipal/executivo-municipal",
-      "imageUrl": "https://www.cm-maia.pt/imgcrop/cmmaia/uploads/writer_file/image/77/hernani_ribeiro_1_150_200.JPG"
+      "imageUrl": "https://www.cm-maia.pt/imgcrop/cmmaia/uploads/writer_file/image/77/hernani_ribeiro_1_150_200.JPG",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20260216120506id_/https://www.cm-maia.pt/imgcrop/cmmaia/uploads/writer_file/image/77/hernani_ribeiro_1_150_200.JPG"
     },
     "portrait": null
   },
@@ -3065,7 +3194,8 @@
     "portraitSource": {
       "label": "Fonte · Câmara Municipal de Tomar",
       "href": "https://www.cm-tomar.pt/municipio/camara-municipal/executivo",
-      "imageUrl": "https://www.cm-tomar.pt/images/CMT/municipio/imagens/Executivo/2025-2029/5-HCristovao-a.png"
+      "imageUrl": "https://www.cm-tomar.pt/images/CMT/municipio/imagens/Executivo/2025-2029/5-HCristovao-a.png",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20251204020537id_/https://cm-tomar.pt/images/CMT/municipio/imagens/Executivo/2025-2029/5-HCristovao-a.png"
     },
     "portrait": null
   },
@@ -3078,7 +3208,11 @@
       "label": "STJ · acórdão de 03-12-2014",
       "href": "https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/366b22f689c95d0680257dfe00415619"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · Inês Gomes Lourenço / Correio da Manhã",
+      "href": "https://www.cmjornal.pt/portugal/detalhe/militar-da-gnr-hugo-ernano-salva-mulher-presa-em-carro-na-a1",
+      "imageUrl": "https://cdn.cmjornal.pt/images/2017-08/img_932x621uu2017-08-17-01-25-00-659456.jpg"
+    },
     "portrait": null
   },
   {
@@ -3109,7 +3243,11 @@
       "label": "PSD/Açores · história dos congressos e composição dos órgãos internos",
       "href": "https://psdacores.pt/wp-content/uploads/2022/07/A.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Açoriano Oriental",
+      "href": "https://www.acorianooriental.pt/noticia/humberto-melo-e-o-mandatario-de-sao-miguel-da-candidatura-de-pedro-nascimento-cabral-290931",
+      "imageUrl": "https://resources.acorianooriental.pt/images/stock/32950.jpg"
+    },
     "portrait": null
   },
   {
@@ -3217,7 +3355,11 @@
       "label": "PGD do Porto · processo 1162/20.6T9VFR",
       "href": "https://www.pgdporto.pt/proc-web/news.jsf?newsItemId=2693"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · Maria João Gala / Global Imagens / Observador",
+      "href": "https://observador.pt/2024/03/11/ex-autarca-desconhecia-uso-indevido-de-fundos-de-maneio-na-camara-de-oliveira-de-azemeis/",
+      "imageUrl": "https://bordalo.observador.pt/v2/q:60/rs:fill:980/c:1200:674:nowe:0:88/plain/https://s3.observador.pt/wp-content/uploads/2017/06/29141504/isidro-figueiredo.jpg"
+    },
     "portrait": null
   },
   {
@@ -3229,7 +3371,11 @@
       "label": "Renascença · identificação e candidatura",
       "href": "https://rr.pt/noticia/politica/2026/03/24/candidato-do-chega-detido-por-suspeitas-de-abusar-da-filha-de-cinco-anos/464260/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · AGITANews",
+      "href": "https://agitanews.com/candidato-do-chega-detido-por-suspeitas-de-abuso-sexual-da-filha-de-cinco-anos/",
+      "imageUrl": "https://agitanews.com/wp-content/uploads/2026/03/HELdfkYXQAEAqT0.jpg"
+    },
     "portrait": null
   },
   {
@@ -3241,7 +3387,12 @@
       "label": "oRegiões · retrospectiva histórica",
       "href": "https://oregioes.pt/autarcas-condenados-por-corrupcao-nos-ultimos-30-anos/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Setúbal Mais (à esquerda)",
+      "href": "https://setubalmais.pt/morreu-jacinta-ricardo-antiga-presidente-da-camara-do-montijo/",
+      "imageUrl": "https://setubalmais.pt/wp-content/uploads/2020/02/jacintaricardo_net_1_1024_2500.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20200315040406id_/https://setubalmais.pt/wp-content/uploads/2020/02/jacintaricardo_net_1_1024_2500.jpg"
+    },
     "portrait": null
   },
   {
@@ -3268,7 +3419,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=1477",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1477&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1477&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20220202215453id_/https://app.parlamento.pt/webutils/getimage.aspx?id=1477&type=deputado"
     },
     "portrait": null
   },
@@ -3281,7 +3433,11 @@
       "label": "Observador · acompanhamento de 15 Novembro 2026",
       "href": "https://observador.pt/especiais/isaltino-morais-o-novo-partido-os-tres-julgamentos-a-vista-e-uma-longa-historia-de-casos-que-passam-pela-suica-e-pela-prisao/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Notícias Oeiras",
+      "href": "https://noticias-oeiras.pt/2025/03/07/joana-baptista-as-mulheres-sao-o-pilar-da-humanidade/",
+      "imageUrl": "https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_384,h_607/https://noticias-oeiras.pt/wp-content/uploads/2025/03/jOANABATISTA.jpg"
+    },
     "portrait": null
   },
   {
@@ -3320,7 +3476,11 @@
       "label": "RTP / Lusa · decisão da Relação e antecedentes",
       "href": "https://www.rtp.pt/noticias/pais/deputado-do-psm-prefere-cumprir-prisao-a-pagar-indemnizacao-a-jardim_n38211"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · JM Madeira",
+      "href": "https://www.jm-madeira.pt/regiao/ps-confirma-joao-carlos-gouveia-como-candidato-a-camara-de-sao-vicente-EL18645313",
+      "imageUrl": "https://jm-madeira.cdn.m33cloud.com/resizer/700/-1/true/binrepository/joao-carlos-gouveia_642-8679000_20250812162752.jpg--.jpg"
+    },
     "portrait": null
   },
   {
@@ -3338,7 +3498,8 @@
     "portraitSource": {
       "label": "Fonte · Águas da Covilhã, EM",
       "href": "https://www.aguasdacovilha.pt/?cix=955&curr=2&ixf=seccao&lang=1",
-      "imageUrl": "https://www.aguasdacovilha.pt/img.php?ix=db/imagens/955.1.1666177587.1&s=320x320&t.png"
+      "imageUrl": "https://www.aguasdacovilha.pt/img.php?ix=db/imagens/955.1.1666177587.1&s=320x320&t.png",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20251206144408id_/https://www.aguasdacovilha.pt/img.php?ix=db/imagens/955.1.1666177587.1&s=320x320&t.png"
     },
     "portrait": null
   },
@@ -3485,7 +3646,11 @@
       "label": "Jornal do Centro · condenação, 8 de Novembro de 2021",
       "href": "https://www.jornaldocentro.pt/ex-presidente-de-santa-comba-dao-condenado-a-sete-anos-de-prisao-suspensa/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Diário de Viseu",
+      "href": "https://www.diarioviseu.pt/2026/08/22/faleceu-joao-lourenco-antigo-presidente-da-camara-de-santa-comba-dao/",
+      "imageUrl": "https://www.diarioviseu.pt/wp-content/uploads/sites/8/2026/08/Joao-lourenco-santa-comba-dao-2.webp"
+    },
     "portrait": null
   },
   {
@@ -3547,7 +3712,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=1242",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1242&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1242&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20210118200306id_/https://app.parlamento.pt/webutils/getimage.aspx?id=1242&type=deputado"
     },
     "portrait": null
   },
@@ -3602,7 +3768,11 @@
       "label": "O MIRANTE · confirmação pela Relação",
       "href": "https://omirante.pt/sociedade/2017-03-14-Relacao-confirma-absolvicao-de-chefe-de-gabinete-que-chamou-ladrao-a-vereador-de-Alpiarca"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · O MIRANTE",
+      "href": "https://omirante.pt/sociedade/2017-03-14-Relacao-confirma-absolvicao-de-chefe-de-gabinete-que-chamou-ladrao-a-vereador-de-Alpiarca",
+      "imageUrl": "https://images.impresa.pt/mirante/2017-03-13-joao-osorio.jpg-2"
+    },
     "portrait": null
   },
   {
@@ -3617,7 +3787,8 @@
     "portraitSource": {
       "label": "Fonte · Centro de Estudos Sociais da Universidade de Coimbra",
       "href": "https://ces.uc.pt/pt/ces/pessoas/investigadoras-es/joao-pedroso/apresentacao",
-      "imageUrl": "https://ces.uc.pt/myces/UserFiles/fotos/thumb_investigador_15_foto_20250203_1044.png"
+      "imageUrl": "https://ces.uc.pt/myces/UserFiles/fotos/thumb_investigador_15_foto_20250203_1044.png",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20260711021814id_/https://ces.uc.pt/myces/UserFiles/fotos/thumb_investigador_15_foto_20250203_1044.png"
     },
     "portrait": null
   },
@@ -3722,7 +3893,11 @@
       "label": "Diário As Beiras / Lusa · decisão em recurso",
       "href": "https://www.asbeiras.pt/relacao-mantem-condenacao-de-joao-rogerio-silva-por-dano-com-violencia/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Observador",
+      "href": "https://observador.pt/2025/09/10/antigo-conselheiro-nacional-do-chega-recorre-de-pena-por-crime-de-dano-com-violencia/",
+      "imageUrl": "https://bordalo.observador.pt/v2/q:60/rs:fill:980/c:1536:862:nowe:0:625/plain/https://s3.observador.pt/wp-content/uploads/2025/02/14155024/345463263-181432561070505-2421629396369393544-n.jpg"
+    },
     "portrait": null
   },
   {
@@ -3887,7 +4062,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=1581",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1581&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1581&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20180502040424id_/http://app.parlamento.pt/webutils/getimage.aspx?id=1581&type=deputado"
     },
     "portrait": null
   },
@@ -3903,7 +4079,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=7530",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=7530&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=7530&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20240312171058id_/https://app.parlamento.pt/webutils/getimage.aspx?id=7530&type=deputado"
     },
     "portrait": null
   },
@@ -3922,7 +4099,8 @@
     "portraitSource": {
       "label": "Fonte · CDU · arquivo das eleições autárquicas",
       "href": "https://www.cdu.pt/2013/Set%C3%BAbal/Seixalb639.html?%24Path=%2F&%24Version=1&page=1",
-      "imageUrl": "https://www.cdu.pt/2013/sites/default/files/imagecache/pag_concelho_candidato/%252Fimages/candidatos/seixal_cm_joaquim_santos.jpg"
+      "imageUrl": "https://www.cdu.pt/2013/sites/default/files/imagecache/pag_concelho_candidato/%252Fimages/candidatos/seixal_cm_joaquim_santos.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20170222062922id_/http://www.cdu.pt/2013/sites/default/files/imagecache/pag_concelho_candidato/%252Fimages/candidatos/seixal_cm_joaquim_santos.jpg"
     },
     "portrait": null
   },
@@ -3968,8 +4146,13 @@
       "href": "https://jornaldeleiria.pt/index.php/noticia/pedrogao-grande-tribunal-da-relacao-confirma-absolvicao-dos-arguidos-no-processo-dos-incendios"
     },
     "portraitSource": {
-      "label": "Ver fotografia · Município de Figueiró dos Vinhos",
-      "href": "https://www.cm-figueirodosvinhos.pt/images/revista_municipal/pdf/revista_municipal_02.pdf#page=3"
+      "label": "Fonte · Jornal de Leiria",
+      "href": "https://www.jornaldeleiria.pt/noticia/jorge-abreu-o-pais-nao-pode-continuar-ignorar-70-do-territor-8803",
+      "imageUrl": "https://www.jornaldeleiria.pt/uploads/e/s/e/jorge-abreu-o-pais-nao-pode-continuar-a-ignorar-70-do-territorio-770x470-ese9.jpeg",
+      "additionalSource": {
+        "label": "Ver fotografia · Município de Figueiró dos Vinhos",
+        "href": "https://www.cm-figueirodosvinhos.pt/images/revista_municipal/pdf/revista_municipal_02.pdf#page=3"
+      }
     },
     "portrait": null
   },
@@ -4041,7 +4224,11 @@
       "label": "Jornal Económico · processo consultado pelo NOVO",
       "href": "https://jornaleconomico.sapo.pt/noticias/ps-seixal-pede-destituicao-do-presidente-da-assembleia-municipal/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Diário do Distrito",
+      "href": "https://diariodistrito.sapo.pt/seixal-executivo-camarario-da-cdu-sofre-alteracao/",
+      "imageUrl": "https://diariodistrito.sapo.pt/wp-content/uploads/2018/08/jorge_goncalves.jpg"
+    },
     "portrait": null
   },
   {
@@ -4077,7 +4264,12 @@
       "label": "TdC · Sentença 9/2022; §§2 e dispositivo",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2022/st009-2022-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · DianaFM",
+      "href": "https://www.dianafm.com/jorge-nunes-e-cabeca-de-lista-do-ps-a-camara-municipal-de-reguengos-de-monsaraz/",
+      "imageUrl": "https://www.dianafm.com/wp-content/uploads/2024/09/Jorge-Nunes-720x430.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20250520015905id_/https://www.dianafm.com/wp-content/uploads/2024/09/Jorge-Nunes-720x430.jpg"
+    },
     "portrait": null
   },
   {
@@ -4150,7 +4342,11 @@
       "label": "DIÁRIO de Notícias da Madeira · sentença",
       "href": "https://www.dnoticias.pt/app/2017/2/15/189883-ex-presidente-da-camara-de-santa-cruz-condenado-a-tres-anos-de-prisao-com-pena-suspensa/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · RTP Arquivos",
+      "href": "https://arquivos.rtp.pt/conteudos/julgamento-de-jose-alberto-goncalves/",
+      "imageUrl": "https://cdn-images.rtp.pt/video_pecas/screenshots/f51/f5159a72a9aa625d296c5ad96a98bf99arq.jpg?ixlib=php-1.1.0"
+    },
     "portrait": null
   },
   {
@@ -4162,7 +4358,11 @@
       "label": "Diário de Notícias / Lusa · absolvição",
       "href": "https://www.dn.pt/arquivo/diario-de-noticias/ex-autarcas-de-ourem-absolvidos-do-crime-de-peculato-9518468.html"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · O MIRANTE",
+      "href": "https://omirante.pt/semanario/2020-12-31/politica/2020-12-29-Jose-Alho-suspende-mandato-na-Assembleia-Municipal-de-Ourem",
+      "imageUrl": "https://images.impresa.pt/mirante/2020-12-29-PAG-19.jpg/16x9/mw-900"
+    },
     "portrait": null
   },
   {
@@ -4254,8 +4454,14 @@
       "href": "https://estacaodiariajornal.sapo.pt/tondela-tribunal-da-relacao-confirmou-perda-de-mandato-de-jose-antonio-jesus/"
     },
     "portraitSource": {
-      "label": "Ver fotografia · Presidência da República",
-      "href": "https://arquivo.pt/noFrame/replay/20210115130051/https://presidencia.pt/?idc=10&idi=180061"
+      "label": "Fonte · Alive FM",
+      "href": "https://alivefm.pt/autarquicas-jose-antonio-jesus-confirmado-como-candidato-do-psd-em-tondela/",
+      "imageUrl": "https://alivefm.pt/wp-content/uploads/2021/08/maxresdefault-640x330.jpg",
+      "additionalSource": {
+        "label": "Ver fotografia · Presidência da República",
+        "href": "https://arquivo.pt/noFrame/replay/20210115130051/https://presidencia.pt/?idc=10&idi=180061"
+      },
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20210803184511id_/https://alivefm.pt/wp-content/uploads/2021/08/maxresdefault-640x330.jpg"
     },
     "portrait": null
   },
@@ -4486,7 +4692,8 @@
     "portraitSource": {
       "label": "Fonte · Daniel Pestana / Câmara Municipal de Reguengos de Monsaraz",
       "href": "https://www.cm-reguengos-monsaraz.pt/jose-calixto-vai-receber-o-premio-personalidade-do-ano-da-associacao-de-municipios-portugueses-do-vinho-2/",
-      "imageUrl": "https://www.cm-reguengos-monsaraz.pt/wp-content/uploads/2021/06/josecalixto.jpg"
+      "imageUrl": "https://www.cm-reguengos-monsaraz.pt/wp-content/uploads/2021/06/josecalixto.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20210611065749id_/https://www.cm-reguengos-monsaraz.pt/wp-content/uploads/2021/06/josecalixto.jpg"
     },
     "portrait": null
   },
@@ -4605,7 +4812,11 @@
       "label": "O MIRANTE · confirmação pelo Supremo e execução da perda de mandato",
       "href": "https://omirante.pt/semanario/2017-05-04/sociedade/2017-05-03-Supremo-determinou-perda-de-mandato-do-presidente-da-Junta-de-Fraguas"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Junta de Freguesia de Fráguas",
+      "href": "https://www.jf-fraguas.pt/autarquia/autarcas/assembleia",
+      "imageUrl": "https://www.jf-fraguas.pt/cache/450x563-crop/images/autarquia/autarcas/19/imagem_1729514582.png"
+    },
     "portrait": null
   },
   {
@@ -4647,8 +4858,14 @@
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2024/st010-2024-3s.pdf"
     },
     "portraitSource": {
-      "label": "Ver fotografia · Partido Socialista · autárquicas de 2021",
-      "href": "https://ps.pt/wp-content/uploads/2021/08/Candidatos-Autarquicos-Todos-os-Distritos-V2.pdf#page=279"
+      "label": "Fonte · Estação Diária",
+      "href": "https://estacaodiariajornal.sapo.pt/grande-entrevista-com-o-presidente-borges-da-silva/",
+      "imageUrl": "https://estacaodiariajornal.sapo.pt/wp-content/uploads/sites/15/2021/09/Borges-da-Silva-2-entre-conteudos-159x300.jpg",
+      "additionalSource": {
+        "label": "Ver fotografia · Partido Socialista · autárquicas de 2021",
+        "href": "https://ps.pt/wp-content/uploads/2021/08/Candidatos-Autarquicos-Todos-os-Distritos-V2.pdf#page=279"
+      },
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20220505004150id_/https://estacaodiariajornal.sapo.pt/wp-content/uploads/sites/15/2021/09/Borges-da-Silva-2-entre-conteudos-159x300.jpg"
     },
     "portrait": null
   },
@@ -4688,7 +4905,11 @@
       "label": "O Regiões · retrospectiva de condenações autárquicas",
       "href": "https://oregioes.pt/autarcas-condenados-por-corrupcao-nos-ultimos-30-anos/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · RTP Arquivos (ao centro, junto à viatura)",
+      "href": "https://arquivos.rtp.pt/conteudos/prisao-preventiva-de-presidente-da-camara/",
+      "imageUrl": "https://cdn-images.rtp.pt/arquivo/2019/06/José-Custódio.png?ixlib=php-1.1.0"
+    },
     "portrait": null
   },
   {
@@ -4820,7 +5041,11 @@
       "label": "Diário de Viseu · sentença, processo e percurso eleitoral",
       "href": "https://www.diarioviseu.pt/2026/02/10/ex-autarca-jose-morgado-condenado-a-prisao-com-pena-suspensa/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Diário de Viseu",
+      "href": "https://www.diarioviseu.pt/2026/02/10/ex-autarca-jose-morgado-condenado-a-prisao-com-pena-suspensa/",
+      "imageUrl": "https://www.diarioviseu.pt/wp-content/uploads/sites/8/2026/02/Autarca-jose-morgado.webp"
+    },
     "portrait": null
   },
   {
@@ -4844,7 +5069,11 @@
       "label": "Correio da Manhã / Lusa · decisão em recurso",
       "href": "https://www.cmjornal.pt/portugal/detalhe/tribunal-de-relacao-confirma-condenacao-de-ex-presidente-de-junta-de-freguesia-de-faro"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Correio da Manhã",
+      "href": "https://www.cmjornal.pt/portugal/detalhe/ex-presidente-da-junta-ajuda-construtor-e-e-condenado",
+      "imageUrl": "https://cdn.cmjornal.pt/images/2017-12/img_219x146uu2017-12-15-01-12-00-692927.jpg"
+    },
     "portrait": null
   },
   {
@@ -4902,7 +5131,11 @@
       "label": "Mensageiro de Bragança · sentença, 21-03-2023",
       "href": "https://www.mdb.pt/noticia/antigo-autarca-da-junta-da-se-absolvido-do-crime-de-abuso-de-poder"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Mensageiro de Bragança",
+      "href": "https://www.mdb.pt/noticia/antigo-autarca-da-junta-da-se-absolvido-do-crime-de-abuso-de-poder",
+      "imageUrl": "https://www.mdb.pt/sites/default/files/styles/w900/public/2023-03/jose_pires_chega.jpeg?itok=PnSnUY4E"
+    },
     "portrait": null
   },
   {
@@ -4961,7 +5194,11 @@
       "label": "Diário de Coimbra · pronúncia e posição da defesa",
       "href": "https://www.diariocoimbra.pt/2026/09/14/jose-simao-vai-ser-julgado-por-fraude-e-abuso-de-poder/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Diário de Coimbra",
+      "href": "https://www.diariocoimbra.pt/2026/09/14/jose-simao-vai-ser-julgado-por-fraude-e-abuso-de-poder/",
+      "imageUrl": "https://www.diariocoimbra.pt/wp-content/uploads/2026/09/Entrevista-a-jose-simao-fig-scaled.webp"
+    },
     "portrait": null
   },
   {
@@ -5065,7 +5302,12 @@
       "label": "Campeão das Províncias / Lusa · julgamento",
       "href": "https://www.campeaoprovincias.pt/2021/07/07/coimbra-tribunal-condena-a-seis-anos-de-prisao-antigo-presidente-de-junta-do-botao/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Diário As Beiras",
+      "href": "https://www.asbeiras.pt/julio-retroz-condenado-a-seis-anos-de-prisao-efetiva/",
+      "imageUrl": "https://www.asbeiras.pt/wp-content/uploads/2021/01/03-Julio-Retroz-DR.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20240515154152id_/https://www.asbeiras.pt/wp-content/uploads/2021/01/03-Julio-Retroz-DR.jpg"
+    },
     "portrait": null
   },
   {
@@ -5077,7 +5319,12 @@
       "label": "O Interior · entrada na prisão após os recursos",
       "href": "https://www.ointerior.pt/arquivo/o-fim-da-linha-para-julio-santos/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Beira.pt",
+      "href": "https://beira.pt/portal/noticias/antigo-autarca-julio-santos-recandidata-independente-celorico-da-beira/",
+      "imageUrl": "https://beira.pt/wp-content/uploads/2017/07/julio-santos.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20210924031429id_/https://beira.pt/wp-content/uploads/2017/07/julio-santos.jpg"
+    },
     "portrait": null
   },
   {
@@ -5112,7 +5359,11 @@
       "label": "Funchal Notícias · evolução dos recursos",
       "href": "https://funchalnoticias.net/2017/11/28/lino-abreu-perde-no-tribunal-constitucional/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · RTP Madeira (ao microfone)",
+      "href": "https://madeira.rtp.pt/politica/tc-indefere-reclamacao-de-lino-abreu-condenado-por-corrupcao/",
+      "imageUrl": "https://cdn-images.rtp.pt/icm/images/9b/9b6c6800cebbc387bb2d2edfcdc4f345?crop=16:9&w=810?v=1690889124"
+    },
     "portrait": null
   },
   {
@@ -5157,7 +5408,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=2251",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=2251&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=2251&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20091221043346id_/http://app.parlamento.pt/webutils/getimage.aspx?id=2251&type=deputado"
     },
     "portrait": null
   },
@@ -5366,7 +5618,12 @@
       "label": "O MIRANTE · sentença e declaração do autarca",
       "href": "https://omirante.pt/semanario/2015-07-02/sociedade/2015-07-01-tribunal-decreta-perda-de-mandato-do-ex-presidente-da-junta-de-vila-cha-de-ourique"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · O MIRANTE",
+      "href": "https://omirante.pt/mem/memoria/2023-11-03-Luis-Nepomuceno-38958e82",
+      "imageUrl": "https://images.impresa.pt/mirante/2023-10-26-3---Luis-Nepomuceno.jpg-a2bac6da",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20231103204731id_/https://images.impresa.pt/mirante/2023-10-26-3---Luis-Nepomuceno.jpg-a2bac6da"
+    },
     "portrait": null
   },
   {
@@ -5393,7 +5650,8 @@
     "portraitSource": {
       "label": "Fonte · Partido Socialista",
       "href": "https://ps.pt/os-candidatos-em-vila-real/",
-      "imageUrl": "https://ps.pt/wp-content/uploads/2021/02/611_VR_SANTAMARTA.jpg"
+      "imageUrl": "https://ps.pt/wp-content/uploads/2021/02/611_VR_SANTAMARTA.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20251020175106id_/https://ps.pt/wp-content/uploads/2021/02/611_VR_SANTAMARTA.jpg"
     },
     "portrait": null
   },
@@ -5436,7 +5694,11 @@
       "label": "Correio da Manhã · sentença, 10-12-2010",
       "href": "https://www.cmjornal.pt/economia/detalhe/ex-dirigente-do-ps-com-pena-suspensa-por-corrupcao"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Correio da Manhã",
+      "href": "https://www.cmjornal.pt/economia/detalhe/luis-vilar-julgado-em-maio",
+      "imageUrl": "https://cdn.cmjornal.pt/images/2009-03/img_932x621uu2009-03-20-00-15-00-138786.jpg"
+    },
     "portrait": null
   },
   {
@@ -5464,7 +5726,12 @@
       "label": "Jornal Alto Alentejo · absolvição e entrevista ao advogado",
       "href": "https://jornalaltoalentejo.sapo.pt/2025/06/27/presidente-da-camara-de-marvao-absolvido-pelo-tribunal-da-relacao-de-evora/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Partido Social Democrata",
+      "href": "https://www.psd.pt/pt/luis-vitorino-marvao",
+      "imageUrl": "https://www.psd.pt/sites/default/files/styles/people_750x100_/public/2025-09/Marv%C3%A3o%20-%20Lu%C3%ADs%20Vitorino.png?itok=aWHzjfnk",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20260216185124id_/https://www.psd.pt/sites/default/files/styles/people_750x100_/public/2025-09/Marv%C3%A3o%20-%20Lu%C3%ADs%20Vitorino.png?itok=aWHzjfnk"
+    },
     "portrait": null
   },
   {
@@ -5700,7 +5967,11 @@
       "label": "RTP · primeira instância, 16 Julho 2012",
       "href": "https://www.rtp.pt/noticias/pais/manuel-goncalves-do-cds-recupera-mandato-no-porto_v571055"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Correio da Manhã",
+      "href": "https://www.cmjornal.pt/politica/detalhe/manuel-goncalves-pode-voltar-a-camara-do-porto",
+      "imageUrl": "https://cdn.cmjornal.pt/images/2012-09/img_932x621uu2012-09-10-20-33-00-308588.jpg"
+    },
     "portrait": null
   },
   {
@@ -5778,7 +6049,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?ID=738",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=738&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=738&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20210118204612id_/https://app.parlamento.pt/webutils/getimage.aspx?id=738&type=deputado"
     },
     "portrait": null
   },
@@ -5791,7 +6063,12 @@
       "label": "Renascença / Lusa · acórdão da Relação de Coimbra",
       "href": "https://rr.pt/noticia/pais/2022/06/24/multado-ex-vereador-que-chamou-pulha-politico-ao-autarca-de-nelas/289552/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Estação Diária",
+      "href": "https://estacaodiariajornal.sapo.pt/autarquicas-2025-manuel-marques-avanca-em-nelas-na-lista-do-cds-pp/",
+      "imageUrl": "https://estacaodiariajornal.sapo.pt/wp-content/uploads/sites/15/2021/12/MANUEL-MARQUES-cds-696x392.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20220702104734id_/https://estacaodiariajornal.sapo.pt/wp-content/uploads/sites/15/2021/12/MANUEL-MARQUES-cds-696x392.jpg"
+    },
     "portrait": null
   },
   {
@@ -5834,7 +6111,12 @@
       "label": "Rádio Vizela · absolvição noticiada em 30-07-2024",
       "href": "https://www.radiovizela.pt/noticia-tribunal-da-relacao-absolve-manuel-pedrosa-apos-recurso"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Rádio Vizela",
+      "href": "https://www.radiovizela.pt/noticia-pena-de-multa-e-perda-de-mandato-para-manuel-pedrosa-",
+      "imageUrl": "https://radiovizela.pt/gestao/img_noticias/624887cf75594a7be86d746e2136b946.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20231214153543id_/https://www.radiovizela.pt/gestao/img_noticias/624887cf75594a7be86d746e2136b946.jpg"
+    },
     "portrait": null
   },
   {
@@ -5886,7 +6168,12 @@
       "label": "Tribunal de Contas · sentença 11/2024",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2024/st011-2024-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Notícias da Covilhã",
+      "href": "https://noticiasdacovilha.pt/manuel-rodrigues-e-o-candidato-do-psd-a-penamacor/",
+      "imageUrl": "https://noticiasdacovilha.pt/wp-content/uploads/elementor/thumbs/10-manuel-Joaquim-Robalo-DR1-scaled-e1753189797375-r94vcufic88x0jf93dy2dtle9lrnm75ttcgvcytn5c.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20250912033403id_/https://noticiasdacovilha.pt/wp-content/uploads/elementor/thumbs/10-manuel-Joaquim-Robalo-DR1-scaled-e1753189797375-r94vcufic88x0jf93dy2dtle9lrnm75ttcgvcytn5c.jpg"
+    },
     "portrait": null
   },
   {
@@ -5958,8 +6245,14 @@
       "href": "https://diariodarepublica.pt/dr/detalhe/acordao/2390-2024-877896975"
     },
     "portraitSource": {
-      "label": "Ver fotografia · Câmara Municipal de Arouca",
-      "href": "https://www.cm-arouca.pt/municipio/executivo/membros/margarida-belem/"
+      "label": "Fonte · Sen7ir",
+      "href": "https://www.sen7ir.pt/4776846570/margarida-belem-conquista-a-camara-municipal-de-arouca/",
+      "imageUrl": "https://asset.skoiy.com/rdo3zh2o4jn88em4/byonmnunkwax.png?w=1560&q=80&crop=1080,720,0,315",
+      "additionalSource": {
+        "label": "Ver fotografia · Câmara Municipal de Arouca",
+        "href": "https://www.cm-arouca.pt/municipio/executivo/membros/margarida-belem/"
+      },
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20251019184835id_/https://asset.skoiy.com/rdo3zh2o4jn88em4/byonmnunkwax.png?w=1560&q=80&crop=1080,720,0,315"
     },
     "portrait": null
   },
@@ -6207,7 +6500,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=2087",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=2087&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=2087&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20210118205504id_/https://app.parlamento.pt/webutils/getimage.aspx?id=2087&type=deputado"
     },
     "portrait": null
   },
@@ -6318,7 +6612,11 @@
       "label": "Tribunal de Contas · Sentença 8/2014, transitada em julgado",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2014/st008-2014-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · RTP",
+      "href": "https://www.rtp.pt/noticias/este-sabado/marina-ferreira-espera-decisao-europeia-sobre-contentores-do-barreiro-em-julho_a839277",
+      "imageUrl": "https://cdn-images.rtp.pt/icm/noticias/images/d8/d86d75ada89594aaa20b1f039767f937?w=620&q=90&rect=0,0,1024,561&auto=format"
+    },
     "portrait": null
   },
   {
@@ -6386,7 +6684,11 @@
       "label": "RTP Arquivos · Telejornal, 16-11-1992",
       "href": "https://arquivos.rtp.pt/conteudos/autarca-condenado-por-corrupcao/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · RTP Arquivos",
+      "href": "https://arquivos.rtp.pt/conteudos/autarca-condenado-por-corrupcao/",
+      "imageUrl": "https://cdn-images.rtp.pt/arquivo/2018/02/Mário-Pedra.png?ixlib=php-1.1.0"
+    },
     "portrait": null
   },
   {
@@ -6445,7 +6747,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=122",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=122&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=122&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20210118210405id_/https://app.parlamento.pt/webutils/getimage.aspx?id=122&type=deputado"
     },
     "portrait": null
   },
@@ -6559,7 +6862,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=1164",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1164&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=1164&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20210118192159id_/https://app.parlamento.pt/webutils/getimage.aspx?id=1164&type=deputado"
     },
     "portrait": null
   },
@@ -6602,8 +6906,13 @@
       "href": "https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/234fa5df66df64fd80256e9000357af5"
     },
     "portraitSource": {
-      "label": "Ver fotografia · Partido Socialista · autárquicas de 2021",
-      "href": "https://ps.pt/wp-content/uploads/2021/08/Candidatos-Autarquicos-Todos-os-Distritos-V2.pdf#page=223"
+      "label": "Fonte · O MIRANTE",
+      "href": "https://omirante.pt/sociedade/2022-05-08-rio-maior-perdeu-influencia-regional-e-nacional",
+      "imageUrl": "https://images.impresa.pt/mirante/2022-05-08-pag-24-entrevista-miguel-paulo/16x9/mw-900",
+      "additionalSource": {
+        "label": "Ver fotografia · Partido Socialista · autárquicas de 2021",
+        "href": "https://ps.pt/wp-content/uploads/2021/08/Candidatos-Autarquicos-Todos-os-Distritos-V2.pdf#page=223"
+      }
     },
     "portrait": null
   },
@@ -6789,7 +7098,11 @@
       "label": "Tribunal de Contas · Sentença 3/2015, transitada em julgado",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2015/st003-2015-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Jornal de Abrantes",
+      "href": "https://jornaldeabrantes.sapo.pt/entrevistas/neste-momento-como-estamos-o-cria-e-insustentavel-nelson-carvalho-em-entrevista",
+      "imageUrl": "https://jornaldeabrantes.sapo.pt/pic/850x460/_nelson_carvalho_2_5aa12e3b3c2bc.jpg"
+    },
     "portrait": null
   },
   {
@@ -6819,7 +7132,8 @@
     "portraitSource": {
       "label": "Fonte · Governo Regional dos Açores · Secretaria Regional da Agricultura e Alimentação",
       "href": "https://agricultura.azores.gov.pt/apresentacao-e-organica/secretaria-regional-da-agricultura-e-alimentacao/anteriores-secretarios-regionais/",
-      "imageUrl": "https://agricultura.azores.gov.pt/wp-content/uploads/2021/10/noerodrigues.jpg"
+      "imageUrl": "https://agricultura.azores.gov.pt/wp-content/uploads/2021/10/noerodrigues.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20250906125104id_/https://agricultura.azores.gov.pt/wp-content/uploads/2021/10/noerodrigues.jpg"
     },
     "portrait": null
   },
@@ -6833,8 +7147,13 @@
       "href": "https://www.dn.pt/arquivo/diario-de-noticias/nuno-cardoso-e-absolvido-e-lanca-ataque-a-rui-rio.html"
     },
     "portraitSource": {
-      "label": "Ver fotografia · Arquivo Histórico da Presidência da República",
-      "href": "https://www.arquivo.presidencia.pt/details?detailsType=Description&id=130973"
+      "label": "Foto · Luís Vieira / Record",
+      "href": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/fc-porto/detalhe/nuno-cardoso-executivo-camarario-esta-contra-o-fc-porto",
+      "imageUrl": "https://cdn.record.pt/images/2007-12/img_920x518uu2007-12-11-15-50-42-45866.jpg",
+      "additionalSource": {
+        "label": "Ver fotografia · Arquivo Histórico da Presidência da República",
+        "href": "https://www.arquivo.presidencia.pt/details?detailsType=Description&id=130973"
+      }
     },
     "portrait": null
   },
@@ -6908,7 +7227,8 @@
     "portraitSource": {
       "label": "Fonte · Partido Socialista",
       "href": "https://ps.pt/os-candidatos-no-distrito-de-coimbra/",
-      "imageUrl": "https://ps.pt/wp-content/uploads/2021/02/603_COIMBRA_COND.jpg"
+      "imageUrl": "https://ps.pt/wp-content/uploads/2021/02/603_COIMBRA_COND.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20251020175126id_/https://ps.pt/wp-content/uploads/2021/02/603_COIMBRA_COND.jpg"
     },
     "portrait": null
   },
@@ -6921,7 +7241,12 @@
       "label": "DN · sentença de 09-04-2026",
       "href": "https://www.dn.pt/sociedade/ex-dirigente-do-chega-condenado-por-recurso-a-prostituio-infantil"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Diário de Notícias",
+      "href": "https://www.dn.pt/sociedade/ex-dirigente-do-chega-condenado-por-recurso-a-prostituio-infantil",
+      "imageUrl": "https://media.assettype.com/dn%2F2025-02-06%2F0yo5ltyj%2FNuno-Pardal-Ribeiro.png?rect=131%2C0%2C1033%2C581&w=480&auto=format%2Ccompress&fit=max",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20260510205956id_/https://media.assettype.com/dn%2F2025-02-06%2F0yo5ltyj%2FNuno-Pardal-Ribeiro.png?rect=131%2C0%2C1033%2C581&w=480&auto=format%2Ccompress&fit=max"
+    },
     "portrait": null
   },
   {
@@ -6933,7 +7258,12 @@
       "label": "Tribunal de Contas · Acórdão 4/2009, revoga a absolvição",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2009/ac004-2009-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Litoralgarve",
+      "href": "https://litoralgarve.pt/exclusivo-eleicoes-autarquicas-2025-arquitecto-nuno-marques-em-segundo-lugar-na-lista-da-ad-coligacao-psd-cds-pp-para-a-camara-municipal-de-lagos/",
+      "imageUrl": "https://litoralgarve.pt/wp-content/uploads/2025/08/Nuno-Marques-arquitecto.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20251020193323id_/https://litoralgarve.pt/wp-content/uploads/2025/08/Nuno-Marques-arquitecto.jpg"
+    },
     "portrait": null
   },
   {
@@ -7115,7 +7445,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=2134",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=2134&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=2134&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20210118211016id_/https://app.parlamento.pt/webutils/getimage.aspx?id=2134&type=deputado"
     },
     "portrait": null
   },
@@ -7163,7 +7494,11 @@
       "label": "Observador · cumprimento de pena e libertação em 2026",
       "href": "https://observador.pt/2026/09/22/armando-vara-foi-libertado-pela-segunda-vez-a-16-de-julho-deste-ano/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · Ana Martingo / Observador (segundo a contar da esquerda)",
+      "href": "https://observador.pt/especiais/face-oculta-tres-condenados-em-liberdade-quando-sentenca-transitou-em-julgado-ha-cerca-de-um-ano/",
+      "imageUrl": "https://bordalo.observador.pt/v2/q:60/rs:fill:1440/c:1280:640:nowe:0:0/plain/https://s3.observador.pt/wp-content/uploads/2020/11/14152148/1280-juiz-carlos-alexande-e-paulo-lalanda-castro-1.jpg"
+    },
     "portrait": null
   },
   {
@@ -7226,7 +7561,12 @@
       "label": "RTP / Lusa · sentença",
       "href": "https://www.rtp.pt/noticias/pais/absolvido-ex-autarca-do-cartaxo-e-restantes-acusados-de-participacao-economica-em-negocio_n1438573"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · O MIRANTE",
+      "href": "https://omirante.pt/saude/2024-09-11-paulo-varanda-pede-a-camara-do-cartaxo-reembolso-das-custas-com-advogados-bfb87343",
+      "imageUrl": "https://images.impresa.pt/mirante/2024-09-11-original.webp-1a307e97/16x9/mw-900",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20240911210119id_/https://images.impresa.pt/mirante/2024-09-11-original.webp-1a307e97/16x9/mw-900"
+    },
     "portrait": null
   },
   {
@@ -7390,7 +7730,11 @@
       "label": "Jornal de Abrantes · leitura do acórdão",
       "href": "https://jornaldeabrantes.sapo.pt/politica/presidente-da-junta-condenado-a-5-anos-com-pena-suspensa-e-a-perda-de-mandato"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · Médio Tejo / O Regiões",
+      "href": "https://oregioes.pt/julgamento-do-ex-presidente-da-junta-de-mouriscas-inicia-com-confissoes-de-peculato-e-desculpas-sem-fundamento/",
+      "imageUrl": "https://oregioes.pt/storage/2024/09/A_Pedro-Matos_Mouriscas-e1686759193199-300x199-1.webp"
+    },
     "portrait": null
   },
   {
@@ -7526,7 +7870,11 @@
       "label": "Relação do Porto · acórdão de 20 Novembro 2019",
       "href": "https://diariodarepublica.pt/dr/detalhe/acordao/4887-2019-189794375"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · CMTV / Correio da Manhã (à esquerda)",
+      "href": "https://www.cmjornal.pt/portugal/detalhe/20180525-2131-00-ex-presidente-da-gaianima-punido",
+      "imageUrl": "https://cdn.cmjornal.pt/images/2018-05/img_932x621uu2018-05-25-21-24-00-741439.jpg"
+    },
     "portrait": null
   },
   {
@@ -7538,7 +7886,11 @@
       "label": "Acórdão n.º 96/2025",
       "href": "https://www.tribunalconstitucional.pt/tc/acordaos/20250096.html"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Diário de Notícias da Madeira",
+      "href": "https://www.dnoticias.pt/madeira/ricardo-vieira-renuncia-ao-mandato-de-deputado-FL2148766",
+      "imageUrl": "https://static-storage.dnoticias.pt/www-assets.dnoticias.pt/images/configuration/fb-9/image_content_1041436_20171009125810.jpg"
+    },
     "portrait": null
   },
   {
@@ -7693,7 +8045,12 @@
       "label": "Barlavento · comunicado municipal",
       "href": "https://www.barlavento.pt/tribunal-de-contas-condena-em-definitivo-isabel-soares-e-rogerio-pinto-no-caso-viga-douro/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Terra Ruiva",
+      "href": "https://www.terraruiva.pt/2017/04/28/rogerio-pinto-confirmado-candidato-do-psd-camara-silves/",
+      "imageUrl": "https://www.terraruiva.pt/wp-content/uploads/2017/04/rogerio-pinto-site-1.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20240217014129id_/http://www.terraruiva.pt/wp-content/uploads/2017/04/rogerio-pinto-site-1.jpg"
+    },
     "portrait": null
   },
   {
@@ -7821,7 +8178,11 @@
       "label": "Tribunal de Contas · sentença 37/2024",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/3s/Documents/2024/st037-2024-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Postal do Algarve",
+      "href": "https://postal.pt/nacional/rui-andre-a-meio-caminho-de-revolucionar-monchique-entrevista/",
+      "imageUrl": "https://postal.pt/wp-content/uploads/2023/10/final-rui-andre.jpeg"
+    },
     "portrait": null
   },
   {
@@ -7907,7 +8268,11 @@
       "label": "Polícia Judiciária · operação e direcção do inquérito",
       "href": "https://www.policiajudiciaria.pt/operacao-imergente-buscas-em-autarquias-por-crimes-de-prevaricacao/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · Partido Socialista de Oeiras / Observador",
+      "href": "https://observador.pt/especiais/operacao-imergente-as-ligacoes-socialistas-os-contratos-suspeitos-e-o-acordo-em-oeiras/",
+      "imageUrl": "https://bordalo.observador.pt/v2/q:60/rs:fill:1440/c:1361:766:nowe:57:0/plain/https://s3.observador.pt/wp-content/uploads/2026/05/28220353/captura-de-ecra-2026-05-28-as-220323.jpg"
+    },
     "portrait": null
   },
   {
@@ -7977,7 +8342,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=5581",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=5581&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=5581&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20220216143542id_/https://app.parlamento.pt/webutils/getimage.aspx?id=5581&type=deputado"
     },
     "portrait": null
   },
@@ -7990,7 +8356,11 @@
       "label": "A Voz de Trás-os-Montes · 29-01-2025",
       "href": "https://www.avozdetrasosmontes.pt/ex-presidente-de-camara-absolvido-de-todos-os-crimes-de-que-estava-acusado/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Diário de Trás-os-Montes",
+      "href": "https://www.diariodetrasosmontes.com/noticia/tribunal-absolveu-ex-presidente-de-ribeira-de-pena-rui-vaz-alves-de-todos-os-crimes",
+      "imageUrl": "https://cdn.diariodetrasosmontes.com/images/noticias/22014/qAVV4ULs-tribunal-absolveu-ex-presidente-de-ribeira-de-pena-rui-vaz-alves-de-todos-os-crimes.jpg?width=800&quality=75"
+    },
     "portrait": null
   },
   {
@@ -8029,7 +8399,11 @@
       "label": "Diário de Trás-os-Montes / Lusa · trânsito e posição da autarca",
       "href": "https://www.diariodetrasosmontes.com/noticia/autarca-do-pinhao-espera-parecer-sobre-procedimento-a-adotar-apos-perda-de-mandato"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Correio da Manhã",
+      "href": "https://www.cmjornal.pt/portugal/detalhe/presidente-da-junta-do-pinhao-condenada-por-crime-de-prevaricacao",
+      "imageUrl": "https://cdn.cmjornal.pt/images/2021-07/img_932x621uu2021-07-20-21-44-58-1062511.jpg"
+    },
     "portrait": null
   },
   {
@@ -8056,7 +8430,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=4095",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=4095&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=4095&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20210630090646id_/https://app.parlamento.pt/webutils/getimage.aspx?id=4095&type=deputado"
     },
     "portrait": null
   },
@@ -8069,7 +8444,11 @@
       "label": "Polícia Judiciária · operação e direcção do inquérito",
       "href": "https://www.policiajudiciaria.pt/operacao-imergente-buscas-em-autarquias-por-crimes-de-prevaricacao/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · João Porfírio / Observador (ao centro)",
+      "href": "https://observador.pt/2026/05/30/dois-vereadores-do-ps-em-lisboa-arguidos-na-operacao-imergente/",
+      "imageUrl": "https://bordalo.observador.pt/v2/q:60/rs:fill:980/c:1699:958:nowe:1661:460/plain/https://s3.observador.pt/wp-content/uploads/2025/10/10213639/jporfirio-eleicoes-autarquicas-ps-descida-chiado-10-10-02-8-scaled.jpg"
+    },
     "portrait": null
   },
   {
@@ -8169,7 +8548,11 @@
       "label": "Comarca de Leiria · recorte do Jornal de Leiria/Lusa de 20 de Maio de 2025",
       "href": "https://comarcas.csm.org.pt/leiria/blog/2025/05/26/pedrogao-grande-tribunal-constitucional-rejeita-recurso-no-processo-da-reconstrucao-das-casas/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Jornal de Leiria",
+      "href": "https://www.jornaldeleiria.pt/noticia/reduzida-pena-ao-ex-presidente-da-camara-de-castanheira-de-pera",
+      "imageUrl": "https://www.jornaldeleiria.pt/uploads/k/9/s/valdemar-alves-770x470-k9sl_facebook.jpeg"
+    },
     "portrait": null
   },
   {
@@ -8236,7 +8619,11 @@
       "label": "O MINHO / Lusa · 28-03-2019",
       "href": "https://ominho.pt/relacao-absolve-ex-autarca-de-moncao-de-peculato-e-condena-o-por-falsificacao/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · O MINHO",
+      "href": "https://ominho.pt/relacao-absolve-ex-autarca-de-moncao-de-peculato-e-condena-o-por-falsificacao/",
+      "imageUrl": "https://ominho.pt/wp-content/uploads/2019/03/Vasques-Branco.jpeg"
+    },
     "portrait": null
   },
   {
@@ -8314,7 +8701,11 @@
       "label": "PGR · informação de 5 de Novembro de 2026",
       "href": "https://www.ministeriopublico.pt/sites/default/files/2026-11/nota-para-a-comunicacao-social-operacao-influencer-informacao.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · Diogo Ventura / Observador",
+      "href": "https://observador.pt/2025/01/29/operacao-influencer-ministerio-publico-abre-novo-inquerito-por-suspeitas-de-violacao-de-segredo-de-estado/",
+      "imageUrl": "https://bordalo.observador.pt/v2/q:60/rs:fill:980/c:3000:1687:nowe:0:156/plain/https://s3.observador.pt/wp-content/uploads/2024/01/29155334/dventura-caso-edp-29jan-vitor-escaria-2.jpg"
+    },
     "portrait": null
   },
   {
@@ -8412,7 +8803,11 @@
       "label": "O MINHO · absolvição e revogação das perdas, 25 Fevereiro 2022",
       "href": "https://ominho.pt/ex-administradores-dos-tranportes-urbanos-de-braga-absolvidos-de-corrupcao/"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Foto · CMTV / Correio da Manhã",
+      "href": "https://www.cmjornal.pt/portugal/detalhe/autarca_de_braga_detido_alega_falta_de_dinheiro",
+      "imageUrl": "https://cdn.cmjornal.pt/images/2016-02/img_932x621uu2016-02-09-00-28-00-512978.jpg"
+    },
     "portrait": null
   },
   {
@@ -8555,7 +8950,11 @@
       "label": "Tribunal de Contas · Sentença n.º 47/2014, de 08-07-2014",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Sentencas/srmtc/Documents/2014/st047-2014-srmtc.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Funchal Notícias",
+      "href": "https://funchalnoticias.net/2017/03/02/martinho-camara-e-o-candidato-do-cds-pp-na-calheta/",
+      "imageUrl": "https://i0.wp.com/funchalnoticias.net/wp-content/uploads/2017/03/martinho-b.jpg?resize=640%2C427&ssl=1"
+    },
     "portrait": null
   },
   {
@@ -8594,7 +8993,8 @@
     "portraitSource": {
       "label": "Fonte · Assembleia da República",
       "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=2217",
-      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=2217&type=deputado"
+      "imageUrl": "https://app.parlamento.pt/webutils/getimage.aspx?id=2217&type=deputado",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20261007153334id_/https://app.parlamento.pt/webutils/getimage.aspx?id=2217&type=deputado"
     },
     "portrait": null
   },
@@ -8610,7 +9010,8 @@
     "portraitSource": {
       "label": "Fonte · CDU · arquivo das eleições autárquicas",
       "href": "https://www.cdu.pt/2013/%C3%A9vora.html",
-      "imageUrl": "https://www.cdu.pt/2013/sites/default/files/imagecache/candidato_pag_distrito_candidato/%252Fimages/candidatos/vendas_novas_am_jose_filipe_barradas.jpg"
+      "imageUrl": "https://www.cdu.pt/2013/sites/default/files/imagecache/candidato_pag_distrito_candidato/%252Fimages/candidatos/vendas_novas_am_jose_filipe_barradas.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20170225224506id_/http://www.cdu.pt/2013/sites/default/files/imagecache/candidato_pag_distrito_candidato/%252Fimages/candidatos/vendas_novas_am_jose_filipe_barradas.jpg"
     },
     "portrait": null
   },
@@ -8626,7 +9027,12 @@
       "label": "Tribunal de Contas · Acórdão n.º 12/2016, de 01-06-2016",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac012-2016-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Arquivo da Universidade do Porto",
+      "href": "https://arquivoatom.up.pt/index.php/mario-almeida",
+      "imageUrl": "https://arquivoatom.up.pt/uploads/r/yijc3/d/4/8/d4849e811c513e5f629aa7c84e4df41b4ddfc693b534e03b90ac0623c3c8ee5d/Mario_Almeida_142.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20250308071741id_/https://arquivoatom.up.pt/uploads/r/yijc3/d/4/8/d4849e811c513e5f629aa7c84e4df41b4ddfc693b534e03b90ac0623c3c8ee5d/Mario_Almeida_142.jpg"
+    },
     "portrait": null
   },
   {
@@ -8797,7 +9203,8 @@
     "portraitSource": {
       "label": "Fonte · Câmara Municipal do Seixal",
       "href": "https://www.cm-seixal.pt/executivo-municipal/camara-municipal-do-seixal",
-      "imageUrl": "https://www.cm-seixal.pt/sites/default/files/paulo_silva_presidente_cms.png"
+      "imageUrl": "https://www.cm-seixal.pt/sites/default/files/paulo_silva_presidente_cms.png",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20251206081723id_/https://www.cm-seixal.pt/sites/default/files/paulo_silva_presidente_cms.png"
     },
     "portrait": null
   },
@@ -8814,7 +9221,11 @@
       "label": "Administração Eleitoral · presidentes de junta eleitos em 2025",
       "href": "https://www.sg.mai.gov.pt/pt/AdministracaoEleitoral/Autarquias/RegistoEleitosLocais/Documents/Lista%20Eleitos%20Locais/PresidentesJF.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Sete Jornal",
+      "href": "https://setejornal.pt/5978-2/",
+      "imageUrl": "https://setejornal.pt/wp-content/uploads/2026/11/Roberto-Bogas_PJ-Manhente_BCL.jpg"
+    },
     "portrait": null
   },
   {
@@ -8828,7 +9239,11 @@
       "label": "Município de Viana do Castelo · acta de 30-09-2022",
       "href": "https://www.cm-viana-castelo.pt/cmvianadocastelo/uploads/document/file/3664/reuniao_ordinaria_de_30_de_setembro_de_2022__2021_2025__ata_no_4_2022.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · A Aurora do Lima",
+      "href": "https://auroradolima.com/regional/rui-mesquita-demite-se-do-cargo-de-presidente/",
+      "imageUrl": "https://auroradolima.com/wp-content/uploads/2024/01/Rui-Mesquita.webp"
+    },
     "portrait": null
   },
   {
@@ -8844,7 +9259,12 @@
       "label": "CNE · resultados oficiais das autárquicas de 2017",
       "href": "https://www.cne.pt/sites/default/files/dl/al2017_mapa_resultados.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Junta de Freguesia de Eiras",
+      "href": "https://www.freguesias.pt/portal/autarcas.php?cod=060313",
+      "imageUrl": "https://www.freguesias.pt/resize_imagem.php?src=../../imagens/060313/autarcas/presidente_e3afa.jpg&w=110&h=115&zc=1",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20251112142350id_/http://www.freguesias.pt/resize_imagem.php?src=../../imagens/060313/autarcas/presidente_e3afa.jpg&w=110&h=115&zc=1"
+    },
     "portrait": null
   },
   {
@@ -8920,7 +9340,12 @@
       "label": "RTP / Lusa · resultados autárquicos em Coruche, 09-10-2005",
       "href": "https://www.rtp.pt/noticias/pais/dionisio-mendes-ps-reeleito-presidente-cm-de-coruche_n18383"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · O MIRANTE",
+      "href": "https://omirante.pt/politica/2025-05-22-dionisio-mendes-regressa-a-politica-como-candidato-independente-a-camara-de-coruche-e4d64d9d",
+      "imageUrl": "https://images.impresa.pt/mirante/2025-05-22-original.webp-e6a49782",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20250522205812id_/https://images.impresa.pt/mirante/2025-05-22-original.webp-e6a49782"
+    },
     "portrait": null
   },
   {
@@ -9052,7 +9477,8 @@
     "portraitSource": {
       "label": "Fonte · Câmara Municipal de Mogadouro",
       "href": "https://www.mogadouro.pt/municipio/camara-municipal/quadro-de-presidentes",
-      "imageUrl": "https://www.mogadouro.pt/thumbs/cmmogadouro/uploads/writer_file/image/616/presid_camara_red17_1_980_2500.png"
+      "imageUrl": "https://www.mogadouro.pt/thumbs/cmmogadouro/uploads/writer_file/image/616/presid_camara_red17_1_980_2500.png",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20230424103628id_/https://www.mogadouro.pt/thumbs/cmmogadouro/uploads/writer_file/image/616/presid_camara_red17_1_980_2500.png"
     },
     "portrait": null
   },
@@ -9099,7 +9525,12 @@
       "label": "Tribunal de Contas · relatório 9/2021 da 2.ª Secção, decisão penal e trânsito",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/Relatorios/RelatoriosVerificacaoInternaContas/Documents/2021/vic-dgtc-rel009-2021-2s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · União das Freguesias de Tondela e Nandufe",
+      "href": "https://uniaodasfreguesiastondelanandufe.pt/historial-presidentes/",
+      "imageUrl": "https://uniaodasfreguesiastondelanandufe.pt/wp-content/uploads/elementor/thumbs/historial_presesidentes_1-scaled-pmo1y56atwrvn0r3fmbmsa40gsm2aa3x2i6q0lryc4.jpeg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20231218204420id_/https://uniaodasfreguesiastondelanandufe.pt/wp-content/uploads/elementor/thumbs/historial_presesidentes_1-scaled-pmo1y56atwrvn0r3fmbmsa40gsm2aa3x2i6q0lryc4.jpeg"
+    },
     "portrait": null
   },
   {
@@ -9145,7 +9576,11 @@
       "label": "Tribunal de Contas · acórdão 6/2025, plenário da 3.ª Secção",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2025/ac006-2025-3s.pdf"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Dão Wine Academy",
+      "href": "https://daowineacademy.com/pt/joao-paulo-gouveia",
+      "imageUrl": "https://www.daowineacademy.com/media/1/fotos/317/15999483752350l.jpg"
+    },
     "portrait": null
   },
   {
@@ -9210,7 +9645,12 @@
       "label": "O MIRANTE · pronúncia, recurso e posição de Carlos Neves, 06-12-2025",
       "href": "https://omirante.pt/sociedade/2025-12-06-autarcas-do-anterior-executivo-da-junta-de-fatima-sao-arguidos-no-caso-da-casa-mortuaria-8c3b56fe"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Junta de Freguesia de Fátima",
+      "href": "https://www.freguesiadefatima.pt/pt/autarquia/executivo",
+      "imageUrl": "https://www.freguesiadefatima.pt/pic/400x200/3543_1carlos_ferreira_neves_presidente_da_junta_691f510f56806.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20251204171849id_/https://www.freguesiadefatima.pt/pic/400x200/3543_1carlos_ferreira_neves_presidente_da_junta_691f510f56806.jpg"
+    },
     "portrait": null
   },
   {
@@ -9224,7 +9664,12 @@
       "label": "O MIRANTE · pronúncia, recurso e posição de Carlos Neves, 06-12-2025",
       "href": "https://omirante.pt/sociedade/2025-12-06-autarcas-do-anterior-executivo-da-junta-de-fatima-sao-arguidos-no-caso-da-casa-mortuaria-8c3b56fe"
     },
-    "portraitSource": null,
+    "portraitSource": {
+      "label": "Fonte · Junta de Freguesia de Fátima",
+      "href": "https://www.freguesiadefatima.pt/pt/autarquia/executivo",
+      "imageUrl": "https://www.freguesiadefatima.pt/pic/400x200/3545_3antonio_jorge_neves_oliveira_tesoureiro_691f512d49217.jpg",
+      "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20251204171856id_/https://www.freguesiadefatima.pt/pic/400x200/3545_3antonio_jorge_neves_oliveira_tesoureiro_691f512d49217.jpg"
+    },
     "portrait": null
   },
   {
