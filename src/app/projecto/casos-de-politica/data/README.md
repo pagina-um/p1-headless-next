@@ -5,7 +5,7 @@ Imported on 2026-11-20 from the published prototype, version 21, source commit
 
 - `casos.json`: 514 cases (464 imported and 50 added in subsequent editorial reviews), including 7 party-account decisions.
 - `documentos.json`: 1 reference document, excluded from case totals.
-- `pessoas.json`: 603 people (including the two officials previously indexed together as José Graça); 466 records display a photograph.
+- `pessoas.json`: 603 people (including the two officials previously indexed together as José Graça); 477 records display a photograph.
 - `partidos.json`: 24 current and 4 historical parties, with registration sources and symbol provenance.
 - `manifesto.json`: edition metadata, coverage and the preserved case alias.
 
