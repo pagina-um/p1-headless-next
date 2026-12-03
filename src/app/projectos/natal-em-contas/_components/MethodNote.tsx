@@ -17,7 +17,9 @@ export function MethodNote() {
       <p>
         O total da pesquisa soma os valores globais dos contratos indexados.
         Quando um contrato abrange outras edições ou eventos, a ficha indica a
-        parcela desta quadra sempre que os documentos permitem apurá-la.{" "}
+        parcela documentada. Nos contratos natalícios sem preço por edição,
+        dividimos o montante aplicável pelo número de edições e identificamos o
+        resultado como média estimada.{" "}
         <Link href={`${base}/metodo`}>Metodologia e fontes</Link>
       </p>
     </aside>

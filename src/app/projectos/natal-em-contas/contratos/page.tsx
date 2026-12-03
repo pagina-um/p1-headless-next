@@ -15,6 +15,7 @@ import {
   records,
   selectRows,
   seasonAmount,
+  seasonEstimate,
   slug,
   sorted,
   sum,
@@ -73,6 +74,7 @@ export default async function Page({
     records.flatMap((r) => (r.signed ? [r.signed.slice(0, 4)] : []))
   ).reverse();
   const apportioned = rows.filter((r) => seasonAmount(r) != null);
+  const estimates = rows.filter((r) => seasonEstimate(r) != null);
   return (
     <ProjectoShell slug={slug} nav={nav}>
       <h2>Pesquisar contratos</h2>
@@ -204,8 +206,10 @@ export default async function Page({
         rows.some((r) => r.scope === "Misto/plurianual") && (
           <p>
             {apportioned.length
-              ? `Valor atribuído à quadra em ${apportioned.length} contratos com parcela apurada, excluindo o apoio social: ${euros(sum(apportioned, seasonAmount))}.`
+              ? `Valor documentado da quadra em ${apportioned.length} contratos com parcela apurada, excluindo o apoio social: ${euros(sum(apportioned, seasonAmount))}.`
               : "Parcela da quadra por apurar nos contratos seleccionados."}
+            {estimates.length > 0 &&
+              ` Médias estimadas de ${estimates.length} contrato(s): ${euros(sum(estimates, seasonEstimate))}. Total com estimativas: ${euros(sum(apportioned, seasonAmount) + sum(estimates, seasonEstimate))}.`}
           </p>
         )}
       {rows.length === 0 && (
@@ -231,6 +235,9 @@ export default async function Page({
               {formatDate(r.published)}
             </span>
             <strong className="block">{euros(r.amount)}</strong>
+            {seasonEstimate(r) != null && (
+              <span>Média estimada da quadra · {euros(seasonEstimate(r))}</span>
+            )}
           </li>
         ))}
       </ul>
