@@ -12,6 +12,7 @@ import {
   formatDate,
   href,
   indexed,
+  headerImage,
   nav,
   pending,
   rankingByTown,
@@ -68,14 +69,7 @@ export default async function Page({
     ],
   ] as const;
   return (
-    <ProjectoShell
-      slug={slug}
-      nav={nav}
-      headerImage={{
-        src: "/projectos/natal-em-contas/praca-em-festa.webp",
-        alt: "Ilustração de uma praça portuguesa com uma árvore de Natal iluminada e fogo-de-artifício sobre a torre do relógio.",
-      }}
-    >
+    <ProjectoShell slug={slug} nav={nav} headerImage={headerImage}>
       <p>
         Levantamento até {formatDate(date)}. Os valores abrangem o Natal e a
         passagem de ano de {edition}. O apoio social é apresentado em separado.

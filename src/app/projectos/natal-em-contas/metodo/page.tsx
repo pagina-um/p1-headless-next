@@ -13,6 +13,7 @@ import {
   href,
   indexed,
   method,
+  headerImage,
   nav,
   pending,
   slug,
@@ -43,7 +44,7 @@ function SourceText({ text }: { text: string }) {
 }
 export default function Page() {
   return (
-    <ProjectoShell slug={slug} nav={nav}>
+    <ProjectoShell slug={slug} nav={nav} headerImage={headerImage}>
       <div className="max-w-3xl">
         <h2>Metodologia e fontes</h2>
         <p>
