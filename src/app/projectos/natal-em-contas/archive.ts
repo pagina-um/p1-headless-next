@@ -6,6 +6,10 @@ import review from "./data/reparticoes.json";
 
 export const slug = "natal-em-contas";
 export const base = `/projectos/${slug}`;
+export const headerImage = {
+  src: `${base}/praca-em-festa.webp`,
+  alt: "Ilustração de uma praça portuguesa com uma árvore de Natal iluminada e fogo-de-artifício sobre a torre do relógio.",
+};
 export const catalog = `${base}/contratos`;
 export const excel = `${base}/levantamento.xlsx`;
 export const nav = [

@@ -10,6 +10,7 @@ import {
   excel,
   formatDate,
   href,
+  headerImage,
   nav,
   places,
   records,
@@ -76,7 +77,7 @@ export default async function Page({
   const apportioned = rows.filter((r) => seasonAmount(r) != null);
   const estimates = rows.filter((r) => seasonEstimate(r) != null);
   return (
-    <ProjectoShell slug={slug} nav={nav}>
+    <ProjectoShell slug={slug} nav={nav} headerImage={headerImage}>
       <h2>Pesquisar contratos</h2>
       <p>
         Escolha um ou vários concelhos, procedimentos e temáticas. A pesquisa
