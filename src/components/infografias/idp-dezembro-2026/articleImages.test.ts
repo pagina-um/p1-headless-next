@@ -23,8 +23,8 @@ const img = (file: string) => `<img src="${media}${file}-image.png" alt="" />`;
 const figure = (file: string) => `<figure>${img(file)}</figure>`;
 
 test("overrides only the published article and its eleven attachments", async () => {
-  const normal = await getArticleParserOptions("outra-noticia");
-  expect(normal).toBe(parserOptions);
+  expect(await getArticleParserOptions("outra-noticia")).toBeUndefined();
+  const normal = parserOptions;
   const photos = [
     "K9UmABfr",
     "VJSKYAt4",

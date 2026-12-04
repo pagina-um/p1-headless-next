@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { HTMLReactParserOptions } from "html-react-parser";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { PostHeader } from "@/components/post/PostHeader";
@@ -141,15 +142,18 @@ async function getArticleAudio(postId: number): Promise<ArticleAudio | null> {
   }
 }
 
-async function PostComponent({ slug }: { slug: string }) {
+async function PostComponent({
+  slug,
+  options,
+}: {
+  slug: string;
+  options?: HTMLReactParserOptions;
+}) {
   const { data, error } = await getPostBySlug(slug);
   if (!data?.postBy || error) {
     notFound();
   }
-  const [audio, bodyOptions] = await Promise.all([
-    getArticleAudio(data.postBy.databaseId),
-    getArticleParserOptions(slug),
-  ]);
+  const audio = await getArticleAudio(data.postBy.databaseId);
   return (
     <>
       <article>
@@ -158,7 +162,7 @@ async function PostComponent({ slug }: { slug: string }) {
           {audio && <ArticlePlayer audio={audio} />}
           <PostContent
             content={data.postBy?.content || ""}
-            options={bodyOptions}
+            options={options}
             shouldInjectDonation={
               !data.postBy.categories?.nodes.some(
                 (category) => category.name === "Recensões"
@@ -190,10 +194,14 @@ export default async function PostPage({ params }: PostPageProps) {
     return <HistoriaArticle historia={historia} />;
   }
 
-  return (
-    <Suspense fallback={<PostLoadingUI />}>
-      <PostComponent slug={slug} />
-    </Suspense>
+  const options = await getArticleParserOptions(slug);
+  const article = <PostComponent slug={slug} options={options} />;
+  // An inline HTML edition must be readable before hydration, including its
+  // native disclosure controls. The streamed fallback needs JS to reveal it.
+  return options ? (
+    article
+  ) : (
+    <Suspense fallback={<PostLoadingUI />}>{article}</Suspense>
   );
 }
 

@@ -1,5 +1,3 @@
-import { parserOptions } from "@/utils/wpParsing";
-
 // Keep the WordPress article, including its audio, captions and later edits.
 // Only articles listed here need a renderer for existing media attachments.
 export async function getArticleParserOptions(slug: string) {
@@ -12,5 +10,4 @@ export async function getArticleParserOptions(slug: string) {
     );
     return idpImageOptions;
   }
-  return parserOptions;
 }
