@@ -12,12 +12,10 @@ export function Caderno() {
   const frame = useRef<HTMLIFrameElement>(null);
   const [source, setSource] = useState("");
   const [height, setHeight] = useState<number>();
-  const [fragment, setFragment] = useState("");
 
   useEffect(() => {
     const show = () => {
       const hash = window.location.hash;
-      setFragment(hash);
       frame.current?.contentWindow?.postMessage(
         { type: "caderno:show", hash },
         origin
@@ -61,7 +59,6 @@ export function Caderno() {
         } else {
           window.history.replaceState(window.history.state, "", url);
         }
-        setFragment(hash);
       }
       if (message.type === "caderno:open") show();
       if (
@@ -76,7 +73,6 @@ export function Caderno() {
     window.addEventListener("message", receive);
     window.addEventListener("hashchange", show);
     window.addEventListener("popstate", show);
-    setFragment(window.location.hash);
     setSource(origin + "/?paginaum=1" + window.location.hash);
     return () => {
       window.removeEventListener("message", receive);
@@ -109,19 +105,6 @@ export function Caderno() {
           .
         </p>
       </noscript>
-      <nav
-        aria-label="Acesso à edição e aos dados"
-        className="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-2 px-4 py-4 text-sm text-stone-700"
-      >
-        <a
-          href={origin + "/" + fragment}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline"
-        >
-          Abrir o Caderno numa janela própria
-        </a>
-      </nav>
     </>
   );
 }
