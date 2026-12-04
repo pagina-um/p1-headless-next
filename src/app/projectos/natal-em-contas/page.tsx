@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ProjectoShell } from "@/components/projectos/ProjectoShell";
 import { projectoMetadata } from "@/projectos/registry";
@@ -69,16 +68,14 @@ export default async function Page({
     ],
   ] as const;
   return (
-    <ProjectoShell slug={slug} nav={nav}>
-      <Image
-        src="/projectos/natal-em-contas/praca-em-festa.webp"
-        alt="Ilustração de uma praça portuguesa com uma árvore de Natal iluminada e fogo-de-artifício sobre a torre do relógio."
-        width={1600}
-        height={595}
-        sizes="(min-width: 1280px) 1248px, calc(100vw - 2rem)"
-        priority
-        className="mb-6 block aspect-[16/9] w-full rounded-md object-cover object-[60%_24%] sm:aspect-[3/1]"
-      />
+    <ProjectoShell
+      slug={slug}
+      nav={nav}
+      headerImage={{
+        src: "/projectos/natal-em-contas/praca-em-festa.webp",
+        alt: "Ilustração de uma praça portuguesa com uma árvore de Natal iluminada e fogo-de-artifício sobre a torre do relógio.",
+      }}
+    >
       <p>
         Levantamento até {formatDate(date)}. Os valores abrangem o Natal e a
         passagem de ano de {edition}. O apoio social é apresentado em separado.
