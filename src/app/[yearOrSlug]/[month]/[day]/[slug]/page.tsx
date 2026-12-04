@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { HTMLReactParserOptions } from "html-react-parser";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { PostHeader } from "@/components/post/PostHeader";
@@ -10,6 +11,7 @@ import {
   getClient,
 } from "@/services/wp-graphql";
 import { PostContent } from "@/components/post/PostContent";
+import { getArticleParserOptions } from "@/infografias/articleImages";
 import { defaultMetadata, makeMetadataObject } from "@/utils/metadata";
 import SocialShare from "@/components/post/SocialShare";
 import { ArticleSupportModal } from "@/components/post/ArticleSupportModal";
@@ -140,7 +142,13 @@ async function getArticleAudio(postId: number): Promise<ArticleAudio | null> {
   }
 }
 
-async function PostComponent({ slug }: { slug: string }) {
+async function PostComponent({
+  slug,
+  options,
+}: {
+  slug: string;
+  options?: HTMLReactParserOptions;
+}) {
   const { data, error } = await getPostBySlug(slug);
   if (!data?.postBy || error) {
     notFound();
@@ -154,6 +162,7 @@ async function PostComponent({ slug }: { slug: string }) {
           {audio && <ArticlePlayer audio={audio} />}
           <PostContent
             content={data.postBy?.content || ""}
+            options={options}
             shouldInjectDonation={
               !data.postBy.categories?.nodes.some(
                 (category) => category.name === "Recensões"
@@ -185,10 +194,14 @@ export default async function PostPage({ params }: PostPageProps) {
     return <HistoriaArticle historia={historia} />;
   }
 
-  return (
-    <Suspense fallback={<PostLoadingUI />}>
-      <PostComponent slug={slug} />
-    </Suspense>
+  const options = await getArticleParserOptions(slug);
+  const article = <PostComponent slug={slug} options={options} />;
+  // An inline HTML edition must be readable before hydration, including its
+  // native disclosure controls. The streamed fallback needs JS to reveal it.
+  return options ? (
+    article
+  ) : (
+    <Suspense fallback={<PostLoadingUI />}>{article}</Suspense>
   );
 }
 
