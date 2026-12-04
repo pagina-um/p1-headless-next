@@ -53,6 +53,18 @@ export interface Projecto {
 
 export const PROJECTOS: Projecto[] = [
   {
+    slug: "caderno-parlamentar",
+    title: "Caderno Parlamentar",
+    kicker: "Índice de Desempenho Parlamentar",
+    description:
+      "Consulte a classificação dos deputados em funções, o trabalho de cada um e os registos de plenário e de comissões da Assembleia da República.",
+    icon: "landmark",
+    color: "#28613F",
+    colorDark: "#1B462E",
+    publishedAt: "2026-12-04",
+    credits: "PÁGINA UM",
+  },
+  {
     slug: "natal-em-contas",
     title: "Natal em Contas",
     kicker: "Contratação pública do Natal e da passagem de ano",
