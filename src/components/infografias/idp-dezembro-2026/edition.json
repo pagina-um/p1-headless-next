@@ -1,0 +1,937 @@
+{
+  "cutoff": "2026-12-03",
+  "revision": "93c880b3df19c418408f",
+  "classified": 230,
+  "parties": {
+    "PSD": {
+      "seats": 89,
+      "mean": 37.9,
+      "min": 30.1,
+      "max": 80.6
+    },
+    "CH": {
+      "seats": 60,
+      "mean": 56.2,
+      "min": 46.4,
+      "max": 97.9
+    },
+    "PS": {
+      "seats": 58,
+      "mean": 49.8,
+      "min": 27.5,
+      "max": 77.8
+    }
+  },
+  "rankings": {
+    "national-top": [6932, 8491, 7336, 7040, 6968, 4197, 8869, 8723, 817, 1657],
+    "national-bottom": [
+      2051, 2106, 9358, 1458, 77, 1992, 8921, 9108, 2061, 8525
+    ],
+    "PSD-top": [4300, 7406, 8546, 2304, 6857, 7667],
+    "PSD-bottom": [2106, 9358, 1458, 77, 1992, 8921, 9108],
+    "CH-top": [7336, 6547, 6535, 8196, 4223],
+    "CH-bottom": [6858, 7396, 7347, 7363, 8465, 7723],
+    "PS-top": [4453, 5600, 6706, 6187, 6870],
+    "PS-bottom": [2051, 2209, 2445, 162, 5852, 1554]
+  },
+  "bureau": [
+    {
+      "title": "Presidente da Assembleia da República",
+      "ids": [2061]
+    },
+    {
+      "title": "Vice-presidentes",
+      "ids": [1897, 6858, 2209, 6945]
+    },
+    {
+      "title": "Secretários",
+      "ids": [7359, 8353, 2885, 5984]
+    },
+    {
+      "title": "Vice-secretários",
+      "ids": [5749, 6962, 8525, 7332]
+    }
+  ],
+  "members": [
+    {
+      "id": 6932,
+      "name": "Paulo Muacho",
+      "party": "L",
+      "district": "Setúbal",
+      "rank": 1,
+      "score": 98.1,
+      "points": {
+        "interventions": 25,
+        "initiatives": 25,
+        "questions": 18,
+        "travel": 1.3333333333333333,
+        "plenary": 19.85185185185185,
+        "committees": 8.880303030303029
+      }
+    },
+    {
+      "id": 8491,
+      "name": "Filipa Pinto",
+      "party": "L",
+      "district": "Porto",
+      "rank": 2,
+      "score": 98,
+      "points": {
+        "interventions": 25,
+        "initiatives": 25,
+        "questions": 18,
+        "travel": 0.6666666666666666,
+        "plenary": 19.925925925925927,
+        "committees": 9.421636471120076
+      }
+    },
+    {
+      "id": 7336,
+      "name": "Pedro Pinto",
+      "party": "CH",
+      "district": "Faro",
+      "rank": 3,
+      "score": 97.9,
+      "points": {
+        "interventions": 25,
+        "initiatives": 25,
+        "questions": 18,
+        "travel": 0,
+        "plenary": 19.85185185185185,
+        "committees": 10
+      }
+    },
+    {
+      "id": 7040,
+      "name": "Fabian Figueiredo",
+      "party": "BE",
+      "district": "Lisboa",
+      "rank": 4,
+      "score": 97.8,
+      "points": {
+        "interventions": 25,
+        "initiatives": 25,
+        "questions": 18,
+        "travel": 1.0588235294117647,
+        "plenary": 20,
+        "committees": 8.76566171923315
+      }
+    },
+    {
+      "id": 6968,
+      "name": "Patrícia Gonçalves",
+      "party": "L",
+      "district": "Lisboa",
+      "rank": 5,
+      "score": 97.4,
+      "points": {
+        "interventions": 25,
+        "initiatives": 25,
+        "questions": 17.97086238348702,
+        "travel": 1.3333333333333333,
+        "plenary": 19.88888888888889,
+        "committees": 8.16715874029152
+      }
+    },
+    {
+      "id": 4197,
+      "name": "Paula Santos",
+      "party": "PCP",
+      "district": "Setúbal",
+      "rank": 6,
+      "score": 97,
+      "points": {
+        "interventions": 25,
+        "initiatives": 25,
+        "questions": 18,
+        "travel": 0.6666666666666666,
+        "plenary": 19.22222222222222,
+        "committees": 9.083934517203108
+      }
+    },
+    {
+      "id": 8869,
+      "name": "Jorge Pinto",
+      "party": "L",
+      "district": "Porto",
+      "rank": 7,
+      "score": 96.9,
+      "points": {
+        "interventions": 25,
+        "initiatives": 25,
+        "questions": 18,
+        "travel": 0.6666666666666666,
+        "plenary": 19.407407407407405,
+        "committees": 8.82054924242424
+      }
+    },
+    {
+      "id": 8723,
+      "name": "Paulo Núncio",
+      "party": "CDS-PP",
+      "district": "Lisboa",
+      "rank": 8,
+      "score": 96.7,
+      "points": {
+        "interventions": 25,
+        "initiatives": 25,
+        "questions": 18,
+        "travel": 0.6666666666666666,
+        "plenary": 19.62962962962963,
+        "committees": 8.372563294900749
+      }
+    },
+    {
+      "id": 817,
+      "name": "Alfredo Maia",
+      "party": "PCP",
+      "district": "Porto",
+      "rank": 9,
+      "score": 96.6,
+      "points": {
+        "interventions": 25,
+        "initiatives": 25,
+        "questions": 18,
+        "travel": 0.6666666666666666,
+        "plenary": 18.814814814814817,
+        "committees": 9.082489936745256
+      }
+    },
+    {
+      "id": 1657,
+      "name": "João Pinho de Almeida",
+      "party": "CDS-PP",
+      "district": "Porto",
+      "rank": 10,
+      "score": 96.5,
+      "points": {
+        "interventions": 25,
+        "initiatives": 25,
+        "questions": 18,
+        "travel": 0,
+        "plenary": 19.77777777777778,
+        "committees": 8.699861583365932
+      }
+    },
+    {
+      "id": 6945,
+      "name": "Rodrigo Saraiva",
+      "party": "IL",
+      "district": "Lisboa",
+      "rank": 20,
+      "score": 81,
+      "points": {
+        "interventions": 20.082304526748977,
+        "initiatives": 25,
+        "questions": 6.557213184396604,
+        "travel": 0,
+        "plenary": 19.925925925925927,
+        "committees": 9.450890346766636
+      }
+    },
+    {
+      "id": 4300,
+      "name": "Hugo Soares",
+      "party": "PSD",
+      "district": "Braga",
+      "rank": 21,
+      "score": 80.6,
+      "points": {
+        "interventions": 25,
+        "initiatives": 8.280353057718374,
+        "questions": 18,
+        "travel": 0,
+        "plenary": 19.333333333333332,
+        "committees": 10
+      }
+    },
+    {
+      "id": 4453,
+      "name": "Pedro Delgado Alves",
+      "party": "PS",
+      "district": "Coimbra",
+      "rank": 25,
+      "score": 77.8,
+      "points": {
+        "interventions": 24.938271604938276,
+        "initiatives": 17.64365905900827,
+        "questions": 5.163045905241487,
+        "travel": 1.3333333333333333,
+        "plenary": 19.77777777777778,
+        "committees": 8.949491728124377
+      }
+    },
+    {
+      "id": 5600,
+      "name": "Eurico Brilhante Dias",
+      "party": "PS",
+      "district": "Leiria",
+      "rank": 26,
+      "score": 74.6,
+      "points": {
+        "interventions": 20.493827160493833,
+        "initiatives": 15.64684864991668,
+        "questions": 8.887337766821704,
+        "travel": 0,
+        "plenary": 19.88888888888889,
+        "committees": 9.675194145758661
+      }
+    },
+    {
+      "id": 6547,
+      "name": "Cristina Rodrigues",
+      "party": "CH",
+      "district": "Porto",
+      "rank": 27,
+      "score": 74.2,
+      "points": {
+        "interventions": 11.481481481481483,
+        "initiatives": 16.39453875720715,
+        "questions": 17.347126721892227,
+        "travel": 0,
+        "plenary": 19.555555555555554,
+        "committees": 9.400349446709377
+      }
+    },
+    {
+      "id": 6706,
+      "name": "Miguel Matos",
+      "party": "PS",
+      "district": "Lisboa",
+      "rank": 28,
+      "score": 73.4,
+      "points": {
+        "interventions": 18.398437500000004,
+        "initiatives": 9.563200790101707,
+        "questions": 15.845832467938326,
+        "travel": 0.703125,
+        "plenary": 19.4921875,
+        "committees": 9.413179180587305
+      }
+    },
+    {
+      "id": 6535,
+      "name": "André Ventura",
+      "party": "CH",
+      "district": "Lisboa",
+      "rank": 30,
+      "score": 69.7,
+      "points": {
+        "interventions": 25,
+        "initiatives": 10.338597322337046,
+        "questions": 5.9294060228484575,
+        "travel": 0,
+        "plenary": 18.88888888888889,
+        "committees": 9.53599163679809
+      }
+    },
+    {
+      "id": 6187,
+      "name": "Carlos Pereira",
+      "party": "PS",
+      "district": "Setúbal",
+      "rank": 31,
+      "score": 67.9,
+      "points": {
+        "interventions": 13.81834215167549,
+        "initiatives": 7.865150188251105,
+        "questions": 18,
+        "travel": 0,
+        "plenary": 19.85185185185185,
+        "committees": 8.403846153846153
+      }
+    },
+    {
+      "id": 6870,
+      "name": "Marina Gonçalves",
+      "party": "PS",
+      "district": "Viana do Castelo",
+      "rank": 32,
+      "score": 67.8,
+      "points": {
+        "interventions": 14.25925925925926,
+        "initiatives": 13.023942317798953,
+        "questions": 10.881148890776116,
+        "travel": 1.3333333333333333,
+        "plenary": 18.51851851851852,
+        "committees": 9.753586800573887
+      }
+    },
+    {
+      "id": 8196,
+      "name": "Ana Martins",
+      "party": "CH",
+      "district": "Açores",
+      "rank": 33,
+      "score": 66.6,
+      "points": {
+        "interventions": 8.14814814814815,
+        "initiatives": 11.373718770019307,
+        "questions": 18,
+        "travel": 0,
+        "plenary": 19.59259259259259,
+        "committees": 9.461931629605045
+      }
+    },
+    {
+      "id": 4223,
+      "name": "Francisco Gomes",
+      "party": "CH",
+      "district": "Madeira",
+      "rank": 34,
+      "score": 66,
+      "points": {
+        "interventions": 11.481481481481483,
+        "initiatives": 13.058172208957112,
+        "questions": 12.28164610127261,
+        "travel": 0,
+        "plenary": 19.88888888888889,
+        "committees": 9.303773381682404
+      }
+    },
+    {
+      "id": 6962,
+      "name": "Susana Correia",
+      "party": "PS",
+      "district": "Aveiro",
+      "rank": 42,
+      "score": 60.6,
+      "points": {
+        "interventions": 9.003527336860673,
+        "initiatives": 8.644977497703296,
+        "questions": 11.317294349430005,
+        "travel": 2,
+        "plenary": 19.85185185185185,
+        "committees": 9.754006968641114
+      }
+    },
+    {
+      "id": 8353,
+      "name": "José Carvalho",
+      "party": "CH",
+      "district": "Porto",
+      "rank": 67,
+      "score": 56,
+      "points": {
+        "interventions": 4.995675678250268,
+        "initiatives": 10.627802690583017,
+        "questions": 8.766819889093048,
+        "travel": 2,
+        "plenary": 19.88888888888889,
+        "committees": 9.67355072463768
+      }
+    },
+    {
+      "id": 7406,
+      "name": "José Lago Gonçalves",
+      "party": "PSD",
+      "district": "Viana do Castelo",
+      "rank": 71,
+      "score": 54.4,
+      "points": {
+        "interventions": 3.73134328358209,
+        "initiatives": 2.3678007801991594,
+        "questions": 18,
+        "travel": 0.6716417910447762,
+        "plenary": 20,
+        "committees": 9.591499709639953
+      }
+    },
+    {
+      "id": 8546,
+      "name": "Hernâni Dias",
+      "party": "PSD",
+      "district": "Bragança",
+      "rank": 75,
+      "score": 53.6,
+      "points": {
+        "interventions": 2.9861111111111116,
+        "initiatives": 1.858228929416333,
+        "questions": 18,
+        "travel": 1.3333333333333333,
+        "plenary": 19.925925925925927,
+        "committees": 9.488083388630832
+      }
+    },
+    {
+      "id": 2304,
+      "name": "Bruno Ventura",
+      "party": "PSD",
+      "district": "Lisboa",
+      "rank": 92,
+      "score": 51.6,
+      "points": {
+        "interventions": 2.9876543209876547,
+        "initiatives": 0.642801137405669,
+        "questions": 18,
+        "travel": 0,
+        "plenary": 19.925925925925927,
+        "committees": 10
+      }
+    },
+    {
+      "id": 6857,
+      "name": "Hugo Patrício Oliveira",
+      "party": "PSD",
+      "district": "Leiria",
+      "rank": 94,
+      "score": 51.4,
+      "points": {
+        "interventions": 1.851851851851852,
+        "initiatives": 1.163506769429313,
+        "questions": 18,
+        "travel": 2,
+        "plenary": 19.85185185185185,
+        "committees": 8.540742990181192
+      }
+    },
+    {
+      "id": 7667,
+      "name": "Liliana Fidalgo",
+      "party": "PSD",
+      "district": "Lisboa",
+      "rank": 94,
+      "score": 51.4,
+      "points": {
+        "interventions": 4.166666666666668,
+        "initiatives": 1.5490606812635042,
+        "questions": 18,
+        "travel": 0,
+        "plenary": 19.72222222222222,
+        "committees": 7.995833333333334
+      }
+    },
+    {
+      "id": 7332,
+      "name": "Filipe Melo",
+      "party": "CH",
+      "district": "Braga",
+      "rank": 99,
+      "score": 51.1,
+      "points": {
+        "interventions": 6.666666666666668,
+        "initiatives": 8.609865470852023,
+        "questions": 5.84001799235327,
+        "travel": 0.6666666666666666,
+        "plenary": 19.88888888888889,
+        "committees": 9.411325724319578
+      }
+    },
+    {
+      "id": 8465,
+      "name": "Eliseu Neves",
+      "party": "CH",
+      "district": "Coimbra",
+      "rank": 116,
+      "score": 49.7,
+      "points": {
+        "interventions": 4.4444444444444455,
+        "initiatives": 9.55806986471722,
+        "questions": 5.703409384345,
+        "travel": 0.6666666666666666,
+        "plenary": 19.814814814814813,
+        "committees": 9.49840425531915
+      }
+    },
+    {
+      "id": 7723,
+      "name": "José Barreira Soares",
+      "party": "CH",
+      "district": "Lisboa",
+      "rank": 116,
+      "score": 49.7,
+      "points": {
+        "interventions": 4.814814814814816,
+        "initiatives": 8.669216565549993,
+        "questions": 5.62046844376855,
+        "travel": 0.6666666666666666,
+        "plenary": 19.962962962962962,
+        "committees": 10
+      }
+    },
+    {
+      "id": 7363,
+      "name": "Rodrigo Alves Taxa",
+      "party": "CH",
+      "district": "Braga",
+      "rank": 118,
+      "score": 49.4,
+      "points": {
+        "interventions": 7.037037037037039,
+        "initiatives": 8.609865470852023,
+        "questions": 5.53264862433466,
+        "travel": 0.6666666666666666,
+        "plenary": 19.14814814814815,
+        "committees": 8.384753397465262
+      }
+    },
+    {
+      "id": 7396,
+      "name": "José Dotti",
+      "party": "CH",
+      "district": "Santarém",
+      "rank": 124,
+      "score": 47.1,
+      "points": {
+        "interventions": 2.9629629629629632,
+        "initiatives": 9.125654746203429,
+        "questions": 5.580461637137557,
+        "travel": 0.6666666666666666,
+        "plenary": 19.62962962962963,
+        "committees": 9.1409381663113
+      }
+    },
+    {
+      "id": 7347,
+      "name": "Manuel Magno",
+      "party": "CH",
+      "district": "Fora da Europa",
+      "rank": 124,
+      "score": 47.1,
+      "points": {
+        "interventions": 1.851851851851852,
+        "initiatives": 10.039237668161483,
+        "questions": 7.059515939492033,
+        "travel": 1.3333333333333333,
+        "plenary": 18.48148148148148,
+        "committees": 8.300641025641026
+      }
+    },
+    {
+      "id": 6858,
+      "name": "Diogo Pacheco de Amorim",
+      "party": "CH",
+      "district": "Porto",
+      "rank": 127,
+      "score": 46.4,
+      "points": {
+        "interventions": 2.4397052659655545,
+        "initiatives": 9.232062780269079,
+        "questions": 6.983855787364374,
+        "travel": 0,
+        "plenary": 19.333333333333332,
+        "committees": 8.414285714285715
+      }
+    },
+    {
+      "id": 2885,
+      "name": "Joana Lima",
+      "party": "PS",
+      "district": "Porto",
+      "rank": 160,
+      "score": 38.4,
+      "points": {
+        "interventions": 2.3972899519890265,
+        "initiatives": 2.5675838170069376,
+        "questions": 3.4455862210941226,
+        "travel": 0.6666666666666666,
+        "plenary": 20,
+        "committees": 9.353285870755752
+      }
+    },
+    {
+      "id": 5852,
+      "name": "Davide Amado",
+      "party": "PS",
+      "district": "Lisboa",
+      "rank": 164,
+      "score": 37.9,
+      "points": {
+        "interventions": 2.2222222222222228,
+        "initiatives": 2.325188705363171,
+        "questions": 4.488545669690729,
+        "travel": 0,
+        "plenary": 19.814814814814813,
+        "committees": 9.076923076923077
+      }
+    },
+    {
+      "id": 1554,
+      "name": "Filipe Neto Brandão",
+      "party": "PS",
+      "district": "Aveiro",
+      "rank": 164,
+      "score": 37.9,
+      "points": {
+        "interventions": 1.1111111111111114,
+        "initiatives": 2.8721315409501664,
+        "questions": 4.129652173664379,
+        "travel": 0,
+        "plenary": 19.925925925925927,
+        "committees": 9.905615453728661
+      }
+    },
+    {
+      "id": 162,
+      "name": "Edite Estrela",
+      "party": "PS",
+      "district": "Lisboa",
+      "rank": 171,
+      "score": 37.5,
+      "points": {
+        "interventions": 1.1111111111111114,
+        "initiatives": 1.2454727217381598,
+        "questions": 3.9680033502589156,
+        "travel": 2,
+        "plenary": 19.666666666666664,
+        "committees": 9.482623705408514
+      }
+    },
+    {
+      "id": 5984,
+      "name": "Germana Rocha",
+      "party": "PSD",
+      "district": "Porto",
+      "rank": 194,
+      "score": 34.8,
+      "points": {
+        "interventions": 1.2765856957780828,
+        "initiatives": 2.2474627092309842,
+        "questions": 1.6746973445376585,
+        "travel": 0,
+        "plenary": 20,
+        "committees": 9.588755707762555
+      }
+    },
+    {
+      "id": 2445,
+      "name": "Tiago Barbosa Ribeiro",
+      "party": "PS",
+      "district": "Porto",
+      "rank": 196,
+      "score": 34.5,
+      "points": {
+        "interventions": 0.7407407407407408,
+        "initiatives": 3.1055165003255083,
+        "questions": 2.580048443988346,
+        "travel": 0,
+        "plenary": 20,
+        "committees": 8.107854406130269
+      }
+    },
+    {
+      "id": 7359,
+      "name": "Francisco Figueira",
+      "party": "PSD",
+      "district": "Évora",
+      "rank": 200,
+      "score": 34.2,
+      "points": {
+        "interventions": 2.1896823400904335,
+        "initiatives": 0.9683465794644184,
+        "questions": 0.6147387360371829,
+        "travel": 0.6666666666666666,
+        "plenary": 19.77777777777778,
+        "committees": 10
+      }
+    },
+    {
+      "id": 5749,
+      "name": "Sandra Pereira",
+      "party": "PSD",
+      "district": "Lisboa",
+      "rank": 200,
+      "score": 34.2,
+      "points": {
+        "interventions": 5.555555555555556,
+        "initiatives": 0.8289412841565795,
+        "questions": 0.05588533963974391,
+        "travel": 2,
+        "plenary": 19.444444444444443,
+        "committees": 6.289479620995639
+      }
+    },
+    {
+      "id": 2209,
+      "name": "Marcos Perestrello",
+      "party": "PS",
+      "district": "Santarém",
+      "rank": 209,
+      "score": 33.5,
+      "points": {
+        "interventions": 1.3826788980338365,
+        "initiatives": 0.8072513538726638,
+        "questions": 1.9171776237523253,
+        "travel": 0,
+        "plenary": 19.962962962962962,
+        "committees": 9.421911421911421
+      }
+    },
+    {
+      "id": 1897,
+      "name": "Teresa Morais",
+      "party": "PSD",
+      "district": "Setúbal",
+      "rank": 218,
+      "score": 32.7,
+      "points": {
+        "interventions": 0.8439128943758575,
+        "initiatives": 0.21811280419471846,
+        "questions": 1.7520053977059709,
+        "travel": 0,
+        "plenary": 19.925925925925927,
+        "committees": 10
+      }
+    },
+    {
+      "id": 8525,
+      "name": "Gonçalo Valente",
+      "party": "PSD",
+      "district": "Beja",
+      "rank": 221,
+      "score": 31.9,
+      "points": {
+        "interventions": 1.1665734072549918,
+        "initiatives": 0.5237762194325841,
+        "questions": 0,
+        "travel": 0.6666666666666666,
+        "plenary": 19.555555555555554,
+        "committees": 10
+      }
+    },
+    {
+      "id": 2061,
+      "name": "José Pedro Aguiar-Branco",
+      "party": "PSD",
+      "district": "Viana do Castelo",
+      "rank": 222,
+      "score": 31.8,
+      "points": {
+        "interventions": 2.4647614692882187,
+        "initiatives": 0.12008531935976917,
+        "questions": 0,
+        "travel": 0,
+        "plenary": 19.666666666666664,
+        "committees": 9.53599163679809
+      }
+    },
+    {
+      "id": 77,
+      "name": "José Cesário",
+      "party": "PSD",
+      "district": "Fora da Europa",
+      "rank": 223,
+      "score": 31.3,
+      "points": {
+        "interventions": 1.585820895522388,
+        "initiatives": 0.1601809928865452,
+        "questions": 0,
+        "travel": 1.3432835820895523,
+        "plenary": 18.880597014925375,
+        "committees": 9.317470664928292
+      }
+    },
+    {
+      "id": 1992,
+      "name": "Pedro Roque",
+      "party": "PSD",
+      "district": "Setúbal",
+      "rank": 223,
+      "score": 31.3,
+      "points": {
+        "interventions": 0,
+        "initiatives": 0.5526038940001691,
+        "questions": 1.8203097017101022,
+        "travel": 0,
+        "plenary": 19.74074074074074,
+        "committees": 9.225
+      }
+    },
+    {
+      "id": 8921,
+      "name": "Ricardo Aires",
+      "party": "PSD",
+      "district": "Castelo Branco",
+      "rank": 223,
+      "score": 31.3,
+      "points": {
+        "interventions": 0.7798353909465022,
+        "initiatives": 0.651036186227949,
+        "questions": 0,
+        "travel": 0.6666666666666666,
+        "plenary": 19.74074074074074,
+        "committees": 9.498118279569892
+      }
+    },
+    {
+      "id": 9108,
+      "name": "Ricardo Barroso",
+      "party": "PSD",
+      "district": "Braga",
+      "rank": 223,
+      "score": 31.3,
+      "points": {
+        "interventions": 0.40946502057613177,
+        "initiatives": 0.9007661840973057,
+        "questions": 0.19466726641177456,
+        "travel": 1.3333333333333333,
+        "plenary": 19.48148148148148,
+        "committees": 9.019607843137255
+      }
+    },
+    {
+      "id": 1458,
+      "name": "Carlos Alberto Gonçalves",
+      "party": "PSD",
+      "district": "Europa",
+      "rank": 227,
+      "score": 30.7,
+      "points": {
+        "interventions": 0.7407407407407408,
+        "initiatives": 0.2980155978331332,
+        "questions": 0,
+        "travel": 0.6666666666666666,
+        "plenary": 19.703703703703702,
+        "committees": 9.25925925925926
+      }
+    },
+    {
+      "id": 9358,
+      "name": "Pedro Soares Pimenta",
+      "party": "PSD",
+      "district": "Lisboa",
+      "rank": 228,
+      "score": 30.6,
+      "points": {
+        "interventions": 0.5376344086021506,
+        "initiatives": 0.542417290631088,
+        "questions": 0,
+        "travel": 0,
+        "plenary": 19.946236559139784,
+        "committees": 9.622278664731494
+      }
+    },
+    {
+      "id": 2106,
+      "name": "Regina Bastos",
+      "party": "PSD",
+      "district": "Lisboa",
+      "rank": 229,
+      "score": 30.1,
+      "points": {
+        "interventions": 1.4135802469135805,
+        "initiatives": 0.9298459311769212,
+        "questions": 0.06830430400413143,
+        "travel": 0.6666666666666666,
+        "plenary": 19.11111111111111,
+        "committees": 7.937767699672462
+      }
+    },
+    {
+      "id": 2051,
+      "name": "Pedro Nuno Santos",
+      "party": "PS",
+      "district": "Aveiro",
+      "rank": 230,
+      "score": 27.5,
+      "points": {
+        "interventions": 0,
+        "initiatives": 1.026258547145548,
+        "questions": 1.2413914295402753,
+        "travel": 0,
+        "plenary": 18.353658536585368,
+        "committees": 6.91025641025641
+      }
+    }
+  ]
+}

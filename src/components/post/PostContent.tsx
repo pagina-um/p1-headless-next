@@ -1,6 +1,6 @@
 import { parserOptions } from "@/utils/wpParsing";
 import { injectDonationBlock } from "@/utils/contentInjection";
-import parse from "html-react-parser";
+import parse, { type HTMLReactParserOptions } from "html-react-parser";
 
 /** Typography of an article body. Shared with stories written in the repo. */
 export const ARTICLE_BODY_CLASS =
@@ -9,11 +9,13 @@ export const ARTICLE_BODY_CLASS =
 interface PostContentProps {
   content: string;
   shouldInjectDonation?: boolean;
+  options?: HTMLReactParserOptions;
 }
 
 export function PostContent({
   content,
   shouldInjectDonation,
+  options = parserOptions,
 }: PostContentProps) {
   const contentWithoutManualFooter = content.split(
     `<p><strong>PÁGINA UM &#8211; <em>O jornalismo independente (só) depende dos leitores.</em></strong></p>`
@@ -33,7 +35,7 @@ export function PostContent({
   return (
     <>
       <article className={ARTICLE_BODY_CLASS}>
-        {parse(contentWithDonation, parserOptions)}
+        {parse(contentWithDonation, options)}
       </article>
     </>
   );

@@ -10,6 +10,7 @@ import {
   getClient,
 } from "@/services/wp-graphql";
 import { PostContent } from "@/components/post/PostContent";
+import { getArticleParserOptions } from "@/infografias/articleImages";
 import { defaultMetadata, makeMetadataObject } from "@/utils/metadata";
 import SocialShare from "@/components/post/SocialShare";
 import { ArticleSupportModal } from "@/components/post/ArticleSupportModal";
@@ -145,7 +146,10 @@ async function PostComponent({ slug }: { slug: string }) {
   if (!data?.postBy || error) {
     notFound();
   }
-  const audio = await getArticleAudio(data.postBy.databaseId);
+  const [audio, bodyOptions] = await Promise.all([
+    getArticleAudio(data.postBy.databaseId),
+    getArticleParserOptions(slug),
+  ]);
   return (
     <>
       <article>
@@ -154,6 +158,7 @@ async function PostComponent({ slug }: { slug: string }) {
           {audio && <ArticlePlayer audio={audio} />}
           <PostContent
             content={data.postBy?.content || ""}
+            options={bodyOptions}
             shouldInjectDonation={
               !data.postBy.categories?.nodes.some(
                 (category) => category.name === "Recensões"
