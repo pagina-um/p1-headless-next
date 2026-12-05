@@ -4782,7 +4782,11 @@
     "id": "jose-artur-neves",
     "name": "José Artur Neves",
     "fullNames": [],
-    "recordIds": ["arouca-estadio-neves", "arouca-estrada-belem-neves"],
+    "recordIds": [
+      "arouca-estadio-neves",
+      "arouca-estrada-belem-neves",
+      "golas-antifumo-aldeia-segura"
+    ],
     "source": {
       "label": "PGR do Porto · decisão em recurso e número de processo",
       "href": "https://www.pgdporto.pt/proc-web/news.jsf?newsItemId=2694"
@@ -10664,6 +10668,48 @@
     "source": {
       "label": "Tribunal de Contas · acórdão 25/2016, com sanções individualizadas",
       "href": "https://www.tcontas.pt/pt-pt/ProdutosTC/acordaos/3s/Documents/2016/ac025-2016-3s.pdf"
+    },
+    "portraitSource": null,
+    "portrait": null
+  },
+  {
+    "id": "augusto-castro",
+    "name": "Augusto Castro",
+    "fullNames": [],
+    "recordIds": [
+      "barcelos-gprotect"
+    ],
+    "source": {
+      "label": "SETE JORNAL · os sete arguidos condenados, 3 de Dezembro de 2026",
+      "href": "https://setejornal.pt/caso-g-protect-miguel-costa-gomes-e-outros-seis-arguidos-condenados-pelo-tribunal-de-braga/"
+    },
+    "portraitSource": null,
+    "portrait": null
+  },
+  {
+    "id": "carlos-mourato-nunes",
+    "name": "Carlos Mourato Nunes",
+    "fullNames": [],
+    "recordIds": [
+      "golas-antifumo-aldeia-segura"
+    ],
+    "source": {
+      "label": "Notícias ao Minuto / Lusa · adiamento da leitura do acórdão, 4 de Dezembro de 2026",
+      "href": "https://www.noticiasaominuto.com/pais/3094626/adiado-para-21-de-dezembro-acordao-do-caso-das-golas-antifumo"
+    },
+    "portraitSource": null,
+    "portrait": null
+  },
+  {
+    "id": "vasco-real",
+    "name": "Vasco Real",
+    "fullNames": [],
+    "recordIds": [
+      "barcelos-gprotect"
+    ],
+    "source": {
+      "label": "SETE JORNAL · os sete arguidos condenados, 3 de Dezembro de 2026",
+      "href": "https://setejornal.pt/caso-g-protect-miguel-costa-gomes-e-outros-seis-arguidos-condenados-pelo-tribunal-de-braga/"
     },
     "portraitSource": null,
     "portrait": null

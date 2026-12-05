@@ -8537,32 +8537,32 @@
     ],
     "category": "Casos",
     "nature": "Criminal",
-    "phase": "Acusações e julgamentos",
-    "status": "Leitura do acórdão anunciada para 3 de Dezembro de 2026",
-    "date": "2026-12-01",
-    "dateLabel": "2026-12-01",
+    "phase": "Condenações criminais",
+    "status": "Sete condenações e seis absolvições em primeira instância",
+    "date": "2026-12-03",
+    "dateLabel": "2026-12-03",
     "datePrecision": "day",
-    "dateKind": "Data da notícia corrigida sobre a leitura do acórdão",
+    "dateKind": "Data da leitura do acórdão",
     "year": 2026,
-    "title": "Barcelos — leitura do acórdão do caso GProtect anunciada para 3 de Dezembro",
-    "summary": "O MINHO corrigiu a data da leitura do acórdão no processo dos contratos de segurança de Barcelos. O jornal indica quinta-feira, 3 de Dezembro, depois de a greve dos funcionários judiciais ter impedido a leitura de 20 de Novembro.",
-    "detail": "A acusação sustenta favorecimento da GProtect através de ajustes directos e imputa prevaricação e abuso de poder. A decisão de pronúncia noticiada em 2022 identifica contratos de segurança na Câmara e na Escola de Tecnologia e Gestão, da Empresa Municipal de Educação e Cultura de Barcelos (EMEC), entre 2010 e 2017. Alexandre Maciel, arguido neste processo e antigo vereador, integrou também o conselho de administração da EMEC empossado em 14 de Outubro de 2013, segundo a relação oficial dos órgãos sociais. A documentação consultada não permite imputar-lhe individualmente todos os contratos do processo nem antecipa uma condenação. O caso é distinto dos contratos para eventos, do concurso das luminárias e do processo individual de deslocações de outro antigo presidente da EMEC. Em Outubro de 2026, a leitura já tinha sido adiada após a comunicação de uma alteração não substancial dos factos e um pedido de prazo pela defesa. Miguel Costa Gomes negou o favorecimento imputado pela acusação.",
+    "title": "Barcelos — Costa Gomes condenado e três antigos vereadores absolvidos no caso GProtect",
+    "summary": "O Tribunal de Braga condenou Miguel Costa Gomes por prevaricação de titular de cargo político no processo dos ajustes directos à GProtect. O antigo presidente da Câmara de Barcelos recebeu uma pena de prisão suspensa e anunciou que tenciona recorrer. O tribunal absolveu os antigos vereadores Domingos Pereira, Maria Armandina Saleiro e Alexandre Maciel.",
+    "detail": "O processo abrange 28 ajustes directos para serviços de vigilância e segurança contratados entre 2010 e 2017 pela Câmara de Barcelos e por duas empresas municipais. Dos 13 arguidos, sete receberam penas de prisão suspensas. Entre os condenados contam-se Vasco Real, antigo adjunto de Costa Gomes, Augusto Castro, antigo presidente do conselho de administração da Empresa Municipal de Educação e Cultura de Barcelos (EMEC), e quatro pessoas ligadas à GProtect. A acusação abrangia contratos da Escola de Tecnologia e Gestão, da EMEC. Alexandre Maciel, um dos seis arguidos absolvidos, integrou o conselho de administração da empresa empossado em Outubro de 2013. Durante o julgamento, Costa Gomes negou ter favorecido a empresa de segurança.",
     "affiliation": "Antigos responsáveis do executivo eleito pelo PS, incluindo Costa Gomes, Domingos Pereira, Maria Armandina Saleiro e Alexandre Maciel. A militância pessoal de Alexandre Maciel está comprovada: um comunicado do secretariado concelhio do PS, reproduzido pelo Diário do Minho em 3 de Março de 2021, identifica-o como militante. A fonte de 2021 não fixa a data de inscrição no partido. O acórdão 698/2023 do Tribunal Constitucional identifica Miguel Jorge Costa Gomes como militante do PS e antigo presidente da concelhia; esta prova é histórica e não afirma militância actual após a expulsão discutida nesse acórdão.",
-    "finality": "Em 2 de Dezembro de 2026, a última informação localizada era a marcação da leitura para o dia seguinte.",
-    "penalty": "",
+    "finality": "Decisão de primeira instância. Miguel Costa Gomes anunciou que tencionava recorrer. A interposição de recurso e o trânsito em julgado estão por confirmar.",
+    "penalty": "A suspensão da pena de Miguel Costa Gomes ficou condicionada à entrega de 3.500 euros aos bombeiros voluntários da sua área de residência. Quanto à duração da pena, a primeira notícia da Lusa indica três anos e cinco meses e a notícia da noite refere três anos e seis meses. A duração exacta aguarda confirmação pelo texto do acórdão.",
     "amount": null,
     "caseNumber": "",
     "court": "Tribunal de Braga",
     "location": "Barcelos",
     "topic": "",
     "procedureType": "",
-    "reference": "O MINHO · marcação corrigida às 21h54 de 1 de Dezembro",
+    "reference": "O MINHO / Lusa · decisão e absolvições, 3 de Dezembro de 2026",
     "sourceName": "Imprensa regional",
     "source": {
-      "label": "O MINHO · marcação corrigida às 21h54 de 1 de Dezembro",
-      "href": "https://ominho.pt/ex-autarca-de-barcelos-conhece-sentenca-por-ajustes-a-firma-de-seguranca-esta-quarta-feira/"
+      "label": "O MINHO / Lusa · decisão e absolvições, 3 de Dezembro de 2026",
+      "href": "https://ominho.pt/ex-presidente-da-camara-de-barcelos-condenado-por-ajustes-diretos-a-empresa-de-seguranca/"
     },
-    "checkedAt": "2026-12-02",
+    "checkedAt": "2026-12-05",
     "researchBatch": "imprensa-local-2026-11-27",
     "related": [
       "pereira-barcelos-envelope",
@@ -8577,28 +8577,90 @@
         "name": "Miguel Costa Gomes",
         "fullName": "",
         "role": "Antigo presidente da Câmara de Barcelos",
-        "proceduralStatus": null
+        "proceduralStatus": {
+          "code": "condenado",
+          "label": "Condenado em primeira instância",
+          "asOf": "2026-12-03",
+          "source": {
+            "label": "O MINHO / Lusa · decisão e absolvições, 3 de Dezembro de 2026",
+            "href": "https://ominho.pt/ex-presidente-da-camara-de-barcelos-condenado-por-ajustes-diretos-a-empresa-de-seguranca/"
+          }
+        }
       },
       {
         "id": "domingos-pereira",
         "name": "Domingos Pereira",
         "fullName": "",
         "role": "Antigo vice-presidente",
-        "proceduralStatus": null
+        "proceduralStatus": {
+          "code": "absolvido",
+          "label": "Absolvido em primeira instância",
+          "asOf": "2026-12-03",
+          "source": {
+            "label": "O MINHO / Lusa · decisão e absolvições, 3 de Dezembro de 2026",
+            "href": "https://ominho.pt/ex-presidente-da-camara-de-barcelos-condenado-por-ajustes-diretos-a-empresa-de-seguranca/"
+          }
+        }
       },
       {
         "id": "maria-armandina-saleiro",
         "name": "Maria Armandina Saleiro",
         "fullName": "",
         "role": "Antiga vereadora",
-        "proceduralStatus": null
+        "proceduralStatus": {
+          "code": "absolvido",
+          "label": "Absolvida em primeira instância",
+          "asOf": "2026-12-03",
+          "source": {
+            "label": "O MINHO / Lusa · decisão e absolvições, 3 de Dezembro de 2026",
+            "href": "https://ominho.pt/ex-presidente-da-camara-de-barcelos-condenado-por-ajustes-diretos-a-empresa-de-seguranca/"
+          }
+        }
       },
       {
         "id": "alexandre-maciel",
         "name": "Alexandre Maciel",
         "fullName": "Alexandre Miguel Gonçalves Maciel",
-        "role": "Antigo vereador de Barcelos e vogal do conselho de administração da EMEC empossado em 14 de Outubro de 2013; arguido no processo GProtect.",
-        "proceduralStatus": null
+        "role": "Antigo vereador de Barcelos e vogal do conselho de administração da EMEC empossado em 14 de Outubro de 2013",
+        "proceduralStatus": {
+          "code": "absolvido",
+          "label": "Absolvido em primeira instância",
+          "asOf": "2026-12-03",
+          "source": {
+            "label": "O MINHO / Lusa · decisão e absolvições, 3 de Dezembro de 2026",
+            "href": "https://ominho.pt/ex-presidente-da-camara-de-barcelos-condenado-por-ajustes-diretos-a-empresa-de-seguranca/"
+          }
+        }
+      },
+      {
+        "id": "vasco-real",
+        "name": "Vasco Real",
+        "fullName": "",
+        "role": "Antigo adjunto do presidente da Câmara de Barcelos",
+        "proceduralStatus": {
+          "code": "condenado",
+          "label": "Condenado em primeira instância",
+          "asOf": "2026-12-03",
+          "source": {
+            "label": "SETE JORNAL · os sete arguidos condenados, 3 de Dezembro de 2026",
+            "href": "https://setejornal.pt/caso-g-protect-miguel-costa-gomes-e-outros-seis-arguidos-condenados-pelo-tribunal-de-braga/"
+          }
+        }
+      },
+      {
+        "id": "augusto-castro",
+        "name": "Augusto Castro",
+        "fullName": "",
+        "role": "Antigo presidente do conselho de administração da EMEC de Barcelos",
+        "proceduralStatus": {
+          "code": "condenado",
+          "label": "Condenado em primeira instância",
+          "asOf": "2026-12-03",
+          "source": {
+            "label": "SETE JORNAL · os sete arguidos condenados, 3 de Dezembro de 2026",
+            "href": "https://setejornal.pt/caso-g-protect-miguel-costa-gomes-e-outros-seis-arguidos-condenados-pelo-tribunal-de-braga/"
+          }
+        }
       }
     ],
     "timeline": [
@@ -8637,9 +8699,30 @@
         "dateLabel": "2026-12-01",
         "datePrecision": "day",
         "text": "Às 21h54, O MINHO corrige a data anunciada para a leitura do acórdão. A notícia passa a indicar quinta-feira, 3 de Dezembro."
+      },
+      {
+        "date": "2026-12-03",
+        "dateLabel": "2026-12-03",
+        "datePrecision": "day",
+        "text": "O Tribunal de Braga condena sete arguidos em penas suspensas e absolve os outros seis. Miguel Costa Gomes anuncia que tenciona recorrer."
       }
     ],
     "sources": [
+      {
+        "label": "O MINHO / Lusa · decisão e absolvições, 3 de Dezembro de 2026",
+        "href": "https://ominho.pt/ex-presidente-da-camara-de-barcelos-condenado-por-ajustes-diretos-a-empresa-de-seguranca/",
+        "kind": "Imprensa regional"
+      },
+      {
+        "label": "O MINHO / Lusa · declarações de Costa Gomes após o acórdão, 3 de Dezembro de 2026",
+        "href": "https://ominho.pt/ex-autarca-de-barcelos-vai-recorrer-da-condenacao-por-ajustes-diretos-a-empresa-de-seguranca/",
+        "kind": "Imprensa regional"
+      },
+      {
+        "label": "SETE JORNAL · os sete arguidos condenados, 3 de Dezembro de 2026",
+        "href": "https://setejornal.pt/caso-g-protect-miguel-costa-gomes-e-outros-seis-arguidos-condenados-pelo-tribunal-de-braga/",
+        "kind": "Imprensa regional"
+      },
       {
         "label": "O MINHO · marcação corrigida às 21h54 de 1 de Dezembro",
         "href": "https://ominho.pt/ex-autarca-de-barcelos-conhece-sentenca-por-ajustes-a-firma-de-seguranca-esta-quarta-feira/",
@@ -8689,9 +8772,10 @@
         "type": "Empresa municipal",
         "municipality": "Barcelos",
         "people": [
-          "Alexandre Maciel"
+          "Alexandre Maciel",
+          "Augusto Castro"
         ],
-        "connection": "A pronúncia abrange contratos de segurança da EMEC/ETG. Maciel exerceu funções na empresa durante parte do período dos contratos; não se presume que tenha intervindo em todos.",
+        "connection": "O processo abrange contratos de segurança da EMEC. O tribunal condenou o antigo presidente do conselho de administração Augusto Castro e absolveu o antigo vogal Alexandre Maciel.",
         "entityEvidence": [
           {
             "person": "",
@@ -8713,6 +8797,16 @@
             "source": {
               "label": "EMEC · conselhos de administração e datas de tomada de posse",
               "href": "https://etgbarcelos.pt/wp-content/uploads/2023/05/conselhos-de-administracao-emec.pdf"
+            }
+          },
+          {
+            "person": "Augusto Castro",
+            "party": "",
+            "description": "O relato da leitura do acórdão identifica Augusto Castro como antigo presidente do conselho de administração da EMEC.",
+            "period": "",
+            "source": {
+              "label": "SETE JORNAL · os sete arguidos condenados, 3 de Dezembro de 2026",
+              "href": "https://setejornal.pt/caso-g-protect-miguel-costa-gomes-e-outros-seis-arguidos-condenados-pelo-tribunal-de-braga/"
             }
           }
         ],
@@ -47118,6 +47212,135 @@
         "label": "Açoriano Oriental · candidatura de Ricardo Silva pelo PS à Câmara da Ribeira Grande",
         "href": "https://www.acorianooriental.pt/noticia/ps-entrega-listas-na-ribeira-grande-190841",
         "kind": "Imprensa regional"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "golas-antifumo-aldeia-segura",
+    "parties": [
+      "PS"
+    ],
+    "category": "Casos",
+    "nature": "Criminal",
+    "phase": "Acusações e julgamentos",
+    "status": "Em julgamento. Leitura do acórdão marcada para 21 de Dezembro de 2026, às 13h30.",
+    "date": "2026-12-04",
+    "dateLabel": "2026-12-04",
+    "datePrecision": "day",
+    "dateKind": "Data do adiamento da leitura do acórdão",
+    "year": 2026,
+    "title": "Golas antifumo — contratação pública no programa Aldeia Segura",
+    "summary": "O Juízo Central Criminal de Lisboa adiou para 21 de Dezembro, às 13h30, a leitura do acórdão sobre as aquisições do programa Aldeia Segura — Pessoas Seguras. Entre as 14 pessoas e cinco empresas em julgamento figuram José Artur Neves, antigo secretário de Estado da Protecção Civil, e Carlos Mourato Nunes, antigo presidente da Autoridade Nacional de Emergência e Protecção Civil.",
+    "detail": "O programa foi criado após os incêndios de 2017 e recebeu financiamento do Fundo de Coesão. A acusação do Ministério Público abrange vários procedimentos de contratação de bens e serviços em 2018, entre os quais a compra de golas de autoprotecção. O Ministério Público imputou aos arguidos, em diferentes combinações, crimes de fraude na obtenção de subsídio, participação económica em negócio e abuso de poder. Calculou em 364.980 euros o prejuízo alegado para o Estado no conjunto dos procedimentos e pediu a perda desse montante. No debate instrutório, o próprio Ministério Público considerou insuficientes os indícios contra José Artur Neves. Em Janeiro de 2024, o juiz de instrução decidiu levar os 19 arguidos a julgamento.",
+    "affiliation": "José Artur Neves integrou, como secretário de Estado da Protecção Civil, o Governo do PS chefiado por António Costa. A associação partidária da ficha decorre dessa função governativa.",
+    "finality": "Em 4 de Dezembro de 2026, o tribunal adiou a leitura do acórdão. Os arguidos aguardam a decisão de primeira instância.",
+    "penalty": "",
+    "amount": null,
+    "caseNumber": "800/19.8TELSB",
+    "court": "Juízo Central Criminal de Lisboa",
+    "location": "Lisboa",
+    "topic": "Contratação pública",
+    "procedureType": "",
+    "reference": "Notícias ao Minuto / Lusa · adiamento da leitura do acórdão, 4 de Dezembro de 2026",
+    "sourceName": "Imprensa nacional",
+    "source": {
+      "label": "Notícias ao Minuto / Lusa · adiamento da leitura do acórdão, 4 de Dezembro de 2026",
+      "href": "https://www.noticiasaominuto.com/pais/3094626/adiado-para-21-de-dezembro-acordao-do-caso-das-golas-antifumo"
+    },
+    "checkedAt": "2026-12-05",
+    "researchBatch": "revisao-2026-12-05",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "jose-artur-neves",
+        "name": "José Artur Neves",
+        "fullName": "",
+        "role": "Antigo secretário de Estado da Protecção Civil",
+        "proceduralStatus": {
+          "code": "arguido",
+          "label": "Arguido em julgamento",
+          "asOf": "2026-12-04",
+          "source": {
+            "label": "Notícias ao Minuto / Lusa · adiamento da leitura do acórdão, 4 de Dezembro de 2026",
+            "href": "https://www.noticiasaominuto.com/pais/3094626/adiado-para-21-de-dezembro-acordao-do-caso-das-golas-antifumo"
+          }
+        }
+      },
+      {
+        "id": "carlos-mourato-nunes",
+        "name": "Carlos Mourato Nunes",
+        "fullName": "",
+        "role": "General e antigo presidente da Autoridade Nacional de Emergência e Protecção Civil",
+        "proceduralStatus": {
+          "code": "arguido",
+          "label": "Arguido em julgamento",
+          "asOf": "2026-12-04",
+          "source": {
+            "label": "Notícias ao Minuto / Lusa · adiamento da leitura do acórdão, 4 de Dezembro de 2026",
+            "href": "https://www.noticiasaominuto.com/pais/3094626/adiado-para-21-de-dezembro-acordao-do-caso-das-golas-antifumo"
+          }
+        }
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2022-07-14",
+        "dateLabel": "2022-07-14",
+        "datePrecision": "day",
+        "text": "O DCIAP deduz acusação contra 14 pessoas e cinco empresas."
+      },
+      {
+        "date": "2023-12-19",
+        "dateLabel": "2023-12-19",
+        "datePrecision": "day",
+        "text": "No debate instrutório, o Ministério Público considera insuficientes os indícios contra José Artur Neves."
+      },
+      {
+        "date": "2024-01-25",
+        "dateLabel": "2024-01-25",
+        "datePrecision": "day",
+        "text": "O Tribunal Central de Instrução Criminal pronuncia os 19 arguidos."
+      },
+      {
+        "date": "2026-12-04",
+        "dateLabel": "2026-12-04",
+        "datePrecision": "day",
+        "text": "O tribunal adia para 21 de Dezembro, às 13h30, a leitura do acórdão prevista para este dia."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Notícias ao Minuto / Lusa · adiamento da leitura do acórdão, 4 de Dezembro de 2026",
+        "href": "https://www.noticiasaominuto.com/pais/3094626/adiado-para-21-de-dezembro-acordao-do-caso-das-golas-antifumo",
+        "kind": "Imprensa nacional"
+      },
+      {
+        "label": "DCIAP · acusação, número do processo e pedido de perda de vantagens",
+        "href": "https://dciap.ministeriopublico.pt/destaque/fraude-na-obtencao-de-subsidio-participacao-economica-em-negocio-abuso-de-poder-acusacao",
+        "kind": "Ministério Público"
+      },
+      {
+        "label": "ECO / Lusa · posição do Ministério Público no debate instrutório, 19 de Dezembro de 2023",
+        "href": "https://eco.sapo.pt/2023/12/19/caso-das-golas-antifumo-mp-admite-falta-de-indicios-contra-ex-secretario-de-estado/",
+        "kind": "Imprensa nacional"
+      },
+      {
+        "label": "ECO / Lusa · despacho de pronúncia, 25 de Janeiro de 2024",
+        "href": "https://eco.sapo.pt/2024/01/25/ex-secretario-de-estado-e-mais-18-arguidos-vao-a-julgamento-no-caso-das-golas-antifumo/",
+        "kind": "Imprensa nacional"
+      },
+      {
+        "label": "RTP / Lusa · início do julgamento no Juízo Central Criminal de Lisboa",
+        "href": "https://www.rtp.pt/noticias/pais/processo-das-golas-antifumo-chega-a-julgamento-cinco-anos-apos-as-demissoes-no-governo_n1612400",
+        "kind": "Imprensa nacional"
+      },
+      {
+        "label": "PS · tomada de posse de José Artur Neves no Governo de António Costa",
+        "href": "https://ps.pt/novos-membros-do-executivo-tomaram-posse/",
+        "kind": "Fonte partidária"
       }
     ],
     "mandate": null,

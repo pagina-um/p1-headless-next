@@ -71,9 +71,10 @@ for (const party of parties) {
     verifyDisplayDate(party.extinguished, `${party.id}.extinguished`);
 }
 
-assert.equal(cases.length, 514);
+assert.equal(cases.length, 515);
+assert.equal(cases.length, manifest.cases);
 assert.equal(documents.length, 1);
-assert.equal(people.length, 603);
+assert.equal(people.length, 606);
 assert.equal(people.length, manifest.people);
 assert.equal(parties.filter((p) => !p.historical).length, 24);
 assert.equal(parties.filter((p) => p.historical).length, 4);
