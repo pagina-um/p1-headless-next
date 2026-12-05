@@ -73,7 +73,7 @@ export function Caderno() {
     window.addEventListener("message", receive);
     window.addEventListener("hashchange", show);
     window.addEventListener("popstate", show);
-    setSource(origin + "/?paginaum=1&tema=hemiciclo" + window.location.hash);
+    setSource(origin + "/?paginaum=1&tema=hemiciclo-integral" + window.location.hash);
     return () => {
       window.removeEventListener("message", receive);
       window.removeEventListener("hashchange", show);
