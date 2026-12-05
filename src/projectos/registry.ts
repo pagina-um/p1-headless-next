@@ -86,7 +86,7 @@ export const PROJECTOS: Projecto[] = [
     color: "#2563EB",
     colorDark: "#1E40AF",
     publishedAt: "2026-11-20",
-    credits: "PÁGINA UM e CONTRAPROVA · Pedro Almeida Vieira",
+    credits: "PÁGINA UM E CONTRAPROVA",
     routeBase: "/projecto",
   },
   {

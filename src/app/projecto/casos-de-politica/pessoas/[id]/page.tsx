@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ProjectoShell } from "@/components/projectos/ProjectoShell";
-import { BASE, NAV, SLUG, formatDate } from "../../_lib/archive";
+import { BASE, formatDate } from "../../_lib/archive";
 import { people, personById, records } from "../../_lib/data";
 import { Portrait, ContextNote } from "../../_components/Common";
 import { EntityDetails, ProceduralNote } from "../../_components/RecordDetails";
@@ -35,7 +34,7 @@ export default async function Page({
     .filter((r) => p.recordIds.includes(r.id))
     .sort((a, b) => b.dateLabel.localeCompare(a.dateLabel));
   return (
-    <ProjectoShell slug={SLUG} nav={NAV}>
+    <>
       <p className="mb-6 text-sm">
         <Link href={`${BASE}/pessoas`} className="text-primary underline">
           Consultar o índice de pessoas
@@ -113,6 +112,6 @@ export default async function Page({
           })}
         </div>
       </section>
-    </ProjectoShell>
+    </>
   );
 }

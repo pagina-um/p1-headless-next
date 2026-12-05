@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ProjectoShell } from "@/components/projectos/ProjectoShell";
-import { BASE, NAV, SLUG } from "../../_lib/archive";
+import { BASE } from "../../_lib/archive";
 import { aliases, recordById, records } from "../../_lib/data";
 import { RecordDetails } from "../../_components/RecordDetails";
 export const dynamicParams = false;
@@ -35,7 +34,7 @@ export default async function Page({
   const r = recordById(id);
   if (!r) notFound();
   return (
-    <ProjectoShell slug={SLUG} nav={NAV}>
+    <>
       <p className="mb-6 text-sm">
         <Link href={`${BASE}/casos`} className="text-primary underline">
           Consultar todos os casos
@@ -65,6 +64,6 @@ export default async function Page({
           </ul>
         </section>
       )}
-    </ProjectoShell>
+    </>
   );
 }

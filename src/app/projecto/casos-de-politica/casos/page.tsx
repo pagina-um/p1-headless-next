@@ -1,6 +1,5 @@
-import { ProjectoShell } from "@/components/projectos/ProjectoShell";
 import { getProjecto, projectoMetadata } from "@/projectos/registry";
-import { BASE, NAV, SLUG, readFilters } from "../_lib/archive";
+import { BASE, SLUG, readFilters } from "../_lib/archive";
 import { index, parties } from "../_lib/data";
 import { CaseList } from "../_components/CaseList.client";
 import { ContextNote } from "../_components/Common";
@@ -19,7 +18,7 @@ export default async function Page({
   for (const [key, value] of Object.entries(await searchParams))
     if (typeof value === "string") params.set(key, value);
   return (
-    <ProjectoShell slug={SLUG} nav={NAV}>
+    <>
       <div className="max-w-3xl">
         <h2>Casos e decisões</h2>
         <p>
@@ -36,6 +35,6 @@ export default async function Page({
         initial={readFilters(params)}
         color={getProjecto(SLUG).colorDark}
       />
-    </ProjectoShell>
+    </>
   );
 }
