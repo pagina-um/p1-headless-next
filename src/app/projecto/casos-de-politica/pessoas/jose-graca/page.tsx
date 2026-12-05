@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ProjectoShell } from "@/components/projectos/ProjectoShell";
-import { BASE, NAV, SLUG } from "../../_lib/archive";
+import { BASE } from "../../_lib/archive";
 
 export const metadata = {
   title: "José Graça · Loulé e Pedrógão Grande | Casos de Política | Página UM",
@@ -9,7 +8,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <ProjectoShell slug={SLUG} nav={NAV}>
+    <>
       <div className="max-w-3xl">
         <h2>José Graça</h2>
         <p>
@@ -29,6 +28,6 @@ export default function Page() {
           </li>
         </ul>
       </div>
-    </ProjectoShell>
+    </>
   );
 }

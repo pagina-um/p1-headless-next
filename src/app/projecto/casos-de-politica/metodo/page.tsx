@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { ProjectoShell } from "@/components/projectos/ProjectoShell";
 import { projectoMetadata } from "@/projectos/registry";
-import { BASE, NAV, PROTOTYPE, SLUG, formatDate } from "../_lib/archive";
+import { BASE, PROTOTYPE, SLUG, formatDate } from "../_lib/archive";
 import { manifest } from "../_lib/data";
 import { Downloads, SourceLink } from "../_components/Common";
 export const metadata = {
@@ -11,7 +10,7 @@ export const metadata = {
 };
 export default function Page() {
   return (
-    <ProjectoShell slug={SLUG} nav={NAV}>
+    <>
       <div className="max-w-3xl">
         <h2>O mesmo critério, qualquer que seja o partido</h2>
         <p>
@@ -206,8 +205,8 @@ export default function Page() {
             A recepção e validação de novas fotografias continua na área de
             administração do protótipo. As ligações «Sugerir fotografia» abrem
             essa área, onde o leitor se identifica e apresenta a proposta. A
-            fotografia só se torna pública após validação de Pedro Almeida
-            Vieira ou de outro administrador autorizado. Abrir uma ligação não
+            fotografia só se torna pública após validação por um administrador
+            autorizado. Abrir uma ligação não
             aprova nem publica uma imagem.
           </p>
           <p>
@@ -240,15 +239,9 @@ export default function Page() {
           <dl className="mt-5 space-y-4">
             <div>
               <dt className="text-[11px] uppercase tracking-wider text-stone-500">
-                Responsável pelo site
-              </dt>
-              <dd>Pedro Almeida Vieira</dd>
-            </div>
-            <div>
-              <dt className="text-[11px] uppercase tracking-wider text-stone-500">
                 Publicações responsáveis
               </dt>
-              <dd>PÁGINA UM e CONTRAPROVA</dd>
+              <dd>PÁGINA UM E CONTRAPROVA</dd>
             </div>
             <div>
               <dt className="text-[11px] uppercase tracking-wider text-stone-500">
@@ -302,6 +295,6 @@ export default function Page() {
           </p>
         </section>
       </div>
-    </ProjectoShell>
+    </>
   );
 }

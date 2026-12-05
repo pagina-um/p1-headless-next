@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { ProjectoShell } from "@/components/projectos/ProjectoShell";
 import { projectoMetadata } from "@/projectos/registry";
-import { BASE, NAV, SLUG, formatDate } from "../_lib/archive";
+import { BASE, SLUG, formatDate } from "../_lib/archive";
 import { manifest, parties, rows } from "../_lib/data";
 import { PartyDirectory } from "../_components/Directories.client";
 import { Downloads } from "../_components/Common";
@@ -12,7 +11,7 @@ export const metadata = {
 };
 export default function Page() {
   return (
-    <ProjectoShell slug={SLUG} nav={NAV}>
+    <>
       <div className="max-w-3xl">
         <h2>Partidos</h2>
         <p>
@@ -32,6 +31,6 @@ export default function Page() {
         parties={parties}
         counts={Object.fromEntries(rows.map((p) => [p.id, p.total]))}
       />
-    </ProjectoShell>
+    </>
   );
 }

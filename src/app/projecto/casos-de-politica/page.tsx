@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { ProjectoShell } from "@/components/projectos/ProjectoShell";
 import { getProjecto, projectoMetadata } from "@/projectos/registry";
-import { BASE, NAV, SLUG, formatDate } from "./_lib/archive";
+import { BASE, SLUG, formatDate } from "./_lib/archive";
 import { manifest, rows } from "./_lib/data";
 import { ContextNote, Downloads } from "./_components/Common";
 import { Summary } from "./_components/Summary.client";
@@ -13,7 +12,7 @@ export const metadata = {
 export default function Page() {
   const project = getProjecto(SLUG);
   return (
-    <ProjectoShell slug={SLUG} nav={NAV}>
+    <>
       <section className="max-w-3xl">
         <h2>Síntese dos casos</h2>
         <p>
@@ -86,6 +85,6 @@ export default function Page() {
           <Downloads />
         </div>
       </section>
-    </ProjectoShell>
+    </>
   );
 }
