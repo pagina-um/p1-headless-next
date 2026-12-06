@@ -4,7 +4,7 @@ import { useState } from "react";
 interface Props {
   name: string;
   label: string;
-  options: string[];
+  options: (string | { value: string; label: string })[];
   selected: string[];
   searchable?: boolean;
 }
@@ -17,7 +17,12 @@ export function Facet({ name, label, options, selected, searchable }: Props) {
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .toLocaleLowerCase("pt-PT");
-  const visible = options.filter((v) => fold(v).includes(fold(query.trim())));
+  const choices = options.map((v) =>
+    typeof v === "string" ? { value: v, label: v } : v
+  );
+  const labels = new Map(choices.map((v) => [v.value, v.label]));
+  const term = fold(query.trim());
+  const empty = !choices.some((v) => fold(v.label).includes(term));
   return (
     <details className="min-w-0 self-start rounded-md border border-gray-300 bg-white p-3">
       <summary className="cursor-pointer break-words font-semibold">
@@ -27,13 +32,13 @@ export function Facet({ name, label, options, selected, searchable }: Props) {
           {picked.length === 0
             ? "Todas as opções"
             : picked.length === 1
-              ? picked[0]
+              ? (labels.get(picked[0]) ?? picked[0])
               : picked.length + " opções"}
         </span>
       </summary>
       {searchable && (
         <label className="mt-3 block">
-          Procurar concelho
+          Filtrar a lista
           <input
             type="search"
             value={query}
@@ -44,11 +49,11 @@ export function Facet({ name, label, options, selected, searchable }: Props) {
       )}
       <fieldset className="mt-2 max-h-56 overflow-y-auto">
         <legend className="sr-only">{label}</legend>
-        {options.map((value) => (
+        {choices.map(({ value, label: optionLabel }) => (
           <label
             key={value}
             className={
-              visible.includes(value)
+              fold(optionLabel).includes(term)
                 ? "flex cursor-pointer items-start gap-2 py-1.5"
                 : "hidden"
             }
@@ -67,10 +72,10 @@ export function Facet({ name, label, options, selected, searchable }: Props) {
                 )
               }
             />
-            {value}
+            {optionLabel}
           </label>
         ))}
-        {!visible.length && <span>Nenhum concelho encontrado.</span>}
+        {empty && <span>Nenhum resultado.</span>}
       </fieldset>
       <button
         type="button"

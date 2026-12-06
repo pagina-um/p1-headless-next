@@ -13,6 +13,8 @@ import {
   headerImage,
   nav,
   places,
+  directory,
+  partyOptions,
   records,
   selectRows,
   seasonAmount,
@@ -23,6 +25,7 @@ import {
   values,
   type Query,
 } from "../archive";
+import { entityStats } from "../parties";
 import { MethodNote } from "../_components/MethodNote";
 import { Facet } from "../_components/Facet.client";
 
@@ -65,6 +68,7 @@ export default async function Page({
       matches.filter((r) => r.group === group),
       values(query, "ordem")[0]
     );
+  const stats = entityStats(rows);
   const last = Math.max(1, Math.ceil(rows.length / 12));
   const page = Math.min(
     last,
@@ -80,9 +84,9 @@ export default async function Page({
     <ProjectoShell slug={slug} nav={nav} headerImage={headerImage}>
       <h2>Pesquisar contratos</h2>
       <p>
-        Escolha um ou vários concelhos, procedimentos e temáticas. A pesquisa
-        por texto aceita artistas, empresas, objectos e identificadores. Dados
-        de {formatDate(date)}.
+        Cruze o município ou a freguesia com a entidade que adjudica, o
+        adjudicatário, o procedimento e a temática. O filtro de local de
+        execução indica onde decorre a prestação. Dados de {formatDate(date)}.
       </p>
       <MethodNote />
       <Form
@@ -101,9 +105,27 @@ export default async function Page({
           />
         </label>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
+          {(
+            [
+              ["municipio", "Município da entidade"],
+              ["freguesia", "Freguesia adjudicante"],
+              ["tipo", "Tipo de entidade adjudicante"],
+              ["adjudicante", "Entidade adjudicante"],
+              ["adjudicatario", "Adjudicatário"],
+            ] as const
+          ).map(([name, label]) => (
+            <Facet
+              key={name}
+              name={name}
+              label={label}
+              options={partyOptions[name]}
+              selected={values(query, name)}
+              searchable
+            />
+          ))}
           <Facet
             name="concelho"
-            label="Concelho"
+            label="Local de execução (município)"
             options={places}
             selected={values(query, "concelho")}
             searchable
@@ -151,6 +173,40 @@ export default async function Page({
             ]}
           />
         </div>
+        <div className="mt-4">
+          <Choice
+            name="valor"
+            label="Contratos a considerar"
+            current={any("valor")}
+            options={[
+              ["", "Todos os contratos"],
+              ["documentado", "Com valor documentado da quadra"],
+            ]}
+          />
+        </div>
+        {any("unico") === "1" && (
+          <label className="mt-3 block">
+            <input type="checkbox" name="unico" value="1" defaultChecked />{" "}
+            Adjudicatário único identificado
+          </label>
+        )}
+        {any("autarquico") === "1" && (
+          <label className="mt-3 block">
+            <input type="checkbox" name="autarquico" value="1" defaultChecked />{" "}
+            Contratação atribuída a um só município
+          </label>
+        )}
+        {any("grupotipo") && (
+          <label className="mt-3 block">
+            <input
+              type="checkbox"
+              name="grupotipo"
+              value={any("grupotipo")}
+              defaultChecked
+            />{" "}
+            Grupo de adjudicantes · {any("grupotipo")}
+          </label>
+        )}
         {group === "pista" && (
           <input type="hidden" name="grupo" value="pistas" />
         )}
@@ -200,11 +256,23 @@ export default async function Page({
           {group === "pista" ? " por validar" : ""}
         </strong>
         {group === "indexado" && rows.length > 0 && (
-          <> · {euros(sum(rows))} de valor contratual global</>
+          <>
+            {" "}
+            · {stats.buyers}{" "}
+            {stats.buyers === 1
+              ? "entidade adjudicante"
+              : "entidades adjudicantes"}{" "}
+            · {stats.suppliers}{" "}
+            {stats.suppliers === 1
+              ? "adjudicatário identificado"
+              : "adjudicatários identificados"}{" "}
+            · {euros(sum(rows))} de valor contratual global
+          </>
         )}
       </p>
       {group === "indexado" &&
-        rows.some((r) => r.scope === "Misto/plurianual") && (
+        (any("valor") === "documentado" ||
+          rows.some((r) => r.scope === "Misto/plurianual")) && (
           <p>
             {apportioned.length
               ? `Valor documentado da quadra em ${apportioned.length} contratos com parcela apurada, excluindo o apoio social: ${euros(sum(apportioned, seasonAmount))}.`
@@ -229,7 +297,16 @@ export default async function Page({
               {r.subject}
             </Link>
             <span className="block text-stone-700">
-              {r.buyer} · {r.procedure}
+              {r.parties.buyerIds
+                .map((id) => directory.names.get(id))
+                .join(" · ") || r.buyer}{" "}
+              · {r.procedure}
+            </span>
+            <span className="block text-stone-700">
+              Adjudicatário ·{" "}
+              {r.parties.supplierIds
+                .map((id) => directory.names.get(id))
+                .join(" · ") || "Por identificar"}
             </span>
             <span className="block text-sm text-stone-600">
               {r.category} · {group === "pista" ? r.state : r.scope} ·{" "}
