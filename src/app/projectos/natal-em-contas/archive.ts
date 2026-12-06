@@ -1,3 +1,14 @@
+import sector from "./data/sector-local.json";
+import directoryData from "./data/entidades.json";
+import {
+  attachParties,
+  createDirectory,
+  documentedValue,
+  entityOptions,
+  partyFilters,
+  partyMatches,
+  buyerKind,
+} from "./parties";
 import current from "./data/actualizacao-06-dezembro.json";
 import latest from "./data/actualizacao-04-dezembro.json";
 import source from "./data/levantamento.json";
@@ -34,7 +45,11 @@ export const method = [
   update.method,
   latest.method,
   current.method,
-  ["Repartição por edição", methodUpdates["Repartição por edição"] ?? review.method],
+  ...sector.method,
+  [
+    "Repartição por edição",
+    methodUpdates["Repartição por edição"] ?? review.method,
+  ],
 ];
 type Allocation = {
   kind: string;
@@ -109,16 +124,24 @@ const throughFourth = [
   ...latest.records,
 ];
 const replacedInCurrent = new Set<string>(current.replacedKeys);
-const dataset = [
+const december = [
   ...throughFourth.filter((row) => !replacedInCurrent.has(row.key)),
   ...current.records,
 ];
+const sectorIds = new Set(sector.records.map((row) => row.id));
+const dataset = [
+  ...december.filter((row) => !sectorIds.has(row.id)),
+  ...sector.records,
+];
+export const directory = createDirectory(directoryData, dataset);
 export const records = dataset.map((row) => {
+  const parties = attachParties(directory, row.id);
   const allocation = allocations[row.id] ?? null;
   const places = distinct(row.municipalities.map(municipality));
   const procedure = row.procedure || "Por apurar";
   return {
     ...row,
+    parties,
     allocation,
     seasonAmount: allocation?.documented ?? row.seasonAmount,
     seasonBasis:
@@ -135,6 +158,11 @@ export const records = dataset.map((row) => {
         row.subject,
         row.buyer,
         row.supplier,
+        ...[...parties.buyerIds, ...parties.supplierIds].map((id) =>
+          directory.names.get(id)
+        ),
+        ...parties.types,
+        ...parties.towns,
         row.artists,
         row.note,
         row.locator,
@@ -152,6 +180,7 @@ export const records = dataset.map((row) => {
     ),
   };
 });
+export const partyOptions = entityOptions(directory, records);
 export type Contract = (typeof records)[number];
 export const indexed = records.filter((r) => r.group === "indexado");
 export const pending = records.filter((r) => r.group === "pista");
@@ -216,6 +245,9 @@ export function selectRows(query: Query) {
     categories = values(query, "categoria");
   const year = values(query, "ano")[0],
     scope = values(query, "ambito")[0];
+  const selected = Object.fromEntries(
+    partyFilters.map((k) => [k, values(query, k)])
+  );
   const words = fold(values(query, "q")[0] || "")
     .trim()
     .split(/\s+/)
@@ -223,6 +255,11 @@ export function selectRows(query: Query) {
   return records.filter((r) => {
     const signed = r.signed?.slice(0, 4);
     return (
+      partyMatches(r, selected) &&
+      (query.valor !== "documentado" || documentedValue(r) != null) &&
+      (query.unico !== "1" || r.parties.supplierIds.length === 1) &&
+      (query.autarquico !== "1" || r.parties.singleTown != null) &&
+      (!query.grupotipo || buyerKind(r) === query.grupotipo) &&
       (!towns.length ||
         towns.some((p) =>
           p === unknownPlace
@@ -290,6 +327,7 @@ export function labelledSources(r: Contract) {
     [r.baseUrl, "Ficha no Portal BASE"],
     [r.source, "Fonte consultada"],
     [r.placeSource, "Fonte territorial"],
+    ...r.parties.buyerIds.map((id): [string | null,string]=>[directory.profiles.get(id)?.source ?? null,"Natureza e vínculo da entidade adjudicante"]),
     ...r.extraSources.map((u, i): [string, string] => [
       u,
       `Documento complementar ${i + 1}`,
