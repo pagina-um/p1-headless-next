@@ -208,7 +208,7 @@ export default async function Page({
                 >
                   <Link
                     prefetch={false}
-                    className="underline"
+                    className="normal-case underline"
                     href={href(catalog, {
                       adjudicatario: g.key,
                       valor:
