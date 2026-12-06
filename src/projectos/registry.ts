@@ -53,6 +53,19 @@ export interface Projecto {
 
 export const PROJECTOS: Projecto[] = [
   {
+    slug: "observatorio-das-urgencias",
+    title: "Observatório das Urgências",
+    kicker: "Actividade dos serviços de urgência do SNS",
+    description:
+      "Consulte a actividade diária por estabelecimento, compare hospitais e explore as séries históricas das urgências do SNS.",
+    icon: "activity",
+    color: "#245BA7",
+    colorDark: "#173755",
+    publishedAt: "2026-12-06",
+    credits: "PÁGINA UM",
+    href: "https://observatorio-das-urgencias.pav-1969.chatgpt.site",
+  },
+  {
     slug: "caderno-parlamentar",
     title: "Caderno Parlamentar",
     kicker: "Índice de Desempenho Parlamentar",
