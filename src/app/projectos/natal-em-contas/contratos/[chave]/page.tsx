@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ProjectoShell } from "@/components/projectos/ProjectoShell";
 import {
   allocationLabels,
@@ -34,6 +34,10 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function Page({ params, searchParams }: Props) {
   const { chave } = await params;
+  if (chave === "indexado-15906642")
+    permanentRedirect(`${catalog}/indexado-16049981`);
+  if (chave === "pista-23482-2026")
+    permanentRedirect(`${catalog}/indexado-16069374`);
   const r = records.find((record) => record.routeKey === chave);
   if (!r) notFound();
   const query = await searchParams;

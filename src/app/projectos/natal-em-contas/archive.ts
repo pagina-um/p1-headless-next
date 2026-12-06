@@ -1,3 +1,4 @@
+import current from "./data/actualizacao-06-dezembro.json";
 import latest from "./data/actualizacao-04-dezembro.json";
 import source from "./data/levantamento.json";
 import additions from "./data/novos.json";
@@ -18,11 +19,12 @@ export const nav = [
   { label: "Metodologia e fontes", href: `${base}/metodo` },
 ];
 export const { edition } = source;
-export const date = latest.date;
+export const date = current.date;
 
 const methodUpdates: Record<string, string> = {
   ...update.methodUpdates,
   ...latest.methodUpdates,
+  ...current.methodUpdates,
 };
 export const method = [
   ...source.method.map(([title, detail]) => [
@@ -31,7 +33,8 @@ export const method = [
   ]),
   update.method,
   latest.method,
-  ["Repartição por edição", review.method],
+  current.method,
+  ["Repartição por edição", methodUpdates["Repartição por edição"] ?? review.method],
 ];
 type Allocation = {
   kind: string;
@@ -44,6 +47,7 @@ type Allocation = {
 const allocations: Partial<Record<string, Allocation>> = {
   ...review.contracts,
   ...latest.allocations,
+  ...current.allocations,
 };
 export const allocationLabels: Record<string, string> = {
   season: "Média estimada para a quadra",
@@ -100,9 +104,14 @@ const decemberRecords = [
   ...update.records,
 ];
 const replacedInLatest = new Set(latest.replacedKeys);
-const dataset = [
+const throughFourth = [
   ...decemberRecords.filter((row) => !replacedInLatest.has(row.key)),
   ...latest.records,
+];
+const replacedInCurrent = new Set<string>(current.replacedKeys);
+const dataset = [
+  ...throughFourth.filter((row) => !replacedInCurrent.has(row.key)),
+  ...current.records,
 ];
 export const records = dataset.map((row) => {
   const allocation = allocations[row.id] ?? null;
