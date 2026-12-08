@@ -53,6 +53,18 @@ export interface Projecto {
 
 export const PROJECTOS: Projecto[] = [
   {
+    slug: "observatorio-das-urgencias",
+    title: "Observatório das Urgências",
+    kicker: "Urgências hospitalares do SNS",
+    description:
+      "Consulte a afluência e os tempos de espera por hospital, compare os serviços de urgência e acompanhe os relatórios diários e o arquivo de alertas.",
+    icon: "activity",
+    color: "#245BA7",
+    colorDark: "#173755",
+    publishedAt: "2026-12-08",
+    credits: "PÁGINA UM",
+  },
+  {
     slug: "atlas-demografico",
     title: "Atlas Demográfico de Portugal",
     kicker: "População e território",
