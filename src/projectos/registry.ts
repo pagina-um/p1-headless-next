@@ -29,6 +29,10 @@ export const PROJECTO_ICONS = [
 export type ProjectoIconName = (typeof PROJECTO_ICONS)[number];
 
 export const SECCOES_PROJECTOS = {
+  politica: {
+    title: "Política",
+    description: "Acompanhe o trabalho parlamentar e consulte os registos da Assembleia da República.",
+  },
   financas: {
     title: "Finanças",
     description: "Orçamentos do Estado, receitas públicas e despesa efectiva em Portugal.",
@@ -129,6 +133,7 @@ export const PROJECTOS: Projecto[] = [
   },
   {
     slug: "caderno-parlamentar",
+    seccao: "politica",
     title: "Caderno Parlamentar",
     kicker: "Índice de Desempenho Parlamentar",
     description:

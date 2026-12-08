@@ -39,6 +39,11 @@ const nextConfig = {
         destination: "https://www.paginaum.pt/donativos",
         permanent: true,
       },
+      {
+        source: "/projectos/caderno-parlamentar",
+        destination: "/projectos/politica/caderno-parlamentar",
+        permanent: true,
+      },
     ];
   },
 
