@@ -6,9 +6,10 @@ interface ProjectoCardProps {
   projecto: Projecto;
   /** "block" preenche uma célula da grelha da homepage; "list" é um cartão em /projectos. */
   variant: "block" | "list";
+  heading?: "h2" | "h3";
 }
 
-export function ProjectoCard({ projecto, variant }: ProjectoCardProps) {
+export function ProjectoCard({ projecto, variant, heading: Heading = "h2" }: ProjectoCardProps) {
   const href = projectoHref(projecto);
 
   if (variant === "block") {
@@ -78,14 +79,14 @@ export function ProjectoCard({ projecto, variant }: ProjectoCardProps) {
         >
           {projecto.kicker}
         </p>
-        <h2 className="mt-1 font-serif text-2xl font-bold leading-tight text-stone-900">
+        <Heading className="mt-1 font-serif text-2xl font-bold leading-tight text-stone-900">
           <Link
             href={href}
             className="after:absolute after:inset-0 hover:text-primary transition-colors"
           >
             {projecto.title}
           </Link>
-        </h2>
+        </Heading>
         <p className="mt-2 text-base text-stone-600">{projecto.description}</p>
         <p className="mt-3 text-[11px] uppercase tracking-wider text-stone-500">
           {projecto.credits ?? "Página UM"}

@@ -28,6 +28,13 @@ export const PROJECTO_ICONS = [
 
 export type ProjectoIconName = (typeof PROJECTO_ICONS)[number];
 
+export const SECCOES_PROJECTOS = {
+  comunicacao: {
+    title: "Comunicação",
+    description: "Os órgãos de comunicação social e as decisões que regulam a sua actividade em Portugal.",
+  },
+} as const;
+
 export interface Projecto {
   /** Segmento do URL: /projectos/<slug>. Só letras minúsculas, números e hífens. */
   slug: string;
@@ -47,11 +54,25 @@ export interface Projecto {
   credits?: string;
   /** Projectos alojados fora do site. Quando ausente, o URL é /projectos/<slug>. */
   href?: string;
+  seccao?: keyof typeof SECCOES_PROJECTOS;
   /** Optional internal route prefix for projects with a specific public URL. */
   routeBase?: "/projecto";
 }
 
 export const PROJECTOS: Projecto[] = [
+  {
+    slug: "deliberacoes-erc",
+    seccao: "comunicacao",
+    title: "Arquivo das Deliberações da ERC",
+    kicker: "Regulação dos media",
+    description:
+      "Pesquise as decisões da Entidade Reguladora para a Comunicação Social por ano, órgão, matéria ou sentido da decisão. Cada ficha reúne a síntese e o documento original.",
+    icon: "file-search",
+    color: "#31566F",
+    colorDark: "#203B50",
+    publishedAt: "2026-12-08",
+    credits: "PÁGINA UM",
+  },
   {
     slug: "observatorio-das-urgencias",
     title: "Observatório das Urgências",
@@ -138,9 +159,9 @@ export function getProjecto(slug: string): Projecto {
 }
 
 export function projectoHref(projecto: Projecto): string {
-  return (
-    projecto.href ?? `${projecto.routeBase ?? "/projectos"}/${projecto.slug}`
-  );
+  if (projecto.href) return projecto.href;
+  if (projecto.seccao) return `/projectos/${projecto.seccao}/${projecto.slug}`;
+  return `${projecto.routeBase ?? "/projectos"}/${projecto.slug}`;
 }
 
 /** Projectos alojados neste site, mais recentes primeiro. */
