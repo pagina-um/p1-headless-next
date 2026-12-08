@@ -53,6 +53,18 @@ export interface Projecto {
 
 export const PROJECTOS: Projecto[] = [
   {
+    slug: "atlas-demografico",
+    title: "Atlas Demográfico de Portugal",
+    kicker: "População e território",
+    description:
+      "Quantas pessoas viviam no seu concelho? Compare a população, os nascimentos, os óbitos e as migrações em Portugal. As séries anuais juntam-se aos censos desde 1864 e a levantamentos históricos anteriores.",
+    icon: "map",
+    color: "#37644F",
+    colorDark: "#183C34",
+    publishedAt: "2026-12-08",
+    credits: "PÁGINA UM",
+  },
+  {
     slug: "caderno-parlamentar",
     title: "Caderno Parlamentar",
     kicker: "Índice de Desempenho Parlamentar",
