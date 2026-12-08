@@ -3,6 +3,7 @@ import { webcrypto } from "node:crypto";
 import { middleware, config } from "@/middleware";
 import { GET } from "@/app/audiencias/dados/route";
 import { getAudienciasReport } from "./audiencias";
+import { AudienciasQueryError } from "./audiencias-query";
 import type { AudienciasReport } from "@/types/audiencias";
 import {
   AUDIENCIAS_SESSION_COOKIE,
@@ -293,6 +294,16 @@ describe("Audience data route independently verifies authentication", () => {
       code: "INVALID_QUERY",
     });
     expect(reportMock).not.toHaveBeenCalled();
+    expectPrivateHeaders(response);
+  });
+
+  it("preserves an asynchronous complete-hour query error as a private 400 response", async () => {
+    const message = "Ainda não há uma hora completa para este período. Consulte um dia anterior ou aguarde a próxima hora.";
+    reportMock.mockRejectedValueOnce(new AudienciasQueryError(message));
+    const response = await GET(request("/audiencias/dados", authorised));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ ok: false, code: "INVALID_QUERY", message });
+    expect(reportMock).toHaveBeenCalledTimes(1);
     expectPrivateHeaders(response);
   });
 

@@ -39,9 +39,11 @@ import type {
 import { AudienciasChart } from "./audiencias/AudienciasChart";
 import {
   createCsv,
+  exclusivePeriodEnd,
   filterQuery,
   formatDate,
   formatPeriod,
+  formatPeriodCutoff,
   formatTimestamp,
   lisbonToday,
   normaliseText,
@@ -540,7 +542,8 @@ export default function AudienciasPanel({
         tab === "pages" && local.type !== "all" ? PAGE_TYPES[local.type] : "",
       ],
       ["Início consultado (UTC)", data.period.since],
-      ["Fim consultado (UTC)", data.period.until],
+      ["Fim consultado (UTC, inclusivo)", data.period.until],
+      ["Corte dos dados (UTC, exclusivo)", exclusivePeriodEnd(data.period.until)],
       ["Período em curso", data.period.partial ? "Sim" : "Não"],
       ["Consulta efectuada em (UTC)", data.source.fetchedAt],
     ];
@@ -1205,7 +1208,7 @@ export default function AudienciasPanel({
           className={`mt-7 transition-opacity ${loading ? "pointer-events-none opacity-50" : ""}`}
         >
           <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-            <div>
+            <div className="min-w-0">
               <h2 className="font-serif text-2xl font-bold">
                 {formatPeriod(data.period.from, data.period.to)}
               </h2>
@@ -1217,6 +1220,19 @@ export default function AudienciasPanel({
                   ? " · Período em curso"
                   : " · Dias completos"}
               </p>
+              {data.period.partial && (
+                <p className="mt-2 text-xs leading-relaxed text-stone-600">
+                  Dados até {formatPeriodCutoff(data.period.until)} (hora de
+                  Lisboa). Apenas horas completas.
+                  {data.comparison && (
+                    <span className="mt-1 block">
+                      A comparação usa a mesma duração, limitada ao período
+                      anterior, com corte em{" "}
+                      {formatPeriodCutoff(data.comparison.period.until)}.
+                    </span>
+                  )}
+                </p>
+              )}
             </div>
             <div className="text-xs text-stone-500">
               {loading ? (
@@ -1816,9 +1832,10 @@ export default function AudienciasPanel({
                     consulta. Não se somam visitantes de páginas, dias ou
                     segmentos. A comparação usa os mesmos filtros no período
                     anterior equivalente. Períodos completos comparam o mesmo
-                    número de dias de calendário. Num período em curso,
-                    comparam-se intervalos com o mesmo tempo decorrido, até ao
-                    limite do período anterior.
+                    número de dias de calendário. Num período em curso, os
+                    dados terminam na última hora completa e o corte é indicado
+                    à hora de Lisboa. A comparação usa a mesma duração, até ao
+                    limite do período anterior. A hora em curso fica de fora.
                   </p>
                   <p className="mt-2">
                     A{" "}

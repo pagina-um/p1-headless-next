@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto";
 import type { AudienciasError, AudienciasFilters, AudienciasReport, AudienciasPeriod } from "@/types/audiencias";
 import {
-  buildAudienciasFilter, comparisonPeriod, hourlyChunks, makeRanking,
-  makeSeries, queryPeriod, sourceMetrics, sourceRows, validCalendarDate,
+  AudienciasQueryError, buildAudienciasFilter, comparisonPeriod, hourlyChunks, makeRanking,
+  makeSeries, queryPeriod, sourceEnvironmentMetrics, sourceMetrics, sourceRows, validCalendarDate,
+  validateAudienciasSourceBounds,
 } from "./audiencias-query";
 import { enrichAudienciasPages } from "./audiencias-metadata";
 
@@ -97,17 +98,15 @@ async function retrieve(filters: AudienciasFilters, now: Date): Promise<Audienci
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 35_000);
 
-  const request = async (endpoint: "count" | "aggregate", selected: Pick<AudienciasPeriod, "since" | "until">, dimension?: string, limit = 100): Promise<unknown> => {
-    const url = new URL(`https://api.vercel.com/v1/query/web-analytics/visits/${endpoint}`);
+  const request = async (selected: Pick<AudienciasPeriod, "since" | "until">, dimension: string, limit = 100): Promise<unknown> => {
+    const url = new URL("https://api.vercel.com/v1/query/web-analytics/visits/aggregate");
     url.searchParams.set("projectId", projectId);
     url.searchParams.set("teamId", teamId);
     url.searchParams.set("since", selected.since);
     url.searchParams.set("until", selected.until);
     url.searchParams.set("filter", filter);
-    if (dimension) {
-      url.searchParams.append("by", dimension);
-      url.searchParams.set("limit", String(limit));
-    }
+    url.searchParams.append("by", dimension);
+    url.searchParams.set("limit", String(limit));
     let response: Response;
     try {
       response = await fetch(url, {
@@ -125,24 +124,25 @@ async function retrieve(filters: AudienciasFilters, now: Date): Promise<Audienci
     if (!response.ok) throw new AudienciasSourceError("SOURCE_UNAVAILABLE", "Não foi possível consultar os dados de audiência. Tente novamente mais tarde.");
     const body = await response.json();
     if (!body || typeof body !== "object" || !("data" in body)) throw new Error("Invalid analytics response");
+    validateAudienciasSourceBounds(body, selected);
     return body.data;
   };
 
   const tasks: Array<() => Promise<unknown>> = [
-    () => request("count", period),
-    () => previous ? request("count", previous) : Promise.resolve(null),
-    () => request("aggregate", period, "requestPath", filters.limit),
-    () => request("aggregate", period, "referrerHostname", 100),
-    () => request("aggregate", period, "country", 100),
-    () => request("aggregate", period, "deviceType", 100),
-    ...hourlyChunks(period).map((chunk) => () => request("aggregate", chunk, "hour", 100)),
+    () => request(period, "environment"),
+    () => previous ? request(previous, "environment") : Promise.resolve(null),
+    () => request(period, "requestPath", filters.limit),
+    () => request(period, "referrerHostname"),
+    () => request(period, "country"),
+    () => request(period, "deviceType"),
+    ...hourlyChunks(period).map((chunk) => () => request(chunk, "hour")),
   ];
   let values: unknown[];
   try { values = await mapBounded(tasks, 4, controller); }
   finally { clearTimeout(timeout); }
 
-  const totals = sourceMetrics(values[0]);
-  const previousTotals = previous ? sourceMetrics(values[1]) : null;
+  const totals = sourceEnvironmentMetrics(values[0]);
+  const previousTotals = previous ? sourceEnvironmentMetrics(values[1]) : null;
   const pageRanking = makeRanking(sourceRows(values[2]), "requestPath", filters.limit);
   const referrers = makeRanking(sourceRows(values[3]), "referrerHostname", 100);
   const countries = makeRanking(sourceRows(values[4]), "country", 100);
@@ -155,7 +155,7 @@ async function retrieve(filters: AudienciasFilters, now: Date): Promise<Audienci
 
   if (dataStart && filters.from < dataStart) warnings.push(`A recolha indicada começa em ${dataStart}. O período anterior não representa ausência de audiência.`);
   if (dataStart && previous && previous.from < dataStart) warnings.push(`A comparação abrange datas anteriores ao início indicado da recolha (${dataStart}) e não deve ser interpretada como crescimento integral.`);
-  if (period.partial) warnings.push("O último dia está em curso. A comparação usa a mesma duração decorrida, limitada ao intervalo anterior.");
+  if (period.partial) warnings.push("O período termina na última hora completa. A hora em curso não está incluída. A comparação usa a mesma duração consultada, limitada ao intervalo anterior.");
   if (pageRanking.truncated) warnings.push(`O ranking identifica até ${filters.limit} páginas. As restantes constam do grupo «Outros» e não têm metadados individuais nesta consulta.`);
   const missingMetadata = enrichedPages.filter((row) => row.metadataSource === "unavailable").length;
   if (missingMetadata) warnings.push(`Não foi possível identificar os metadados de ${missingMetadata} páginas. Os caminhos e as visualizações permanecem visíveis.`);
@@ -185,8 +185,10 @@ async function retrieve(filters: AudienciasFilters, now: Date): Promise<Audienci
 
 export async function getAudienciasReport(filters: AudienciasFilters, now = new Date()): Promise<AudienciasReport> {
   const { projectId, teamId } = connection();
-  const digest = createHash("sha256").update(JSON.stringify({ filters, projectId, teamId, dataStart: audienciasDataStart() })).digest("hex");
-  const key = `audiencias:v1:consulta:${digest}`;
+  const period = queryPeriod(filters, now);
+  const digest = createHash("sha256").update(JSON.stringify({ filters, projectId, teamId, dataStart: audienciasDataStart(), since: period.since, until: period.until })).digest("hex");
+  // New totals and time semantics must not reuse snapshots produced with the old count endpoint.
+  const key = `audiencias:v2:consulta:${digest}`;
   const cached = memoryCache.get(key);
   if (cached && cached.expiresAt > now.getTime()) return cachedCopy(cached.report, "memory");
   const running = inFlight.get(key);
@@ -206,7 +208,7 @@ export async function getAudienciasReport(filters: AudienciasFilters, now = new 
       return report;
     } catch (error) {
       // Old snapshots are useful for diagnosis, but are never silently substituted for a live result.
-      if (error instanceof AudienciasSourceError) throw error;
+      if (error instanceof AudienciasSourceError || error instanceof AudienciasQueryError) throw error;
       throw new AudienciasSourceError("SOURCE_UNAVAILABLE", "Não foi possível obter uma resposta válida da fonte. Tente novamente mais tarde.");
     }
   })();

@@ -47,6 +47,26 @@ export function formatTimestamp(value: string): string {
   }).format(date);
 }
 
+/** Convert the inclusive source boundary to the start of the first excluded hour. */
+export function exclusivePeriodEnd(until: string): string {
+  const instant = Date.parse(until);
+  return Number.isFinite(instant) ? new Date(instant + 1).toISOString() : "";
+}
+
+export function formatPeriodCutoff(until: string): string {
+  const date = new Date(exclusivePeriodEnd(until));
+  if (!Number.isFinite(date.getTime())) return "—";
+  return new Intl.DateTimeFormat("pt-PT", {
+    timeZone: LISBON_TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZoneName: "shortOffset",
+  }).format(date);
+}
+
 export function normaliseText(value: string): string {
   return value
     .normalize("NFD")

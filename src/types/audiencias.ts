@@ -26,7 +26,7 @@ export interface AudienciasPeriod {
   to: string;
   timezone: "Europe/Lisbon";
   since: string;
-  /** Inclusive UTC instant actually queried; today's interval stops at the query time. */
+  /** Inclusive UTC instant actually queried; running periods end at the last complete hour. */
   until: string;
   partial: boolean;
 }

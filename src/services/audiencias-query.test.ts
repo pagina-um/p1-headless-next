@@ -1,7 +1,7 @@
 import {
-  buildAudienciasFilter, comparisonPeriod, getAudienciasDefaults, hourlyChunks,
+  AudienciasQueryError, buildAudienciasFilter, comparisonPeriod, getAudienciasDefaults, hourlyChunks,
   lisbonMidnight, makeRanking, makeSeries, parseAudienciasFilters, queryPeriod,
-  sourceMetrics,
+  sourceEnvironmentMetrics, sourceMetrics, validateAudienciasSourceBounds,
 } from "./audiencias-query";
 
 const now = new Date("2026-12-08T18:00:00.000Z");
@@ -24,12 +24,63 @@ describe("Audience calendar boundaries and counting", () => {
     });
   });
 
-  test.each(["2026-03-29T00:30:00.000Z", "2026-10-24T23:30:00.000Z"])("compares equal elapsed durations before a DST change at %s", (instant) => {
+  test.each(["2026-03-29T01:30:00.000Z", "2026-10-25T01:30:00.000Z"])("compares equal completed-hour durations across a DST change at %s", (instant) => {
     const date = instant.startsWith("2026-03") ? "2026-03-29" : "2026-10-25";
     const current = queryPeriod({ from: date, to: date }, new Date(instant));
     const previous = comparisonPeriod(current);
     expect(Date.parse(previous.until) - Date.parse(previous.since)).toBe(Date.parse(current.until) - Date.parse(current.since));
     expect(Date.parse(previous.until)).toBeGreaterThan(Date.parse(previous.since));
+    expect((Date.parse(current.until) + 1) % 3_600_000).toBe(0);
+  });
+
+  test("ends a running interval at the latest complete hour", () => {
+    expect(queryPeriod({ from: "2026-12-08", to: "2026-12-08" }, new Date("2026-12-08T18:27:19.456Z"))).toMatchObject({
+      since: "2026-12-08T00:00:00.000Z", until: "2026-12-08T17:59:59.999Z", partial: true,
+    });
+  });
+
+  test.each([
+    ["2026-12-08", "2026-12-08T00:30:00.000Z"],
+    ["2026-07-01", "2026-06-30T23:30:00.000Z"],
+    ["2026-03-29", "2026-03-29T00:30:00.000Z"],
+    ["2026-10-25", "2026-10-24T23:30:00.000Z"],
+  ])("does not invent an empty current-day total before its first complete hour on %s", (date, instant) => {
+    expect(() => queryPeriod({ from: date, to: date }, new Date(instant))).toThrow(AudienciasQueryError);
+    expect(() => queryPeriod({ from: date, to: date }, new Date(instant))).toThrow("Ainda não há uma hora completa");
+  });
+
+  test("accepts the first completed summer hour at the exact UTC boundary", () => {
+    expect(queryPeriod({ from: "2026-07-01", to: "2026-07-01" }, new Date("2026-07-01T00:00:00.000Z"))).toMatchObject({
+      since: "2026-06-30T23:00:00.000Z", until: "2026-06-30T23:59:59.999Z", partial: true,
+    });
+  });
+
+  test("does not append a zero for today when only previous days have completed hours", () => {
+    const selected = { ...getAudienciasDefaults(now), from: "2026-12-07", to: "2026-12-08" };
+    const period = queryPeriod(selected, new Date("2026-12-08T00:30:00.000Z"));
+    expect(period.until).toBe("2026-12-07T23:59:59.999Z");
+    expect(period.partial).toBe(true);
+    expect(makeSeries([{ timestamp: "2026-12-07T23:00:00.000Z", pageviews: 3 }], selected, period).points).toEqual([
+      { date: "2026-12-07", pageviews: 3, visitors: null },
+    ]);
+  });
+
+  test("keeps both repeated autumn hours distinct while grouping their pageviews into one Lisbon day", () => {
+    const selected = { ...getAudienciasDefaults(now), from: "2026-10-25", to: "2026-10-25", granularity: "hour" as const };
+    const period = queryPeriod(selected, now);
+    const rows = [
+      { timestamp: "2026-10-25T00:00:00.000Z", pageviews: 4, visitors: 3 },
+      { timestamp: "2026-10-25T01:00:00.000Z", pageviews: 5, visitors: 3 },
+    ];
+    const hourly = makeSeries(rows, selected, period);
+    expect(hourly.points).toHaveLength(25);
+    expect(hourly.points.filter((point) => point.pageviews > 0)).toEqual([
+      { date: "2026-10-25T00:00:00.000Z", pageviews: 4, visitors: null },
+      { date: "2026-10-25T01:00:00.000Z", pageviews: 5, visitors: null },
+    ]);
+    expect(makeSeries(rows, { ...selected, granularity: "day" }, period).points).toEqual([
+      { date: "2026-10-25", pageviews: 9, visitors: null },
+    ]);
   });
 
   test("splits long ranges into disjoint inclusive chunks below the 100-row limit", () => {
@@ -68,6 +119,43 @@ describe("Audience calendar boundaries and counting", () => {
       expect(() => sourceMetrics(data)).toThrow();
     }
     expect(sourceMetrics({ pageviews: 0, visitors: 0 })).toEqual({ pageviews: 0, visitors: 0 });
+  });
+});
+
+describe("Audience source totals and effective bounds", () => {
+  const period = queryPeriod({ from: "2026-07-01", to: "2026-07-01" }, now);
+  const query = { since: period.since, until: "2026-07-01T23:00:00.000Z" };
+
+  test("accepts the exact requested summer boundaries with an exclusive source end", () => {
+    expect(() => validateAudienciasSourceBounds({ query }, period)).not.toThrow();
+  });
+
+  test.each([
+    {},
+    { query: { ...query, until: period.until } },
+    { query: { ...query, since: "2026-07-01T00:00:00.000Z" } },
+    { query: { ...query, until: "2026-07-01T00:00:00.000Z" } },
+    { query: { ...query, until: "invalid" } },
+  ])("rejects absent or rounded effective bounds: %j", (body) => {
+    expect(() => validateAudienciasSourceBounds(body, period)).toThrow();
+  });
+
+  test("takes visitors from the single production group and handles a genuinely empty result", () => {
+    expect(sourceEnvironmentMetrics([{ environment: "production", pageviews: 30, visitors: 7 }])).toEqual({ pageviews: 30, visitors: 7 });
+    expect(sourceEnvironmentMetrics([])).toEqual({ pageviews: 0, visitors: 0 });
+  });
+
+  test.each([
+    null,
+    {},
+    [{ environment: "preview", pageviews: 30, visitors: 7 }],
+    [{ groupId: "production", pageviews: 30, visitors: 7 }],
+    [{ environment: "production", pageviews: 30, visitors: null }],
+    [{ environment: "production", pageviews: 30, visitors: -1 }],
+    [{ environment: "production", pageviews: 30, visitors: 7 }, { environment: "production", pageviews: 10, visitors: 4 }],
+    [{ environment: "production", pageviews: 30, visitors: 7 }, { environment: "Others", pageviews: 10, visitors: 4 }],
+  ])("rejects ambiguous or malformed source totals: %j", (rows) => {
+    expect(() => sourceEnvironmentMetrics(rows)).toThrow();
   });
 });
 

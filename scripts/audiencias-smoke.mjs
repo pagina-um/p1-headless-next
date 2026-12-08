@@ -22,42 +22,29 @@ function privateHeaders(response) {
   check(!response.headers.has("www-authenticate"), "NATIVE_AUTH_CHALLENGE");
 }
 function metric(value) { return Number.isSafeInteger(value) && value >= 0; }
-function relation(left, right) { return left === right ? "EQUAL" : left < right ? "LOWER" : "HIGHER"; }
-function environmentDiagnostic(body, selected, reference) {
-  check(Array.isArray(body?.data) && body.data.every((row) => row && typeof row === "object" && metric(row.pageviews)), "DIAGNOSTIC_CONTRACT");
-  const rows = body.data;
-  const isOther = (value) => typeof value === "string" && ["others", "__others__", "__other__"].includes(value.toLowerCase());
+function sourceBounds(body, selected) {
   const time = (value) => typeof value === "string" || typeof value === "number" ? new Date(value).getTime() : NaN;
-  const since = Date.parse(selected.since);
-  const until = Date.parse(selected.until);
-  const delta = (value, expected) => Number.isFinite(time(value)) ? time(value) - expected : null;
-  const query = body.query;
-  const production = rows.filter((row) => row.environment === "production" || row.groupId === "production");
-  const single = rows.length === 1 && production.length === 1;
-  // Only structural counts, time offsets and comparisons are returned; never audience values.
-  return {
-    knownKeys: ["environment", "groupId", "timestamp", "pageviews", "visitors"].filter((key) => rows.some((row) => Object.hasOwn(row, key))),
-    rowCount: rows.length, singleProductionGroup: single,
-    productionDimensionRows: rows.filter((row) => row.environment === "production").length,
-    productionGroupIdRows: rows.filter((row) => row.groupId === "production").length,
-    otherRows: rows.filter((row) => isOther(row.environment) || isOther(row.groupId)).length,
-    visitorsMetricPresent: single && metric(production[0].visitors),
-    querySinceDeltaMs: delta(query?.since, since), queryUntilDeltaMs: delta(query?.until, until),
-    queryGroupByIsEnvironment: query?.groupBy === "environment" || (Array.isArray(query?.groupBy) && query.groupBy.includes("environment")),
-    queryLimit: Number.isInteger(query?.limit) && query.limit >= 1 && query.limit <= 100 ? query.limit : null,
-    pageviewsVsReference: single && metric(reference) ? relation(production[0].pageviews, reference) : null,
-  };
+  check(time(body?.query?.since) === Date.parse(selected.since) && time(body?.query?.until) === Date.parse(selected.until) + 1, "SOURCE_QUERY_BOUNDS");
 }
-function reportContract(report, filters) {
+function environmentMetrics(body) {
+  check(Array.isArray(body?.data), "ENVIRONMENT_CONTRACT");
+  if (!body.data.length) return { pageviews: 0, visitors: 0 };
+  check(body.data.length === 1 && body.data[0].environment === "production" && metric(body.data[0].pageviews) && metric(body.data[0].visitors), "ENVIRONMENT_CONTRACT");
+  return body.data[0];
+}
+function reportContract(report, filters, compare = false) {
   check(report?.ok === true && metric(report.totals?.pageviews) && (report.totals?.visitors === null || metric(report.totals?.visitors)), "REPORT_CONTRACT");
   check(report.source?.provider === "Vercel Web Analytics" && report.source.cache === "live" && report.source.snapshotStored === false, "REPORT_NOT_LIVE");
-  check(report.filters?.from === filters.from && report.filters?.to === filters.to && report.filters?.path === (filters.path || "") && report.filters?.pathMode === "exact" && report.filters?.excludeInternal === true && report.filters?.compare === false, "REPORT_FILTERS");
+  check(report.filters?.from === filters.from && report.filters?.to === filters.to && report.filters?.path === (filters.path || "") && report.filters?.pathMode === "exact" && report.filters?.excludeInternal === true && report.filters?.compare === compare, "REPORT_FILTERS");
   check(report.period?.timezone === "Europe/Lisbon" && report.period.from === filters.from && report.period.to === filters.to && Number.isFinite(Date.parse(report.period.since)) && Number.isFinite(Date.parse(report.period.until)), "REPORT_PERIOD");
+  check(Date.parse(report.period.since) % 3_600_000 === 0 && (Date.parse(report.period.until) + 1) % 3_600_000 === 0, "INCOMPLETE_HOUR_CUTOFF");
   check(Array.isArray(report.series) && report.series.every((point) => typeof point.date === "string" && metric(point.pageviews) && point.visitors === null), "SERIES_CONTRACT");
+  check(report.coverage?.seriesComplete === true && report.series.reduce((sum, point) => sum + point.pageviews, 0) === report.totals.pageviews, "SERIES_TOTAL_MISMATCH");
   for (const ranking of [report.pages, report.referrers, report.countries, report.devices]) {
     check(Array.isArray(ranking?.rows) && ranking.rows.length <= 100 && typeof ranking.truncated === "boolean" && metric(ranking.coveredPageviews), "RANKING_CONTRACT");
     check(ranking.rows.every((row) => typeof row.key === "string" && metric(row.pageviews) && (row.visitors === null || metric(row.visitors))), "ROW_CONTRACT");
     check(ranking.other === null || (metric(ranking.other?.pageviews) && (ranking.other?.visitors === null || metric(ranking.other?.visitors))), "OTHERS_CONTRACT");
+    check(ranking.coveredPageviews + (ranking.other?.pageviews || 0) === report.totals.pageviews, "RANKING_TOTAL_MISMATCH");
   }
   check(report.pages.rows.every((row) => typeof row.path === "string" && typeof row.title === "string" && Array.isArray(row.categories)), "PAGE_CONTRACT");
 }
@@ -171,11 +158,11 @@ async function smoke() {
     const year = Number(parts.find((part) => part.type === "year").value);
     const month = Number(parts.find((part) => part.type === "month").value);
     const monthFilters = { from: new Date(Date.UTC(year, month - 2, 1)).toISOString().slice(0, 10), to: new Date(Date.UTC(year, month - 1, 0)).toISOString().slice(0, 10) };
-    async function report(filters) {
-      const params = new URLSearchParams({ ...filters, compare: "false", granularity: "day", pathMode: "exact", excludeInternal: "true", limit: "100" });
+    async function report(filters, compare = false) {
+      const params = new URLSearchParams({ ...filters, compare: String(compare), granularity: "day", pathMode: "exact", excludeInternal: "true", limit: "100" });
       const result = await local(`/audiencias/dados?${params}`, { headers });
       privateHeaders(result.response);
-      reportContract(result.body, filters);
+      reportContract(result.body, filters, compare);
       return result.body;
     }
     stage = "REPORT_MONTH";
@@ -188,63 +175,44 @@ async function smoke() {
       since: monthly.period.since, until: monthly.period.until,
       filter: ["environment eq 'production'", ...["/admin", "/audiencias", "/api/", "/_next/"].map((prefix) => `not startswith(requestPath, '${prefix}')`)].join(" and "),
     }).toString();
-    const seriesSum = monthly.series.reduce((sum, point) => sum + point.pageviews, 0);
-    const seriesMatches = monthly.coverage?.seriesComplete === true && seriesSum === monthly.totals.pageviews;
-    if (!seriesMatches) {
-      console.log("AUDIENCIAS_SMOKE DIAG_REPORT", JSON.stringify({
-        seriesComplete: monthly.coverage?.seriesComplete === true,
-        seriesPoints: monthly.series.length, sumVsTotal: relation(seriesSum, monthly.totals.pageviews),
-        rankingsVsTotal: [monthly.pages, monthly.referrers, monthly.countries, monthly.devices].map((ranking) => relation(ranking.coveredPageviews + (ranking.other?.pageviews || 0), monthly.totals.pageviews)),
-        pageRowsWithPaths: monthly.pages.rows.filter((row) => row.path.startsWith("/")).length,
-        nonEmptyDimensionKeys: [monthly.referrers, monthly.countries, monthly.devices].map((ranking) => ranking.rows.filter((row) => row.key !== "").length),
-        metadataResolved: monthly.coverage.metadataResolved,
-      }));
-      try {
-        const start = Date.parse(monthly.period.since);
-        const ranges = [
-          { since: monthly.period.since, until: monthly.period.until },
-          { since: new Date(start + 23 * 3_600_000).toISOString(), until: new Date(start + 47 * 3_600_000 - 1).toISOString() },
-          { since: new Date(start + (5 * 60 + 17) * 60_000 + 12_123).toISOString(), until: new Date(start + (6 * 60 + 23) * 60_000 + 17_456).toISOString() },
-        ];
-        const probe = (selected, environment) => {
-          const url = new URL(source);
-          url.searchParams.set("since", selected.since);
-          url.searchParams.set("until", selected.until);
-          if (environment) {
-            url.pathname = "/v1/query/web-analytics/visits/aggregate";
-            url.searchParams.set("by", "environment");
-            url.searchParams.set("limit", "100");
-          }
-          return request(url, { headers: { Authorization: `Bearer ${token}`, Accept: "application/json" } }, 200, true, 15_000);
-        };
-        const nextBoundary = { ...ranges[0], until: new Date(Date.parse(ranges[0].until) + 1).toISOString() };
-        const samples = await Promise.all([...ranges.map((selected) => probe(selected, true)), probe(nextBoundary, false)]);
-        console.log("AUDIENCIAS_SMOKE DIAG_ENV_MONTH", JSON.stringify(environmentDiagnostic(samples[0].body, ranges[0], seriesSum)));
-        console.log("AUDIENCIAS_SMOKE DIAG_ENV_SHIFTED_DAY", JSON.stringify(environmentDiagnostic(samples[1].body, ranges[1])));
-        console.log("AUDIENCIAS_SMOKE DIAG_ENV_INTRADAY", JSON.stringify(environmentDiagnostic(samples[2].body, ranges[2])));
-        const count = samples[3].body;
-        check(metric(count?.data?.pageviews), "DIAGNOSTIC_COUNT_CONTRACT");
-        const production = samples[0].body.data.find((row) => row.environment === "production" || row.groupId === "production");
-        const queryTime = (value) => typeof value === "string" || typeof value === "number" ? new Date(value).getTime() : NaN;
-        const sinceDelta = queryTime(count.query?.since) - Date.parse(nextBoundary.since);
-        const untilDelta = queryTime(count.query?.until) - Date.parse(nextBoundary.until);
-        console.log("AUDIENCIAS_SMOKE DIAG_COUNT_NEXT_BOUNDARY", JSON.stringify({
-          querySinceDeltaMs: Number.isFinite(sinceDelta) ? sinceDelta : null,
-          queryUntilDeltaMs: Number.isFinite(untilDelta) ? untilDelta : null,
-          pageviewsVsSeries: relation(count.data.pageviews, seriesSum),
-          pageviewsVsEnvironment: production ? relation(count.data.pageviews, production.pageviews) : null,
-          visitorsVsEnvironment: production && metric(production.visitors) && metric(count.data.visitors) ? relation(count.data.visitors, production.visitors) : null,
-        }));
-      } catch (error) {
-        console.log(`AUDIENCIAS_SMOKE DIAG_FAILED ${error instanceof SmokeFailure ? error.code : "REQUEST_OR_RUNTIME_FAILURE"}`);
-      }
+    const periodStart = Date.parse(monthly.period.since);
+    const periodEnd = Date.parse(monthly.period.until) + 1;
+    const utcDayStart = Math.ceil(periodStart / 86_400_000) * 86_400_000;
+    const monthAlignedToUtc = periodStart % 86_400_000 === 0 && periodEnd % 86_400_000 === 0;
+    // Count normalises to UTC days. Use a fully enclosed UTC day when the Lisbon month differs.
+    const reference = monthAlignedToUtc ? monthly.period : {
+      since: new Date(utcDayStart).toISOString(), until: new Date(utcDayStart + 86_400_000 - 1).toISOString(),
+    };
+    async function aggregate(selected, dimension) {
+      const url = new URL(source);
+      url.pathname = "/v1/query/web-analytics/visits/aggregate";
+      url.searchParams.set("since", selected.since);
+      url.searchParams.set("until", selected.until);
+      url.searchParams.set("by", dimension);
+      url.searchParams.set("limit", "100");
+      const result = await request(url, { headers: { Authorization: `Bearer ${token}`, Accept: "application/json" } }, 200, true, 15_000);
+      sourceBounds(result.body, selected);
+      return result.body;
     }
-    check(seriesMatches, "MONTH_SERIES_MISMATCH");
     stage = "DIRECT_COUNT";
+    source.searchParams.set("since", reference.since);
+    source.searchParams.set("until", new Date(Date.parse(reference.until) + 1).toISOString());
     const direct = await request(source, { headers: { Authorization: `Bearer ${token}`, Accept: "application/json" } }, 200, true, 15_000);
-    check(metric(direct.body?.data?.pageviews) && (direct.body.data.visitors === undefined || direct.body.data.visitors === null || metric(direct.body.data.visitors)), "COUNT_CONTRACT");
-    check(monthly.totals.pageviews === direct.body.data.pageviews && monthly.totals.visitors === (direct.body.data.visitors ?? null), "MONTH_TOTAL_MISMATCH");
-    console.log("AUDIENCIAS_SMOKE MONTH_MATCH_OK");
+    sourceBounds(direct.body, reference);
+    check(metric(direct.body?.data?.pageviews) && metric(direct.body.data.visitors), "COUNT_CONTRACT");
+    const referenceTotal = monthAlignedToUtc ? monthly.totals : environmentMetrics(await aggregate(reference, "environment"));
+    check(referenceTotal.pageviews === direct.body.data.pageviews && referenceTotal.visitors === direct.body.data.visitors, "INDEPENDENT_TOTAL_MISMATCH");
+    console.log(monthAlignedToUtc ? "AUDIENCIAS_SMOKE MONTH_MATCH_OK" : "AUDIENCIAS_SMOKE UTC_REFERENCE_MATCH_OK");
+
+    stage = "SHIFTED_DAY";
+    const shifted = { since: new Date(utcDayStart + 23 * 3_600_000).toISOString(), until: new Date(utcDayStart + 47 * 3_600_000 - 1).toISOString() };
+    const [shiftedTotalBody, shiftedHours] = await Promise.all([aggregate(shifted, "environment"), aggregate(shifted, "hour")]);
+    const shiftedTotal = environmentMetrics(shiftedTotalBody);
+    check(Array.isArray(shiftedHours.data), "SHIFTED_HOURS_CONTRACT");
+    const shiftedTimes = shiftedHours.data.map((row) => new Date(row.timestamp).getTime());
+    check(shiftedHours.data.every((row, index) => metric(row.pageviews) && Number.isFinite(shiftedTimes[index]) && shiftedTimes[index] % 3_600_000 === 0 && shiftedTimes[index] >= Date.parse(shifted.since) && shiftedTimes[index] <= Date.parse(shifted.until)) && new Set(shiftedTimes).size === shiftedTimes.length, "SHIFTED_HOURS_BOUNDS");
+    check(shiftedHours.data.reduce((sum, row) => sum + row.pageviews, 0) === shiftedTotal.pageviews, "SHIFTED_TOTAL_MISMATCH");
+    console.log("AUDIENCIAS_SMOKE SHIFTED_DAY_OK");
 
     stage = "REPORT_DAY";
     const dayFilters = { from: monthFilters.to, to: monthFilters.to };
@@ -259,6 +227,28 @@ async function smoke() {
     const dailySample = daily.pages.rows.find((row) => row.path === sample.path);
     if (dailySample) check(exact.totals.pageviews === dailySample.pageviews && exact.totals.visitors === dailySample.visitors, "PATH_TOTAL_MISMATCH");
     console.log("AUDIENCIAS_SMOKE PATH_OK");
+
+    stage = "PARTIAL_CUTOFF";
+    const calendar = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon", year: "numeric", month: "2-digit", day: "2-digit" });
+    const localDate = (instant) => {
+      const fields = calendar.formatToParts(new Date(instant));
+      const value = (type) => fields.find((part) => part.type === type).value;
+      return `${value("year")}-${value("month")}-${value("day")}`;
+    };
+    const before = Date.now();
+    const today = localDate(before);
+    const yesterday = new Date(Date.parse(`${today}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+    const partial = await report({ from: yesterday, to: today }, true);
+    const after = Date.now();
+    const end = Date.parse(partial.period.until) + 1;
+    check(end >= Math.floor(before / 3_600_000) * 3_600_000 && end <= Math.floor(after / 3_600_000) * 3_600_000, "PARTIAL_CUTOFF_MISMATCH");
+    check(partial.period.partial || localDate(after) !== today, "PARTIAL_INDICATOR");
+    check(partial.series.every((point) => point.date <= localDate(end - 1)), "UNQUERIED_DAY_IN_SERIES");
+    check(partial.comparison && metric(partial.comparison.totals.pageviews) && metric(partial.comparison.totals.visitors), "COMPARISON_CONTRACT");
+    if (partial.period.partial) {
+      check(end - Date.parse(partial.period.since) === Date.parse(partial.comparison.period.until) + 1 - Date.parse(partial.comparison.period.since), "COMPARISON_DURATION");
+    }
+    console.log("AUDIENCIAS_SMOKE PARTIAL_CUTOFF_OK");
 
     stage = "LOGOUT";
     const logout = await local("/audiencias/sair", { method: "POST", headers: { ...headers, Origin: origin } });

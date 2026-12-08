@@ -86,9 +86,13 @@ caminho exacto no filtro global.
 
 ## Contagem e limites
 
-- Os totais de visualizações e visitantes vêm de `visits/count`, com datas
-  explícitas e os mesmos filtros. Os visitantes nunca são somados entre
-  páginas, horas, países ou períodos.
+- Os totais de visualizações e visitantes vêm de `visits/aggregate`, agrupado
+  por `environment` e filtrado para `production`, com as mesmas datas e filtros
+  das restantes consultas. Usa-se directamente a única linha de produção:
+  os visitantes nunca são somados entre páginas, horas, países ou períodos.
+  Uma resposta vazia só representa zero depois de os limites efectivos da
+  consulta terem sido validados. Outros ambientes, grupos múltiplos ou uma
+  métrica de visitantes em falta são recusados.
 - Os visitantes são uma estimativa segundo o método da Vercel. A identificação
   não corresponde a pessoas únicas reconhecidas ao longo de vários dias.
 - A série é recolhida por hora UTC e as **visualizações** são agrupadas em
@@ -98,11 +102,22 @@ caminho exacto no filtro global.
   intervalos inclusivos são contíguos, sem partilhar o milissegundo da fronteira.
   Um intervalo de 366 dias requer até 92 consultas horárias, além de dois
   totais e quatro distribuições.
-- Quando o último dia está em curso, o corte coincide com o instante da consulta.
-  A comparação parcial usa a mesma duração decorrida em UTC, limitada ao
-  intervalo anterior. A comparação de intervalos completos usa dias de
-  calendário completos. Uma mudança de hora pode produzir durações diferentes
-  nos intervalos completos.
+- Quando o último dia está em curso, a consulta termina na **última hora
+  completa**. Por exemplo, às 14:37 inclui dados até às 14:00, sem incluir a
+  hora em curso. O corte é feito em UTC e depois apresentado em Lisboa, para
+  distinguir também as duas ocorrências da hora repetida no Outono.
+  `period.since` e `period.until` descrevem o intervalo realmente consultado;
+  `until` é inclusivo e fica um milissegundo antes do corte. As datas `from`
+  e `to` conservam a selecção de calendário pedida pelo utilizador.
+- Antes de terminar a primeira hora do dia, uma consulta apenas desse dia
+  devolve `400 INVALID_QUERY`, com uma mensagem para aguardar ou consultar
+  um dia anterior. Se o período começar antes de hoje, devolve os dias já
+  disponíveis sem acrescentar ao gráfico um zero fictício para hoje.
+- A comparação parcial usa a mesma duração de horas completas em UTC,
+  limitada ao intervalo anterior. A comparação de intervalos completos usa
+  dias de calendário completos. Uma mudança de hora pode produzir durações
+  diferentes nos intervalos completos; os visitantes de cada comparação
+  continuam a vir da respectiva linha de produção.
 - A fonte limita os rankings a 100 valores e agrupa o excedente em `Others`.
   Esse grupo é preservado em `other`. O painel mostra a truncagem e a cobertura.
   Não existe paginação documentada nem extracção disfarçada de todos os registos.
@@ -111,9 +126,17 @@ caminho exacto no filtro global.
   pela soma das linhas recebidas.
 - O início da recolha e eventuais datas anteriores são assinalados. Um zero
   anterior à cobertura não prova ausência de leitores.
-- A API pode alinhar dados à granularidade pedida. A primeira validação real
-  deve confrontar a consulta com o painel Vercel no mesmo período, filtros
-  e fuso horário. Não se promete recuperar dados nunca recolhidos.
+- Em cada resposta agregada, o servidor exige que `query.since` coincida com
+  o início pedido e que `query.until` coincida com o fim **exclusivo**, um
+  milissegundo depois do `until` enviado. Estes limites foram observados na
+  ligação real, tanto em horas UTC como numa janela deslocada equivalente
+  a um dia de Verão em Lisboa. Um arredondamento inesperado provoca um erro
+  da fonte, em vez de apresentar um intervalo mais largo como se fosse exacto.
+- Na validação real, `visits/count` arredondou os limites para dias UTC e
+  excluiu o último dia quando recebeu o seu último milissegundo. Por isso,
+  não é usado nos totais do painel nem nas comparações parciais. A documentação
+  da API avisa que pode ajustar datas à granularidade, mas não descreve esta
+  diferença entre endpoints. Não se promete recuperar dados nunca recolhidos.
 
 ## Metadados editoriais
 
@@ -133,7 +156,10 @@ de 35 segundos. Estes limites por processo não são um rate limiter distribuíd
 
 Quando o Redis existente está configurado, conserva-se a última resposta
 agregada de cada combinação de filtros durante 30 dias, com o prefixo de chave
-`audiencias:v1:consulta:`. O token e as credenciais não fazem parte dessa cópia.
+`audiencias:v2:consulta:`. A versão nova exclui as cópias anteriores produzidas
+com `visits/count`. A chave inclui os limites efectivos, pelo que a primeira
+hora completa seguinte produz outra consulta mesmo antes de expirar a cache.
+O token e as credenciais não fazem parte dessa cópia.
 O painel indica se a conservação teve sucesso. Uma cópia com mais de cinco
 minutos não substitui silenciosamente uma consulta falhada.
 
@@ -198,9 +224,19 @@ endpoint real, verifica os atributos do cookie e o acesso à página compilada,
 consulta o mês anterior completo, um dia desse mês e um caminho exacto escolhido
 do ranking recebido, preferindo um artigo quando disponível. Exige um mês com
 tráfego e uma série de visualizações que reconcilie com o total, para detectar
-uma incompatibilidade real no agrupamento horário. Compara os dois totais do
-mês com uma consulta independente a `visits/count`, usando o mesmo período e
-filtros. Finalmente, confirma a
+uma incompatibilidade real no agrupamento horário. Quando as duas fronteiras
+do mês coincidem com meias-noites UTC, confronta os dois totais mensais com
+`visits/count`, enviando o fim exclusivo do mês. Se o mês de Lisboa tiver
+fronteiras deslocadas, usa como referência independente um dia UTC inteiramente
+contido no mês e compara a contagem desse dia com o respectivo grupo de produção.
+Nunca compara o mês de Lisboa com um mês UTC diferente. Confere ainda uma
+janela de 24 horas entre as 23:00 UTC e as 22:59:59.999 UTC do dia seguinte,
+confrontando o total do ambiente com a soma das visualizações horárias.
+Uma consulta de ontem até hoje, com comparação activa, verifica o corte na
+última hora completa, a duração comparável e a ausência de dias ainda não
+consultados na série. Todos os relatórios do ensaio têm de reconciliar tanto
+a série como as quatro distribuições com o total de visualizações.
+Finalmente, confirma a
 eliminação do cookie e a resposta 401 sem sessão. Não há números de referência
 fixados no código. As respostas e o cookie permanecem apenas em memória.
 

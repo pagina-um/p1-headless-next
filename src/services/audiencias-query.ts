@@ -113,7 +113,11 @@ export function parseAudienciasFilters(params: URLSearchParams, now = new Date()
 export function queryPeriod(filters: Pick<AudienciasFilters, "from" | "to">, now = new Date()): AudienciasPeriod {
   const start = lisbonMidnight(filters.from);
   const nominalEnd = lisbonMidnight(shiftCalendarDate(filters.to, 1));
-  const end = Math.min(nominalEnd, now.getTime() + 1);
+  // The source rounds aggregates to complete UTC hours. Never label a wider query as exact.
+  const end = Math.min(nominalEnd, Math.floor(now.getTime() / HOUR_MS) * HOUR_MS);
+  if (end <= start) {
+    throw new AudienciasQueryError("Ainda não há uma hora completa para este período. Consulte um dia anterior ou aguarde a próxima hora.");
+  }
   return { from: filters.from, to: filters.to, timezone: AUDIENCIAS_TIMEZONE,
     since: new Date(start).toISOString(), until: new Date(end - 1).toISOString(), partial: end < nominalEnd };
 }
@@ -173,6 +177,30 @@ export function sourceRows(value: unknown): SourceRow[] {
   return value as SourceRow[];
 }
 
+/** All aggregates must cover exactly the requested hours; upstream `until` is exclusive. */
+export function validateAudienciasSourceBounds(value: unknown, selected: Pick<AudienciasPeriod, "since" | "until">): void {
+  const body = value as { query?: { since?: unknown; until?: unknown } } | null;
+  const time = (input: unknown) => typeof input === "string" || typeof input === "number" ? new Date(input).getTime() : NaN;
+  const since = Date.parse(selected.since);
+  const end = Date.parse(selected.until) + 1;
+  if (!Number.isFinite(since) || !Number.isFinite(end) || end <= since || since % HOUR_MS !== 0 || end % HOUR_MS !== 0 ||
+    time(body?.query?.since) !== since || time(body?.query?.until) !== end) {
+    throw new Error("Analytics interval does not match the requested complete hours");
+  }
+}
+
+/** A single filtered environment is an independent total, including its visitor metric. */
+export function sourceEnvironmentMetrics(value: unknown): AudienciasMetrics {
+  const rows = sourceRows(value);
+  if (!rows.length) return { pageviews: 0, visitors: 0 };
+  if (rows.length !== 1 || rows[0].environment !== "production" || isOthers(rows[0].groupId)) {
+    throw new Error("Invalid analytics environment total");
+  }
+  const metrics = sourceMetrics(rows[0]);
+  if (metrics.visitors === null) throw new Error("Missing analytics visitor total");
+  return metrics;
+}
+
 export function isOthers(value: unknown): boolean {
   return typeof value === "string" && ["others", "__others__", "__other__"].includes(value.toLowerCase());
 }
@@ -221,7 +249,8 @@ export function makeSeries(rows: SourceRow[], filters: AudienciasFilters, period
   }
   const bins = new Map<string, number>();
   if (filters.granularity === "day") {
-    for (let day = filters.from; day <= filters.to; day = shiftCalendarDate(day, 1)) bins.set(day, 0);
+    const lastDay = localDate(new Date(period.until));
+    for (let day = filters.from; day <= lastDay; day = shiftCalendarDate(day, 1)) bins.set(day, 0);
   } else {
     for (let hour = Date.parse(period.since); hour <= Date.parse(period.until); hour += HOUR_MS) bins.set(new Date(hour).toISOString(), 0);
   }
