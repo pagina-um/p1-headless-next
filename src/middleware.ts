@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { AUDIENCIAS_PRIVATE_HEADERS, audienciasAuthStatus, isAudienciasPath } from "./services/audiencias-auth";
 import {
   ADMIN_USERNAME,
   ADMIN_PASSWORD,
@@ -8,6 +9,24 @@ import {
 } from "./services/config";
 
 export function middleware(request: NextRequest) {
+  // Audience data stays private in every environment, including preview builds.
+  if (isAudienciasPath(request.nextUrl.pathname)) {
+    const auth = audienciasAuthStatus(request.headers.get("authorization"));
+    if (auth !== "authorised") {
+      const unavailable = auth === "unconfigured";
+      return NextResponse.json({
+        ok: false,
+        code: unavailable ? "NOT_CONFIGURED" : "UNAUTHORISED",
+        message: unavailable ? "O acesso privado às audiências ainda não está configurado." : "A consulta das audiências requer autenticação.",
+      }, {
+        status: unavailable ? 503 : 401,
+        headers: { ...AUDIENCIAS_PRIVATE_HEADERS, ...(unavailable ? {} : { "WWW-Authenticate": 'Basic realm="Audiencias PÁGINA UM", charset="UTF-8"' }) },
+      });
+    }
+    const response = NextResponse.next();
+    for (const [name, value] of Object.entries(AUDIENCIAS_PRIVATE_HEADERS)) response.headers.set(name, value);
+    return response;
+  }
   // Check if the path starts with /admin
   if (
     request.nextUrl.pathname.startsWith("/admin") &&
@@ -71,5 +90,5 @@ export function middleware(request: NextRequest) {
 
 // Configure the middleware to only run on /admin routes
 export const config = {
-  matcher: ["/admin/:path*", "/admin-cultura/:path*"],
+  matcher: ["/admin/:path*", "/admin-cultura/:path*", "/audiencias/:path*"],
 };
