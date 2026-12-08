@@ -33,7 +33,7 @@ export default function ProjectosPage() {
           </p>
         </header>
         {Object.entries(SECCOES_PROJECTOS).map(([slug, section]) => {
-          const entries = projectos.filter((projecto) => projecto.seccao === slug);
+          const entries = PROJECTOS.filter((projecto) => projecto.seccao === slug);
           if (!entries.length) return null;
           return (
             <section key={slug} aria-labelledby={slug} className="mt-10 border-t border-gray-300 pt-5">

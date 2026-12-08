@@ -16,8 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function ComunicacaoPage() {
-  const projects = PROJECTOS.filter((entry) => entry.seccao === "comunicacao")
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const projects = PROJECTOS.filter((entry) => entry.seccao === "comunicacao");
   return (
     <>
       <Header section="Projectos" />
