@@ -75,7 +75,10 @@ async function smoke() {
       });
     });
     check(!controller.signal.aborted, "TIMEOUT");
-    const origin = `http://127.0.0.1:${port}`;
+    const transportOrigin = `http://127.0.0.1:${port}`;
+    // NextURL canonicalises loopback IPs to localhost, including NextRequest.url.
+    // Keep the connection pinned to IPv4 loopback while matching the server's origin.
+    const origin = `http://localhost:${port}`;
     child = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", String(port)], {
       cwd: root, stdio: "ignore", detached: process.platform !== "win32",
       // Avoid shared snapshots hiding the live integration or writing to Redis during this check.
@@ -106,10 +109,10 @@ async function smoke() {
         return { response, body: JSON.parse(Buffer.concat(chunks).toString("utf8")) };
       } finally { await reader.cancel().catch(() => undefined); reader.releaseLock(); }
     }
-    const browserHeaders = { "Sec-Fetch-Site": "same-origin", "Sec-Fetch-Mode": "cors", "Sec-Fetch-Dest": "empty" };
+    const browserHeaders = { Host: new URL(origin).host, "Sec-Fetch-Site": "same-origin", "Sec-Fetch-Mode": "cors", "Sec-Fetch-Dest": "empty" };
     const local = (path, options = {}, expected = 200, json = true, timeout) => {
-      const url = new URL(path, origin);
-      check(url.origin === origin, "LOCAL_ORIGIN");
+      const url = new URL(path, transportOrigin);
+      check(url.origin === transportOrigin, "LOCAL_ORIGIN");
       return request(url, { ...options, headers: { ...browserHeaders, ...options.headers } }, expected, json, timeout);
     };
     const readyBy = Date.now() + 20_000;
