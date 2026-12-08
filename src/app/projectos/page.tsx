@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { PostFooter } from "@/components/post/PostFooter";
 import { ProjectoCard } from "@/components/projectos/ProjectoCard";
-import { PROJECTOS } from "@/projectos/registry";
+import { PROJECTOS, SECCOES_PROJECTOS } from "@/projectos/registry";
 
 export const metadata: Metadata = {
   title: "Projectos | Página UM",
@@ -31,11 +32,32 @@ export default function ProjectosPage() {
             UM foi construindo. Todos com fontes, método e dados abertos.
           </p>
         </header>
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {projectos.map((projecto) => (
-            <ProjectoCard key={projecto.slug} projecto={projecto} variant="list" />
-          ))}
-        </div>
+        {Object.entries(SECCOES_PROJECTOS).map(([slug, section]) => {
+          const entries = projectos.filter((projecto) => projecto.seccao === slug);
+          if (!entries.length) return null;
+          return (
+            <section key={slug} aria-labelledby={slug} className="mt-10 border-t border-gray-300 pt-5">
+              <h2 id={slug} className="font-serif text-2xl font-bold text-stone-900 md:text-3xl">
+                <Link href={`/projectos/${slug}`} className="underline decoration-gray-300 underline-offset-4 hover:text-primary">
+                  {section.title}
+                </Link>
+              </h2>
+              <div className="mt-4 grid gap-5 md:grid-cols-2">
+                {entries.map((projecto) => (
+                  <ProjectoCard key={projecto.slug} projecto={projecto} variant="list" heading="h3" />
+                ))}
+              </div>
+            </section>
+          );
+        })}
+        <section aria-labelledby="outros-projectos" className="mt-10 border-t border-gray-300 pt-5">
+          <h2 id="outros-projectos" className="font-serif text-2xl font-bold text-stone-900 md:text-3xl">Outros projectos</h2>
+          <div className="mt-4 grid gap-5 md:grid-cols-2">
+            {projectos.filter((projecto) => !projecto.seccao).map((projecto) => (
+              <ProjectoCard key={projecto.slug} projecto={projecto} variant="list" heading="h3" />
+            ))}
+          </div>
+        </section>
       </main>
       <PostFooter />
     </>
