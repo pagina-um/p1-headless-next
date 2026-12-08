@@ -33,6 +33,10 @@ export const SECCOES_PROJECTOS = {
     title: "Comunicação",
     description: "Os órgãos de comunicação social e as decisões que regulam a sua actividade em Portugal.",
   },
+  populacao: {
+    title: "População",
+    description: "Explore a evolução da população em Portugal por concelho, distrito e região, dos primeiros recenseamentos às estimativas mais recentes do INE.",
+  },
 } as const;
 
 export interface Projecto {
@@ -101,6 +105,7 @@ export const PROJECTOS: Projecto[] = [
   },
   {
     slug: "atlas-demografico",
+    seccao: "populacao",
     title: "Atlas Demográfico de Portugal",
     kicker: "População e território",
     description:
