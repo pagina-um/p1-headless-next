@@ -59,7 +59,21 @@ export interface Projecto {
   routeBase?: "/projecto";
 }
 
+// Within a section, registry order determines the order shown to readers.
 export const PROJECTOS: Projecto[] = [
+  {
+    slug: "transparencia-dos-media",
+    seccao: "comunicacao",
+    title: "Transparência dos Media",
+    kicker: "Propriedade e financiamento dos media",
+    description:
+      "Pesquise órgãos de comunicação social, proprietários e responsáveis editoriais. Consulte as participações e as contas anuais declaradas à ERC.",
+    icon: "database",
+    color: "#24445C",
+    colorDark: "#14293C",
+    publishedAt: "2026-12-08",
+    credits: "PÁGINA UM",
+  },
   {
     slug: "deliberacoes-erc",
     seccao: "comunicacao",
