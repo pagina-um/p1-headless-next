@@ -33,6 +33,10 @@ export const SECCOES_PROJECTOS = {
     title: "Política",
     description: "Acompanhe o trabalho parlamentar e consulte os registos da Assembleia da República.",
   },
+  financas: {
+    title: "Finanças",
+    description: "Orçamentos do Estado, receitas públicas e despesa efectiva em Portugal.",
+  },
   comunicacao: {
     title: "Comunicação",
     description: "Os órgãos de comunicação social e as decisões que regulam a sua actividade em Portugal.",
@@ -65,6 +69,18 @@ export interface Projecto {
 
 // Within a section, registry order determines the order shown to readers.
 export const PROJECTOS: Projecto[] = [
+  {
+    slug: "estado-em-contas",
+    seccao: "financas",
+    title: "Estado em Contas",
+    kicker: "O dinheiro público, da previsão à despesa efectiva.",
+    description: "Compare as dotações e os pagamentos de cada organismo, acompanhe a execução mensal e consulte os mapas oficiais que sustentam cada valor.",
+    icon: "bar-chart",
+    color: "#21633F",
+    colorDark: "#173E2C",
+    publishedAt: "2026-12-08",
+    credits: "PÁGINA UM",
+  },
   {
     slug: "transparencia-dos-media",
     seccao: "comunicacao",
