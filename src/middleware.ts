@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { AUDIENCIAS_PRIVATE_HEADERS, audienciasAuthStatus, isAudienciasPath } from "./services/audiencias-auth";
+import { AUDIENCIAS_PRIVATE_HEADERS, audienciasRequestAuthStatus, isAudienciasPath } from "./services/audiencias-auth";
 import {
   ADMIN_USERNAME,
   ADMIN_PASSWORD,
@@ -8,19 +8,33 @@ import {
   ADMIN_CULTURA_PASSWORD,
 } from "./services/config";
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   // Audience data stays private in every environment, including preview builds.
   if (isAudienciasPath(request.nextUrl.pathname)) {
-    const auth = audienciasAuthStatus(request.headers.get("authorization"));
+    const pathname = request.nextUrl.pathname;
+    const isEntry = pathname === "/audiencias/entrar" && ["GET", "HEAD"].includes(request.method);
+    const isLogin = pathname === "/audiencias/entrar/autenticar" && request.method === "POST";
+    const isLogout = pathname === "/audiencias/sair" && request.method === "POST";
+    if (isEntry || isLogin || isLogout) {
+      const response = NextResponse.next();
+      for (const [name, value] of Object.entries(AUDIENCIAS_PRIVATE_HEADERS)) response.headers.set(name, value);
+      return response;
+    }
+    const auth = await audienciasRequestAuthStatus(request.headers);
     if (auth !== "authorised") {
       const unavailable = auth === "unconfigured";
+      if (!unavailable && ["GET", "HEAD"].includes(request.method) && ["/audiencias", "/audiencias/"].includes(pathname)) {
+        const response = NextResponse.redirect(new URL("/audiencias/entrar", request.url));
+        for (const [name, value] of Object.entries(AUDIENCIAS_PRIVATE_HEADERS)) response.headers.set(name, value);
+        return response;
+      }
       return NextResponse.json({
         ok: false,
         code: unavailable ? "NOT_CONFIGURED" : "UNAUTHORISED",
         message: unavailable ? "O acesso privado às audiências ainda não está configurado." : "A consulta das audiências requer autenticação.",
       }, {
         status: unavailable ? 503 : 401,
-        headers: { ...AUDIENCIAS_PRIVATE_HEADERS, ...(unavailable ? {} : { "WWW-Authenticate": 'Basic realm="Audiencias PÁGINA UM", charset="UTF-8"' }) },
+        headers: AUDIENCIAS_PRIVATE_HEADERS,
       });
     }
     const response = NextResponse.next();

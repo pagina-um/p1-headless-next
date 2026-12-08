@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { AUDIENCIAS_PRIVATE_HEADERS, audienciasAuthStatus } from "@/services/audiencias-auth";
+import { AUDIENCIAS_PRIVATE_HEADERS, audienciasRequestAuthStatus } from "@/services/audiencias-auth";
 import { AudienciasQueryError, parseAudienciasFilters } from "@/services/audiencias-query";
 import { AudienciasSourceError, getAudienciasReport } from "@/services/audiencias";
 import type { AudienciasError } from "@/types/audiencias";
@@ -12,12 +12,12 @@ export const maxDuration = 60;
 function failure(code: AudienciasError["code"], message: string, status: number) {
   return NextResponse.json({ ok: false, code, message } satisfies AudienciasError, {
     status,
-    headers: { ...AUDIENCIAS_PRIVATE_HEADERS, ...(status === 401 ? { "WWW-Authenticate": 'Basic realm="Audiencias PÁGINA UM", charset="UTF-8"' } : {}), ...(status === 429 ? { "Retry-After": "60" } : {}) },
+    headers: { ...AUDIENCIAS_PRIVATE_HEADERS, ...(status === 429 ? { "Retry-After": "60" } : {}) },
   });
 }
 
 export async function GET(request: Request) {
-  const auth = audienciasAuthStatus(request.headers.get("authorization"));
+  const auth = await audienciasRequestAuthStatus(request.headers);
   if (auth === "unconfigured") return failure("NOT_CONFIGURED", "O acesso privado às audiências ainda não está configurado.", 503);
   if (auth !== "authorised") return failure("UNAUTHORISED", "A consulta das audiências requer autenticação.", 401);
   try {

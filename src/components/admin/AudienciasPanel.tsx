@@ -16,6 +16,7 @@ import {
   Info,
   Loader2,
   LockKeyhole,
+  LogOut,
   RefreshCw,
   Save,
   Search,
@@ -294,6 +295,8 @@ export default function AudienciasPanel({
   const [applied, setApplied] = useState(initialFilters);
   const [data, setData] = useState<AudienciasReport | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState<string | null>(null);
   const [error, setError] = useState<AudienciasError | null>(null);
   const [validation, setValidation] = useState<string | null>(null);
   const [local, setLocal] = useState<LocalFilters>(EMPTY_LOCAL);
@@ -327,7 +330,7 @@ export default function AudienciasPanel({
           ok: false,
           code: "UNAUTHORISED",
           message:
-            "A sessão não permite consultar as audiências. Reabre esta página e autentica-te com o acesso privado do PÁGINA UM.",
+            "A sessão terminou ou não permite consultar as audiências. Entra novamente com o acesso privado do PÁGINA UM.",
         });
         return;
       }
@@ -613,6 +616,44 @@ export default function AudienciasPanel({
     applyFilters({ ...applied, [field]: row.key || "direct" });
   }
 
+  async function signOut() {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    setLogoutError(null);
+    controllerRef.current?.abort();
+    try {
+      const response = await fetch("/audiencias/sair", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        redirect: "error",
+        headers: { Accept: "application/json" },
+      });
+      if (!response.headers.get("content-type")?.includes("application/json"))
+        throw new Error("Invalid logout response");
+      const result = (await response.json()) as {
+        ok?: boolean;
+        message?: string;
+      };
+      if (!response.ok || result.ok !== true) {
+        setLogoutError(
+          typeof result.message === "string" && result.message
+            ? result.message
+            : "Não foi possível terminar a sessão. Tenta novamente."
+        );
+        setLoggingOut(false);
+        return;
+      }
+      setData(null);
+      window.location.replace("/audiencias/entrar");
+    } catch {
+      setLogoutError(
+        "Não foi possível terminar a sessão. Confere a ligação e tenta novamente."
+      );
+      setLoggingOut(false);
+    }
+  }
+
   return (
     <div className="min-w-0 text-stone-900">
       <header className="border-b border-gray-200 pb-7">
@@ -642,7 +683,7 @@ export default function AudienciasPanel({
             <Button
               type="button"
               variant="outline"
-              disabled={loading}
+              disabled={loading || loggingOut}
               onClick={() => void loadReport(applied)}
               className="border-gray-300 bg-white text-stone-700"
             >
@@ -651,9 +692,33 @@ export default function AudienciasPanel({
               />
               Actualizar
             </Button>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={loggingOut}
+              onClick={() => void signOut()}
+              className="border-gray-300 bg-white text-stone-700"
+            >
+              {loggingOut ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <LogOut className="h-4 w-4" />
+              )}
+              {loggingOut ? "A sair…" : "Sair"}
+            </Button>
           </div>
         </div>
       </header>
+
+      {logoutError && (
+        <p
+          role="alert"
+          className="mt-4 flex items-start gap-2 rounded-md border border-gray-200 bg-white p-4 text-sm leading-relaxed text-primary-dark"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{logoutError}</span>
+        </p>
+      )}
 
       <section
         aria-labelledby="audiencias-filtros"
@@ -1067,9 +1132,11 @@ export default function AudienciasPanel({
               <h2 className="mt-2 font-serif text-2xl font-bold">
                 {error.code === "NOT_CONFIGURED"
                   ? "O painel aguarda a ligação aos dados"
-                  : error.code === "RATE_LIMITED"
-                    ? "A fonte atingiu o limite de consultas"
-                    : "Não foi possível apresentar as audiências"}
+                  : error.code === "UNAUTHORISED"
+                    ? "A sessão terminou"
+                    : error.code === "RATE_LIMITED"
+                      ? "A fonte atingiu o limite de consultas"
+                      : "Não foi possível apresentar as audiências"}
               </h2>
               <p className="mt-3 max-w-2xl break-words text-sm leading-relaxed text-stone-600">
                 {error.message}
@@ -1080,17 +1147,29 @@ export default function AudienciasPanel({
                   esta página apresenta as medições disponíveis na Vercel.
                 </p>
               )}
-              <Button
-                type="button"
-                variant="outline"
-                className="mt-5"
-                onClick={() => void loadReport(applied)}
-              >
-                <RefreshCw className="h-4 w-4" />
-                {error.code === "NOT_CONFIGURED"
-                  ? "Verificar ligação"
-                  : "Tentar novamente"}
-              </Button>
+              {error.code === "UNAUTHORISED" ? (
+                <Button
+                  asChild
+                  className="mt-5 bg-primary text-white hover:bg-primary-dark"
+                >
+                  <Link href="/audiencias/entrar">
+                    <LockKeyhole className="h-4 w-4" />
+                    Entrar novamente
+                  </Link>
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="mt-5"
+                  onClick={() => void loadReport(applied)}
+                >
+                  <RefreshCw className="h-4 w-4" />
+                  {error.code === "NOT_CONFIGURED"
+                    ? "Verificar ligação"
+                    : "Tentar novamente"}
+                </Button>
+              )}
             </div>
           </div>
         </section>

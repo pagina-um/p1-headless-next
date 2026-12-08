@@ -1,8 +1,13 @@
 import { NextRequest } from "next/server";
+import { webcrypto } from "node:crypto";
 import { middleware, config } from "@/middleware";
 import { GET } from "@/app/audiencias/dados/route";
 import { getAudienciasReport } from "./audiencias";
 import type { AudienciasReport } from "@/types/audiencias";
+import {
+  AUDIENCIAS_SESSION_COOKIE,
+  mintAudienciasSession,
+} from "./audiencias-auth";
 
 jest.mock("./config", () => ({
   ADMIN_USERNAME: "legacy-admin",
@@ -21,6 +26,7 @@ const password = "audience-test-password";
 const token = "audience-test-token-never-render";
 const authorised = `Basic ${Buffer.from(`${username}:${password}`).toString("base64")}`;
 const reportMock = jest.mocked(getAudienciasReport);
+const originalCrypto = Object.getOwnPropertyDescriptor(globalThis, "crypto");
 
 function setEnvironment(overrides: Record<string, string | undefined> = {}) {
   // Replace only this test process's environment. Never inspect real credentials.
@@ -34,9 +40,18 @@ function setEnvironment(overrides: Record<string, string | undefined> = {}) {
   });
 }
 
-function request(path: string, authorization?: string) {
+function request(
+  path: string,
+  authorization?: string,
+  additionalHeaders: Record<string, string> = {},
+  method = "GET"
+) {
   return new NextRequest(`https://paginaum.pt${path}`, {
-    headers: authorization ? { authorization } : {},
+    method,
+    headers: {
+      ...(authorization ? { authorization } : {}),
+      ...additionalHeaders,
+    },
   });
 }
 
@@ -44,8 +59,22 @@ function expectPrivateHeaders(response: Response) {
   expect(response.headers.get("cache-control")).toContain("private");
   expect(response.headers.get("cache-control")).toContain("no-store");
   expect(response.headers.get("vary")).toContain("Authorization");
+  expect(response.headers.get("vary")).toContain("Cookie");
   expect(response.headers.get("x-robots-tag")).toContain("noindex");
 }
+
+beforeAll(() => {
+  Object.defineProperty(globalThis, "crypto", {
+    configurable: true,
+    value: webcrypto,
+  });
+});
+
+afterAll(() => {
+  if (originalCrypto)
+    Object.defineProperty(globalThis, "crypto", originalCrypto);
+  else Reflect.deleteProperty(globalThis, "crypto");
+});
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -65,41 +94,118 @@ describe("Audience middleware boundary", () => {
     ["development", "development"],
     ["production", "preview"],
     ["production", "production"],
-  ])("protects page and data routes in %s/%s", (nodeEnvironment, target) => {
-    setEnvironment({
-      NODE_ENV: nodeEnvironment,
-      NEXT_PUBLIC_VERCEL_TARGET_ENV: target,
-    });
-    for (const path of ["/audiencias", "/audiencias/", "/audiencias/dados"]) {
-      const response = middleware(request(path));
-      expect(response.status).toBe(401);
-      expect(response.headers.get("www-authenticate")).toContain("Basic");
-      expectPrivateHeaders(response);
+  ])(
+    "protects page and data routes in %s/%s",
+    async (nodeEnvironment, target) => {
+      setEnvironment({
+        NODE_ENV: nodeEnvironment,
+        NEXT_PUBLIC_VERCEL_TARGET_ENV: target,
+      });
+      for (const path of ["/audiencias", "/audiencias/"]) {
+        const response = await middleware(request(path));
+        expect(response.status).toBe(307);
+        expect(new URL(response.headers.get("location")!).pathname).toBe(
+          "/audiencias/entrar"
+        );
+        expect(response.headers.get("www-authenticate")).toBeNull();
+        expectPrivateHeaders(response);
+      }
+      const dataResponse = await middleware(request("/audiencias/dados"));
+      expect(dataResponse.status).toBe(401);
+      expect(dataResponse.headers.get("www-authenticate")).toBeNull();
+      expectPrivateHeaders(dataResponse);
     }
-  });
+  );
 
-  it("fails closed when the private password is not configured", () => {
+  it("fails closed when the private password is not configured", async () => {
     setEnvironment({ ADMIN_PASSWORD: undefined });
-    const response = middleware(request("/audiencias", authorised));
+    const response = await middleware(request("/audiencias", authorised));
     expect(response.status).toBe(503);
     expectPrivateHeaders(response);
     expect(response.headers.get("x-middleware-next")).toBeNull();
   });
 
-  it("does not accept legacy/public admin credentials for this private area", () => {
+  it("does not accept legacy/public admin credentials for this private area", async () => {
     const legacy = `Basic ${Buffer.from("legacy-admin:legacy-password").toString("base64")}`;
-    expect(middleware(request("/audiencias/dados", legacy)).status).toBe(401);
+    expect(
+      (await middleware(request("/audiencias/dados", legacy))).status
+    ).toBe(401);
   });
 
-  it("continues authorised requests without making responses cacheable", () => {
-    const response = middleware(request("/audiencias/dados", authorised));
+  it("continues authorised API clients without making responses cacheable", async () => {
+    const response = await middleware(request("/audiencias/dados", authorised));
     expect(response.headers.get("x-middleware-next")).toBe("1");
     expectPrivateHeaders(response);
   });
 
-  it("does not treat a different public path as the audience area", () => {
-    const response = middleware(request("/audiencias-publicas"));
+  it("does not treat a different public path as the audience area", async () => {
+    const response = await middleware(request("/audiencias-publicas"));
     expect(response.headers.get("x-middleware-next")).toBe("1");
+  });
+
+  it.each([
+    ["/audiencias/entrar", "GET"],
+    ["/audiencias/entrar", "HEAD"],
+    ["/audiencias/entrar/autenticar", "POST"],
+    ["/audiencias/sair", "POST"],
+  ])(
+    "allows only the documented authentication route %s %s",
+    async (path, method) => {
+      const response = await middleware(request(path, undefined, {}, method));
+      expect(response.headers.get("x-middleware-next")).toBe("1");
+      expectPrivateHeaders(response);
+    }
+  );
+
+  it.each([
+    ["/audiencias/entrar/dados", "GET"],
+    ["/audiencias/entrar/autenticar/dados", "POST"],
+    ["/audiencias/sair/dados", "POST"],
+    ["/audiencias/entrar", "POST"],
+    ["/audiencias/entrar/autenticar", "GET"],
+    ["/audiencias/sair", "GET"],
+  ])(
+    "does not extend an authentication exemption to %s %s",
+    async (path, method) => {
+      const response = await middleware(request(path, undefined, {}, method));
+      expect(response.headers.get("x-middleware-next")).toBeNull();
+      expect([307, 401]).toContain(response.status);
+      expectPrivateHeaders(response);
+    }
+  );
+
+  it.each([
+    "sec-fetch-site",
+    "sec-fetch-mode",
+    "sec-fetch-dest",
+    "sec-fetch-user",
+  ])(
+    "does not reuse retained browser Basic credentials when %s is present",
+    async (header) => {
+      const browserHeaders = {
+        [header]: header === "sec-fetch-user" ? "?1" : "same-origin",
+      };
+      const page = await middleware(
+        request("/audiencias", authorised, browserHeaders)
+      );
+      const data = await middleware(
+        request("/audiencias/dados", authorised, browserHeaders)
+      );
+      expect(page.status).toBe(307);
+      expect(data.status).toBe(401);
+    }
+  );
+
+  it("accepts a signed browser session for the protected data route", async () => {
+    const session = await mintAudienciasSession();
+    const response = await middleware(
+      request("/audiencias/dados", undefined, {
+        cookie: `${AUDIENCIAS_SESSION_COOKIE}=${session}`,
+        "sec-fetch-site": "same-origin",
+      })
+    );
+    expect(response.headers.get("x-middleware-next")).toBe("1");
+    expectPrivateHeaders(response);
   });
 });
 
@@ -132,6 +238,48 @@ describe("Audience data route independently verifies authentication", () => {
     const response = await GET(request("/audiencias/dados", incorrect));
     expect(response.status).toBe(401);
     expect(reportMock).not.toHaveBeenCalled();
+    expectPrivateHeaders(response);
+  });
+
+  it("does not accept browser Basic credentials without a signed cookie", async () => {
+    const response = await GET(
+      request("/audiencias/dados", authorised, {
+        "sec-fetch-site": "same-origin",
+      })
+    );
+    expect(response.status).toBe(401);
+    expect(reportMock).not.toHaveBeenCalled();
+    expectPrivateHeaders(response);
+  });
+
+  it("rejects a forged browser cookie before calling the source", async () => {
+    const response = await GET(
+      request("/audiencias/dados", undefined, {
+        cookie: `${AUDIENCIAS_SESSION_COOKIE}=forged.invalid`,
+        "sec-fetch-site": "same-origin",
+      })
+    );
+    expect(response.status).toBe(401);
+    expect(reportMock).not.toHaveBeenCalled();
+    expectPrivateHeaders(response);
+  });
+
+  it("accepts the signed browser cookie independently of middleware", async () => {
+    const session = await mintAudienciasSession();
+    const fixture = {
+      ok: true,
+      marker: "cookie-authorised-fixture",
+    } as unknown as AudienciasReport;
+    reportMock.mockResolvedValueOnce(fixture);
+    const response = await GET(
+      request("/audiencias/dados", undefined, {
+        cookie: `${AUDIENCIAS_SESSION_COOKIE}=${session}`,
+        "sec-fetch-site": "same-origin",
+      })
+    );
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual(fixture);
+    expect(reportMock).toHaveBeenCalledTimes(1);
     expectPrivateHeaders(response);
   });
 

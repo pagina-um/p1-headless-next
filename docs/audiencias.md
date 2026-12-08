@@ -6,18 +6,47 @@ Não contém números de audiência, tokens ou credenciais no repositório.
 
 ## Acesso e configuração
 
-O middleware protege a página e todos os seus descendentes com as credenciais
-de administração já existentes. A protecção aplica-se a produção, previews e
-desenvolvimento. Na ausência de qualquer credencial, o acesso falha fechado.
-O endpoint e a página repetem a verificação no servidor. Os restantes fluxos
-de administração não são modificados.
+O formulário em `/audiencias/entrar` usa as credenciais de administração já
+existentes e inicia uma sessão privada de oito horas. O middleware protege a
+página e os dados em produção, previews e desenvolvimento. O endpoint e a
+página repetem a verificação no servidor. Na ausência da configuração, o acesso
+falha fechado. Os restantes fluxos de administração não são modificados.
+
+O navegador recebe o cookie `__Secure-p1_audiencias`, com `HttpOnly`, `Secure`,
+`SameSite=Strict`, âmbito `/audiencias` e duração de oito horas. O cookie tem
+uma assinatura HMAC-SHA256 validada com Web Crypto, compatível com o Edge.
+A chave é derivada do token Vercel por um namespace exclusivo, associado às
+credenciais privadas. Alterar o token, o utilizador ou a palavra-passe invalida
+as sessões existentes. O conteúdo do cookie contém apenas versão, propósito,
+instantes de emissão/expiração e um valor aleatório. Não contém credenciais
+nem hashes de palavras-passe.
+
+Clientes de API sem cabeçalhos `Sec-Fetch-*` podem continuar a usar Basic Auth.
+Os pedidos do navegador usam sempre o cookie, para que credenciais Basic retidas
+pelo browser não restabeleçam a sessão depois de escolher "Sair". Não se envia
+um desafio Basic no fluxo de audiências. O acesso anónimo à página encaminha
+para o formulário, enquanto o endpoint de dados devolve JSON com estado 401.
+
+As únicas excepções públicas no middleware são o formulário (GET/HEAD),
+`/audiencias/entrar/autenticar` (POST) e `/audiencias/sair` (POST). Os pedidos
+POST exigem um cabeçalho `Origin` exactamente igual à origem do endereço pedido.
+A autenticação aceita JSON com `username` e `password`, limitado a 4.096 bytes
+e cinco segundos de leitura. As respostas nunca devolvem os valores recebidos.
+"Sair" elimina o cookie com o mesmo âmbito, sem modificar a administração antiga.
+
+A entrada admite até 20 tentativas por endereço e por janela de dez minutos.
+Usa o Redis existente para partilhar esse limite quando disponível. Guarda
+apenas uma chave hash com a janela temporal, sem a palavra-passe nem o endereço
+em claro. A cache local continua a limitar tentativas quando o Redis não está
+disponível, embora nesse caso o limite seja por processo. Em desenvolvimento,
+o formulário requer HTTPS para respeitar o atributo `Secure` do cookie.
 
 Variáveis privadas do servidor:
 
 | Variável | Utilização |
 | --- | --- |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Autenticação privada existente. Ambas obrigatórias em todos os ambientes que recebam dados reais. |
-| `VERCEL_ANALYTICS_TOKEN` | Token Vercel restrito ao projecto. Nunca usar prefixo `NEXT_PUBLIC_` nem colocá-lo no cliente. |
+| `VERCEL_ANALYTICS_TOKEN` | Token Vercel restrito ao projecto, também usado para derivar a chave isolada das sessões. O início de sessão exige pelo menos 24 caracteres. Nunca usar prefixo `NEXT_PUBLIC_` nem colocá-lo no cliente. |
 | `VERCEL_ANALYTICS_PROJECT_ID` | Identificador do projecto. Quando ausente, usa o nome `p1-headless-next`. |
 | `VERCEL_ANALYTICS_TEAM_ID` | Identificador da equipa que detém o projecto. O código tem a equipa do projecto como valor por defeito. |
 | `VERCEL_ANALYTICS_DATA_START` | Data `AAAA-MM-DD` a partir da qual a recolha foi confirmada. Opcional, nunca inferida de valores zero. |
@@ -27,7 +56,7 @@ Variáveis privadas do servidor:
 O token Vercel só participa numa chamada do servidor para a API oficial.
 Não é enviado em props, JSON, CSV, logs ou mensagens de erro. As respostas
 privadas enviam `Cache-Control: private, no-store, max-age=0`,
-`Vary: Authorization` e `X-Robots-Tag: noindex, nofollow, noarchive`.
+`Vary: Authorization, Cookie` e `X-Robots-Tag: noindex, nofollow, noarchive`.
 
 ## Consulta e filtros
 
@@ -132,9 +161,11 @@ repositório ou expor dados reais num preview sem autenticação.
 
 Na primeira ligação real, verificar o total de um mês completo contra a Vercel,
 um dia isolado, um caminho exacto e o grupo `Others`. Conferir acesso anónimo
-à página e ao JSON (401), ausência de configuração (503), filtros inválidos
-(400), falta de acesso à fonte e cache privada. Não activar funcionalidades
-pagas para efectuar estas verificações.
+à página (encaminhamento para a entrada) e ao JSON (401 sem desafio Basic),
+autenticação pelo formulário, atributos do cookie, saída, sessão adulterada ou
+expirada, rotação de credenciais, origem externa (403), corpo excessivo (413),
+ausência de configuração (503), filtros inválidos (400), falta de acesso à fonte
+e cache privada. Não activar funcionalidades pagas para estas verificações.
 
 ## Fontes técnicas
 
