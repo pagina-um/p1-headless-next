@@ -29,6 +29,10 @@ export const PROJECTO_ICONS = [
 export type ProjectoIconName = (typeof PROJECTO_ICONS)[number];
 
 export const SECCOES_PROJECTOS = {
+  justica: {
+    title: "Justiça",
+    description: "Processos judiciais e administrativos, decisões dos tribunais e os seus efeitos na vida pública portuguesa.",
+  },
   politica: {
     title: "Política",
     description: "Acompanhe o trabalho parlamentar e consulte os registos da Assembleia da República.",
@@ -163,6 +167,7 @@ export const PROJECTOS: Projecto[] = [
   },
   {
     slug: "casos-de-politica",
+    seccao: "justica",
     title: "Casos de Política",
     kicker: "Políticos, processos e decisões da Justiça",
     description:
@@ -200,8 +205,9 @@ export function getProjecto(slug: string): Projecto {
 
 export function projectoHref(projecto: Projecto): string {
   if (projecto.href) return projecto.href;
+  if (projecto.routeBase) return `${projecto.routeBase}/${projecto.slug}`;
   if (projecto.seccao) return `/projectos/${projecto.seccao}/${projecto.slug}`;
-  return `${projecto.routeBase ?? "/projectos"}/${projecto.slug}`;
+  return `/projectos/${projecto.slug}`;
 }
 
 /** Projectos alojados neste site, mais recentes primeiro. */
