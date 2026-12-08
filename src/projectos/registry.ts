@@ -55,15 +55,26 @@ export const PROJECTOS: Projecto[] = [
   {
     slug: "observatorio-das-urgencias",
     title: "Observatório das Urgências",
-    kicker: "Actividade dos serviços de urgência do SNS",
+    kicker: "Urgências hospitalares do SNS",
     description:
-      "Consulte a actividade diária por estabelecimento, compare hospitais e explore as séries históricas das urgências do SNS.",
+      "Consulte a afluência e os tempos de espera por hospital, compare os serviços de urgência e acompanhe os relatórios diários e o arquivo de alertas.",
     icon: "activity",
     color: "#245BA7",
     colorDark: "#173755",
-    publishedAt: "2026-12-06",
+    publishedAt: "2026-12-08",
     credits: "PÁGINA UM",
-    href: "https://observatorio-das-urgencias.pav-1969.chatgpt.site",
+  },
+  {
+    slug: "atlas-demografico",
+    title: "Atlas Demográfico de Portugal",
+    kicker: "População e território",
+    description:
+      "Quantas pessoas viviam no seu concelho? Compare a população, os nascimentos, os óbitos e as migrações em Portugal. As séries anuais juntam-se aos censos desde 1864 e a levantamentos históricos anteriores.",
+    icon: "map",
+    color: "#37644F",
+    colorDark: "#183C34",
+    publishedAt: "2026-12-08",
+    credits: "PÁGINA UM",
   },
   {
     slug: "caderno-parlamentar",

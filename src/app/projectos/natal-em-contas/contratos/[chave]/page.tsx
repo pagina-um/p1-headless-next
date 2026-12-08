@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ProjectoShell } from "@/components/projectos/ProjectoShell";
 import {
   allocationLabels,
   mean,
   catalog,
+  directory,
   edition,
   euros,
   formatDate,
@@ -34,17 +35,29 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function Page({ params, searchParams }: Props) {
   const { chave } = await params;
+  if (chave === "indexado-15906642")
+    permanentRedirect(`${catalog}/indexado-16049981`);
+  if (chave === "pista-23482-2026")
+    permanentRedirect(`${catalog}/indexado-16069374`);
   const r = records.find((record) => record.routeKey === chave);
   if (!r) notFound();
   const query = await searchParams;
   const fields: [string, string | null][] = [
     ["Identificador", r.id],
+    ["Tipo de entidade adjudicante", r.parties.types.join(" · ")],
+    ["Município da entidade", r.parties.towns.join(" · ") || null],
+    [
+      "Freguesia adjudicante",
+      r.parties.parishIds
+        .map((id) => directory.profiles.get(id)?.parish)
+        .join(" · ") || null,
+    ],
     ["Celebração", formatDate(r.signed)],
     ["Publicação", formatDate(r.published)],
-    ["Concelho", r.places.join(", ") || unknownPlace],
+    ["Local de execução (município)", r.places.join(", ") || unknownPlace],
     ["Critério territorial", r.placeBasis],
-    ["Entidade adjudicante", r.buyer],
-    ["Adjudicatário", r.supplier || "Por apurar"],
+    ["Entidade adjudicante", r.parties.buyerIds.map(id=>directory.names.get(id)).join(" · ") || r.buyer],
+    ["Adjudicatário", r.parties.supplierIds.map(id=>directory.names.get(id)).join(" · ") || "Por identificar"],
     ["Procedimento", r.procedure],
     ["Temática", r.category],
     ["Âmbito", r.scope],
@@ -103,6 +116,26 @@ export default async function Page({ params, searchParams }: Props) {
           <p>{r.allocation.note}</p>
         </section>
       )}
+      <div className="mt-4 flex flex-wrap gap-3">
+        {r.parties.buyerIds.map((id) => (
+          <Link
+            className="underline"
+            key={"b" + id}
+            href={href(catalog, { adjudicante: id })}
+          >
+            Contratos de {directory.names.get(id)} como adjudicante
+          </Link>
+        ))}
+        {r.parties.supplierIds.map((id) => (
+          <Link
+            className="underline"
+            key={"s" + id}
+            href={href(catalog, { adjudicatario: id })}
+          >
+            Contratos de {directory.names.get(id)} como adjudicatário
+          </Link>
+        ))}
+      </div>
       <dl className="mt-6 max-w-3xl divide-y divide-gray-200">
         {fields
           .filter(([, v]) => v)

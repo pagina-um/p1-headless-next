@@ -3,6 +3,7 @@ import {
   allocationLabels,
   mean,
   records,
+  directory,
   seasonEstimate,
   date,
   edition,
@@ -13,6 +14,8 @@ import {
   sum,
   type Contract,
 } from "../archive";
+
+import { supplierRanking } from "../parties";
 
 export const dynamic = "force-static";
 export const runtime = "nodejs";
@@ -119,6 +122,11 @@ function contractSheet(rows: Contract[]) {
     "Fundamento da parcela",
     "Ficha ou anúncio oficial",
     "Ficha no PÁGINA UM",
+    "Entidade adjudicante normalizada",
+    "Tipo de entidade adjudicante",
+    "Município da entidade",
+    "Freguesia adjudicante",
+    "Adjudicatário normalizado",
   ];
   return sheet(
     [
@@ -155,11 +163,18 @@ function contractSheet(rows: Contract[]) {
         ) ?? null,
         "https://www.paginaum.pt/projectos/natal-em-contas/contratos/" +
           r.routeKey,
+        r.parties.buyerIds.map((id) => directory.names.get(id)).join(" · "),
+        r.parties.types.join(" · "),
+        r.parties.towns.join(" · "),
+        r.parties.parishIds
+          .map((id) => directory.profiles.get(id)?.parish)
+          .join(" · "),
+        r.parties.supplierIds.map((id) => directory.names.get(id)).join(" · "),
       ]),
     ],
     [
       26, 28, 21, 17, 14, 14, 40, 40, 19, 19, 33, 15, 70, 90, 30, 45, 38, 38,
-      30, 70, 22, 80, 74, 79,
+      30, 70, 22, 80, 74, 79, 45, 37, 45, 45, 45,
     ]
   );
 }
@@ -187,6 +202,29 @@ export function GET() {
         ],
       ],
       [59, 29]
+    ),
+    "Top 20 adjudicatários": sheet(
+      [
+        [
+          "Indicador",
+          "Posição",
+          "Adjudicatário",
+          "Contratos com valor",
+          "Montante contratado (€)",
+        ],
+        ...["documentado", "global"].flatMap((basis) =>
+          supplierRanking(indexed, directory, basis).map((g, i) => [
+            basis === "global"
+              ? "Valor global dos contratos"
+              : "Valor documentado da quadra",
+            i + 1,
+            g.name,
+            g.count,
+            eur(g.amount),
+          ])
+        ),
+      ],
+      [40, 14, 65, 24, 28]
     ),
     Repartições: sheet(
       [
