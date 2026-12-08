@@ -416,7 +416,7 @@ export default function AudienciasPanel({
     );
   }, [data, local]);
   const hasLocalFilters = !!(
-    local.search ||
+    normaliseText(local.search) ||
     local.author ||
     local.category ||
     local.type !== "all"
@@ -504,24 +504,48 @@ export default function AudienciasPanel({
 
   function exportRanking() {
     if (!data || !selectedRanking) return;
-    const context: (string | number | null)[] = [
-      data.period.from,
-      data.period.to,
-      "Europe/Lisbon",
-      data.filters.country,
-      data.filters.device,
-      data.filters.referrer,
-      data.filters.path,
+    const contextColumns: [string, string | number | null][] = [
+      ["Data inicial", data.period.from],
+      ["Data final", data.period.to],
+      ["Fuso horário", data.period.timezone],
+      ["Filtro país", data.filters.country],
+      ["Filtro dispositivo", data.filters.device],
+      ["Filtro origem", data.filters.referrer],
+      ["Filtro caminho", data.filters.path],
+      [
+        "Correspondência do caminho",
+        data.filters.pathMode === "exact" ? "Exacta" : "Prefixo",
+      ],
+      [
+        "Excluir caminhos internos",
+        data.filters.excludeInternal ? "Sim" : "Não",
+      ],
+      [
+        "Granularidade temporal",
+        data.filters.granularity === "day" ? "Diária" : "Horária",
+      ],
+      ["Comparar período anterior", data.filters.compare ? "Sim" : "Não"],
+      ["Ranking exportado", TAB_LABELS[tab]],
+      ["Limite pedido de páginas", data.filters.limit],
+      ["Limite deste ranking", selectedRanking.limit],
+      [
+        "Ranking truncado ou incompleto",
+        selectedRanking.truncated ? "Sim" : "Não",
+      ],
+      ["Pesquisa no ranking", tab === "pages" ? local.search.trim() : ""],
+      ["Filtro de autor no ranking", tab === "pages" ? local.author : ""],
+      ["Filtro de rubrica no ranking", tab === "pages" ? local.category : ""],
+      [
+        "Filtro de tipo no ranking",
+        tab === "pages" && local.type !== "all" ? PAGE_TYPES[local.type] : "",
+      ],
+      ["Início consultado (UTC)", data.period.since],
+      ["Fim consultado (UTC)", data.period.until],
+      ["Período em curso", data.period.partial ? "Sim" : "Não"],
+      ["Consulta efectuada em (UTC)", data.source.fetchedAt],
     ];
-    const contextHeaders = [
-      "Data inicial",
-      "Data final",
-      "Fuso horário",
-      "Filtro país",
-      "Filtro dispositivo",
-      "Filtro origem",
-      "Filtro caminho",
-    ];
+    const contextHeaders = contextColumns.map(([label]) => label);
+    const context = contextColumns.map(([, value]) => value);
     let rows: (string | number | null)[][];
     if (tab === "pages") {
       rows = [
@@ -958,7 +982,7 @@ export default function AudienciasPanel({
                 </span>
               </label>
               <label className="min-w-0">
-                <span className={LABEL_CLASS}>Linhas por ranking</span>
+                <span className={LABEL_CLASS}>Páginas no ranking</span>
                 <select
                   value={draft.limit}
                   onChange={(event) =>

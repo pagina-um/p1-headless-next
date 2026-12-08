@@ -10,7 +10,8 @@
     "lint": "next lint",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,css,md,json}\"",
     "codegen": "gql-tada generate output",
-    "test": "jest"
+    "test": "jest",
+    "test:audiencias:live": "node scripts/audiencias-smoke.mjs --required-preview"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",

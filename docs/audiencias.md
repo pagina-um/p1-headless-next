@@ -167,6 +167,58 @@ expirada, rotação de credenciais, origem externa (403), corpo excessivo (413),
 ausência de configuração (503), filtros inválidos (400), falta de acesso à fonte
 e cache privada. Não activar funcionalidades pagas para estas verificações.
 
+### Verificação real no build de pré-produção
+
+O comando `npm run test:audiencias:live` executa
+`scripts/audiencias-smoke.mjs --required-preview` exclusivamente quando
+`VERCEL_ENV=preview` e `VERCEL_GIT_COMMIT_REF=feature/audiencias`. A execução
+obrigatória falha se essas condições ou as credenciais não estiverem presentes;
+um resultado verde não pode resultar de um teste ignorado. O êxito termina com
+`AUDIENCIAS_SMOKE PASS`. Invocado directamente sem a opção obrigatória, o script
+indica `AUDIENCIAS_SMOKE SKIP` nos restantes ambientes, sem abrir portas, ler
+credenciais ou fazer pedidos.
+
+A verificação não faz parte de `npm run build` nem de um `postbuild` permanente.
+O commit de validação do preview pode usar temporariamente o comando de build
+`npm run build && npm run test:audiencias:live`. Essa configuração temporária
+é retirada antes da integração em produção; uma falha da fonte não passa a
+condicionar os builds normais do jornal.
+
+Depois de `next build`, o script inicia o servidor compilado com `next start`,
+ligado apenas a `127.0.0.1`, numa porta local disponível. Usa as credenciais
+que já existem no ambiente Vercel, sem as passar em argumentos do processo,
+ficheiros ou logs. O servidor recebe uma cópia do ambiente com as duas
+variáveis Redis vazias: isso impede a reutilização de snapshots e escritas
+externas durante o ensaio, mantendo o limite de entrada em memória já previsto.
+Não altera a configuração do projecto. A cache e o Redis não são validados
+por este ensaio.
+
+A sequência confere o encaminhamento anónimo e o JSON privado, entra pelo
+endpoint real, verifica os atributos do cookie e o acesso à página compilada,
+consulta o mês anterior completo, um dia desse mês e um caminho exacto escolhido
+do ranking recebido, preferindo um artigo quando disponível. Exige um mês com
+tráfego e uma série de visualizações que reconcilie com o total, para detectar
+uma incompatibilidade real no agrupamento horário. Compara os dois totais do
+mês com uma consulta independente a `visits/count`, usando o mesmo período e
+filtros. Finalmente, confirma a
+eliminação do cookie e a resposta 401 sem sessão. Não há números de referência
+fixados no código. As respostas e o cookie permanecem apenas em memória.
+
+O prazo global é de três minutos; o processo do servidor é encerrado no fim,
+também em caso de falha ou interrupção. Os seus logs são descartados. O script
+publica apenas códigos fixos de etapa e resultado, nunca números de audiência,
+títulos, caminhos consultados, URLs privadas, respostas ou erros da fonte.
+Uma falha impede a conclusão desse preview e mantém produção sem alterações.
+Não há opção de endereço externo para o servidor, e os pedidos autenticados
+nunca seguem redireccionamentos.
+
+**Limite:** o cookie é reenviado manualmente pelo cliente de teste sobre HTTP
+local. Este ensaio valida o servidor compilado, as assinaturas, os atributos
+do cookie e a ligação real à fonte. Não valida a apresentação visual, a política
+de cookies do navegador sobre HTTPS, o domínio público, a protecção de deployments
+ou a execução distribuída do middleware na Vercel. A verificação pelo navegador
+continua a ser uma etapa distinta.
+
 ## Fontes técnicas
 
 - [Consulta de Web Analytics](https://vercel.com/docs/analytics/web-analytics-api)
