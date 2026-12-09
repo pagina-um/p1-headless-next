@@ -65,6 +65,10 @@ export const SECCOES_PROJECTOS = {
     title: "Ambiente",
     description: "Consulte, por concelho, as emissões declaradas pelas instalações industriais e compare as antigas concessões mineiras com os direitos mineiros em vigor.",
   },
+  cultura: {
+    title: "Cultura",
+    description: "Arquivos e bases de dados sobre a criação artística, o seu financiamento e os públicos da cultura em Portugal.",
+  },
 } as const;
 
 export interface Projecto {
@@ -317,6 +321,18 @@ export const PROJECTOS: Projecto[] = [
     icon: "map",
     color: "#16554E",
     colorDark: "#102E31",
+    publishedAt: "2026-12-09",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "cinema-portugues-em-contas",
+    seccao: "cultura",
+    title: "Cinema Português em Contas",
+    kicker: "Apoios públicos e bilheteira",
+    description: "Pesquise filmes portugueses estreados desde 1975. Consulte a produtora, os apoios documentados, os espectadores e a receita nas salas portuguesas.",
+    icon: "archive",
+    color: "#684469",
+    colorDark: "#432C46",
     publishedAt: "2026-12-09",
     credits: "PÁGINA UM",
   },
