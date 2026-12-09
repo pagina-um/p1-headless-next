@@ -17,7 +17,7 @@ function request(path: string, body: unknown, cookie?: string, source = origin) 
   return new NextRequest(origin+path, {method:"POST", headers:{Origin:source, "Content-Type":"application/json", ...(cookie?{Cookie:cookie}:{})}, body:JSON.stringify(body)});
 }
 const cookieOf = (r: Response) => r.headers.get("set-cookie")?.split(";")[0] || "";
-const response = (result: unknown) => Response.json({result});
+const response = (result: unknown) => Response.json([{result}]);
 function latestCode(email: string) {
   const item = [...sent].reverse().find(m => m.To === email && m.Subject.includes("Código"));
   const match = item?.TextBody.match(/Código de utilização única: ([A-F0-9]{12})/);
@@ -44,8 +44,10 @@ beforeEach(() => {
       sent.push(JSON.parse(String(init?.body)));
       return Response.json({ErrorCode:0});
     }
-    if(url!=="https://redis.example.invalid" || unavailable) return new Response(null,{status:503});
-    const a=JSON.parse(String(init?.body)) as Array<string|number>;
+    if(url!=="https://redis.example.invalid/pipeline" || unavailable) return new Response(null,{status:503});
+    const commands=JSON.parse(String(init?.body)) as Array<Array<string|number>>;
+    if(commands.length!==1)throw new Error("Expected one atomic Redis command");
+    const a=commands[0];
     const [cmd,key,val]=a.map(String);
     if(cmd==="GET") return response(values.get(key)??null);
     if(cmd==="DEL") return response(values.delete(key)?1:0);

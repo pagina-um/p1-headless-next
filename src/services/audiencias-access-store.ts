@@ -19,15 +19,15 @@ export function accessKey(suffix: string) {
 }
 export async function accessRedis(command: (string | number)[]): Promise<unknown> {
   if (!accessConfigured()) throw new Error("Access service not configured");
-  const response = await fetch(process.env.KV_REST_API_URL!.trim().replace(/\/+$/, ""), {
+  const response = await fetch(process.env.KV_REST_API_URL!.trim().replace(/\/+$/, "") + "/pipeline", {
     method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(4000),
     headers: { Authorization: "Bearer " + process.env.KV_REST_API_TOKEN!.trim(), "Content-Type": "application/json" },
-    body: JSON.stringify(command),
+    body: JSON.stringify([command]),
   });
   if (!response.ok) throw new Error("Access store unavailable");
   const data = await response.json();
-  if (data.error || !("result" in data)) throw new Error("Access store unavailable");
-  return data.result;
+  if (!Array.isArray(data) || data.length !== 1 || !data[0] || typeof data[0] !== "object" || data[0].error || !("result" in data[0])) throw new Error("Access store unavailable");
+  return data[0].result;
 }
 export function randomHex(bytes: number) {
   return Array.from(crypto.getRandomValues(new Uint8Array(bytes)), b => b.toString(16).padStart(2, "0")).join("");

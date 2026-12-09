@@ -29,26 +29,17 @@ async function redisCheck(){
   const headers={"Content-Type":"application/json",Authorization:"Bearer "+token};
   async function redis(a){
     const label="REDIS_"+a[0];
-    const res=await request(url,{method:"POST",headers,body:JSON.stringify(a)},label);
+    const res=await request(url+"/pipeline",{method:"POST",headers,body:JSON.stringify([a])},label);
     let j;
     try{j=await res.json();}catch{fail(label+"_NON_JSON");}
-    if(j.error||!("result" in j))redisError(j,label);
-    return j.result;
+    if(!Array.isArray(j)||j.length!==1||!j[0]||typeof j[0]!=="object")fail(label+"_PIPELINE_CONTRACT");
+    if(j[0].error||!("result" in j[0]))redisError(j[0],label);
+    return j[0].result;
   }
-  // The documented URL-style endpoint is a harmless diagnostic if body-style PING fails.
-  try{
-    if(await redis(["PING"])!=="PONG")fail("REDIS_PING_CONTRACT");
-  }catch(e){
-    console.error("AUDIENCIA_ACCESS "+(e.safeCode||"REDIS_PING_UNKNOWN"));
-    try{
-      const res=await request(url+"/ping",{method:"GET",headers},"REDIS_PATH_PING");
-      const j=await res.json();
-      if(j.result!=="PONG")fail("REDIS_PATH_PING_CONTRACT");
-      console.log("AUDIENCIA_ACCESS REDIS_PATH_PING_OK");
-    }catch(err){console.error("AUDIENCIA_ACCESS "+(err.safeCode||"REDIS_PATH_PING_UNKNOWN"));}
-    throw e;
-  }
-  console.log("AUDIENCIA_ACCESS REDIS_PING_OK");
+  // Match the journal's existing /pipeline transport, without putting user data in URLs.
+  // PING may be disabled by an ACL; actual read/write and atomic EVAL are required instead.
+  try { if(await redis(["PING"])==="PONG")console.log("AUDIENCIA_ACCESS REDIS_PIPELINE_PING_OK"); }
+  catch(e){console.error("AUDIENCIA_ACCESS "+(e.safeCode||"REDIS_PIPELINE_PING_UNKNOWN"));}
   let saved=false;
   try{
     if(await redis(["SET",key,"test","EX",60,"NX"])!=="OK")fail("REDIS_SET_CONTRACT");
@@ -56,6 +47,8 @@ async function redisCheck(){
     console.log("AUDIENCIA_ACCESS REDIS_SET_OK");
     if(await redis(["GET",key])!=="test")fail("REDIS_GET_CONTRACT");
     if(await redis(["EVAL","return redis.call('GET',KEYS[1])",1,key])!=="test")fail("REDIS_EVAL_CONTRACT");
+    if(await redis(["EVAL","local x=redis.call('GET',KEYS[1]); if x==ARGV[1] then redis.call('DEL',KEYS[1]); return 1 end; return 0",1,key,"test"])!==1)fail("REDIS_ATOMIC_CONTRACT");
+    if(await redis(["GET",key])!==null)fail("REDIS_DELETE_CONTRACT");
     console.log("AUDIENCIA_ACCESS REDIS_OK");
   }finally{if(saved){try{await redis(["DEL",key]);}catch(e){console.error("AUDIENCIA_ACCESS REDIS_CLEANUP_TTL");}}}
 }
