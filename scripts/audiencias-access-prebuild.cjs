@@ -24,22 +24,45 @@ async function redisCheck(){
   const url=process.env.KV_REST_API_URL.trim().replace(/\/+$/,"");
   const parsed=new URL(url);
   if(parsed.protocol!=="https:"||parsed.username||parsed.password||parsed.search||parsed.hash)fail("REDIS_URL_FORMAT");
+  // Classify provider and response shape without revealing endpoints, keys or contents.
+  const provider=parsed.hostname.endsWith(".upstash.io")?"UPSTASH":parsed.hostname.endsWith(".vercel-storage.com")?"VERCEL_STORAGE":"OTHER";
+  console.log("AUDIENCIA_ACCESS REDIS_PROVIDER_"+provider+"_"+(parsed.pathname==="/"?"ROOT":"PATH"));
   const token=process.env.KV_REST_API_TOKEN.trim();
   const key="p1:audiencia:access:v2:test:"+process.env.AUDIENCIAS_ACCESS_NAMESPACE+":smoke:"+randomUUID();
   const headers={"Content-Type":"application/json",Authorization:"Bearer "+token};
+  function shape(v){
+    if(v===null)return "NULL";
+    if(Array.isArray(v))return "ARRAY_"+v.length+(v.length===1?"_"+shape(v[0]):"");
+    if(typeof v!=="object")return typeof v==="string"?(v==="PONG"?"PONG":v==="OK"?"OK":"STRING"):typeof v;
+    return "OBJECT_"+["result","error","message","data","success","status","code","results"].filter(k=>Object.hasOwn(v,k)).map(k=>k.toUpperCase()+"_"+(v[k]===null?"NULL":Array.isArray(v[k])?"ARRAY":typeof v[k])).join("_");
+  }
+  async function checkRead(suffix,opts,label){
+    try{
+      const res=await request(url+suffix,opts,label);
+      const j=await res.json();
+      console.log("AUDIENCIA_ACCESS "+label+"_SHAPE_"+shape(j));
+      if(j?.error)redisError(j,label);
+    }catch(e){console.error("AUDIENCIA_ACCESS "+(e.safeCode||label+"_UNKNOWN"));}
+  }
+  // These probes do not write or read any editorial key.
+  await Promise.all([
+    checkRead("",{method:"POST",headers,body:JSON.stringify(["GET",key])},"REDIS_BODY_GET"),
+    checkRead("/get/"+encodeURIComponent(key),{method:"GET",headers},"REDIS_PATH_GET"),
+    checkRead("/pipeline",{method:"POST",headers,body:JSON.stringify([["GET",key]])},"REDIS_PIPELINE_GET"),
+    checkRead("/pipeline",{method:"POST",headers,body:JSON.stringify([["PING"]])},"REDIS_PIPELINE_PING")
+  ]);
   async function redis(a){
     const label="REDIS_"+a[0];
     const res=await request(url+"/pipeline",{method:"POST",headers,body:JSON.stringify([a])},label);
     let j;
     try{j=await res.json();}catch{fail(label+"_NON_JSON");}
-    if(!Array.isArray(j)||j.length!==1||!j[0]||typeof j[0]!=="object")fail(label+"_PIPELINE_CONTRACT");
+    if(!Array.isArray(j)||j.length!==1||!j[0]||typeof j[0]!=="object"){
+      console.error("AUDIENCIA_ACCESS "+label+"_SHAPE_"+shape(j));
+      fail(label+"_PIPELINE_CONTRACT");
+    }
     if(j[0].error||!("result" in j[0]))redisError(j[0],label);
     return j[0].result;
   }
-  // Match the journal's existing /pipeline transport, without putting user data in URLs.
-  // PING may be disabled by an ACL; actual read/write and atomic EVAL are required instead.
-  try { if(await redis(["PING"])==="PONG")console.log("AUDIENCIA_ACCESS REDIS_PIPELINE_PING_OK"); }
-  catch(e){console.error("AUDIENCIA_ACCESS "+(e.safeCode||"REDIS_PIPELINE_PING_UNKNOWN"));}
   let saved=false;
   try{
     if(await redis(["SET",key,"test","EX",60,"NX"])!=="OK")fail("REDIS_SET_CONTRACT");
