@@ -147,7 +147,7 @@ export function buildAudienciasFilter(filters: AudienciasFilters): string {
     ? `startswith(requestPath, ${literal(filters.path)})`
     : `requestPath eq ${literal(filters.path)}`);
   if (filters.excludeInternal) {
-    for (const prefix of ["/admin", "/audiencias", "/api/", "/_next/"]) {
+    for (const prefix of ["/admin", "/audiencia", "/api/", "/_next/"]) {
       conditions.push(`not startswith(requestPath, ${literal(prefix)})`);
     }
   }

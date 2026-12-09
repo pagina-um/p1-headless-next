@@ -5,7 +5,7 @@ const CHALLENGE_TTL = 600;
 const RATE_SCRIPT = "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],ARGV[1]); end; return n";
 const VERIFY_SCRIPT = "local x=redis.call('GET',KEYS[1]); if not x then return 0 end; local d=cjson.decode(x); if d.hash==ARGV[1] then redis.call('DEL',KEYS[1]); return 1 end; d.attempts=d.attempts+1; local ttl=redis.call('PTTL',KEYS[1]); if d.attempts>=5 or ttl<=0 then redis.call('DEL',KEYS[1]); else redis.call('SET',KEYS[1],cjson.encode(d),'PX',ttl); end; return 0";
 const REGISTER_SCRIPT = "local u=redis.call('HGET',KEYS[1],ARGV[1]); if u then return u end; if redis.call('HLEN',KEYS[1])>=500 then return false end; redis.call('HSET',KEYS[1],ARGV[1],ARGV[2]); return ARGV[2]";
-const CHANGE_SCRIPT = "local raw=redis.call('HGET',KEYS[1],ARGV[1]); if not raw then return 0 end; local u=cjson.decode(raw); if u.status==ARGV[2] then return 1 end; local previous=u.status; u.status=ARGV[2]; u.generation=ARGV[3]; u.changedAt=ARGV[4]; redis.call('HSET',KEYS[1],ARGV[1],cjson.encode(u)); redis.call('LPUSH',KEYS[2],cjson.encode({email=ARGV[1],previous=previous,status=ARGV[2],at=ARGV[4]})); redis.call('LTRIM',KEYS[2],0,999); return 1";
+const CHANGE_SCRIPT = "local raw=redis.call('HGET',KEYS[1],ARGV[1]); if not raw then return 0 end; local u=cjson.decode(raw); if u.status==ARGV[2] then return 2 end; local previous=u.status; u.status=ARGV[2]; u.generation=ARGV[3]; u.changedAt=ARGV[4]; redis.call('HSET',KEYS[1],ARGV[1],cjson.encode(u)); redis.call('LPUSH',KEYS[2],cjson.encode({email=ARGV[1],previous=previous,status=ARGV[2],at=ARGV[4]})); redis.call('LTRIM',KEYS[2],0,999); return 1";
 
 export function requireAccessConfig() {
   if (!accessEnabled() || !accessConfigured()) throw new AudienciasLoginError("O serviço de acessos individuais ainda não está configurado.", 503);
@@ -13,12 +13,18 @@ export function requireAccessConfig() {
 export async function accessBody(request: Request) {
   requireAudienciasOrigin(request);
   if (request.headers.get("content-type")?.split(";")[0].trim() !== "application/json" || !request.body) throw new AudienciasLoginError("Pedido inválido.", 400);
+  const length = request.headers.get("content-length");
+  if (length && (!/^\d+$/.test(length) || Number(length) > 2048)) throw new AudienciasLoginError("Pedido demasiado extenso.", 413);
   const reader = request.body.getReader();
   const decoder = new TextDecoder("utf-8", { fatal: true });
   let body = "", size = 0;
+  const deadline = Date.now() + 5000;
   try {
     while (true) {
-      const part = await reader.read();
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) throw new AudienciasLoginError("Pedido demasiado demorado.", 408);
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const part = await Promise.race([reader.read(), new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new AudienciasLoginError("Pedido demasiado demorado.", 408)), remaining); })]).finally(() => { if (timer) clearTimeout(timer); });
       if (part.done) break;
       size += part.value.byteLength;
       if (size > 2048) throw new AudienciasLoginError("Pedido demasiado extenso.", 413);
@@ -42,18 +48,25 @@ async function requestIP(request: Request) {
   return accessHash((request.headers.get("x-vercel-forwarded-for") || "unknown").split(",")[0].trim().slice(0, 100));
 }
 async function mail(to: string, subject: string, text: string) {
-  const response = await fetch("https://api.resend.com/emails", {
+  // Use the journal's existing transactional mail provider and verified sender.
+  // Never log addresses, codes, response bodies, or credentials.
+  if (process.env.VERCEL_ENV === "preview" && to !== ACCESS_ADMIN) throw new Error("Preview recipient not permitted");
+  const response = await fetch("https://api.postmarkapp.com/email", {
     method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(8000),
-    headers: { Authorization: "Bearer " + process.env.AUDIENCIAS_ACCESS_MAIL_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: process.env.AUDIENCIAS_ACCESS_MAIL_FROM, to: [to], subject, text }),
+    headers: { Accept: "application/json", "X-Postmark-Server-Token": process.env.POSTMARK_SERVER_TOKEN!, "Content-Type": "application/json" },
+    body: JSON.stringify({ From: "Página UM <" + (process.env.EMAIL_FROM_ADDRESS || "geral@paginaum.pt") + ">", To: to,
+      Subject: (process.env.VERCEL_ENV === "preview" ? "[TESTE] " : "") + subject, TextBody: text, MessageStream: "outbound", TrackOpens: false, TrackLinks: "None" }),
   });
   if (!response.ok) throw new Error("Mail provider unavailable");
+  const result = await response.json();
+  if (result.ErrorCode !== 0) throw new Error("Mail provider unavailable");
 }
 export async function sendAccessCode(request: Request, email: string) {
+  if (process.env.VERCEL_ENV === "preview" && email !== ACCESS_ADMIN) throw new AudienciasLoginError("Nesta versão de teste, só a direcção pode receber códigos.", 403);
   const key = await accessHash(email);
   await rate("send:ip:" + await requestIP(request), 8, 600);
   await rate("send:email:" + key, 3, 600);
-  await rate("send:global", 50, 3600);
+  await rate(email === ACCESS_ADMIN ? "send:admin" : "send:global", email === ACCESS_ADMIN ? 12 : 50, 3600);
   // 48-bit random code. Stored as a digest, never sent to client or logged.
   const code = randomHex(6);
   const digest = await accessHash(email + ":" + code);
@@ -101,6 +114,7 @@ export async function listAccessUsers(): Promise<AccessUser[]> {
 export async function changeAccess(email: string, status: "approved" | "revoked") {
   if (email === ACCESS_ADMIN) throw new AudienciasLoginError("Não é possível alterar o administrador.", 400);
   const updated = await accessRedis(["EVAL", CHANGE_SCRIPT, 2, accessKey("users"), accessKey("audit"), email, status, randomHex(16), new Date().toISOString()]);
+  if (updated === 2) return { notified: true };
   if (updated !== 1) throw new AudienciasLoginError("Pedido não encontrado.", 404);
   // The persisted change remains valid even when optional delivery fails.
   if (status === "approved") {
