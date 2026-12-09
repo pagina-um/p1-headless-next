@@ -18,7 +18,10 @@ export function ProjectoBreadcrumbs({
     <nav aria-label="Localização" className="min-w-0 text-sm">
       <ol className="flex flex-wrap items-center gap-x-1.5">
         <li>
-          <Link href="/projectos" className={trailLink}>Jornalismo de Dados</Link>
+          <Link href="/projectos" aria-label="Índice de Jornalismo de Dados" className={trailLink}>
+            {section && <span className="sm:hidden">Índice</span>}
+            <span className={section ? "hidden sm:inline" : undefined}>Jornalismo de Dados</span>
+          </Link>
         </li>
         {section && (
           <li className="inline-flex items-center gap-1.5">
