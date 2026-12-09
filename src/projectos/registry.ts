@@ -43,7 +43,7 @@ export const SECCOES_PROJECTOS = {
   },
   "economia-financas": {
     title: "Economia & Finanças",
-    description: "Acompanhe a execução do Orçamento do Estado e consulte os contratos públicos das festas de Natal e de passagem de ano.",
+    description: "Acompanhe a execução do Orçamento do Estado, pesquise os benefícios fiscais por entidade e consulte os contratos públicos das festas de Natal e de passagem de ano.",
   },
   comunicacao: {
     title: "Comunicação",
@@ -151,6 +151,18 @@ export const PROJECTOS: Projecto[] = [
     color: "#21633F",
     colorDark: "#173E2C",
     publishedAt: "2026-12-08",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "beneficios-fiscais-portugal",
+    seccao: "economia-financas",
+    title: "Benefícios Fiscais em Portugal",
+    kicker: "Quem beneficia, de quê e durante quanto tempo?",
+    description: "Pesquise por nome ou NIF nas listas da Autoridade Tributária. Consulte os montantes por imposto e incentivo e descubra quem entrou, saiu ou permaneceu nas listas de 2010 a 2025.",
+    icon: "file-search",
+    color: "#31566A",
+    colorDark: "#19394A",
+    publishedAt: "2026-12-09",
     credits: "PÁGINA UM",
   },
   {
