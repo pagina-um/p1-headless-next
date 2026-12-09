@@ -43,7 +43,7 @@ export const SECCOES_PROJECTOS = {
   },
   "economia-financas": {
     title: "Economia & Finanças",
-    description: "Acompanhe a execução do Orçamento do Estado, pesquise os benefícios fiscais por entidade e consulte os contratos públicos das festas de Natal e de passagem de ano.",
+    description: "Acompanhe a execução do Orçamento do Estado, pesquise benefícios fiscais e subvenções públicas por entidade e consulte os contratos das festas de Natal e de passagem de ano.",
   },
   comunicacao: {
     title: "Comunicação",
@@ -162,6 +162,18 @@ export const PROJECTOS: Projecto[] = [
     icon: "file-search",
     color: "#31566A",
     colorDark: "#19394A",
+    publishedAt: "2026-12-09",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "atlas-dos-apoios-publicos",
+    seccao: "economia-financas",
+    title: "Atlas dos Apoios Públicos",
+    kicker: "Quem atribui e quem recebe as subvenções públicas?",
+    description: "Pesquise as subvenções por ano, entidade concedente e beneficiário. Compare os montantes por categoria e consulte a fonte de cada registo nas listagens da Inspecção-Geral de Finanças.",
+    icon: "database",
+    color: "#326448",
+    colorDark: "#173D2A",
     publishedAt: "2026-12-09",
     credits: "PÁGINA UM",
   },
