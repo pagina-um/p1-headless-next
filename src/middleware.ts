@@ -15,7 +15,8 @@ export async function middleware(request: NextRequest) {
     const isEntry = pathname === "/audiencias/entrar" && ["GET", "HEAD"].includes(request.method);
     const isLogin = pathname === "/audiencias/entrar/autenticar" && request.method === "POST";
     const isLogout = pathname === "/audiencias/sair" && request.method === "POST";
-    if (isEntry || isLogin || isLogout) {
+    const isIndividualAccess = pathname === "/audiencias/acesso" && request.method === "POST";
+    if (isEntry || isLogin || isLogout || isIndividualAccess) {
       const response = NextResponse.next();
       for (const [name, value] of Object.entries(AUDIENCIAS_PRIVATE_HEADERS)) response.headers.set(name, value);
       return response;

@@ -12,6 +12,7 @@ export function useNavigation() {
       { href: "/cat/entrevistas", label: "Entrevistas" },
       { href: "/cat/cronica", label: "Crónica" },
       { href: "/cultura", label: "Cultura" },
+      { href: "/audiencia", label: "Audiência" },
     ],
     []
   );
