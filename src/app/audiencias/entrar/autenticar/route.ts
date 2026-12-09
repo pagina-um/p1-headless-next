@@ -1,3 +1,4 @@
+import { accessEnabled } from "@/services/audiencias-access-store";
 import { NextResponse } from "next/server";
 import { AUDIENCIAS_PRIVATE_HEADERS, AUDIENCIAS_SESSION_COOKIE, AUDIENCIAS_SESSION_TTL_SECONDS,
   audienciasAuthStatus, audienciasSessionConfigured, mintAudienciasSession } from "@/services/audiencias-auth";
@@ -10,6 +11,7 @@ export const maxDuration = 15;
 export async function POST(request: Request) {
   try {
     requireAudienciasOrigin(request);
+    if (accessEnabled()) throw new AudienciasLoginError("Utiliza o acesso individual por e-mail.", 403);
     if (!audienciasSessionConfigured()) throw new AudienciasLoginError("A entrada privada ainda não está configurada.", 503);
     await checkAudienciasLoginRate(request);
     const credentials = await readAudienciasCredentials(request);

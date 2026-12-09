@@ -1,3 +1,4 @@
+import { accessEnabled, accessConfigured, accessIdentity } from "./audiencias-access-store";
 /** Shared by the Edge middleware and server route. Never import from client code. */
 export const AUDIENCIAS_PRIVATE_HEADERS = {
   "Cache-Control": "private, no-store, max-age=0",
@@ -120,6 +121,10 @@ export function getAudienciasCookie(header: string | null): string | null {
 }
 
 export async function audienciasRequestAuthStatus(requestHeaders: Pick<Headers, "get">): Promise<AudienciasAuthStatus> {
+  if (accessEnabled()) {
+    if (!accessConfigured()) return "unconfigured";
+    return await accessIdentity(requestHeaders) ? "authorised" : "unauthorised";
+  }
   const basic = audienciasAuthStatus(requestHeaders.get("authorization"));
   if (basic === "unconfigured") return basic;
   // Browsers use the signed session cookie. Retained native HTTP credentials cannot undo logout.

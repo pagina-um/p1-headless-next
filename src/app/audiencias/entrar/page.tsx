@@ -1,3 +1,5 @@
+import { accessEnabled } from "@/services/audiencias-access-store";
+import AudienciasAccessLogin from "@/components/admin/AudienciasAccessLogin";
 import type { Metadata } from "next";
 import AudienciasLogin from "@/components/admin/AudienciasLogin";
 
@@ -9,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function AudienciasLoginPage() {
-  return <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8"><AudienciasLogin /></main>;
+  return <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">{accessEnabled() ? <AudienciasAccessLogin /> : <AudienciasLogin />}</main>;
 }
