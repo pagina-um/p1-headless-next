@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SECCOES_PROJECTOS } from "@/projectos/registry";
+import { ProjectoEditionLink } from "./ProjectoEditionLink";
 
 type Section = keyof typeof SECCOES_PROJECTOS;
 
@@ -44,18 +45,18 @@ export function ProjectoBreadcrumbs({
 
 export function ProjectoAccessBar({
   section,
-  currentPage,
+  editionHref,
   children,
 }: {
-  section: Section;
-  currentPage?: string;
+  section?: Section;
+  editionHref?: string;
   children?: ReactNode;
 }) {
   return (
     <div className="shrink-0 border-b border-gray-200 bg-white">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-1 sm:px-4">
-        <ProjectoBreadcrumbs section={section} currentPage={currentPage} />
-        {children}
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-1 gap-y-1 px-2 py-1 min-[360px]:gap-x-2 min-[360px]:px-3 sm:px-4">
+        <ProjectoBreadcrumbs section={section} />
+        {children ?? <ProjectoEditionLink href={editionHref} />}
       </div>
     </div>
   );

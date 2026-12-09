@@ -1,6 +1,6 @@
 "use client";
 
-import { ProjectoEditionLink } from "@/components/projectos/ProjectoEditionLink";
+import { ProjectoAccessBar } from "@/components/projectos/ProjectoAccessBar";
 import { useEffect, useRef, useState } from "react";
 import { archiveUrl, newspaperPath, SITE } from "./arquivo";
 
@@ -32,6 +32,7 @@ export function Leitor({ initialUrl }: { initialUrl: string }) {
 
   return (
     <>
+      <ProjectoAccessBar section="comunicacao" editionHref={standalone} />
       <iframe
         ref={frame}
         src={initialUrl}
@@ -40,11 +41,6 @@ export function Leitor({ initialUrl }: { initialUrl: string }) {
         allow="clipboard-write"
         className="block h-[85dvh] min-h-96 w-full border-0"
       />
-      <p className="mx-auto max-w-7xl px-4 py-3 text-sm">
-        <ProjectoEditionLink href={standalone}>
-          Abrir o arquivo em ecrã inteiro
-        </ProjectoEditionLink>
-      </p>
     </>
   );
 }

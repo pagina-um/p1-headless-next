@@ -38,7 +38,7 @@ export default function ProjectosPage() {
           return (
             <section key={slug} aria-labelledby={slug} className="mt-10 border-t border-gray-300 pt-5">
               <h2 id={slug} className="font-serif text-2xl font-bold text-stone-900 md:text-3xl">
-                <Link href={`/projectos/${slug}`} className="underline decoration-gray-300 underline-offset-4 hover:text-primary">
+                <Link href={`/projectos/${slug}`} className="underline decoration-gray-300 underline-offset-4 hover:text-stone-700">
                   {section.title}
                 </Link>
               </h2>

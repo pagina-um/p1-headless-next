@@ -214,7 +214,6 @@ export const PROJECTOS: Projecto[] = [
     color: "#009588",
     colorDark: "#00786e",
     publishedAt: "2025-11-18",
-    href: "https://corpus.paginaum.pt",
   },
   {
     slug: "observatorio-das-urgencias",

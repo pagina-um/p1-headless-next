@@ -26,9 +26,12 @@ O URL público é `https://paginaum.pt/projectos/<slug>`. A lista de todos os
 projectos está em `https://paginaum.pt/projectos` e é gerada a partir do
 registo.
 
-Nas páginas que integram um site, use `ProjectoAccessBar` com a chave da
-secção para mostrar o caminho até Jornalismo de Dados. Se existir uma edição
-autónoma, coloque `ProjectoEditionLink` nessa faixa com o endereço da edição.
+Para integrar uma edição autónoma, use `ProjectoEmbed` com o `slug` do
+registo e o endereço público da edição. A página inclui o cabeçalho do jornal
+e a barra «Índice / Secção», com «Abrir à parte» à direita. Nos leitores que
+sincronizam fichas ou filtros, passe o endereço da consulta a `editionHref`
+em `ProjectoAccessBar`. Nas páginas nativas, `ProjectoShell` inclui a barra
+e o botão abre a página em consulta num novo separador.
 
 Dentro da pasta do projecto:
 

@@ -1,6 +1,4 @@
-import { ProjectoEditionLink } from "@/components/projectos/ProjectoEditionLink";
-import { Header } from "@/components/layout/Header";
-import { PostFooter } from "@/components/post/PostFooter";
+import { ProjectoEmbed } from "@/components/projectos/ProjectoEmbed";
 import { projectoMetadata } from "@/projectos/registry";
 
 const slug = "observatorio-das-urgencias";
@@ -16,20 +14,10 @@ export const metadata = {
 
 export default function ObservatorioDasUrgencias() {
   return (
-    <>
-      <Header section="Projectos" />
-      <main className="min-w-0 bg-white">
-        <h1 className="sr-only">Observatório das Urgências</h1>
-        <iframe
-          src={site}
-          title="Observatório das Urgências do PÁGINA UM"
-          className="block h-[85dvh] w-full border-0"
-        />
-        <p className="mx-auto max-w-6xl px-4 py-3 text-sm">
-          <ProjectoEditionLink href={site} newWindow />
-        </p>
-      </main>
-      <PostFooter />
-    </>
+    <ProjectoEmbed
+      slug={slug}
+      src={site}
+      title="Observatório das Urgências do PÁGINA UM"
+    />
   );
 }

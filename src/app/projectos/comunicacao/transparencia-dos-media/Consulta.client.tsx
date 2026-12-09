@@ -1,6 +1,6 @@
 "use client";
 
-import { ProjectoEditionLink } from "@/components/projectos/ProjectoEditionLink";
+import { ProjectoAccessBar } from "@/components/projectos/ProjectoAccessBar";
 import { useEffect, useRef, useState } from "react";
 import { newspaperPath, readingUrl, SITE } from "./consulta";
 
@@ -34,14 +34,10 @@ export function Consulta({ initialUrl }: { initialUrl: string }) {
 
   return (
     <>
+      <ProjectoAccessBar section="comunicacao" editionHref={currentUrl} />
       <iframe ref={frame} src={initialUrl} title="Transparência dos Media"
         onLoad={requestLocation} allow="clipboard-write" referrerPolicy="origin"
         className="block h-[85dvh] min-h-96 w-full border-0" />
-      <p className="mx-auto max-w-7xl px-4 py-3 text-sm">
-        <ProjectoEditionLink href={currentUrl}>
-          Abrir a base de dados em ecrã inteiro
-        </ProjectoEditionLink>
-      </p>
     </>
   );
 }

@@ -1,7 +1,4 @@
-import { ProjectoAccessBar } from "@/components/projectos/ProjectoAccessBar";
-import { ProjectoEditionLink } from "@/components/projectos/ProjectoEditionLink";
-import { Header } from "@/components/layout/Header";
-import { PostFooter } from "@/components/post/PostFooter";
+import { ProjectoEmbed } from "@/components/projectos/ProjectoEmbed";
 import { projectoMetadata } from "@/projectos/registry";
 
 const portal = "https://estado-em-contas.pav-1969.chatgpt.site/";
@@ -25,16 +22,10 @@ export default async function EstadoEmContasPage({
     }
   }
   return (
-    <>
-      <Header section="Projectos" />
-      <main>
-        <h1 className="sr-only">Estado em Contas</h1>
-        <ProjectoAccessBar section="economia-financas">
-          <ProjectoEditionLink href={url.href} newWindow />
-        </ProjectoAccessBar>
-        <iframe src={url.href} title="Estado em Contas — portal interactivo" className="block h-[90dvh] w-full border-0" />
-      </main>
-      <PostFooter />
-    </>
+    <ProjectoEmbed
+      slug="estado-em-contas"
+      src={url.href}
+      title="Estado em Contas — portal interactivo"
+    />
   );
 }

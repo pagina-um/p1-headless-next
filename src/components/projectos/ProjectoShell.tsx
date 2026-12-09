@@ -4,6 +4,7 @@ import { PostFooter } from "@/components/post/PostFooter";
 import { getProjecto } from "@/projectos/registry";
 import { ProjectoIcon } from "@/projectos/icons";
 import { ProjectoNav, ProjectoNavItem } from "./ProjectoNav.client";
+import { ProjectoAccessBar } from "./ProjectoAccessBar";
 
 interface ProjectoShellProps {
   /** slug em src/projectos/registry.ts */
@@ -36,6 +37,7 @@ export function ProjectoShell({
   return (
     <>
       <Header section="Projectos" />
+      <ProjectoAccessBar section={projecto.seccao} />
       <div
         className="bg-white border-b border-gray-200"
         style={{

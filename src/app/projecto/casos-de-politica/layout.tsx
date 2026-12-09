@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { PostFooter } from "@/components/post/PostFooter";
 import { ProjectoNav } from "@/components/projectos/ProjectoNav.client";
+import { ProjectoAccessBar } from "@/components/projectos/ProjectoAccessBar";
 import { getProjecto } from "@/projectos/registry";
 import { NAV, SLUG, formatDate } from "./_lib/archive";
 import manifest from "./data/manifesto.json";
@@ -13,6 +14,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <>
       <Header section="Projectos" />
+      <ProjectoAccessBar section={project.seccao} />
       <header className="border-b border-gray-200 bg-white">
         <div className="relative isolate overflow-hidden border-t-4 border-blue-700 bg-[#101c33] text-white">
           <div className="relative h-24 sm:h-32 md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[64%]">
