@@ -61,6 +61,10 @@ export const SECCOES_PROJECTOS = {
     title: "Educação",
     description: "Compare os percursos e os resultados das escolas de Portugal continental. No ensino superior, explore as condições de acesso aos cursos e o percurso dos alunos após a entrada.",
   },
+  ambiente: {
+    title: "Ambiente",
+    description: "Explore os dados ambientais de Portugal e acompanhe, por concelho, as emissões declaradas pelas instalações industriais.",
+  },
 } as const;
 
 export interface Projecto {
@@ -267,6 +271,18 @@ export const PROJECTOS: Projecto[] = [
     publishedAt: "2026-11-20",
     credits: "PÁGINA UM E CONTRAPROVA",
     routeBase: "/projecto",
+  },
+  {
+    slug: "mapa-das-emissoes-industriais",
+    seccao: "ambiente",
+    title: "Mapa das Emissões Industriais",
+    kicker: "Emissões e transferências de poluentes em Portugal",
+    description: "Pesquise uma instalação ou um concelho. Consulte as quantidades anuais de cada poluente declaradas para o ar, a água e o solo, bem como as transferências em águas residuais, desde 2007.",
+    icon: "map",
+    color: "#496B40",
+    colorDark: "#2B4826",
+    publishedAt: "2026-12-09",
+    credits: "PÁGINA UM",
   },
 ];
 
