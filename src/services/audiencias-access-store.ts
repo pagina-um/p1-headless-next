@@ -7,7 +7,7 @@ export type AccessIdentity = { email: string; role: "admin" | "reader"; generati
 
 export function accessEnabled() { return process.env.AUDIENCIAS_ACCESS_ENABLED === "true"; }
 export function accessConfigured() {
-  return !!process.env.KV_REST_API_URL?.startsWith("https://") &&
+  return !!process.env.KV_REST_API_URL?.trim().startsWith("https://") &&
     !!process.env.KV_REST_API_TOKEN && !!process.env.POSTMARK_SERVER_TOKEN &&
     !!process.env.AUDIENCIAS_ACCESS_NAMESPACE &&
     /^[a-zA-Z0-9_-]{1,60}$/.test(process.env.AUDIENCIAS_ACCESS_NAMESPACE);
@@ -19,9 +19,9 @@ export function accessKey(suffix: string) {
 }
 export async function accessRedis(command: (string | number)[]): Promise<unknown> {
   if (!accessConfigured()) throw new Error("Access service not configured");
-  const response = await fetch(process.env.KV_REST_API_URL!, {
+  const response = await fetch(process.env.KV_REST_API_URL!.trim().replace(/\/+$/, ""), {
     method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(4000),
-    headers: { Authorization: "Bearer " + process.env.KV_REST_API_TOKEN, "Content-Type": "application/json" },
+    headers: { Authorization: "Bearer " + process.env.KV_REST_API_TOKEN!.trim(), "Content-Type": "application/json" },
     body: JSON.stringify(command),
   });
   if (!response.ok) throw new Error("Access store unavailable");
