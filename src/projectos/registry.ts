@@ -57,6 +57,10 @@ export const SECCOES_PROJECTOS = {
     title: "Desporto",
     description: "Explore a história do futebol em Portugal e no mundo e consulte as contas das sociedades anónimas desportivas portuguesas.",
   },
+  educacao: {
+    title: "Educação",
+    description: "Explore os percursos dos alunos, a conclusão dos ciclos de ensino e as diferenças entre escolas de Portugal continental.",
+  },
 } as const;
 
 export interface Projecto {
@@ -106,6 +110,18 @@ export const PROJECTOS: Projecto[] = [
     icon: "bar-chart",
     color: "#21633F",
     colorDark: "#173E2C",
+    publishedAt: "2026-12-09",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "escolas-em-contexto",
+    seccao: "educacao",
+    title: "Escolas em Contexto",
+    kicker: "Percursos e resultados escolares",
+    description: "Compare escolas, consulte as notas internas e acompanhe a evolução das taxas de conclusão. O Índice de Conclusão em Contexto compara os resultados de cada escola com os de alunos de perfil semelhante.",
+    icon: "book-open",
+    color: "#24644E",
+    colorDark: "#153F37",
     publishedAt: "2026-12-09",
     credits: "PÁGINA UM",
   },
