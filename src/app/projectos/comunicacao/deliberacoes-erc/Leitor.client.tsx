@@ -1,5 +1,6 @@
 "use client";
 
+import { ProjectoEditionLink } from "@/components/projectos/ProjectoEditionLink";
 import { useEffect, useRef, useState } from "react";
 import { archiveUrl, newspaperPath, SITE } from "./arquivo";
 
@@ -40,9 +41,9 @@ export function Leitor({ initialUrl }: { initialUrl: string }) {
         className="block h-[85dvh] min-h-96 w-full border-0"
       />
       <p className="mx-auto max-w-7xl px-4 py-3 text-sm">
-        <a href={standalone} className="font-semibold text-primary-dark underline underline-offset-4">
+        <ProjectoEditionLink href={standalone}>
           Abrir o arquivo em ecrã inteiro
-        </a>
+        </ProjectoEditionLink>
       </p>
     </>
   );

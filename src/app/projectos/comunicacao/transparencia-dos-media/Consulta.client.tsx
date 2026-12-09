@@ -1,5 +1,6 @@
 "use client";
 
+import { ProjectoEditionLink } from "@/components/projectos/ProjectoEditionLink";
 import { useEffect, useRef, useState } from "react";
 import { newspaperPath, readingUrl, SITE } from "./consulta";
 
@@ -37,9 +38,9 @@ export function Consulta({ initialUrl }: { initialUrl: string }) {
         onLoad={requestLocation} allow="clipboard-write" referrerPolicy="origin"
         className="block h-[85dvh] min-h-96 w-full border-0" />
       <p className="mx-auto max-w-7xl px-4 py-3 text-sm">
-        <a href={currentUrl} className="font-semibold text-primary-dark underline underline-offset-4">
+        <ProjectoEditionLink href={currentUrl}>
           Abrir a base de dados em ecrã inteiro
-        </a>
+        </ProjectoEditionLink>
       </p>
     </>
   );
