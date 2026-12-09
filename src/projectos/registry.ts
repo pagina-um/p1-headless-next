@@ -43,7 +43,7 @@ export const SECCOES_PROJECTOS = {
   },
   "economia-financas": {
     title: "Economia & Finanças",
-    description: "Acompanhe a execução do Orçamento do Estado, pesquise benefícios fiscais e subvenções públicas por entidade e consulte os contratos das festas de Natal e de passagem de ano.",
+    description: "Acompanhe a execução do Orçamento do Estado e pesquise benefícios fiscais e subvenções por entidade. Descubra quem recebeu bens públicos e consulte os contratos das festas de Natal e de passagem de ano.",
   },
   comunicacao: {
     title: "Comunicação",
@@ -266,6 +266,18 @@ export const PROJECTOS: Projecto[] = [
     color: "#28613F",
     colorDark: "#1B462E",
     publishedAt: "2026-12-04",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "patrimonio-publico-doado",
+    seccao: "economia-financas",
+    title: "Património Público Doado",
+    kicker: "Que bens públicos foram doados e a quem?",
+    description: "Pesquise as doações declaradas à Inspecção-Geral de Finanças desde 2013. Consulte o doador, o beneficiário, o valor estimado e a finalidade de cada registo.",
+    icon: "archive",
+    color: "#28604A",
+    colorDark: "#153A31",
+    publishedAt: "2026-12-09",
     credits: "PÁGINA UM",
   },
   {
