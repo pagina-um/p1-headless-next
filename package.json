@@ -12,7 +12,8 @@
     "codegen": "gql-tada generate output",
     "test": "jest",
     "test:audiencias:live": "node scripts/audiencias-smoke.mjs --required-preview",
-    "prebuild": "node scripts/audiencias-access-prebuild.cjs"
+    "prebuild": "node scripts/audiencias-access-prebuild.cjs",
+    "postbuild": "node scripts/audiencias-access-http-smoke.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",
