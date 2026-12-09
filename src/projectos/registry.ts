@@ -37,9 +37,9 @@ export const SECCOES_PROJECTOS = {
     title: "Política",
     description: "Acompanhe o trabalho parlamentar e consulte os registos da Assembleia da República.",
   },
-  financas: {
-    title: "Finanças",
-    description: "Orçamentos do Estado, receitas públicas e despesa efectiva em Portugal.",
+  "economia-financas": {
+    title: "Economia & Finanças",
+    description: "Acompanhe a execução do Orçamento do Estado e consulte os contratos públicos das festas de Natal e de passagem de ano.",
   },
   comunicacao: {
     title: "Comunicação",
@@ -76,14 +76,14 @@ export interface Projecto {
   href?: string;
   seccao?: keyof typeof SECCOES_PROJECTOS;
   /** Optional internal route prefix for projects with a specific public URL. */
-  routeBase?: "/projecto";
+  routeBase?: "/projecto" | "/projectos";
 }
 
 // Within a section, registry order determines the order shown to readers.
 export const PROJECTOS: Projecto[] = [
   {
     slug: "estado-em-contas",
-    seccao: "financas",
+    seccao: "economia-financas",
     title: "Estado em Contas",
     kicker: "O dinheiro público, da previsão à despesa efectiva.",
     description: "Compare as dotações e os pagamentos de cada organismo, acompanhe a execução mensal e consulte os mapas oficiais que sustentam cada valor.",
@@ -173,6 +173,8 @@ export const PROJECTOS: Projecto[] = [
   },
   {
     slug: "natal-em-contas",
+    seccao: "economia-financas",
+    routeBase: "/projectos",
     title: "Natal em Contas",
     kicker: "Contratação pública do Natal e da passagem de ano",
     description:

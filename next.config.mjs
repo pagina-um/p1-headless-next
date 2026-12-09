@@ -40,6 +40,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/projectos/financas/:path*",
+        destination: "/projectos/economia-financas/:path*",
+        permanent: true,
+      },
+      {
         source: "/projectos/caderno-parlamentar",
         destination: "/projectos/politica/caderno-parlamentar",
         permanent: true,

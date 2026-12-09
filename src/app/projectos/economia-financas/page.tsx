@@ -5,18 +5,18 @@ import { PostFooter } from "@/components/post/PostFooter";
 import { ProjectoCard } from "@/components/projectos/ProjectoCard";
 import { PROJECTOS, SECCOES_PROJECTOS } from "@/projectos/registry";
 
-const section = SECCOES_PROJECTOS.financas;
-const canonical = "https://paginaum.pt/projectos/financas";
+const section = SECCOES_PROJECTOS["economia-financas"];
+const canonical = "https://paginaum.pt/projectos/economia-financas";
 
 export const metadata: Metadata = {
-  title: "Finanças | Projectos | Página UM",
+  title: `${section.title} | Projectos | Página UM`,
   description: section.description,
   alternates: { canonical },
-  openGraph: { title: "Finanças | Projectos do PÁGINA UM", description: section.description, url: canonical },
+  openGraph: { title: `${section.title} | Projectos do PÁGINA UM`, description: section.description, url: canonical },
 };
 
-export default function FinancasPage() {
-  const projects = PROJECTOS.filter((entry) => entry.seccao === "financas");
+export default function EconomiaFinancasPage() {
+  const projects = PROJECTOS.filter((entry) => entry.seccao === "economia-financas");
   return (
     <>
       <Header section="Projectos" />
