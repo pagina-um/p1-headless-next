@@ -6,7 +6,7 @@ import { ProjectoCard } from "@/components/projectos/ProjectoCard";
 import { PROJECTOS, SECCOES_PROJECTOS } from "@/projectos/registry";
 
 export const metadata: Metadata = {
-  title: "Projectos | Página UM",
+  title: "Jornalismo de Dados | Página UM",
   description:
     "Arquivos, observatórios e bases de dados do Página UM, abertos ao escrutínio dos leitores.",
 };
@@ -25,7 +25,7 @@ export default function ProjectosPage() {
             Página UM
           </p>
           <h1 className="mt-3 font-serif text-4xl md:text-6xl font-bold leading-[1.05] text-stone-900">
-            Projectos
+            Jornalismo de Dados
           </h1>
           <p className="mt-4 text-lg md:text-xl leading-relaxed text-stone-600">
             Arquivos, observatórios e bases de dados que o jornalismo do Página
