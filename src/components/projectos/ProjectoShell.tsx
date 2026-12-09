@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Header } from "@/components/layout/Header";
 import { PostFooter } from "@/components/post/PostFooter";
 import { getProjecto } from "@/projectos/registry";
 import { ProjectoIcon } from "@/projectos/icons";
@@ -36,7 +35,6 @@ export function ProjectoShell({
 
   return (
     <>
-      <Header section="Projectos" />
       <ProjectoAccessBar section={projecto.seccao} />
       <div
         className="bg-white border-b border-gray-200"

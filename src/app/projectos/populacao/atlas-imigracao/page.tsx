@@ -1,4 +1,3 @@
-import { Header } from "@/components/layout/Header";
 import { PostFooter } from "@/components/post/PostFooter";
 import { getProjecto, projectoHref, projectoMetadata } from "@/projectos/registry";
 import { Atlas } from "./Atlas.client";
@@ -16,7 +15,6 @@ export const metadata = {
 export default function AtlasImigracaoPage() {
   return (
     <>
-      <Header section="Projectos" />
       <main className="min-w-0 bg-white">
         <h1 className="sr-only">Atlas da Imigração em Portugal</h1>
         <Atlas />

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ProjectoBreadcrumbs } from "@/components/projectos/ProjectoAccessBar";
-import { Header } from "@/components/layout/Header";
 import { PostFooter } from "@/components/post/PostFooter";
 import { ProjectoCard } from "@/components/projectos/ProjectoCard";
 import { PROJECTOS, SECCOES_PROJECTOS } from "@/projectos/registry";
@@ -19,7 +18,6 @@ export default function ComunicacaoPage() {
   const projects = PROJECTOS.filter((entry) => entry.seccao === "comunicacao");
   return (
     <>
-      <Header section="Projectos" />
       <main className="mx-auto max-w-7xl px-4 py-8 md:py-12">
         <header className="max-w-3xl">
           <ProjectoBreadcrumbs />

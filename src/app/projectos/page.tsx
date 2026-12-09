@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Header } from "@/components/layout/Header";
 import { PostFooter } from "@/components/post/PostFooter";
 import { ProjectoCard } from "@/components/projectos/ProjectoCard";
 import { PROJECTOS, SECCOES_PROJECTOS } from "@/projectos/registry";
@@ -18,7 +17,6 @@ export default function ProjectosPage() {
 
   return (
     <>
-      <Header section="Projectos" />
       <main className="max-w-7xl mx-auto px-4 py-8 md:py-12">
         <header className="max-w-3xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-primary-dark">

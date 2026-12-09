@@ -43,7 +43,7 @@ export const SECCOES_PROJECTOS = {
   },
   "economia-financas": {
     title: "Economia & Finanças",
-    description: "Acompanhe a execução do Orçamento do Estado, pesquise benefícios fiscais e subvenções públicas por entidade e consulte os contratos das festas de Natal e de passagem de ano.",
+    description: "Acompanhe a execução do Orçamento do Estado e pesquise benefícios fiscais e subvenções por entidade. Descubra quem recebeu bens públicos e consulte os contratos das festas de Natal e de passagem de ano.",
   },
   comunicacao: {
     title: "Comunicação",
@@ -64,6 +64,10 @@ export const SECCOES_PROJECTOS = {
   ambiente: {
     title: "Ambiente",
     description: "Consulte, por concelho, as emissões declaradas pelas instalações industriais e compare as antigas concessões mineiras com os direitos mineiros em vigor.",
+  },
+  cultura: {
+    title: "Cultura",
+    description: "Arquivos e bases de dados sobre a criação artística, o seu financiamento e os públicos da cultura em Portugal.",
   },
 } as const;
 
@@ -268,6 +272,18 @@ export const PROJECTOS: Projecto[] = [
     credits: "PÁGINA UM",
   },
   {
+    slug: "patrimonio-publico-doado",
+    seccao: "economia-financas",
+    title: "Património Público Doado",
+    kicker: "Que bens públicos foram doados e a quem?",
+    description: "Pesquise as doações declaradas à Inspecção-Geral de Finanças desde 2013. Consulte o doador, o beneficiário, o valor estimado e a finalidade de cada registo.",
+    icon: "archive",
+    color: "#28604A",
+    colorDark: "#153A31",
+    publishedAt: "2026-12-09",
+    credits: "PÁGINA UM",
+  },
+  {
     slug: "natal-em-contas",
     seccao: "economia-financas",
     routeBase: "/projectos",
@@ -316,6 +332,18 @@ export const PROJECTOS: Projecto[] = [
     icon: "map",
     color: "#16554E",
     colorDark: "#102E31",
+    publishedAt: "2026-12-09",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "cinema-portugues-em-contas",
+    seccao: "cultura",
+    title: "Cinema Português em Contas",
+    kicker: "Apoios públicos e bilheteira",
+    description: "Pesquise filmes portugueses estreados desde 1975. Consulte a produtora, os apoios documentados, os espectadores e a receita nas salas portuguesas.",
+    icon: "archive",
+    color: "#684469",
+    colorDark: "#432C46",
     publishedAt: "2026-12-09",
     credits: "PÁGINA UM",
   },

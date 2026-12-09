@@ -27,8 +27,9 @@ projectos está em `https://paginaum.pt/projectos` e é gerada a partir do
 registo.
 
 Para integrar uma edição autónoma, use `ProjectoEmbed` com o `slug` do
-registo e o endereço público da edição. A página inclui o cabeçalho do jornal
-e a barra «Índice / Secção», com «Abrir à parte» à direita. Nos leitores que
+registo e o endereço público da edição. Todas as páginas em `/projectos`
+recebem o cabeçalho do jornal de `src/app/projectos/layout.tsx`. Sob o
+cabeçalho, o projecto apresenta a barra «Índice / Secção», com «Abrir à parte» à direita. Nos leitores que
 sincronizam fichas ou filtros, passe o endereço da consulta a `editionHref`
 em `ProjectoAccessBar`. Nas páginas nativas, `ProjectoShell` inclui a barra
 e o botão abre a página em consulta num novo separador.
