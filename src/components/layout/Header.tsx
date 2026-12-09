@@ -59,7 +59,7 @@ export function Header({ section, accentColor }: HeaderProps = {}) {
                   <Logo />
                   {section && (
                     <span className="font-serif text-[10px] md:text-xs tracking-[0.3em] uppercase text-stone-500 -mt-1 md:-mt-1.5">
-                      {section}
+                      {section === "Projectos" ? "Jornalismo de Dados" : section}
                     </span>
                   )}
                 </Link>
