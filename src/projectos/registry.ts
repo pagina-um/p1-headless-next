@@ -63,7 +63,7 @@ export const SECCOES_PROJECTOS = {
   },
   ambiente: {
     title: "Ambiente",
-    description: "Explore os dados ambientais de Portugal e acompanhe, por concelho, as emissões declaradas pelas instalações industriais.",
+    description: "Consulte, por concelho, as emissões declaradas pelas instalações industriais e compare as antigas concessões mineiras com os direitos mineiros em vigor.",
   },
 } as const;
 
@@ -281,6 +281,18 @@ export const PROJECTOS: Projecto[] = [
     icon: "map",
     color: "#496B40",
     colorDark: "#2B4826",
+    publishedAt: "2026-12-09",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "portugal-mineiro",
+    seccao: "ambiente",
+    title: "Portugal Mineiro",
+    kicker: "Atlas das concessões e dos contratos mineiros",
+    description: "Sobreponha a carta das concessões de 1836 a 1992 aos direitos mineiros em vigor em Portugal continental. Pesquise por concelho, substância ou titular e consulte os contratos da DGEG.",
+    icon: "map",
+    color: "#16554E",
+    colorDark: "#102E31",
     publishedAt: "2026-12-09",
     credits: "PÁGINA UM",
   },
