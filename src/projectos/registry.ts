@@ -203,6 +203,19 @@ export const PROJECTOS: Projecto[] = [
     credits: "PÁGINA UM",
   },
   {
+    slug: "atlas-imigracao",
+    seccao: "populacao",
+    title: "Atlas da Imigração em Portugal",
+    kicker: "Imigração, território e trabalho",
+    description:
+      "Consulte as fichas dos 308 concelhos e das nacionalidades. Explore as séries de residência, trabalho, Segurança Social, asilo e financiamento público.",
+    icon: "users",
+    color: "#364F91",
+    colorDark: "#25385D",
+    publishedAt: "2026-12-09",
+    credits: "PÁGINA UM",
+  },
+  {
     slug: "caderno-parlamentar",
     seccao: "politica",
     title: "Caderno Parlamentar",
