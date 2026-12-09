@@ -49,6 +49,10 @@ export const SECCOES_PROJECTOS = {
     title: "População",
     description: "Explore a evolução da população em Portugal por concelho, distrito e região, dos primeiros recenseamentos às estimativas mais recentes do INE.",
   },
+  saude: {
+    title: "Saúde",
+    description: "Consulte os registos de internamentos hospitalares e acompanhe a actividade dos serviços de urgência do SNS.",
+  },
 } as const;
 
 export interface Projecto {
@@ -116,7 +120,21 @@ export const PROJECTOS: Projecto[] = [
     credits: "PÁGINA UM",
   },
   {
+    slug: "corpus",
+    seccao: "saude",
+    title: "Corpus",
+    kicker: "Observatório de dados em saúde",
+    description:
+      "Registos de internamentos hospitalares em Portugal, abertos ao escrutínio público depois de uma longa batalha judicial.",
+    icon: "activity",
+    color: "#009588",
+    colorDark: "#00786e",
+    publishedAt: "2025-11-18",
+    href: "https://corpus.paginaum.pt",
+  },
+  {
     slug: "observatorio-das-urgencias",
+    seccao: "saude",
     title: "Observatório das Urgências",
     kicker: "Urgências hospitalares do SNS",
     description:
@@ -178,18 +196,6 @@ export const PROJECTOS: Projecto[] = [
     publishedAt: "2026-11-20",
     credits: "PÁGINA UM E CONTRAPROVA",
     routeBase: "/projecto",
-  },
-  {
-    slug: "corpus",
-    title: "Corpus",
-    kicker: "Observatório de dados em saúde",
-    description:
-      "Registos de internamentos hospitalares em Portugal, abertos ao escrutínio público depois de uma longa batalha judicial.",
-    icon: "activity",
-    color: "#009588",
-    colorDark: "#00786e",
-    publishedAt: "2025-11-18",
-    href: "https://corpus.paginaum.pt",
   },
 ];
 
