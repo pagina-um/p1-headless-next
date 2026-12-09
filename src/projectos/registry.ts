@@ -29,6 +29,10 @@ export const PROJECTO_ICONS = [
 export type ProjectoIconName = (typeof PROJECTO_ICONS)[number];
 
 export const SECCOES_PROJECTOS = {
+  saude: {
+    title: "Saúde",
+    description: "Consulte os registos de internamentos hospitalares e acompanhe a actividade dos serviços de urgência do SNS.",
+  },
   justica: {
     title: "Justiça",
     description: "Processos judiciais e administrativos, decisões dos tribunais e os seus efeitos na vida pública portuguesa.",
@@ -52,10 +56,6 @@ export const SECCOES_PROJECTOS = {
   desporto: {
     title: "Desporto",
     description: "Explore a história do futebol em Portugal e no mundo e consulte as contas das sociedades anónimas desportivas portuguesas.",
-  },
-  saude: {
-    title: "Saúde",
-    description: "Consulte os registos de internamentos hospitalares e acompanhe a actividade dos serviços de urgência do SNS.",
   },
 } as const;
 
