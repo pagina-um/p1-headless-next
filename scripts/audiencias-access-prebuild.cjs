@@ -15,7 +15,10 @@ async function request(url,opts,label){
 }
 function redisError(raw,label){
   const msg=String(raw?.error||"");
-  if(/WRONGPASS|NOAUTH|invalid token|unauthorized/i.test(msg))fail(label+"_AUTH");
+  if(/archiv|inactive|disabled|suspend|deleted|not found|does not exist|not exist|not active/i.test(msg))fail(label+"_DATABASE_INACTIVE_OR_MISSING");
+  if(/quota|limit exceeded|maximum|billing|payment|usage limit|daily limit|monthly limit/i.test(msg))fail(label+"_QUOTA_OR_BILLING");
+  if(/maintenance|temporar|unavailable|timeout|connection/i.test(msg))fail(label+"_UNAVAILABLE");
+  if(/WRONGPASS|NOAUTH|invalid token|unauthorized|authentication|invalid credentials|forbidden|invalid password/i.test(msg))fail(label+"_AUTH");
   if(/READONLY|read.only|NOPERM|permission/i.test(msg))fail(label+"_PERMISSION");
   if(/unknown command|unsupported/i.test(msg))fail(label+"_COMMAND");
   fail(label+"_REJECTED");
@@ -75,6 +78,18 @@ async function redisCheck(){
     console.log("AUDIENCIA_ACCESS REDIS_OK");
   }finally{if(saved){try{await redis(["DEL",key]);}catch(e){console.error("AUDIENCIA_ACCESS REDIS_CLEANUP_TTL");}}}
 }
+async function tursoCheck(){
+  const url=process.env.MYSQL_TURSO_DATABASE_URL?.trim(),token=process.env.MYSQL_TURSO_AUTH_TOKEN?.trim();
+  if(!url||!token){console.log("AUDIENCIA_ACCESS TURSO_NOT_CONFIGURED");return;}
+  const parsed=new URL(url.replace(/^libsql:/,"https:"));
+  if(parsed.protocol!=="https:"||parsed.username||parsed.password||parsed.search||parsed.hash)fail("TURSO_URL_FORMAT");
+  // Read-only, no schema creation or production data access.
+  const endpoint=parsed.href.replace(/\/+$/,"")+"/v2/pipeline";
+  const res=await request(endpoint,{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({requests:[{type:"execute",stmt:{sql:"SELECT 1 AS health"}},{type:"close"}]})},"TURSO_READ");
+  const data=await res.json();
+  if(data?.results?.[0]?.type!=="ok"||data.results[0]?.response?.result?.rows?.[0]?.[0]?.value!=="1")fail("TURSO_READ_CONTRACT");
+  console.log("AUDIENCIA_ACCESS TURSO_READ_OK");
+}
 async function mailCheck(){
   const status=await request("https://api.postmarkapp.com/server",{headers:{"X-Postmark-Server-Token":process.env.POSTMARK_SERVER_TOKEN.trim(),Accept:"application/json"}},"POSTMARK_AUTH");
   // Response can contain secrets. Never parse or print it.
@@ -90,7 +105,7 @@ async function mailCheck(){
   if(!preview)return; // No production build writes or mail.
   console.log("AUDIENCIA_ACCESS CONFIG_OK");
   // Check independently; a storage failure should not conceal mail configuration errors.
-  const checks=await Promise.allSettled([redisCheck(),mailCheck()]);
-  for(const [i,c] of checks.entries())if(c.status==="rejected")console.error("AUDIENCIA_ACCESS "+(c.reason?.safeCode||["REDIS_UNKNOWN","POSTMARK_UNKNOWN"][i]));
-  if(checks.some(c=>c.status==="rejected"))fail("PREFLIGHT_FAILED");
+  const checks=await Promise.allSettled([redisCheck(),mailCheck(),tursoCheck()]);
+  for(const [i,c] of checks.entries())if(c.status==="rejected")console.error("AUDIENCIA_ACCESS "+(c.reason?.safeCode||["REDIS_UNKNOWN","POSTMARK_UNKNOWN","TURSO_UNKNOWN"][i]));
+  if(checks.slice(0,2).some(c=>c.status==="rejected"))fail("PREFLIGHT_FAILED");
 })().catch(e=>{console.error("AUDIENCIA_ACCESS "+(e.safeCode||"PREFLIGHT_FAILED"));process.exitCode=1;});
