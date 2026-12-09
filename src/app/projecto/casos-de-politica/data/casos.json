@@ -1,7 +1,9 @@
 [
   {
     "id": "influencer-inqueritos",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Investigações",
@@ -31,7 +33,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["sao-bento-pendrive-arquivamento-2025"],
+    "related": [
+      "sao-bento-pendrive-arquivamento-2025"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -144,7 +148,9 @@
   },
   {
     "id": "socrates-marques",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -230,7 +236,9 @@
   },
   {
     "id": "vara-face-oculta",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -403,7 +411,9 @@
         "kind": "state",
         "type": "Empresa com participação pública no período dos factos",
         "municipality": "",
-        "people": ["José Penedos"],
+        "people": [
+          "José Penedos"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -437,7 +447,9 @@
         "kind": "private",
         "type": "Empresa do grupo EDP; não é empresa municipal",
         "municipality": "",
-        "people": ["Domingos Paiva Nunes"],
+        "people": [
+          "Domingos Paiva Nunes"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -470,7 +482,9 @@
   },
   {
     "id": "frazao-pureza",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -500,7 +514,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["frazao-louca-civel"],
+    "related": [
+      "frazao-louca-civel"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -536,7 +552,9 @@
   },
   {
     "id": "arruda-malas",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -608,7 +626,9 @@
   },
   {
     "id": "mamadou-ba-difamacao",
-    "parties": ["BE"],
+    "parties": [
+      "BE"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações anuladas",
@@ -691,7 +711,9 @@
   },
   {
     "id": "ventura-jamaica",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Cível",
     "phase": "Condenações cíveis",
@@ -769,7 +791,9 @@
   },
   {
     "id": "macedo-vistos-gold",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -846,7 +870,9 @@
   },
   {
     "id": "coelho-difamacao",
-    "parties": ["PTP"],
+    "parties": [
+      "PTP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -876,7 +902,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["coelho-garcia-pereira", "garajau-pedra-absolvicao"],
+    "related": [
+      "coelho-garcia-pereira",
+      "garajau-pedra-absolvicao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -913,7 +942,9 @@
   },
   {
     "id": "ganhao-benavente",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -990,7 +1021,9 @@
   },
   {
     "id": "lima-homeland",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -1020,7 +1053,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["lima-rosalina-ribeiro"],
+    "related": [
+      "lima-rosalina-ribeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -1062,7 +1097,9 @@
   },
   {
     "id": "submarinos-arquivamento",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -1134,7 +1171,9 @@
   },
   {
     "id": "isaltino-fiscal",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -1211,7 +1250,9 @@
   },
   {
     "id": "pinho-bes-edp",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -1241,7 +1282,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["edp-cmec-acusacao"],
+    "related": [
+      "edp-cmec-acusacao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -1294,7 +1337,10 @@
   },
   {
     "id": "gaspar-amarante-contratos",
-    "parties": ["PSD", "CDS"],
+    "parties": [
+      "PSD",
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -1372,7 +1418,9 @@
   },
   {
     "id": "alves-cet-financeiro",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -1402,7 +1450,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["alves-assessorias"],
+    "related": [
+      "alves-assessorias"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -1449,7 +1499,9 @@
   },
   {
     "id": "alves-assessorias",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -1479,7 +1531,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["alves-cet-financeiro"],
+    "related": [
+      "alves-cet-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -1532,7 +1586,9 @@
   },
   {
     "id": "meira-ajudas-investigacao",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Investigações",
@@ -1562,7 +1618,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["meira-folhetos-imi"],
+    "related": [
+      "meira-folhetos-imi"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -1598,7 +1656,9 @@
   },
   {
     "id": "meira-folhetos-imi",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -1628,7 +1688,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["meira-ajudas-investigacao"],
+    "related": [
+      "meira-ajudas-investigacao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -1669,7 +1731,9 @@
   },
   {
     "id": "carrilho-violencia-domestica",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -1746,7 +1810,9 @@
   },
   {
     "id": "amaro-ppp-gouveia",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -1825,7 +1891,9 @@
   },
   {
     "id": "mesquita-convertidas",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -1904,7 +1972,9 @@
   },
   {
     "id": "narciso-subvencao-2009",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -1981,7 +2051,10 @@
   },
   {
     "id": "mascarenhas-injurias",
-    "parties": ["CDS", "CH"],
+    "parties": [
+      "CDS",
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -2047,7 +2120,9 @@
   },
   {
     "id": "marques-nelas",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -2114,7 +2189,9 @@
   },
   {
     "id": "amarelinho-vale-telha",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -2197,7 +2274,9 @@
   },
   {
     "id": "felgueiras-saco-azul",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -2280,7 +2359,9 @@
   },
   {
     "id": "vila-vicosa-transporte",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -2359,7 +2440,9 @@
   },
   {
     "id": "vidigueira-lar-selmes",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -2389,7 +2472,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["narra-ajudas-custo"],
+    "related": [
+      "narra-ajudas-custo"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -2438,7 +2523,9 @@
   },
   {
     "id": "narra-ajudas-custo",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -2468,7 +2555,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["vidigueira-lar-selmes"],
+    "related": [
+      "vidigueira-lar-selmes"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -2515,7 +2604,9 @@
   },
   {
     "id": "pinto-moradia-absolvicao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -2545,7 +2636,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["pinto-esgalhado-turistrela"],
+    "related": [
+      "pinto-esgalhado-turistrela"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -2592,7 +2685,9 @@
   },
   {
     "id": "azevedo-babel",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -2622,7 +2717,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "imprensa-nacional-regional-2026-11-20",
-    "related": ["gaia-bilhetes-futebol"],
+    "related": [
+      "gaia-bilhetes-futebol"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -2669,7 +2766,9 @@
   },
   {
     "id": "macario-licenciamentos",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -2699,7 +2798,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "imprensa-nacional-regional-2026-11-20",
-    "related": ["macario-perda-mandato"],
+    "related": [
+      "macario-perda-mandato"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -2740,7 +2841,9 @@
   },
   {
     "id": "teixeira-murca-angola",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -2812,7 +2915,9 @@
   },
   {
     "id": "cascarejo-figueira-alijo",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -2896,7 +3001,9 @@
   },
   {
     "id": "vilela-concurso-financeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -2926,7 +3033,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "imprensa-nacional-regional-2026-11-20",
-    "related": ["vilela-silva-epatv"],
+    "related": [
+      "vilela-silva-epatv"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -2979,7 +3088,9 @@
   },
   {
     "id": "vilela-silva-epatv",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -3009,7 +3120,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "imprensa-nacional-regional-2026-11-20",
-    "related": ["vilela-concurso-financeiro"],
+    "related": [
+      "vilela-concurso-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -3069,7 +3182,10 @@
   },
   {
     "id": "santos-celorico-corrupcao",
-    "parties": ["PS", "MPT"],
+    "parties": [
+      "PS",
+      "MPT"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -3152,7 +3268,9 @@
   },
   {
     "id": "moutinho-pinhao-quiosque",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -3235,7 +3353,9 @@
   },
   {
     "id": "valongo-aterro-sobrado",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -3313,7 +3433,9 @@
   },
   {
     "id": "mendonca-nordeste-ativo",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -3382,7 +3504,9 @@
   },
   {
     "id": "ribeira-grande-remuneracoes",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -3412,7 +3536,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "imprensa-nacional-regional-2026-11-20",
-    "related": ["ribeira-grande-remuneracoes-financeiro"],
+    "related": [
+      "ribeira-grande-remuneracoes-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -3477,7 +3603,9 @@
   },
   {
     "id": "moura-sao-roque-clube-naval",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -3559,7 +3687,9 @@
   },
   {
     "id": "ortins-luz-materiais",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -3642,7 +3772,9 @@
   },
   {
     "id": "vitorino-marvao-proder",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -3719,7 +3851,9 @@
   },
   {
     "id": "goncalves-santa-cruz-prevaricacao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -3802,7 +3936,9 @@
   },
   {
     "id": "rodrigues-carro-municipal",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -3832,7 +3968,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "imprensa-nacional-regional-2026-11-20",
-    "related": ["gaia-bilhetes-futebol", "evr-gaia-pael-mandato"],
+    "related": [
+      "gaia-bilhetes-futebol",
+      "evr-gaia-pael-mandato"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -3891,7 +4030,9 @@
   },
   {
     "id": "gaia-bilhetes-futebol",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -3980,7 +4121,9 @@
   },
   {
     "id": "gameiro-apartamento-civel",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Cível",
     "phase": "Condenações cíveis",
@@ -4010,7 +4153,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "imprensa-nacional-regional-2026-11-20",
-    "related": ["cabrita-gameiro-triangulo"],
+    "related": [
+      "cabrita-gameiro-triangulo"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -4058,7 +4203,9 @@
   },
   {
     "id": "silvano-cerqueira-presencas",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -4137,7 +4284,9 @@
   },
   {
     "id": "frazao-louca-civel",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Cível",
     "phase": "Condenações cíveis",
@@ -4167,7 +4316,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "imprensa-nacional-regional-2026-11-20",
-    "related": ["frazao-pureza"],
+    "related": [
+      "frazao-pureza"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -4220,7 +4371,10 @@
   },
   {
     "id": "cristina-rodrigues-emails-pan",
-    "parties": ["PAN", "CH"],
+    "parties": [
+      "PAN",
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -4292,7 +4446,10 @@
   },
   {
     "id": "cabrita-gameiro-triangulo",
-    "parties": ["PSD", "PS"],
+    "parties": [
+      "PSD",
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -4384,7 +4541,9 @@
   },
   {
     "id": "carmo-ourem-donativos",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -4456,7 +4615,9 @@
   },
   {
     "id": "vieira-ourem-recrutamento",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -4528,7 +4689,9 @@
   },
   {
     "id": "matos-mouriscas-peculato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -4600,7 +4763,9 @@
   },
   {
     "id": "moita-igfej-obras",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -4683,7 +4848,9 @@
   },
   {
     "id": "loureiro-figueiredo-empreitadas",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -4775,7 +4942,9 @@
   },
   {
     "id": "simao-santa-clara-contribuicoes",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -4841,7 +5010,11 @@
   },
   {
     "id": "azenha-fraguas-retroescavadora",
-    "parties": ["PS", "PSD", "CDS"],
+    "parties": [
+      "PS",
+      "PSD",
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -4913,7 +5086,9 @@
   },
   {
     "id": "mocinha-elvas-limpeza",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -4985,7 +5160,9 @@
   },
   {
     "id": "carito-cidade-cinema",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -5015,7 +5192,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "municipal-round9-2026-11-20",
-    "related": ["portimao-luz-carito-emprestimos-2015"],
+    "related": [
+      "portimao-luz-carito-emprestimos-2015"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -5085,7 +5264,9 @@
         "kind": "company",
         "type": "Empresa municipal com controlo municipal directo e indirecto",
         "municipality": "Portimão",
-        "people": ["Luís Carito"],
+        "people": [
+          "Luís Carito"
+        ],
         "connection": "",
         "entityEvidence": [
           {
@@ -5130,7 +5311,9 @@
         "kind": "company",
         "type": "Empresa municipal; SGU antes da fusão de 2010 e SGRU após essa operação",
         "municipality": "Portimão",
-        "people": ["Luís Carito"],
+        "people": [
+          "Luís Carito"
+        ],
         "connection": "",
         "entityEvidence": [
           {
@@ -5174,7 +5357,9 @@
   },
   {
     "id": "mendonca-borges-nordeste-obras",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -5204,7 +5389,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "aprofundamento-imprensa-2026-11-20",
-    "related": ["mendonca-nordeste-ativo", "nordeste-habitacao-financeiro"],
+    "related": [
+      "mendonca-nordeste-ativo",
+      "nordeste-habitacao-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -5258,7 +5446,9 @@
   },
   {
     "id": "lobo-ponta-sol-licenciamentos",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -5340,7 +5530,9 @@
   },
   {
     "id": "gabriel-santa-cruz-peculato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -5439,7 +5631,9 @@
   },
   {
     "id": "roberto-silva-palmeira",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -5543,7 +5737,9 @@
   },
   {
     "id": "lino-abreu-faconser",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -5631,7 +5827,9 @@
   },
   {
     "id": "tecnoforma-arquivamento",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -5661,7 +5859,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "aprofundamento-imprensa-2026-11-20",
-    "related": ["relvas-licenciatura"],
+    "related": [
+      "relvas-licenciatura"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -5715,7 +5915,9 @@
   },
   {
     "id": "menezes-difamacao-rodrigues",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -5745,7 +5947,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "aprofundamento-imprensa-2026-11-20",
-    "related": ["menezes-viagens-fantasma-prescricao"],
+    "related": [
+      "menezes-viagens-fantasma-prescricao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -5781,7 +5985,9 @@
   },
   {
     "id": "lurdes-rodrigues-consultoria",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -5866,7 +6072,9 @@
   },
   {
     "id": "cafofo-arvore-monte",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -5948,7 +6156,9 @@
   },
   {
     "id": "albuquerque-inqueritos-madeira",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Investigações",
@@ -6033,7 +6243,9 @@
   },
   {
     "id": "ventura-cartazes-civel",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Cível",
     "phase": "Condenações cíveis",
@@ -6111,7 +6323,9 @@
   },
   {
     "id": "ventura-cartazes-penal",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -6189,7 +6403,9 @@
   },
   {
     "id": "rui-paulo-sousa-amadora",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Investigações",
@@ -6219,7 +6435,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "aprofundamento-imprensa-2026-11-20",
-    "related": ["ventura-sousa-melo-jantar-braga"],
+    "related": [
+      "ventura-sousa-melo-jantar-braga"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -6255,7 +6473,9 @@
   },
   {
     "id": "cristina-albufeira-nomeacao",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Acções administrativas",
@@ -6338,7 +6558,9 @@
   },
   {
     "id": "torres-maquinas-municipais",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -6421,7 +6643,9 @@
   },
   {
     "id": "rocha-vagos-areao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -6537,7 +6761,9 @@
   },
   {
     "id": "monterroso-nazare-pdm",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Prescrições e extinções",
@@ -6567,7 +6793,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["monterroso-nazare-subsidios-burla-1996"],
+    "related": [
+      "monterroso-nazare-subsidios-burla-1996"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -6641,7 +6869,9 @@
   },
   {
     "id": "dias-loureiro-redal-biometrics",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -6671,7 +6901,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["oliveira-costa-bpn-principal", "carvalho-pousa-flores"],
+    "related": [
+      "oliveira-costa-bpn-principal",
+      "carvalho-pousa-flores"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -6714,7 +6947,9 @@
   },
   {
     "id": "oliveira-costa-bpn-principal",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Prescrições e extinções",
@@ -6744,7 +6979,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["dias-loureiro-redal-biometrics", "carvalho-pousa-flores"],
+    "related": [
+      "dias-loureiro-redal-biometrics",
+      "carvalho-pousa-flores"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -6797,7 +7035,9 @@
   },
   {
     "id": "carvalho-pousa-flores",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Prescrições e extinções",
@@ -6877,7 +7117,9 @@
   },
   {
     "id": "relvas-licenciatura",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Decisões administrativas",
@@ -6907,7 +7149,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["tecnoforma-arquivamento"],
+    "related": [
+      "tecnoforma-arquivamento"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -6954,7 +7198,9 @@
   },
   {
     "id": "barreiras-duarte-curriculo",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -6984,7 +7230,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["merces-borges-presencas"],
+    "related": [
+      "merces-borges-presencas"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -7031,7 +7279,9 @@
   },
   {
     "id": "ana-gomes-ferreira-escroque",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -7061,7 +7311,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["ana-gomes-ferreira-aviacao"],
+    "related": [
+      "ana-gomes-ferreira-aviacao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -7108,7 +7360,9 @@
   },
   {
     "id": "ana-gomes-ferreira-aviacao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -7138,7 +7392,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["ana-gomes-ferreira-escroque"],
+    "related": [
+      "ana-gomes-ferreira-escroque"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -7278,7 +7534,9 @@
   },
   {
     "id": "ricardo-rodrigues-gravadores",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -7308,7 +7566,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["rodrigues-pimentel-rotunda-frades"],
+    "related": [
+      "rodrigues-pimentel-rotunda-frades"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -7355,7 +7615,9 @@
   },
   {
     "id": "coelho-garcia-pereira",
-    "parties": ["PTP"],
+    "parties": [
+      "PTP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -7385,7 +7647,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["coelho-difamacao", "garajau-pedra-absolvicao"],
+    "related": [
+      "coelho-difamacao",
+      "garajau-pedra-absolvicao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -7445,7 +7710,9 @@
   },
   {
     "id": "ventura-mortagua-arquivamento",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -7530,7 +7797,9 @@
   },
   {
     "id": "ventura-rosas-nao-pronuncia",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -7620,7 +7889,9 @@
   },
   {
     "id": "ventura-sousa-melo-jantar-braga",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Prescrições e extinções",
@@ -7713,7 +7984,9 @@
   },
   {
     "id": "vara-branqueamento-certidao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -7805,7 +8078,9 @@
   },
   {
     "id": "pedroso-casa-pia",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -7889,7 +8164,9 @@
   },
   {
     "id": "merces-borges-presencas",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -7919,7 +8196,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["barreiras-duarte-curriculo", "silvano-cerqueira-presencas"],
+    "related": [
+      "barreiras-duarte-curriculo",
+      "silvano-cerqueira-presencas"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -7955,7 +8235,9 @@
   },
   {
     "id": "melancia-fax-macau",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -8048,7 +8330,9 @@
   },
   {
     "id": "alves-ribeira-pena-obras",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -8120,7 +8404,9 @@
   },
   {
     "id": "machado-marques-nogueira-contratos",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -8193,7 +8479,9 @@
   },
   {
     "id": "vieira-freixiel-servico-comunitario",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -8259,7 +8547,9 @@
   },
   {
     "id": "pereira-barcelos-envelope",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -8353,7 +8643,9 @@
   },
   {
     "id": "barcelos-contratos-eventos",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -8442,7 +8734,9 @@
   },
   {
     "id": "barcelos-luminarias",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -8546,13 +8840,13 @@
     "year": 2026,
     "title": "Barcelos — Costa Gomes condenado e três antigos vereadores absolvidos no caso GProtect",
     "summary": "O Tribunal de Braga condenou Miguel Costa Gomes por prevaricação de titular de cargo político no processo dos ajustes directos à GProtect. O antigo presidente da Câmara de Barcelos recebeu uma pena de prisão suspensa e anunciou que tenciona recorrer. O tribunal absolveu os antigos vereadores Domingos Pereira, Maria Armandina Saleiro e Alexandre Maciel.",
-    "detail": "O processo abrange 28 ajustes directos para serviços de vigilância e segurança contratados entre 2010 e 2017 pela Câmara de Barcelos e por duas empresas municipais. Dos 13 arguidos, sete receberam penas de prisão suspensas. Entre os condenados contam-se Vasco Real, antigo adjunto de Costa Gomes, Augusto Castro, antigo presidente do conselho de administração da Empresa Municipal de Educação e Cultura de Barcelos (EMEC), e quatro pessoas ligadas à GProtect. A acusação abrangia contratos da Escola de Tecnologia e Gestão, da EMEC. Alexandre Maciel, um dos seis arguidos absolvidos, integrou o conselho de administração da empresa empossado em Outubro de 2013. Durante o julgamento, Costa Gomes negou ter favorecido a empresa de segurança.",
+    "detail": "O processo abrange 28 ajustes directos para serviços de vigilância e segurança contratados entre 2010 e 2017 pela Câmara de Barcelos e por duas empresas municipais. Dos 13 arguidos, sete receberam penas de prisão suspensas. Entre os condenados contam-se Vasco Real, antigo adjunto de Costa Gomes, Augusto Castro, antigo presidente do conselho de administração da Empresa Municipal de Educação e Cultura de Barcelos (EMEC), e quatro pessoas ligadas à GProtect. A acusação abrangia contratos da Escola de Tecnologia e Gestão, da EMEC. Alexandre Maciel, um dos seis arguidos absolvidos, integrou o conselho de administração da empresa empossado em Outubro de 2013. Durante o julgamento, Costa Gomes negou ter favorecido a empresa de segurança. A nota oficial do Ministério Público descreve os factos relativos a contratos celebrados pela Câmara e pela EMEC entre 2013 e 2017, distinguindo este período do âmbito mais amplo referido na cobertura da acusação.",
     "affiliation": "Antigos responsáveis do executivo eleito pelo PS, incluindo Costa Gomes, Domingos Pereira, Maria Armandina Saleiro e Alexandre Maciel. A militância pessoal de Alexandre Maciel está comprovada: um comunicado do secretariado concelhio do PS, reproduzido pelo Diário do Minho em 3 de Março de 2021, identifica-o como militante. A fonte de 2021 não fixa a data de inscrição no partido. O acórdão 698/2023 do Tribunal Constitucional identifica Miguel Jorge Costa Gomes como militante do PS e antigo presidente da concelhia; esta prova é histórica e não afirma militância actual após a expulsão discutida nesse acórdão.",
-    "finality": "Decisão de primeira instância. Miguel Costa Gomes anunciou que tencionava recorrer. A interposição de recurso e o trânsito em julgado estão por confirmar.",
-    "penalty": "A suspensão da pena de Miguel Costa Gomes ficou condicionada à entrega de 3.500 euros aos bombeiros voluntários da sua área de residência. Quanto à duração da pena, a primeira notícia da Lusa indica três anos e cinco meses e a notícia da noite refere três anos e seis meses. A duração exacta aguarda confirmação pelo texto do acórdão.",
+    "finality": "Decisão de primeira instância. A nota do Ministério Público de 4 de Dezembro confirma que o acórdão não tinha transitado em julgado nessa data. Miguel Costa Gomes anunciou que tencionava recorrer. A efectiva interposição de recurso e o trânsito em julgado permanecem por confirmar.",
+    "penalty": "Segundo a nota oficial do Ministério Público de 4 de Dezembro, Miguel Costa Gomes foi condenado a três anos e seis meses de prisão, suspensa por igual período, condicionada ao pagamento de 3.500 euros a uma associação de bombeiros voluntários. A nota resolve a divergência sobre a duração da pena nas notícias iniciais. O antigo membro do gabinete de apoio à presidência foi condenado a três anos de prisão suspensa por igual período, com pagamento de 1.500 euros; o antigo presidente do conselho de administração da EMEC recebeu um ano e seis meses de prisão suspensa por igual período, com a mesma obrigação de pagamento. O tribunal determinou ainda a perda a favor do Estado de 83.564,41 euros e 290.239,89 euros (373.804,30 euros no total), correspondentes a vantagens patrimoniais ilícitas segundo a decisão.",
     "amount": null,
-    "caseNumber": "",
-    "court": "Tribunal de Braga",
+    "caseNumber": "689/14.3T9BRG",
+    "court": "Tribunal Judicial da Comarca de Braga · Juízo Central Criminal de Braga, Juiz 3",
     "location": "Barcelos",
     "topic": "",
     "procedureType": "",
@@ -8562,7 +8856,7 @@
       "label": "O MINHO / Lusa · decisão e absolvições, 3 de Dezembro de 2026",
       "href": "https://ominho.pt/ex-presidente-da-camara-de-barcelos-condenado-por-ajustes-diretos-a-empresa-de-seguranca/"
     },
-    "checkedAt": "2026-12-05",
+    "checkedAt": "2026-12-09",
     "researchBatch": "imprensa-local-2026-11-27",
     "related": [
       "pereira-barcelos-envelope",
@@ -8705,6 +8999,12 @@
         "dateLabel": "2026-12-03",
         "datePrecision": "day",
         "text": "O Tribunal de Braga condena sete arguidos em penas suspensas e absolve os outros seis. Miguel Costa Gomes anuncia que tenciona recorrer."
+      },
+      {
+        "date": "2026-12-04",
+        "dateLabel": "2026-12-04",
+        "datePrecision": "day",
+        "text": "O Ministério Público publica a síntese oficial do acórdão, esclarece a duração da pena de Miguel Costa Gomes, identifica o processo e discrimina as quantias declaradas perdidas a favor do Estado."
       }
     ],
     "sources": [
@@ -8762,6 +9062,11 @@
         "label": "TC · acórdão 698/2023, processo 961/23: militância e cargo partidário de Miguel Costa Gomes",
         "href": "https://diariodarepublica.pt/dr/detalhe/acordao/961-2023-879125075",
         "kind": "Acórdão judicial · prova de filiação pessoal"
+      },
+      {
+        "label": "Procuradoria-Geral Regional do Porto · nota oficial sobre o acórdão de 03-12-2026, publicada em 04-12-2026",
+        "href": "https://pgreg-porto.ministeriopublico.pt/destaque/prevaricacao-de-titular-de-cargo-politico-abuso-de-poder-condenacao-ministerio-publico-na",
+        "kind": "Documento primário · síntese oficial da decisão judicial"
       }
     ],
     "mandate": null,
@@ -8858,7 +9163,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["porto-seguranca-financeiro"],
+    "related": [
+      "porto-seguranca-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -9038,7 +9345,9 @@
   },
   {
     "id": "tavares-pedroso-peculato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -9068,7 +9377,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["tavares-marialva-difamacao"],
+    "related": [
+      "tavares-marialva-difamacao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -9104,7 +9415,9 @@
   },
   {
     "id": "fernandes-vila-cha-ipss",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -9165,7 +9478,9 @@
   },
   {
     "id": "branco-riba-mouro",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -9237,7 +9552,9 @@
   },
   {
     "id": "rocha-canicada-moradia",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -9314,7 +9631,9 @@
   },
   {
     "id": "loureiro-quinta-ambrosio",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -9344,7 +9663,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["valentim-apito-principal", "valentim-boavista-estrela"],
+    "related": [
+      "valentim-apito-principal",
+      "valentim-boavista-estrela"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -9385,7 +9707,9 @@
   },
   {
     "id": "montalegre-alquimia",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -9464,7 +9788,10 @@
   },
   {
     "id": "pedrogao-reconstrucao-casas",
-    "parties": ["PSD", "PS"],
+    "parties": [
+      "PSD",
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -9494,7 +9821,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["pedrogao-incendios-absolvicoes"],
+    "related": [
+      "pedrogao-incendios-absolvicoes"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -9565,7 +9894,9 @@
   },
   {
     "id": "diogo-mateus-curso-pombal",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -9648,7 +9979,9 @@
   },
   {
     "id": "parceiros-despesas-junta",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -9723,7 +10056,9 @@
   },
   {
     "id": "abilio-curto-castelos-velhos",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -9753,7 +10088,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["abilio-curto-matadouro"],
+    "related": [
+      "abilio-curto-matadouro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -9795,7 +10132,9 @@
   },
   {
     "id": "abilio-curto-matadouro",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -9825,7 +10164,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["abilio-curto-castelos-velhos"],
+    "related": [
+      "abilio-curto-castelos-velhos"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -9867,7 +10208,9 @@
   },
   {
     "id": "pinto-esgalhado-turistrela",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -9897,7 +10240,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["pinto-moradia-absolvicao"],
+    "related": [
+      "pinto-moradia-absolvicao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -9946,7 +10291,9 @@
   },
   {
     "id": "moita-flores-escola-cavalaria",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -9976,7 +10323,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["moita-flores-parque"],
+    "related": [
+      "moita-flores-parque"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -10018,7 +10367,9 @@
   },
   {
     "id": "moita-flores-parque",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -10048,7 +10399,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["moita-flores-escola-cavalaria"],
+    "related": [
+      "moita-flores-escola-cavalaria"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -10089,7 +10442,9 @@
   },
   {
     "id": "ourem-viva-futsal",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -10205,7 +10560,9 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Ourém",
-        "people": ["José Alho"],
+        "people": [
+          "José Alho"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -10258,7 +10615,9 @@
   },
   {
     "id": "julio-retroz-botao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -10335,7 +10694,9 @@
   },
   {
     "id": "tondela-deslocacoes",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -10414,7 +10775,10 @@
   },
   {
     "id": "morgado-delfina-vila-nova-paiva",
-    "parties": ["PS", "PSD"],
+    "parties": [
+      "PS",
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -10487,7 +10851,9 @@
   },
   {
     "id": "lordosa-despesas-executivo",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -10567,7 +10933,9 @@
   },
   {
     "id": "jose-bastos-lordelo",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -10628,7 +10996,9 @@
   },
   {
     "id": "arouca-estadio-neves",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -10658,7 +11028,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["arouca-estrada-belem-neves"],
+    "related": [
+      "arouca-estrada-belem-neves"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -10711,7 +11083,9 @@
   },
   {
     "id": "arouca-estrada-belem-neves",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -10741,7 +11115,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["arouca-estadio-neves"],
+    "related": [
+      "arouca-estadio-neves"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -10800,7 +11176,9 @@
   },
   {
     "id": "manuel-frexes-fundao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -10866,7 +11244,9 @@
   },
   {
     "id": "carlos-bernardes-tese",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações anuladas",
@@ -10943,7 +11323,9 @@
   },
   {
     "id": "silves-viga-ouro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -11028,7 +11410,9 @@
   },
   {
     "id": "loule-piscinas-quarteira",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -11142,7 +11526,9 @@
   },
   {
     "id": "brito-estoi-mercado",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -11311,7 +11697,9 @@
   },
   {
     "id": "fausto-campolide-penal",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -11341,7 +11729,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["campolide-fausto-reposicao-financeiro"],
+    "related": [
+      "campolide-fausto-reposicao-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -11394,7 +11784,9 @@
   },
   {
     "id": "ramalho-moura-ameaca",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -11471,7 +11863,9 @@
   },
   {
     "id": "oliveira-evora-multas",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -11548,7 +11942,9 @@
   },
   {
     "id": "mira-monchique-facturas",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -11620,7 +12016,9 @@
   },
   {
     "id": "machado-odivelas-vales",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -11691,7 +12089,9 @@
   },
   {
     "id": "estrela-sintra-neutralidade",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -11768,7 +12168,9 @@
   },
   {
     "id": "antunes-montijo-publicacao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -11834,7 +12236,9 @@
   },
   {
     "id": "ricardo-montijo-irs",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -11905,7 +12309,9 @@
   },
   {
     "id": "monteiro-seixal-emprestimos",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Prescrições e extinções",
@@ -12017,7 +12423,9 @@
   },
   {
     "id": "pereira-santana-campo-tenis",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -12110,7 +12518,9 @@
   },
   {
     "id": "pereira-santana-faja-baixo",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -12179,7 +12589,9 @@
   },
   {
     "id": "gois-conservatoria-funchal",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações anuladas",
@@ -12256,7 +12668,9 @@
   },
   {
     "id": "jardim-cuba-livre-arquivamento",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -12286,7 +12700,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["jardim-loja-prescricao", "jardim-freitas-cartazes-canha"],
+    "related": [
+      "jardim-loja-prescricao",
+      "jardim-freitas-cartazes-canha"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -12341,7 +12758,9 @@
   },
   {
     "id": "rodrigues-pimentel-rotunda-frades",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -12371,7 +12790,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["ricardo-rodrigues-gravadores"],
+    "related": [
+      "ricardo-rodrigues-gravadores"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -12425,7 +12846,9 @@
   },
   {
     "id": "gaudencio-nortada",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -12520,7 +12943,9 @@
   },
   {
     "id": "reis-santo-serra-contrato",
-    "parties": ["JPP"],
+    "parties": [
+      "JPP"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -12620,7 +13045,9 @@
   },
   {
     "id": "gouveia-difamacao-jardim",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -12650,7 +13077,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["gouveia-sao-vicente-absolvicao"],
+    "related": [
+      "gouveia-sao-vicente-absolvicao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -12691,7 +13120,9 @@
   },
   {
     "id": "gouveia-sao-vicente-absolvicao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -12721,7 +13152,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["gouveia-difamacao-jardim"],
+    "related": [
+      "gouveia-difamacao-jardim"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -12763,7 +13196,9 @@
   },
   {
     "id": "jardim-loja-prescricao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Prescrições e extinções",
@@ -12838,7 +13273,9 @@
   },
   {
     "id": "sousa-aluguer-vantagem",
-    "parties": ["JPP"],
+    "parties": [
+      "JPP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Investigações",
@@ -12868,7 +13305,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["sousa-propaganda-autarquicas-2017"],
+    "related": [
+      "sousa-propaganda-autarquicas-2017"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -12910,7 +13349,9 @@
   },
   {
     "id": "pereira-loja-cr7",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -12987,7 +13428,9 @@
   },
   {
     "id": "marques-ponta-sol-licenciamentos",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -13017,7 +13460,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["marques-bar-praia-rendas"],
+    "related": [
+      "marques-bar-praia-rendas"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -13088,7 +13533,9 @@
   },
   {
     "id": "marques-bar-praia-rendas",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -13118,7 +13565,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["marques-ponta-sol-licenciamentos"],
+    "related": [
+      "marques-ponta-sol-licenciamentos"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -13170,7 +13619,9 @@
   },
   {
     "id": "sousa-propaganda-autarquicas-2017",
-    "parties": ["JPP"],
+    "parties": [
+      "JPP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -13200,7 +13651,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["sousa-aluguer-vantagem"],
+    "related": [
+      "sousa-aluguer-vantagem"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -13242,7 +13695,9 @@
   },
   {
     "id": "gois-castanheira-garcia-financeiro",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -13428,7 +13883,9 @@
   },
   {
     "id": "aveiro-ribau-pareceres-financeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -13458,7 +13915,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["ribau-polis-financeiro-absolvicao"],
+    "related": [
+      "ribau-polis-financeiro-absolvicao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -13505,7 +13964,9 @@
   },
   {
     "id": "cascais-carreiras-protecao-civil-financeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -13582,7 +14043,10 @@
   },
   {
     "id": "erse-suplementos-financeiro",
-    "parties": ["PS", "PSD"],
+    "parties": [
+      "PS",
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -13678,7 +14142,9 @@
   },
   {
     "id": "estremoz-mourinha-advogados-financeiro",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -13708,7 +14174,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["estremoz-mourinha-lace-prevaricacao"],
+    "related": [
+      "estremoz-mourinha-lace-prevaricacao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -13754,7 +14222,9 @@
   },
   {
     "id": "campolide-fausto-reposicao-financeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -13784,7 +14254,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["fausto-campolide-penal"],
+    "related": [
+      "fausto-campolide-penal"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -13836,7 +14308,9 @@
   },
   {
     "id": "tabuaco-projetista-financeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -13931,7 +14405,9 @@
   },
   {
     "id": "tabuaco-divida-financeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -13961,7 +14437,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["tabuaco-projetista-financeiro"],
+    "related": [
+      "tabuaco-projetista-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -14002,7 +14480,9 @@
   },
   {
     "id": "monchique-cartoes-financeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -14085,7 +14565,9 @@
   },
   {
     "id": "parque-nacoes-jardinagem-financeiro",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -14175,7 +14657,9 @@
   },
   {
     "id": "almada-judas-espadeiros-financeiro",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Absolvições",
@@ -14251,7 +14735,9 @@
   },
   {
     "id": "ribeira-grande-remuneracoes-financeiro",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -14281,7 +14767,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["ribeira-grande-remuneracoes"],
+    "related": [
+      "ribeira-grande-remuneracoes"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -14335,7 +14823,9 @@
   },
   {
     "id": "santana-saneamento-financeiro-absolvicao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Absolvições",
@@ -14365,7 +14855,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["pereira-santana-campo-tenis", "pereira-santana-faja-baixo"],
+    "related": [
+      "pereira-santana-campo-tenis",
+      "pereira-santana-faja-baixo"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -14454,7 +14947,9 @@
   },
   {
     "id": "nordeste-habitacao-financeiro",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -14484,7 +14979,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["mendonca-borges-nordeste-obras", "mendonca-nordeste-ativo"],
+    "related": [
+      "mendonca-borges-nordeste-obras",
+      "mendonca-nordeste-ativo"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -14543,7 +15041,9 @@
   },
   {
     "id": "ribau-polis-financeiro-absolvicao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Absolvições",
@@ -14573,7 +15073,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "municipal-round9-2026-11-20",
-    "related": ["aveiro-ribau-pareceres-financeiro"],
+    "related": [
+      "aveiro-ribau-pareceres-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -14622,7 +15124,9 @@
         "kind": "participated",
         "type": "Empresa do Estado com participação intermunicipal minoritária",
         "municipality": "Ria de Aveiro / Comunidade Intermunicipal da Região de Aveiro",
-        "people": ["José Agostinho Ribau Esteves"],
+        "people": [
+          "José Agostinho Ribau Esteves"
+        ],
         "connection": "",
         "entityEvidence": [
           {
@@ -14666,7 +15170,9 @@
   },
   {
     "id": "camara-lobos-orcamento-financeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -14696,7 +15202,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["camara-lobos-remuneracoes-absolvicao"],
+    "related": [
+      "camara-lobos-remuneracoes-absolvicao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -14771,7 +15279,9 @@
   },
   {
     "id": "camara-lobos-remuneracoes-absolvicao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Absolvições",
@@ -14801,7 +15311,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["camara-lobos-orcamento-financeiro"],
+    "related": [
+      "camara-lobos-orcamento-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -14848,7 +15360,10 @@
   },
   {
     "id": "tomar-bombeiros-prescricao",
-    "parties": ["PS", "PSD"],
+    "parties": [
+      "PS",
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Prescrições e extinções",
@@ -14993,7 +15508,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "history-2026-11-20",
-    "related": ["moreira-selminho"],
+    "related": [
+      "moreira-selminho"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -15034,7 +15551,9 @@
   },
   {
     "id": "reguengos-endividamento-financeiro",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -15145,7 +15664,9 @@
   },
   {
     "id": "pinhais-zezere-recrutamento",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -15230,7 +15751,10 @@
   },
   {
     "id": "murca-escola-aval-financeiro",
-    "parties": ["PS", "PSD"],
+    "parties": [
+      "PS",
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -15337,7 +15861,9 @@
   },
   {
     "id": "vilareal-quotas-jurista-financeiro",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -15420,7 +15946,9 @@
   },
   {
     "id": "alter-chao-livrancas-financeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -15505,7 +16033,9 @@
   },
   {
     "id": "britelo-financeiro",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -15594,7 +16124,9 @@
   },
   {
     "id": "luis-correia-perda-mandato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -15624,7 +16156,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "mandates-2026-11-20",
-    "related": ["luis-correia-prevaricacao-absolvicao"],
+    "related": [
+      "luis-correia-prevaricacao-absolvicao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -15720,7 +16254,9 @@
   },
   {
     "id": "macario-perda-mandato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -15750,7 +16286,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "mandates-2026-11-20",
-    "related": ["macario-licenciamentos"],
+    "related": [
+      "macario-licenciamentos"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -15841,7 +16379,9 @@
   },
   {
     "id": "manuel-maio-perda-mandato",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato revogadas ou anuladas",
@@ -15929,7 +16469,9 @@
   },
   {
     "id": "amilcar-lousa-perda-mandato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato revogadas ou anuladas",
@@ -16018,7 +16560,10 @@
   },
   {
     "id": "baguinho-perda-mandato",
-    "parties": ["PCP", "PEV"],
+    "parties": [
+      "PCP",
+      "PEV"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -16101,7 +16646,9 @@
   },
   {
     "id": "manuel-goncalves-perda-mandato",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Pedidos de perda de mandato rejeitados",
@@ -16230,7 +16777,9 @@
   },
   {
     "id": "juliao-vagos-perda-mandato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -16325,7 +16874,9 @@
   },
   {
     "id": "bruno-amado-perda-revogada",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato revogadas ou anuladas",
@@ -16408,7 +16959,9 @@
   },
   {
     "id": "nepomuceno-vila-cha-mandato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -16579,7 +17132,9 @@
   },
   {
     "id": "artur-parreira-arcas-mandato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -16662,7 +17217,9 @@
   },
   {
     "id": "manuel-lopes-cobro-mandato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -16785,7 +17342,9 @@
   },
   {
     "id": "filipe-santos-sacavem-mandato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -16989,7 +17548,9 @@
   },
   {
     "id": "evr-gaia-pael-mandato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato revogadas ou anuladas",
@@ -17019,7 +17580,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "mandates-2026-11-20",
-    "related": ["rodrigues-carro-municipal", "gaia-bilhetes-futebol"],
+    "related": [
+      "rodrigues-carro-municipal",
+      "gaia-bilhetes-futebol"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -17116,7 +17680,9 @@
   },
   {
     "id": "cabrita-a6-nao-pronuncia",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -17211,7 +17777,9 @@
   },
   {
     "id": "pardal-ribeiro-prostituicao-menores",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -17294,7 +17862,9 @@
   },
   {
     "id": "fernando-cardoso-violencia-domestica",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Investigações",
@@ -17369,7 +17939,9 @@
   },
   {
     "id": "joao-rogerio-silva-dano",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -17447,7 +18019,9 @@
   },
   {
     "id": "joao-pereira-gomes-extorsao",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -17530,7 +18104,9 @@
   },
   {
     "id": "hugo-ernano-homicidio-negligente",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -17646,7 +18222,9 @@
   },
   {
     "id": "mayan-assinaturas-associativismo",
-    "parties": ["IL"],
+    "parties": [
+      "IL"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Investigações",
@@ -17735,7 +18313,9 @@
   },
   {
     "id": "ana-caldeira-emprestimo",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -17807,7 +18387,9 @@
   },
   {
     "id": "ivo-faria-inquerito",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Investigações",
@@ -17886,7 +18468,9 @@
   },
   {
     "id": "andrade-pedraca-peculato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -17952,7 +18536,9 @@
   },
   {
     "id": "alves-andraes-violencia-domestica",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -18018,7 +18604,9 @@
   },
   {
     "id": "ferreira-tadim-peculato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -18084,7 +18672,9 @@
   },
   {
     "id": "pires-braganca-despesas-absolvicao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -18150,7 +18740,9 @@
   },
   {
     "id": "artur-nunes-miranda-ar-condicionado",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -18216,7 +18808,9 @@
   },
   {
     "id": "dinis-costa-cartao-municipal",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -18292,7 +18886,9 @@
   },
   {
     "id": "pedrosa-santa-eulalia-absolvicao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -18369,7 +18965,9 @@
   },
   {
     "id": "alexandre-almeida-neutralidade",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -18452,7 +19050,9 @@
   },
   {
     "id": "cracel-terras-bouro-absolvicao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -18529,7 +19129,10 @@
   },
   {
     "id": "fafe-naturfafe-contratos",
-    "parties": ["PS", "PSD"],
+    "parties": [
+      "PS",
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -18632,7 +19235,9 @@
   },
   {
     "id": "granja-roriz-peculato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -18698,7 +19303,9 @@
   },
   {
     "id": "oliveira-perelhal-peculato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -18764,7 +19371,9 @@
   },
   {
     "id": "goncalves-encourados-peculato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -18825,7 +19434,9 @@
   },
   {
     "id": "dias-durraes-tregosa-combustivel",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -18891,7 +19502,9 @@
   },
   {
     "id": "dinis-costa-pacos-concelho",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -18967,7 +19580,9 @@
   },
   {
     "id": "dinis-costa-oito-contratos",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -19047,7 +19662,9 @@
   },
   {
     "id": "dinis-costa-dora-obras-absolvicao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -19129,7 +19746,9 @@
   },
   {
     "id": "rui-santos-vila-real-social",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -19236,7 +19855,9 @@
         "kind": "company",
         "type": "Empresa municipal integrada no sector empresarial local",
         "municipality": "Vila Real",
-        "people": ["Rui Santos"],
+        "people": [
+          "Rui Santos"
+        ],
         "connection": "",
         "entityEvidence": [
           {
@@ -19369,7 +19990,9 @@
   },
   {
     "id": "ferrel-pedro-barata-agressao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -19441,7 +20064,9 @@
   },
   {
     "id": "lourinha-jose-manuel-custodio-pavilhao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -19518,7 +20143,9 @@
   },
   {
     "id": "santiago-montalegre-pedro-carreira-peculato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -19584,7 +20211,9 @@
   },
   {
     "id": "cartaxo-pedro-ribeiro-neutralidade",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -19659,7 +20288,9 @@
   },
   {
     "id": "cartaxo-paulo-caldas-arma",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -19740,7 +20371,9 @@
   },
   {
     "id": "cartaxo-caldas-contratos-arquivamento",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -19833,7 +20466,9 @@
   },
   {
     "id": "arranho-nuno-rodrigues-publicidade",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Contra-ordenacional",
     "phase": "Condenações anuladas",
@@ -19934,7 +20569,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["estremoz-mourinha-advogados-financeiro"],
+    "related": [
+      "estremoz-mourinha-advogados-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -20104,7 +20741,9 @@
   },
   {
     "id": "rio-mouro-filipe-santos-financeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -20134,7 +20773,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["rio-mouro-filipe-santos-peculato"],
+    "related": [
+      "rio-mouro-filipe-santos-peculato"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -20183,7 +20824,10 @@
   },
   {
     "id": "lagos-barroso-piscinas-financeiro",
-    "parties": ["PS", "PSD"],
+    "parties": [
+      "PS",
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -20308,7 +20952,9 @@
   },
   {
     "id": "salvaterra-ana-ribeiro-empreitada-arquivamento",
-    "parties": ["BE"],
+    "parties": [
+      "BE"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -20392,7 +21038,9 @@
   },
   {
     "id": "almeirim-emilia-moreira-injuria",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -20469,7 +21117,9 @@
   },
   {
     "id": "cartaxo-pedro-ribeiro-chega-ofensa",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -20544,7 +21194,9 @@
   },
   {
     "id": "cartaxo-paulo-varanda-rumo2020",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -20616,7 +21268,9 @@
   },
   {
     "id": "alpiarca-joao-osorio-difamacao",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -20688,7 +21342,9 @@
   },
   {
     "id": "cartaxo-caldas-ouro-casa-peles",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -20766,7 +21422,10 @@
   },
   {
     "id": "tutti-frutti-pronuncia",
-    "parties": ["PSD", "PS"],
+    "parties": [
+      "PSD",
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -20908,7 +21567,9 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Lisboa",
-        "people": ["Vasco Morgado"],
+        "people": [
+          "Vasco Morgado"
+        ],
         "connection": "Nomeação posterior aos factos: director de planeamento e produção de eventos desde Abril de 2026. As imputações descritas respeitam à Junta de Santo António, não ao exercício de funções na EGEAC.",
         "entityEvidence": [],
         "roleEvidence": [
@@ -20942,7 +21603,9 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Lisboa",
-        "people": ["Sérgio Azevedo"],
+        "people": [
+          "Sérgio Azevedo"
+        ],
         "connection": "Sérgio Azevedo foi responsável pela unidade de novos produtos e meios de pagamento antes de entrar no Parlamento. As fontes não situam os factos imputados neste processo no exercício desse cargo empresarial.",
         "entityEvidence": [],
         "roleEvidence": [
@@ -20975,7 +21638,9 @@
   },
   {
     "id": "rui-rio-funcionarios-psd",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Investigações",
@@ -21005,7 +21670,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["rui-rio-atestados-difamacao", "rui-rio-fotografia-revista"],
+    "related": [
+      "rui-rio-atestados-difamacao",
+      "rui-rio-fotografia-revista"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -21052,7 +21720,10 @@
   },
   {
     "id": "edp-cmec-acusacao",
-    "parties": ["PS", "PSD"],
+    "parties": [
+      "PS",
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -21082,7 +21753,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["pinho-bes-edp"],
+    "related": [
+      "pinho-bes-edp"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -21136,7 +21809,9 @@
   },
   {
     "id": "vara-fundacao-prevencao-seguranca",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -21166,7 +21841,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["vara-face-oculta", "vara-branqueamento-certidao"],
+    "related": [
+      "vara-face-oculta",
+      "vara-branqueamento-certidao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -21214,7 +21892,9 @@
   },
   {
     "id": "lopes-mota-pressao-freeport",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Decisões administrativas",
@@ -21244,7 +21924,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["socrates-freeport-arquivamento"],
+    "related": [
+      "socrates-freeport-arquivamento"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -21297,7 +21979,9 @@
   },
   {
     "id": "socrates-freeport-arquivamento",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -21378,7 +22062,9 @@
   },
   {
     "id": "socrates-licenciatura-inquerito",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -21408,7 +22094,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["socrates-marques", "socrates-freeport-arquivamento"],
+    "related": [
+      "socrates-marques",
+      "socrates-freeport-arquivamento"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -21450,7 +22139,9 @@
   },
   {
     "id": "portucale-abel-pinheiro",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -21480,7 +22171,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["submarinos-arquivamento"],
+    "related": [
+      "submarinos-arquivamento"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -21533,7 +22226,9 @@
   },
   {
     "id": "rui-rio-atestados-difamacao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -21563,7 +22258,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["rui-rio-funcionarios-psd", "rui-rio-fotografia-revista"],
+    "related": [
+      "rui-rio-funcionarios-psd",
+      "rui-rio-fotografia-revista"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -21605,7 +22303,9 @@
   },
   {
     "id": "rui-rio-fotografia-revista",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -21635,7 +22335,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["rui-rio-atestados-difamacao", "rui-rio-funcionarios-psd"],
+    "related": [
+      "rui-rio-atestados-difamacao",
+      "rui-rio-funcionarios-psd"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -21677,7 +22380,9 @@
   },
   {
     "id": "valentim-apito-principal",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -21707,7 +22412,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["loureiro-quinta-ambrosio", "valentim-boavista-estrela"],
+    "related": [
+      "loureiro-quinta-ambrosio",
+      "valentim-boavista-estrela"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -21765,7 +22473,9 @@
   },
   {
     "id": "valentim-boavista-estrela",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -21795,7 +22505,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["valentim-apito-principal", "loureiro-quinta-ambrosio"],
+    "related": [
+      "valentim-apito-principal",
+      "loureiro-quinta-ambrosio"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -21837,7 +22550,9 @@
   },
   {
     "id": "ribeiro-ramos-tabuaco-hotel",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -21867,7 +22582,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["ribeiro-tabuaco-em512"],
+    "related": [
+      "ribeiro-tabuaco-em512"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -21910,7 +22627,9 @@
   },
   {
     "id": "ribeiro-tabuaco-em512",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -21940,7 +22659,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["ribeiro-ramos-tabuaco-hotel"],
+    "related": [
+      "ribeiro-ramos-tabuaco-hotel"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -21993,7 +22714,10 @@
   },
   {
     "id": "romas-subsidios-executivo",
-    "parties": ["PSD", "CDS"],
+    "parties": [
+      "PSD",
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -22103,7 +22827,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["tavares-pedroso-peculato"],
+    "related": [
+      "tavares-pedroso-peculato"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -22134,7 +22860,9 @@
   },
   {
     "id": "palmeiro-capinha-peculato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -22295,7 +23023,9 @@
   },
   {
     "id": "lourenco-santa-comba-estradas",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -22325,7 +23055,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["lourenco-santa-comba-ginasios", "santa-comba-telemoveis"],
+    "related": [
+      "lourenco-santa-comba-ginasios",
+      "santa-comba-telemoveis"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -22377,7 +23110,9 @@
   },
   {
     "id": "lourenco-santa-comba-ginasios",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -22407,7 +23142,10 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["lourenco-santa-comba-estradas", "santa-comba-telemoveis"],
+    "related": [
+      "lourenco-santa-comba-estradas",
+      "santa-comba-telemoveis"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -22454,7 +23192,9 @@
   },
   {
     "id": "santa-comba-telemoveis",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -22565,7 +23305,9 @@
   },
   {
     "id": "vilela-sobrado-bairros-contratacao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -22626,7 +23368,9 @@
   },
   {
     "id": "luis-correia-prevaricacao-absolvicao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -22656,7 +23400,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["luis-correia-perda-mandato"],
+    "related": [
+      "luis-correia-perda-mandato"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -22698,7 +23444,9 @@
   },
   {
     "id": "pedro-alves-aveiro-violencia-domestica",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -22764,7 +23512,10 @@
   },
   {
     "id": "pedrogao-incendios-absolvicoes",
-    "parties": ["PS", "PSD"],
+    "parties": [
+      "PS",
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -22794,7 +23545,9 @@
     },
     "checkedAt": "2026-12-03",
     "researchBatch": "",
-    "related": ["pedrogao-reconstrucao-casas"],
+    "related": [
+      "pedrogao-reconstrucao-casas"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -22867,7 +23620,9 @@
   },
   {
     "id": "ajuste-secreto-processo-principal",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -22961,7 +23716,9 @@
   },
   {
     "id": "loureiro-tavares-repavimentacoes",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -23042,7 +23799,9 @@
   },
   {
     "id": "lorigo-quiaios-perda-criminal",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -23119,7 +23878,9 @@
   },
   {
     "id": "anes-sao-jorge-devassa",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -23185,7 +23946,9 @@
   },
   {
     "id": "bolieiro-azores-parque-qualificacao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Cível",
     "phase": "Absolvições",
@@ -23215,7 +23978,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "municipal-round9-2026-11-20",
-    "related": ["azores-parque-responsabilidade-administradores"],
+    "related": [
+      "azores-parque-responsabilidade-administradores"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -23397,7 +24162,9 @@
   },
   {
     "id": "pereira-funchal-declaracao-mandato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -23479,7 +24246,9 @@
   },
   {
     "id": "vilhena-funchal-declaracao-mandato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -23567,7 +24336,9 @@
   },
   {
     "id": "camara-porto-moniz-declaracao-mandato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -23649,7 +24420,9 @@
   },
   {
     "id": "coelho-camara-lobos-declaracao-mandato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -23726,7 +24499,9 @@
   },
   {
     "id": "caetano-ribeira-brava-mandato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Pedidos de perda de mandato rejeitados",
@@ -23803,7 +24578,9 @@
   },
   {
     "id": "correia-licencas-atum",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -23833,7 +24610,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "regional-depth-2026-11-20",
-    "related": ["manuel-correia-informacao-participacoes-2012"],
+    "related": [
+      "manuel-correia-informacao-participacoes-2012"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -23880,7 +24659,9 @@
   },
   {
     "id": "jardim-freitas-cartazes-canha",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Cível",
     "phase": "Absolvições",
@@ -23972,7 +24753,9 @@
   },
   {
     "id": "garajau-pedra-absolvicao",
-    "parties": ["PND"],
+    "parties": [
+      "PND"
+    ],
     "category": "Casos",
     "nature": "Cível",
     "phase": "Absolvições",
@@ -24086,7 +24869,9 @@
   },
   {
     "id": "welsh-canha-portos-tedh",
-    "parties": ["PND"],
+    "parties": [
+      "PND"
+    ],
     "category": "Casos",
     "nature": "Cível",
     "phase": "Decisões internacionais",
@@ -24192,7 +24977,9 @@
   },
   {
     "id": "welsh-fotomontagem-jardim",
-    "parties": ["PND"],
+    "parties": [
+      "PND"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -24268,7 +25055,9 @@
   },
   {
     "id": "welsh-canha-vicepresidencia-tedh",
-    "parties": ["PND"],
+    "parties": [
+      "PND"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Decisões internacionais",
@@ -24369,7 +25158,9 @@
   },
   {
     "id": "oliveira-jardim-nao-pronuncia",
-    "parties": ["BE"],
+    "parties": [
+      "BE"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -24446,7 +25237,9 @@
   },
   {
     "id": "fornos-tarifarios-financeiro",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -24528,7 +25321,9 @@
   },
   {
     "id": "sines-mascarenhas-nomeacoes-absolvicao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Absolvições",
@@ -24610,7 +25405,10 @@
   },
   {
     "id": "vieira-aposc-paulo-fernandes-financeiro",
-    "parties": ["PSD", "CDS"],
+    "parties": [
+      "PSD",
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -24686,7 +25484,9 @@
   },
   {
     "id": "nelas-borges-contratacao-financeiro",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -24779,7 +25579,10 @@
   },
   {
     "id": "lamego-rendas-empresa-financeiro",
-    "parties": ["PSD", "CDS"],
+    "parties": [
+      "PSD",
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -24809,7 +25612,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "municipal-round9-2026-11-20",
-    "related": ["lamego-faturas-aguas-financeiro"],
+    "related": [
+      "lamego-faturas-aguas-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -24895,7 +25700,9 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Lamego",
-        "people": ["Francisco Manuel Lopes"],
+        "people": [
+          "Francisco Manuel Lopes"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -24938,7 +25745,10 @@
   },
   {
     "id": "lamego-faturas-aguas-financeiro",
-    "parties": ["PSD", "PS"],
+    "parties": [
+      "PSD",
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -24968,7 +25778,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["lamego-rendas-empresa-financeiro"],
+    "related": [
+      "lamego-rendas-empresa-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -25027,7 +25839,9 @@
   },
   {
     "id": "coimbra-nomeacoes-financeiro",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -25121,7 +25935,10 @@
   },
   {
     "id": "macedo-orcamento-dividas-financeiro",
-    "parties": ["PS", "PSD"],
+    "parties": [
+      "PS",
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -25151,7 +25968,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["duarte-moreno-currica-luxo"],
+    "related": [
+      "duarte-moreno-currica-luxo"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -25429,7 +26248,9 @@
   },
   {
     "id": "vrsa-cabrita-contratos-programa-financeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -25459,7 +26280,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "municipal-round9-2026-11-20",
-    "related": ["cabrita-gameiro-triangulo"],
+    "related": [
+      "cabrita-gameiro-triangulo"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -25519,7 +26342,9 @@
         "kind": "company",
         "type": "Empresa integralmente municipal",
         "municipality": "Vila Real de Santo António",
-        "people": ["Conceição Cabrita"],
+        "people": [
+          "Conceição Cabrita"
+        ],
         "connection": "",
         "entityEvidence": [
           {
@@ -25573,7 +26398,10 @@
   },
   {
     "id": "turismo-porto-norte-reposicoes-financeiro",
-    "parties": ["PSD", "PS"],
+    "parties": [
+      "PSD",
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -25659,7 +26487,9 @@
   },
   {
     "id": "mirandela-julia-nomeacoes-financeiro",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -25757,7 +26587,9 @@
   },
   {
     "id": "santa-marta-avenca-absolvicao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Absolvições",
@@ -25828,7 +26660,9 @@
   },
   {
     "id": "vila-conde-ferraz-contratacao-absolvicao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Absolvições",
@@ -25899,7 +26733,9 @@
   },
   {
     "id": "cartaxo-caldas-despesas-financeiro",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -26073,7 +26909,9 @@
   },
   {
     "id": "funchal-calado-jazz-financeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -26103,7 +26941,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["funchal-calado-orcamento-absolvicao"],
+    "related": [
+      "funchal-calado-orcamento-absolvicao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -26155,7 +26995,9 @@
   },
   {
     "id": "funchal-calado-orcamento-absolvicao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Absolvições",
@@ -26185,7 +27027,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["funchal-calado-jazz-financeiro"],
+    "related": [
+      "funchal-calado-jazz-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -26232,7 +27076,9 @@
   },
   {
     "id": "jaime-ramos-miranda-mandato-revogado",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato revogadas ou anuladas",
@@ -26507,7 +27353,9 @@
   },
   {
     "id": "crespos-jose-fernandes-cunha-inelegibilidade-2001",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -26601,7 +27449,9 @@
   },
   {
     "id": "regua-luis-ribeiro-declaracao-patrimonio-2017",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -26706,7 +27556,9 @@
   },
   {
     "id": "maia-tecmaia-jpp-perdas-revogadas-2020",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato revogadas ou anuladas",
@@ -26736,7 +27588,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "municipal-round9-2026-11-20",
-    "related": ["maia-tecmaia-reposicoes-financeiro"],
+    "related": [
+      "maia-tecmaia-reposicoes-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -26971,7 +27825,9 @@
   },
   {
     "id": "avioso-jaime-pinho-inelegibilidade-2013",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -27070,7 +27926,9 @@
   },
   {
     "id": "celorico-mota-silva-perda-caducidade-2015",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Prescrições e extinções",
@@ -27147,7 +28005,9 @@
   },
   {
     "id": "vila-verde-antonio-cerqueira-perda-revogada-1997",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato revogadas ou anuladas",
@@ -27177,7 +28037,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "mandates-round8-2026-11-20",
-    "related": ["cerqueira-vila-verde-peculato-2001"],
+    "related": [
+      "cerqueira-vila-verde-peculato-2001"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -27251,7 +28113,9 @@
   },
   {
     "id": "vila-verde-bento-morais-lidl-perda-rejeitada-1997",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Pedidos de perda de mandato rejeitados",
@@ -27334,7 +28198,9 @@
   },
   {
     "id": "vieira-minho-travessa-matos-cooperativa-perda-1997",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -27444,7 +28310,9 @@
   },
   {
     "id": "carla-sequeira-meda-declaracao-mandato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -27533,7 +28401,9 @@
   },
   {
     "id": "quaresma-domingos-manteigas-mandato-revogado",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato revogadas ou anuladas",
@@ -27637,7 +28507,9 @@
   },
   {
     "id": "felismino-victoria-nesperal-mandato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -27748,7 +28620,9 @@
   },
   {
     "id": "sandra-fernandes-gandaras-mandato-rejeitado",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Pedidos de perda de mandato rejeitados",
@@ -27842,7 +28716,10 @@
   },
   {
     "id": "bruno-ladeiras-tabuaco-accao-mandato",
-    "parties": ["PSD", "CDS"],
+    "parties": [
+      "PSD",
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Acções administrativas",
@@ -27872,7 +28749,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "mandates-round8-2026-11-20",
-    "related": ["tabuaco-projetista-financeiro"],
+    "related": [
+      "tabuaco-projetista-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -27924,7 +28803,9 @@
   },
   {
     "id": "fernando-ruas-viseu-mandato-rejeitado-1997",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Pedidos de perda de mandato rejeitados",
@@ -27954,7 +28835,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "mandates-round8-2026-11-20",
-    "related": ["fernando-ruas-pedradas-absolvicao-2010"],
+    "related": [
+      "fernando-ruas-pedradas-absolvicao-2010"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -28006,7 +28889,9 @@
   },
   {
     "id": "walter-chicharro-nazare-mandato-rejeitado",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Pedidos de perda de mandato rejeitados",
@@ -28106,7 +28991,9 @@
   },
   {
     "id": "joao-paiva-fajoes-mandato-rejeitado",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Pedidos de perda de mandato rejeitados",
@@ -28200,7 +29087,9 @@
   },
   {
     "id": "antonio-louro-macao-mandato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -28300,7 +29189,9 @@
   },
   {
     "id": "mata-caceres-setubal-mandato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Pedidos de perda de mandato rejeitados",
@@ -28377,7 +29268,9 @@
   },
   {
     "id": "paulo-marques-sintra-xelentenota-mandato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -28466,7 +29359,9 @@
   },
   {
     "id": "rio-maior-honorarios-mandato-rejeitado",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Pedidos de perda de mandato rejeitados",
@@ -28588,7 +29483,9 @@
   },
   {
     "id": "luis-pardal-bacelo-mandato-rejeitado",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Pedidos de perda de mandato rejeitados",
@@ -28688,7 +29585,9 @@
   },
   {
     "id": "ananias-quintano-malagueira-mandato-rejeitado",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Pedidos de perda de mandato rejeitados",
@@ -28771,7 +29670,10 @@
   },
   {
     "id": "dario-anastacio-viana-mandato-arquivado",
-    "parties": ["PCP", "PEV"],
+    "parties": [
+      "PCP",
+      "PEV"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Arquivamentos",
@@ -29114,7 +30016,10 @@
   },
   {
     "id": "catia-pestana-filiacao-jpp-ps",
-    "parties": ["JPP", "PS"],
+    "parties": [
+      "JPP",
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -29416,7 +30321,9 @@
   },
   {
     "id": "martins-junior-machico-faltas-1989",
-    "parties": ["UDP"],
+    "parties": [
+      "UDP"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -29446,7 +30353,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "mandates-round8-2026-11-20",
-    "related": ["martins-junior-machico-inelegibilidade-1983"],
+    "related": [
+      "martins-junior-machico-inelegibilidade-1983"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -29488,7 +30397,9 @@
   },
   {
     "id": "martins-junior-machico-inelegibilidade-1983",
-    "parties": ["UDP"],
+    "parties": [
+      "UDP"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -29518,7 +30429,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "mandates-round8-2026-11-20",
-    "related": ["martins-junior-machico-faltas-1989"],
+    "related": [
+      "martins-junior-machico-faltas-1989"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -29582,7 +30495,9 @@
   },
   {
     "id": "artur-andrade-funchal-mandato-2007",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Pedidos de perda de mandato rejeitados",
@@ -29659,7 +30574,9 @@
   },
   {
     "id": "arlindo-freitas-santa-cruz-mandato-2007",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Pedidos de perda de mandato rejeitados",
@@ -29731,7 +30648,9 @@
   },
   {
     "id": "carlos-jardim-gouveia-calheta-faltas",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -29881,7 +30800,9 @@
   },
   {
     "id": "viriato-oliva-castanheira-pera-neveiros-1993",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -29991,7 +30912,9 @@
   },
   {
     "id": "carlos-faria-almeida-celorico-perda-1996",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -30643,7 +31566,9 @@
   },
   {
     "id": "nicolau-breyner-serpa-perda-mandato-1995",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -30726,7 +31651,9 @@
   },
   {
     "id": "artur-borges-manuel-cardoso-baiao-perdas-1995",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -30816,7 +31743,9 @@
   },
   {
     "id": "cabrita-neto-francisco-guerreiro-albufeira-perdas-1995",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -31057,7 +31986,10 @@
   },
   {
     "id": "jorge-barroso-nazare-mudanca-partido-1994",
-    "parties": ["PRD", "PSD"],
+    "parties": [
+      "PRD",
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Perdas de mandato",
@@ -31331,7 +32263,9 @@
   },
   {
     "id": "alexandre-cardia-moimenta-perda-rejeitada-1995",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Pedidos de perda de mandato rejeitados",
@@ -31408,7 +32342,9 @@
   },
   {
     "id": "gaianima-ricardo-almeida-abuso-poder",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -31438,7 +32374,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "municipal-round9-2026-11-20",
-    "related": ["gaianima-sociveda-responsabilidade-administrador"],
+    "related": [
+      "gaianima-sociveda-responsabilidade-administrador"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -31503,7 +32441,9 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Vila Nova de Gaia",
-        "people": ["Ricardo Almeida"],
+        "people": [
+          "Ricardo Almeida"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -31546,7 +32486,9 @@
   },
   {
     "id": "tub-vitor-sousa-candida-serapicos-absolvicao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -31671,7 +32613,10 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Braga",
-        "people": ["Vítor Sousa", "Cândida Serapicos"],
+        "people": [
+          "Vítor Sousa",
+          "Cândida Serapicos"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -31724,7 +32669,9 @@
   },
   {
     "id": "aguas-gaia-miguel-lemos-comunicacao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -31830,7 +32777,9 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Vila Nova de Gaia",
-        "people": ["Miguel Lemos Rodrigues"],
+        "people": [
+          "Miguel Lemos Rodrigues"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -31863,7 +32812,9 @@
   },
   {
     "id": "maia-smeas-hernani-ribeiro-peculato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -31985,7 +32936,9 @@
         "kind": "service",
         "type": "Serviços municipalizados",
         "municipality": "Maia",
-        "people": ["Hernâni Ribeiro"],
+        "people": [
+          "Hernâni Ribeiro"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -32018,7 +32971,9 @@
   },
   {
     "id": "gaianima-sociveda-responsabilidade-administrador",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Decisões administrativas",
@@ -32048,7 +33003,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "municipal-round9-2026-11-20",
-    "related": ["gaianima-ricardo-almeida-abuso-poder"],
+    "related": [
+      "gaianima-ricardo-almeida-abuso-poder"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -32112,7 +33069,9 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Vila Nova de Gaia",
-        "people": ["Ricardo Almeida"],
+        "people": [
+          "Ricardo Almeida"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -32155,7 +33114,9 @@
   },
   {
     "id": "manuel-oliveira-smtuc-autocarro-peculato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -32185,7 +33146,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "municipal-round9-2026-11-20",
-    "related": ["manuel-oliveira-smtuc-man-corrupcao"],
+    "related": [
+      "manuel-oliveira-smtuc-man-corrupcao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -32251,7 +33214,9 @@
         "kind": "service",
         "type": "Serviços municipalizados",
         "municipality": "Coimbra",
-        "people": ["Manuel Oliveira"],
+        "people": [
+          "Manuel Oliveira"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -32284,7 +33249,9 @@
   },
   {
     "id": "manuel-oliveira-smtuc-man-corrupcao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -32314,7 +33281,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "municipal-round9-2026-11-20",
-    "related": ["manuel-oliveira-smtuc-autocarro-peculato"],
+    "related": [
+      "manuel-oliveira-smtuc-autocarro-peculato"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -32363,7 +33332,9 @@
         "kind": "service",
         "type": "Serviços municipalizados",
         "municipality": "Coimbra",
-        "people": ["Manuel Oliveira"],
+        "people": [
+          "Manuel Oliveira"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -32396,7 +33367,9 @@
   },
   {
     "id": "diogo-machado-aveiro-expo-inquerito-cartao",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Investigações",
@@ -32491,7 +33464,9 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Aveiro",
-        "people": ["Diogo Soares Machado"],
+        "people": [
+          "Diogo Soares Machado"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -32534,7 +33509,9 @@
   },
   {
     "id": "joao-marques-adc-elegibilidade-covilha-2025",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Decisões administrativas",
@@ -32564,7 +33541,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "municipal-round9-2026-11-20",
-    "related": ["joao-marques-adc-responsabilidade-relevada-2026"],
+    "related": [
+      "joao-marques-adc-responsabilidade-relevada-2026"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -32639,7 +33618,9 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Covilhã",
-        "people": ["João Carlos Izidoro Marques"],
+        "people": [
+          "João Carlos Izidoro Marques"
+        ],
         "connection": "",
         "entityEvidence": [
           {
@@ -32683,7 +33664,9 @@
   },
   {
     "id": "joao-marques-adc-responsabilidade-relevada-2026",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Responsabilidade relevada",
@@ -32713,7 +33696,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "municipal-round9-2026-11-20",
-    "related": ["joao-marques-adc-elegibilidade-covilha-2025"],
+    "related": [
+      "joao-marques-adc-elegibilidade-covilha-2025"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -32761,7 +33746,9 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Covilhã",
-        "people": ["João Carlos Izidoro Marques"],
+        "people": [
+          "João Carlos Izidoro Marques"
+        ],
         "connection": "",
         "entityEvidence": [
           {
@@ -32805,7 +33792,9 @@
   },
   {
     "id": "ambifaro-carlos-baia-portal-base-financeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -32905,7 +33894,9 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Faro",
-        "people": ["Carlos Baía"],
+        "people": [
+          "Carlos Baía"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -32958,7 +33949,9 @@
   },
   {
     "id": "imergente-rui-nascimento-wemob",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Investigações",
@@ -33168,7 +34161,9 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Almada",
-        "people": ["Rui Pedro Nascimento"],
+        "people": [
+          "Rui Pedro Nascimento"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -33211,7 +34206,9 @@
   },
   {
     "id": "azores-parque-responsabilidade-administradores",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Cível",
     "phase": "Absolvições",
@@ -33241,7 +34238,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "municipal-round9-2026-11-20",
-    "related": ["bolieiro-azores-parque-qualificacao"],
+    "related": [
+      "bolieiro-azores-parque-qualificacao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -33435,7 +34434,9 @@
   },
   {
     "id": "carlos-jardim-frente-mar-documentos",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Dispensa de multa",
@@ -33531,7 +34532,9 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Funchal",
-        "people": ["Carlos Jorge dos Ramos Jardim"],
+        "people": [
+          "Carlos Jorge dos Ramos Jardim"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -33564,7 +34567,9 @@
   },
   {
     "id": "gebalis-cartoes-peculato-ribeiro-costa",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -33678,7 +34683,10 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Lisboa",
-        "people": ["Francisco Ribeiro", "Clara Costa"],
+        "people": [
+          "Francisco Ribeiro",
+          "Clara Costa"
+        ],
         "connection": "Factos praticados no exercício da administração da empresa municipal, com utilização dos seus cartões de crédito e fundo de caixa.",
         "entityEvidence": [],
         "roleEvidence": [
@@ -33731,7 +34739,9 @@
   },
   {
     "id": "emel-tuneis-marina-ferreira-absolvicao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Absolvições",
@@ -33816,7 +34826,9 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Lisboa",
-        "people": ["Marina Ferreira"],
+        "people": [
+          "Marina Ferreira"
+        ],
         "connection": "Responsabilidade financeira discutida a propósito de actos da administração da EMEL relativos à prestação de serviços de vigilância ao município.",
         "entityEvidence": [],
         "roleEvidence": [
@@ -33849,7 +34861,9 @@
   },
   {
     "id": "otelo-fp25-organizacao-amnistia-1996",
-    "parties": ["FUP"],
+    "parties": [
+      "FUP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Prescrições e extinções",
@@ -33986,7 +35000,9 @@
   },
   {
     "id": "otelo-fp25-crimes-sangue-absolvicao-2003",
-    "parties": ["FUP"],
+    "parties": [
+      "FUP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -34083,7 +35099,9 @@
   },
   {
     "id": "otelo-declaracoes-golpe-arquivamento-2012",
-    "parties": ["FUP"],
+    "parties": [
+      "FUP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -34185,7 +35203,9 @@
   },
   {
     "id": "cerqueira-vila-verde-peculato-2001",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -34215,7 +35235,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["vila-verde-antonio-cerqueira-perda-revogada-1997"],
+    "related": [
+      "vila-verde-antonio-cerqueira-perda-revogada-1997"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -34268,7 +35290,9 @@
   },
   {
     "id": "nuno-cardoso-antas-absolvicao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -34345,7 +35369,9 @@
   },
   {
     "id": "joao-cepa-fao-perda-rejeitada-2005",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Pedidos de perda de mandato rejeitados",
@@ -34505,7 +35531,9 @@
   },
   {
     "id": "jorge-nunes-braganca-hangar-absolvicao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -34599,7 +35627,9 @@
   },
   {
     "id": "duarte-moreno-currica-luxo",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -34629,7 +35659,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["macedo-orcamento-dividas-financeiro"],
+    "related": [
+      "macedo-orcamento-dividas-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -34693,7 +35725,9 @@
   },
   {
     "id": "operacao-teia-couto-costa-gomes",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -34844,7 +35878,9 @@
   },
   {
     "id": "mesquita-parquimetros-absolvicao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -34934,7 +35970,9 @@
   },
   {
     "id": "mesquita-patrimonio-inquerito-2000",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -35029,7 +36067,9 @@
   },
   {
     "id": "mesquita-piscina-olimpica-arquivo",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -35113,7 +36153,9 @@
   },
   {
     "id": "mesquita-sgeb-suprimentos-arquivo",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -35191,7 +36233,9 @@
   },
   {
     "id": "mesquita-electricidade-scbraga-arquivo",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -35275,7 +36319,10 @@
   },
   {
     "id": "braga-tunel-liberdade-arquivo",
-    "parties": ["PS", "PSD"],
+    "parties": [
+      "PS",
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -35377,7 +36424,9 @@
   },
   {
     "id": "mario-pedra-valenca-corrupcao-1992",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -35465,7 +36514,9 @@
   },
   {
     "id": "isabel-damasceno-contas-leiria-arquivamento-2006",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -35549,7 +36600,9 @@
   },
   {
     "id": "fernando-ruas-pedradas-absolvicao-2010",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -35579,7 +36632,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["fernando-ruas-viseu-mandato-rejeitado-1997"],
+    "related": [
+      "fernando-ruas-viseu-mandato-rejeitado-1997"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -35642,7 +36697,9 @@
   },
   {
     "id": "luis-vilar-financiamento-bragaparques-2010",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -35672,7 +36729,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["ctt-horta-costa-vilar-negocios-2002-2005"],
+    "related": [
+      "ctt-horta-costa-vilar-negocios-2002-2005"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -35821,7 +36880,9 @@
         "kind": "company",
         "type": "Empresa municipal",
         "municipality": "Leiria",
-        "people": ["Paulo Rabaça"],
+        "people": [
+          "Paulo Rabaça"
+        ],
         "connection": "",
         "entityEvidence": [
           {
@@ -35865,7 +36926,9 @@
   },
   {
     "id": "carlos-marta-tondela-obras-asfabeira-2019",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -35959,7 +37022,9 @@
   },
   {
     "id": "monterroso-nazare-subsidios-burla-1996",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -35989,7 +37054,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["monterroso-nazare-pdm"],
+    "related": [
+      "monterroso-nazare-pdm"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -36141,7 +37208,9 @@
   },
   {
     "id": "cesar-vila-franca-cablesa-julgamento-1995",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -36223,7 +37292,9 @@
   },
   {
     "id": "portimao-luz-carito-emprestimos-2015",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -36253,7 +37324,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["carito-cidade-cinema"],
+    "related": [
+      "carito-cidade-cinema"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -36318,7 +37391,9 @@
   },
   {
     "id": "faro-luis-coelho-farense-ambifaro-2010",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -36495,7 +37570,9 @@
   },
   {
     "id": "vila-vicosa-patacao-fundos-1995",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -36525,7 +37602,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["vila-vicosa-patacao-actas-absolvicao-1995"],
+    "related": [
+      "vila-vicosa-patacao-actas-absolvicao-1995"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -36577,7 +37656,9 @@
   },
   {
     "id": "vila-vicosa-patacao-actas-absolvicao-1995",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -36607,7 +37688,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["vila-vicosa-patacao-fundos-1995"],
+    "related": [
+      "vila-vicosa-patacao-fundos-1995"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -36648,7 +37731,9 @@
   },
   {
     "id": "abrantes-carvalho-albuquerque-bombeiros-2015",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Absolvições",
@@ -36732,7 +37817,9 @@
   },
   {
     "id": "casevel-diamantino-vicente-peculato-2013",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -36816,7 +37903,9 @@
   },
   {
     "id": "alandroal-nabais-viagens-peculato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -36846,7 +37935,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["alandroal-nabais-obras-prevaricacao"],
+    "related": [
+      "alandroal-nabais-obras-prevaricacao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -36926,7 +38017,9 @@
   },
   {
     "id": "alandroal-nabais-obras-prevaricacao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -36956,7 +38049,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["alandroal-nabais-viagens-peculato"],
+    "related": [
+      "alandroal-nabais-viagens-peculato"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -37047,7 +38142,9 @@
   },
   {
     "id": "noe-rodrigues-iama-apoios",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Absolvições",
@@ -37130,7 +38227,9 @@
   },
   {
     "id": "lourenco-ocidentalmais-contas-2015",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Responsabilidade relevada",
@@ -37160,7 +38259,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["lourenco-lajes-flores-remuneracoes-1998"],
+    "related": [
+      "lourenco-lajes-flores-remuneracoes-1998"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -37208,7 +38309,9 @@
   },
   {
     "id": "rui-adriano-destacamento-medico-prescricao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Prescrições e extinções",
@@ -37297,7 +38400,9 @@
   },
   {
     "id": "lourenco-lajes-flores-remuneracoes-1998",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -37327,7 +38432,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["lourenco-ocidentalmais-contas-2015"],
+    "related": [
+      "lourenco-ocidentalmais-contas-2015"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -37386,7 +38493,9 @@
   },
   {
     "id": "manuel-correia-informacao-participacoes-2012",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Dispensa de multa",
@@ -37416,7 +38525,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["correia-licencas-atum"],
+    "related": [
+      "correia-licencas-atum"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -37470,7 +38581,9 @@
   },
   {
     "id": "ventura-garces-informacao-receitas-justica",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Absolvições",
@@ -37547,7 +38660,9 @@
   },
   {
     "id": "natalino-viveiros-pro-pico",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -37713,7 +38828,9 @@
   },
   {
     "id": "marote-funchal-cocktails-viagens",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -37791,7 +38908,9 @@
   },
   {
     "id": "leonor-beleza-hemofilicos-prescricao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Prescrições e extinções",
@@ -37931,7 +39050,10 @@
   },
   {
     "id": "ugt-fse-torres-couto-proenca-oliveira-costa",
-    "parties": ["PS", "PSD"],
+    "parties": [
+      "PS",
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -38327,7 +39449,9 @@
   },
   {
     "id": "fernando-figueiredo-viagens-parlamentares-absolvicao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -38410,7 +39534,9 @@
   },
   {
     "id": "menezes-viagens-fantasma-prescricao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Prescrições e extinções",
@@ -38440,7 +39566,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["menezes-difamacao-rodrigues"],
+    "related": [
+      "menezes-difamacao-rodrigues"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -38499,7 +39627,9 @@
   },
   {
     "id": "antonio-coimbra-viagens-parlamentares-condenacao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -38593,7 +39723,9 @@
   },
   {
     "id": "antonio-ribeiro-viagens-parlamentares-recurso",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -38682,7 +39814,10 @@
   },
   {
     "id": "ctt-horta-costa-vilar-negocios-2002-2005",
-    "parties": ["PSD", "PS"],
+    "parties": [
+      "PSD",
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -38712,7 +39847,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "democracy-round10-2026-11-20",
-    "related": ["luis-vilar-financiamento-bragaparques-2010"],
+    "related": [
+      "luis-vilar-financiamento-bragaparques-2010"
+    ],
     "partyOutcomes": {
       "PSD": "Absolvições",
       "PS": "Condenações criminais"
@@ -38797,7 +39934,9 @@
         "kind": "state",
         "type": "Sociedade de capitais exclusivamente públicos durante os factos",
         "municipality": "",
-        "people": ["Carlos Horta e Costa"],
+        "people": [
+          "Carlos Horta e Costa"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -38830,7 +39969,10 @@
   },
   {
     "id": "montepio-controlo-interno-coimas-2022",
-    "parties": ["PS", "PSD"],
+    "parties": [
+      "PS",
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Contra-ordenacional",
     "phase": "Condenações contra-ordenacionais",
@@ -39063,7 +40205,9 @@
         "kind": "state",
         "type": "Banco de capitais exclusivamente públicos; ligação biográfica anterior. Os factos desta ficha respeitam ao Montepio.",
         "municipality": "",
-        "people": ["António Tomás Correia"],
+        "people": [
+          "António Tomás Correia"
+        ],
         "connection": "",
         "entityEvidence": [
           {
@@ -39107,7 +40251,9 @@
   },
   {
     "id": "montepio-pt-investimentos-coimas-2023",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Contra-ordenacional",
     "phase": "Condenações contra-ordenacionais",
@@ -39215,7 +40361,9 @@
         "kind": "private",
         "type": "Instituição de crédito privada",
         "municipality": "",
-        "people": ["António Tomás Correia"],
+        "people": [
+          "António Tomás Correia"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -39249,7 +40397,9 @@
         "kind": "state",
         "type": "Banco de capitais exclusivamente públicos; ligação biográfica anterior. Os factos desta ficha respeitam ao Montepio.",
         "municipality": "",
-        "people": ["António Tomás Correia"],
+        "people": [
+          "António Tomás Correia"
+        ],
         "connection": "",
         "entityEvidence": [
           {
@@ -39293,7 +40443,9 @@
   },
   {
     "id": "montepio-finibanco-angola-pronuncia-2026",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -39423,7 +40575,9 @@
         "kind": "private",
         "type": "Grupo bancário privado no período dos factos",
         "municipality": "",
-        "people": ["António Tomás Correia"],
+        "people": [
+          "António Tomás Correia"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -39457,7 +40611,9 @@
         "kind": "state",
         "type": "Banco de capitais exclusivamente públicos; ligação biográfica anterior. Os factos desta ficha respeitam ao Montepio.",
         "municipality": "",
-        "people": ["António Tomás Correia"],
+        "people": [
+          "António Tomás Correia"
+        ],
         "connection": "",
         "entityEvidence": [
           {
@@ -39501,7 +40657,9 @@
   },
   {
     "id": "melchior-moreira-eter-criminal",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -39593,7 +40751,9 @@
         "kind": "state",
         "type": "Entidade regional de turismo; organismo público",
         "municipality": "",
-        "people": ["Melchior Moreira"],
+        "people": [
+          "Melchior Moreira"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -39626,7 +40786,9 @@
   },
   {
     "id": "melchior-moreira-lojas-interactivas",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -39724,7 +40886,9 @@
         "kind": "state",
         "type": "Entidade regional de turismo; organismo público",
         "municipality": "",
-        "people": ["Melchior Moreira"],
+        "people": [
+          "Melchior Moreira"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -39757,7 +40921,9 @@
   },
   {
     "id": "bcp-cmvm-teixeira-pinto-alipio-dias",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Contra-ordenacional",
     "phase": "Condenações contra-ordenacionais",
@@ -39878,7 +41044,10 @@
         "kind": "private",
         "type": "Banco privado; inclusão por cargos políticos anteriores e filiação individual",
         "municipality": "",
-        "people": ["Alípio Dias", "Paulo Teixeira Pinto"],
+        "people": [
+          "Alípio Dias",
+          "Paulo Teixeira Pinto"
+        ],
         "connection": "",
         "entityEvidence": [],
         "roleEvidence": [
@@ -39932,7 +41101,9 @@
   },
   {
     "id": "tc-855-2026",
-    "parties": ["BE"],
+    "parties": [
+      "BE"
+    ],
     "category": "Casos",
     "nature": "Contra-ordenacional",
     "phase": "Condenações contra-ordenacionais",
@@ -39986,7 +41157,9 @@
   },
   {
     "id": "tc-460-2026",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Contra-ordenacional",
     "phase": "Condenações contra-ordenacionais",
@@ -40047,7 +41220,9 @@
   },
   {
     "id": "tc-74-2026",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Contra-ordenacional",
     "phase": "Condenações contra-ordenacionais",
@@ -40093,7 +41268,9 @@
   },
   {
     "id": "tc-702-2025",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Contra-ordenacional",
     "phase": "Condenações contra-ordenacionais",
@@ -40147,7 +41324,9 @@
   },
   {
     "id": "tc-694-2025",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Contra-ordenacional",
     "phase": "Condenações contra-ordenacionais",
@@ -40193,7 +41372,9 @@
   },
   {
     "id": "tc-96-2025",
-    "parties": ["CH"],
+    "parties": [
+      "CH"
+    ],
     "category": "Casos",
     "nature": "Contra-ordenacional",
     "phase": "Condenações contra-ordenacionais",
@@ -40247,7 +41428,9 @@
   },
   {
     "id": "tc-231-2021-pan",
-    "parties": ["PAN"],
+    "parties": [
+      "PAN"
+    ],
     "category": "Casos",
     "nature": "Contra-ordenacional",
     "phase": "Absolvições",
@@ -40314,7 +41497,9 @@
   },
   {
     "id": "antonio-sousa-junior-almeida-absolvicao-1996",
-    "parties": ["CDS"],
+    "parties": [
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -40390,7 +41575,9 @@
   },
   {
     "id": "agueda-castro-cruz-unicola-absolvicao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -40485,7 +41672,9 @@
   },
   {
     "id": "figueiro-carlos-pedro-lopes-financiamento-2005",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -40581,7 +41770,9 @@
   },
   {
     "id": "serro-ventoso-carlos-venda-peculato",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -40611,7 +41802,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["serro-ventoso-carlos-venda-litigancia-ma-fe"],
+    "related": [
+      "serro-ventoso-carlos-venda-litigancia-ma-fe"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -40664,7 +41857,9 @@
   },
   {
     "id": "serro-ventoso-carlos-venda-litigancia-ma-fe",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Cível",
     "phase": "Condenações cíveis",
@@ -40694,7 +41889,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["serro-ventoso-carlos-venda-peculato"],
+    "related": [
+      "serro-ventoso-carlos-venda-peculato"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -40741,7 +41938,9 @@
   },
   {
     "id": "narciso-mota-pombal-difamacao-2006",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -40808,7 +42007,9 @@
   },
   {
     "id": "fernando-melo-valongo-refeicoes-financeiro",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -40838,7 +42039,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["valongo-hospital-branquinho-melo-absolvicao"],
+    "related": [
+      "valongo-hospital-branquinho-melo-absolvicao"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -40880,7 +42083,9 @@
   },
   {
     "id": "valongo-hospital-branquinho-melo-absolvicao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -40910,7 +42115,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "",
-    "related": ["fernando-melo-valongo-refeicoes-financeiro"],
+    "related": [
+      "fernando-melo-valongo-refeicoes-financeiro"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -40981,7 +42188,9 @@
   },
   {
     "id": "se-porto-jose-teixeira-emprestimo-peculato",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -41059,7 +42268,9 @@
   },
   {
     "id": "lisboa-bragaparques-carmona-fontao-napoleao-absolvicao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -41172,7 +42383,9 @@
   },
   {
     "id": "antonio-preto-mala-fraude-fiscal-absolvicao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -41250,7 +42463,9 @@
   },
   {
     "id": "nisa-idalina-trindade-adn-nao-pronuncia",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -41339,7 +42554,9 @@
   },
   {
     "id": "jardim-edite-estrela-indemnizacao-revogada",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Cível",
     "phase": "Absolvições",
@@ -41416,7 +42633,9 @@
   },
   {
     "id": "jardim-neutralidade-autarquicas-2009-absolvicao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -41499,7 +42718,9 @@
   },
   {
     "id": "grandola-joao-marcelino-abuso-sexual",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Condenações criminais",
@@ -41593,7 +42814,10 @@
   },
   {
     "id": "vortex-espinho-reis-pinto-moreira",
-    "parties": ["PS", "PSD"],
+    "parties": [
+      "PS",
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -41715,7 +42939,9 @@
   },
   {
     "id": "lacerda-sales-gemeas-acusacao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -41799,7 +43025,9 @@
   },
   {
     "id": "manuel-salgado-sud-lisboa",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -41879,7 +43107,9 @@
   },
   {
     "id": "isaltino-oeiras-refeicoes-2017-2024",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -41909,7 +43139,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "round11-arguidos-2026-11-20",
-    "related": ["isaltino-fiscal"],
+    "related": [
+      "isaltino-fiscal"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -42016,7 +43248,9 @@
   },
   {
     "id": "montenegro-spinumviva-averiguacao-arquivada",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Prevenção criminal",
     "phase": "Arquivamentos",
@@ -42046,7 +43280,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "round11-2026-11-20",
-    "related": ["montenegro-transparencia-recursos-tc"],
+    "related": [
+      "montenegro-transparencia-recursos-tc"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -42096,7 +43332,9 @@
   },
   {
     "id": "montenegro-transparencia-recursos-tc",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Administrativo",
     "phase": "Decisões administrativas",
@@ -42126,7 +43364,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "round11-2026-11-20",
-    "related": ["montenegro-spinumviva-averiguacao-arquivada"],
+    "related": [
+      "montenegro-spinumviva-averiguacao-arquivada"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -42187,7 +43427,9 @@
   },
   {
     "id": "pedro-nuno-santos-imoveis-averiguacao-arquivada",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Prevenção criminal",
     "phase": "Arquivamentos",
@@ -42267,7 +43509,9 @@
   },
   {
     "id": "sao-bento-pendrive-arquivamento-2025",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Arquivamentos",
@@ -42297,7 +43541,9 @@
     },
     "checkedAt": "2026-11-20",
     "researchBatch": "round11-2026-11-20",
-    "related": ["influencer-inqueritos"],
+    "related": [
+      "influencer-inqueritos"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -42383,7 +43629,9 @@
   },
   {
     "id": "miguel-esteves-vila-real-prevaricacao",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Absolvições",
@@ -42455,7 +43703,9 @@
   },
   {
     "id": "ipdj-sonia-paixao-contas-2018-absolvicao",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Absolvições",
@@ -42552,7 +43802,9 @@
         "kind": "institute",
         "type": "Instituto público",
         "municipality": "",
-        "people": ["Sónia Paixão"],
+        "people": [
+          "Sónia Paixão"
+        ],
         "connection": "Exercício anterior e simultâneo de cargo autárquico documentado. A filiação ou ligação política não é deduzida da nomeação no IPDJ.",
         "entityEvidence": [
           {
@@ -42607,7 +43859,10 @@
   },
   {
     "id": "calheta-baeta-contabilizacao-valor-ambiente",
-    "parties": ["PSD", "CDS"],
+    "parties": [
+      "PSD",
+      "CDS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -42637,7 +43892,9 @@
     },
     "checkedAt": "2026-11-26",
     "researchBatch": "history-madeira-2026-11-26",
-    "related": ["calheta-baeta-progressoes-remuneratorias"],
+    "related": [
+      "calheta-baeta-progressoes-remuneratorias"
+    ],
     "partyOutcomes": {
       "PSD": "Condenações financeiras",
       "CDS": "Absolvições"
@@ -42747,7 +44004,9 @@
   },
   {
     "id": "calheta-baeta-progressoes-remuneratorias",
-    "parties": ["PSD"],
+    "parties": [
+      "PSD"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Absolvições",
@@ -42777,7 +44036,9 @@
     },
     "checkedAt": "2026-11-26",
     "researchBatch": "history-madeira-2026-11-26",
-    "related": ["calheta-baeta-contabilizacao-valor-ambiente"],
+    "related": [
+      "calheta-baeta-contabilizacao-valor-ambiente"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -42836,7 +44097,9 @@
   },
   {
     "id": "vizela-victor-hugo-salgado-acusacao-violencia-domestica",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Criminal",
     "phase": "Acusações e julgamentos",
@@ -42933,7 +44196,9 @@
   },
   {
     "id": "vendas-novas-barradas-pagamentos-aposentados",
-    "parties": ["PCP"],
+    "parties": [
+      "PCP"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -43011,7 +44276,9 @@
   },
   {
     "id": "vila-do-conde-almeida-maia-pagamentos-aposentados-2008",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -43041,7 +44308,9 @@
     },
     "checkedAt": "2026-11-26",
     "researchBatch": "recent-and-financial-2026-11-26",
-    "related": ["vila-do-conde-almeida-maia-pagamentos-aposentados-2016"],
+    "related": [
+      "vila-do-conde-almeida-maia-pagamentos-aposentados-2016"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -43107,7 +44376,9 @@
   },
   {
     "id": "vila-do-conde-almeida-maia-pagamentos-aposentados-2016",
-    "parties": ["PS"],
+    "parties": [
+      "PS"
+    ],
     "category": "Casos",
     "nature": "Financeira",
     "phase": "Condenações financeiras",
@@ -43137,7 +44408,9 @@
     },
     "checkedAt": "2026-11-26",
     "researchBatch": "recent-and-financial-2026-11-26",
-    "related": ["vila-do-conde-almeida-maia-pagamentos-aposentados-2008"],
+    "related": [
+      "vila-do-conde-almeida-maia-pagamentos-aposentados-2008"
+    ],
     "partyOutcomes": {},
     "people": [
       {
@@ -47341,6 +48614,96 @@
         "label": "PS · tomada de posse de José Artur Neves no Governo de António Costa",
         "href": "https://ps.pt/novos-membros-do-executivo-tomaram-posse/",
         "kind": "Fonte partidária"
+      }
+    ],
+    "mandate": null,
+    "entityCases": []
+  },
+  {
+    "id": "mar-plataforma-continental-pinto-abreu",
+    "parties": [],
+    "category": "Casos",
+    "nature": "Criminal",
+    "phase": "Acusações e julgamentos",
+    "status": "Acusação deduzida · sem condenação documentada",
+    "date": "2026-11-24",
+    "dateLabel": "2026-11-24",
+    "datePrecision": "day",
+    "dateKind": "Dedução da acusação",
+    "year": 2026,
+    "title": "Plataforma continental — antigo secretário de Estado do Mar acusado em processo de contratação pública",
+    "summary": "O DCIAP acusou cinco antigos militares da Marinha num processo relativo a contratos das estruturas de missão para a extensão da plataforma continental e para os assuntos do mar. O ECO, citando o Público, identifica entre os arguidos Manuel Pinto de Abreu. O Ministério Público atribui aos factos um prejuízo de pelo menos 565.298,93 euros.",
+    "detail": "A acusação sustenta que os arguidos planearam em 2007 favorecer um empresário através de contratos por ajuste directo, celebrados entre 2008 e 2014, para serviços de processamento de dados batimétricos e produção de elementos gráficos. Segundo o DCIAP, o empresário constituiu três sociedades para contornar os limites legais da contratação e os serviços podiam ter sido prestados por meios públicos. A síntese oficial também refere encargos de uma trabalhadora suportados por duas das adjudicatárias entre 2011 e 2013. Estão em causa no processo crimes de participação económica em negócio, recebimento indevido de vantagem e peculato. A síntese oficial não discrimina os crimes imputados a cada arguido, pelo que a ficha não os atribui individualmente ao antigo governante. O Ministério Público refere que os cinco arguidos estão sujeitos a termo de identidade e residência. Não foi localizada decisão judicial sobre o mérito nem resposta do antigo governante nesta pesquisa.",
+    "affiliation": "Ligação governativa documentada: Manuel Pinto de Abreu foi secretário de Estado do Mar no XIX Governo Constitucional. O decreto de 26 de Julho de 2013 e o registo de interesses parlamentar confirmam o cargo. Não foi localizada prova de filiação partidária pessoal; nenhum partido é atribuído.",
+    "finality": "Último acto processual localizado: acusação de 24 de Novembro de 2026. Não foi confirmada pronúncia, marcação de julgamento ou condenação até à consulta de 9 de Dezembro. A acusação não é prova de culpa.",
+    "penalty": "O Ministério Público pediu a perda de vantagens patrimoniais, mediante pagamento solidário ao Estado de 565.298,93 euros, e a aplicação de penas acessórias de proibição do exercício de funções públicas. São pedidos da acusação, não sanções decretadas.",
+    "amount": 565298.93,
+    "caseNumber": "220/16.6TELSB",
+    "court": "DCIAP (Ministério Público)",
+    "location": "Portugal",
+    "topic": "Contratação pública nas estruturas de missão para o mar",
+    "procedureType": "Processo penal",
+    "reference": "DCIAP · síntese oficial da acusação de 24-11-2026",
+    "sourceName": "Ministério Público",
+    "source": {
+      "label": "DCIAP · síntese oficial da acusação de 24-11-2026",
+      "href": "https://dciap.ministeriopublico.pt/sites/default/files/2026-11/acus-220-16.6telsb.pdf"
+    },
+    "checkedAt": "2026-12-09",
+    "researchBatch": "actualizacao-2026-12-09",
+    "related": [],
+    "partyOutcomes": {},
+    "people": [
+      {
+        "id": "manuel-pinto-de-abreu",
+        "name": "Manuel Pinto de Abreu",
+        "fullName": "Manuel Pinto de Abreu",
+        "role": "Antigo secretário de Estado do Mar; arguido identificado pela imprensa",
+        "proceduralStatus": {
+          "code": "acusado",
+          "label": "Acusado pelo Ministério Público (identificação pela imprensa)",
+          "asOf": "2026-11-24",
+          "source": {
+            "label": "ECO · identificação do antigo secretário de Estado, 05-12-2026 (notícia com base no Público)",
+            "href": "https://eco.sapo.pt/2026/12/05/ex-secretario-de-estado-do-mar-acusado-de-favorecer-amigo-em-contratos-de-565-mil-euros/"
+          }
+        }
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2026-11-24",
+        "dateLabel": "2026-11-24",
+        "datePrecision": "day",
+        "text": "O DCIAP deduz acusação contra cinco arguidos, entre os quais um antigo secretário de Estado do Mar."
+      },
+      {
+        "date": "2026-12-05",
+        "dateLabel": "2026-12-05",
+        "datePrecision": "day",
+        "text": "O ECO, com base em notícia do Público, identifica Manuel Pinto de Abreu como um dos acusados."
+      }
+    ],
+    "sources": [
+      {
+        "label": "DCIAP · síntese oficial da acusação de 24-11-2026",
+        "href": "https://dciap.ministeriopublico.pt/sites/default/files/2026-11/acus-220-16.6telsb.pdf",
+        "kind": "Documento primário"
+      },
+      {
+        "label": "ECO · identificação do antigo secretário de Estado, 05-12-2026 (notícia com base no Público)",
+        "href": "https://eco.sapo.pt/2026/12/05/ex-secretario-de-estado-do-mar-acusado-de-favorecer-amigo-em-contratos-de-565-mil-euros/",
+        "kind": "Imprensa nacional · identificação do arguido"
+      },
+      {
+        "label": "Diário da República · Decreto do Presidente da República n.º 92-D/2013, de 26 de Julho",
+        "href": "https://diariodarepublica.pt/dr/detalhe/decreto-presidente-republica/92-d-2013-292679",
+        "kind": "Documento oficial · nomeação governativa"
+      },
+      {
+        "label": "Assembleia da República · registo de interesses do XIX Governo Constitucional",
+        "href": "https://www.parlamento.pt/RegistoInteresses/Paginas/XIXGoverno.aspx",
+        "kind": "Fonte institucional · cargo governativo"
       }
     ],
     "mandate": null,

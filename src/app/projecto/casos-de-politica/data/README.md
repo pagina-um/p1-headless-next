@@ -3,9 +3,9 @@
 Imported on 2026-11-20 from the published prototype, version 21, source commit
 `51afb264c9b2ceabd00f53116a9faa5baea4c877`.
 
-- `casos.json`: 515 cases (464 imported and 51 added in subsequent editorial reviews), including 7 party-account decisions.
+- `casos.json`: 516 cases (464 imported and 52 added in subsequent editorial reviews), including 7 party-account decisions.
 - `documentos.json`: 1 reference document, excluded from case totals.
-- `pessoas.json`: 606 people (including the two officials previously indexed together as José Graça); 477 records display a photograph.
+- `pessoas.json`: 607 people (including the two officials previously indexed together as José Graça); 477 records display a photograph.
 - `partidos.json`: 24 current and 4 historical parties, with registration sources and symbol provenance.
 - `manifesto.json`: edition metadata, coverage and the preserved case alias.
 
@@ -108,3 +108,7 @@ dated 19 November, the disclosure of a Calheta non-committal order on
 the official Tribunal de Contas distribution records for each separate financial
 proceeding. See [the research log](revisao/2026-11-27-varrimento.md) for the
 sources, the dates that could be established and the outstanding questions.
+
+## Editorial revision 2026-12-09
+
+One new indictment record and one clarification of a first-instance judgment, with no inferred party membership. See `revisao/2026-12-09.md`. The prototype's editing controls were unavailable during this review; this proposal updates the newspaper's repository only and requires deployment verification before it can be described as published.
