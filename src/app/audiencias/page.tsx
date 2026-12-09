@@ -17,7 +17,44 @@ export const metadata: Metadata = {
 
 export default async function AudienciasPage() {
   const requestHeaders = await headers();
-  if (await audienciasRequestAuthStatus(requestHeaders) !== "authorised") redirect("/audiencias/entrar");
+  if ((await audienciasRequestAuthStatus(requestHeaders)) !== "authorised")
+    redirect("/audiencias/entrar");
   const identity = await accessIdentity(requestHeaders);
-  return <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">{identity?.role === "admin" && <Link prefetch={false} href="/audiencias/administracao" className="mb-4 inline-block rounded border border-stone-400 bg-white px-4 py-2 text-sm font-medium">Gerir acessos à Audiência</Link>}<AudienciasPanel initialFilters={getAudienciasDefaults()} dataStart={audienciasDataStart()} /></main>;
+  return (
+    <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <nav
+        aria-label="Secções das audiências"
+        className="mb-6 flex flex-wrap items-center gap-2 border-b border-gray-200 pb-4 text-sm"
+      >
+        <Link
+          prefetch={false}
+          href="/audiencias"
+          aria-current="page"
+          className="rounded-md border border-stone-800 bg-stone-800 px-4 py-2 font-medium text-white"
+        >
+          Histórico
+        </Link>
+        <Link
+          prefetch={false}
+          href="/audiencias/directo"
+          className="rounded-md border border-gray-200 bg-white px-4 py-2 text-stone-600 hover:border-stone-400"
+        >
+          Em directo
+        </Link>
+        {identity?.role === "admin" && (
+          <Link
+            prefetch={false}
+            href="/audiencias/administracao"
+            className="rounded-md border border-gray-200 bg-white px-4 py-2 text-stone-600 hover:border-stone-400 sm:ml-auto"
+          >
+            Gerir acessos
+          </Link>
+        )}
+      </nav>
+      <AudienciasPanel
+        initialFilters={getAudienciasDefaults()}
+        dataStart={audienciasDataStart()}
+      />
+    </main>
+  );
 }

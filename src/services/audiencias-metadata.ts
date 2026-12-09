@@ -86,7 +86,7 @@ async function fetchBatch(entries: Array<{ path: string; slug: string }>, timeou
   return result;
 }
 
-export async function enrichAudienciasPages(rows: AudienciasRow[]): Promise<AudienciasPageRow[]> {
+export async function enrichAudienciasPages(rows: AudienciasRow[], budgetMs = 8000): Promise<AudienciasPageRow[]> {
   const resolved = new Map<string, EditorialMetadata>();
   const pending: Array<{ path: string; slug: string }> = [];
   for (const row of rows) {
@@ -100,7 +100,7 @@ export async function enrichAudienciasPages(rows: AudienciasRow[]): Promise<Audi
     }
   }
   // Bounded batches avoid issuing a request per article to the WordPress backend.
-  const deadline = Date.now() + 8000;
+  const deadline = Date.now() + Math.max(0, Math.min(8000, budgetMs));
   for (let offset = 0; offset < pending.length; offset += 40) {
     const remaining = deadline - Date.now();
     if (remaining <= 0) break;
