@@ -82,7 +82,7 @@ export function ProjectoCard({ projecto, variant, heading: Heading = "h2" }: Pro
         <Heading className="mt-1 font-serif text-2xl font-bold leading-tight text-stone-900">
           <Link
             href={href}
-            className="after:absolute after:inset-0 hover:text-primary transition-colors"
+            className="after:absolute after:inset-0 hover:text-stone-700 hover:underline underline-offset-4 transition-colors"
           >
             {projecto.title}
           </Link>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Header } from "@/components/layout/Header";
 import { PostFooter } from "@/components/post/PostFooter";
 import { ProjectoBreadcrumbs } from "@/components/projectos/ProjectoAccessBar";
 import { ProjectoCard } from "@/components/projectos/ProjectoCard";
@@ -23,7 +22,6 @@ export default function CulturaPage() {
   const projects = PROJECTOS.filter((project) => project.seccao === "cultura");
   return (
     <>
-      <Header section="Projectos" />
       <main className="mx-auto max-w-7xl px-4 py-8 md:py-12">
         <header className="max-w-3xl">
           <ProjectoBreadcrumbs />

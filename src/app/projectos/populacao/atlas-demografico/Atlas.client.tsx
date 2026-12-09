@@ -1,5 +1,6 @@
 "use client";
 
+import { ProjectoAccessBar } from "@/components/projectos/ProjectoAccessBar";
 import { useEffect, useRef, useState } from "react";
 
 const origin = "https://atlas-demografico-pagina-um.pav-1969.chatgpt.site";
@@ -10,6 +11,7 @@ const validHash = (value: unknown): value is string =>
 export function Atlas() {
   const frame = useRef<HTMLIFrameElement>(null);
   const [source, setSource] = useState("");
+  const [editionHash, setEditionHash] = useState("");
   const [height, setHeight] = useState<number>();
   const [delayed, setDelayed] = useState(false);
 
@@ -17,9 +19,10 @@ export function Atlas() {
     let update = 0;
     const timer = window.setTimeout(() => setDelayed(true), 15000);
     const sendLocation = () => {
-      const hash = window.location.hash;
+      const hash = validHash(window.location.hash) ? window.location.hash : "";
+      setEditionHash(hash);
       frame.current?.contentWindow?.postMessage(
-        { type: "atlas:show", hash: validHash(hash) ? hash : "" }, origin
+        { type: "atlas:show", hash }, origin
       );
     };
     const headerHeight = () =>
@@ -54,7 +57,9 @@ export function Atlas() {
           if (Number.isSafeInteger(msg.height) && msg.height > 0) setHeight(msg.height);
           break;
         case "atlas:location":
-          if (validHash(msg.hash) && msg.hash !== window.location.hash) {
+          if (!validHash(msg.hash)) break;
+          setEditionHash(msg.hash);
+          if (msg.hash !== window.location.hash) {
             const url = new URL(window.location.href);
             url.hash = msg.hash;
             if (msg.push === true) window.history.pushState(window.history.state, "", url);
@@ -77,8 +82,9 @@ export function Atlas() {
     const element = frame.current;
     const observer = new ResizeObserver(scheduleViewport);
     if (element) observer.observe(element);
-    const hash = window.location.hash;
-    setSource(origin + "/?paginaum=1" + (validHash(hash) ? hash : ""));
+    const hash = validHash(window.location.hash) ? window.location.hash : "";
+    setEditionHash(hash);
+    setSource(origin + "/?paginaum=1" + hash);
     return () => {
       window.clearTimeout(timer);
       window.cancelAnimationFrame(update);
@@ -93,12 +99,10 @@ export function Atlas() {
 
   return (
     <>
+      <ProjectoAccessBar section="populacao" editionHref={origin + "/" + editionHash} />
       {delayed && (
         <p role="status" className="mx-auto max-w-7xl px-4 py-3 text-sm">
-          A consulta está a demorar a abrir.{" "}
-          <a className="underline" href={origin + "/" + window.location.hash}>
-            Abrir o Atlas directamente
-          </a>
+          A consulta está a demorar a abrir. Pode usar o botão &quot;Abrir à parte&quot;.
         </p>
       )}
       <iframe

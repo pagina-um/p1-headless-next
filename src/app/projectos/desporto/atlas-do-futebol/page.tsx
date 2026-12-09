@@ -1,5 +1,4 @@
-import { ProjectoAccessBar } from "@/components/projectos/ProjectoAccessBar";
-import { ProjectoEditionLink } from "@/components/projectos/ProjectoEditionLink";
+import { ProjectoEmbed } from "@/components/projectos/ProjectoEmbed";
 import { getProjecto, projectoHref, projectoMetadata } from "@/projectos/registry";
 
 const slug = "atlas-do-futebol";
@@ -15,16 +14,10 @@ export const metadata = {
 
 export default function AtlasDoFutebolPage() {
   return (
-    <main className="flex h-[100dvh] flex-col bg-white">
-      <ProjectoAccessBar section="desporto">
-        <ProjectoEditionLink href={edition} />
-      </ProjectoAccessBar>
-      <h1 className="sr-only">Atlas do Futebol</h1>
-      <iframe
-        src={edition}
-        title="Atlas do Futebol — resultados, fichas de jogo, classificações e palmarés"
-        className="block min-h-0 w-full flex-1 border-0"
-      />
-    </main>
+    <ProjectoEmbed
+      slug={slug}
+      src={edition}
+      title="Atlas do Futebol — resultados, fichas de jogo, classificações e palmarés"
+    />
   );
 }

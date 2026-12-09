@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { ProjectoAccessBar } from "@/components/projectos/ProjectoAccessBar";
 import { notFound } from "next/navigation";
-import { Header } from "@/components/layout/Header";
 import { PostFooter } from "@/components/post/PostFooter";
 import { projectoMetadata } from "@/projectos/registry";
 import { Consulta } from "../Consulta.client";
@@ -33,9 +31,7 @@ export default async function TransparenciaPage({ params, searchParams }: Props)
 
   return (
     <>
-      <Header section="Projectos" />
       <main className="min-w-0 bg-white">
-        <ProjectoAccessBar section="comunicacao" currentPage="Transparência dos Media" />
         <h1 className="sr-only">Transparência dos Media</h1>
         <Consulta key={url.href} initialUrl={url.href} />
       </main>
