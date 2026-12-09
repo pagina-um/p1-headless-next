@@ -49,6 +49,10 @@ export const SECCOES_PROJECTOS = {
     title: "População",
     description: "Explore a evolução da população em Portugal por concelho, distrito e região, dos primeiros recenseamentos às estimativas mais recentes do INE.",
   },
+  desporto: {
+    title: "Desporto",
+    description: "Consulte os projectos de jornalismo de dados do PÁGINA UM sobre o desporto português.",
+  },
   saude: {
     title: "Saúde",
     description: "Consulte os registos de internamentos hospitalares e acompanhe a actividade dos serviços de urgência do SNS.",
@@ -81,6 +85,18 @@ export interface Projecto {
 
 // Within a section, registry order determines the order shown to readers.
 export const PROJECTOS: Projecto[] = [
+  {
+    slug: "sad-em-contas",
+    seccao: "desporto",
+    title: "SAD em Contas",
+    kicker: "As contas do futebol português",
+    description: "Compare resultados, dívidas e capital próprio das sociedades anónimas desportivas de futebol. Consulte as fontes e os sinais de risco financeiro por exercício.",
+    icon: "bar-chart",
+    color: "#21633F",
+    colorDark: "#173E2C",
+    publishedAt: "2026-12-09",
+    credits: "PÁGINA UM",
+  },
   {
     slug: "estado-em-contas",
     seccao: "economia-financas",
