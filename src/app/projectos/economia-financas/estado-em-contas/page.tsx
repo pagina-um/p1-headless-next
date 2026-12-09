@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { ProjectoAccessBar } from "@/components/projectos/ProjectoAccessBar";
+import { ProjectoEditionLink } from "@/components/projectos/ProjectoEditionLink";
 import { Header } from "@/components/layout/Header";
 import { PostFooter } from "@/components/post/PostFooter";
 import { projectoMetadata } from "@/projectos/registry";
@@ -28,12 +29,9 @@ export default async function EstadoEmContasPage({
       <Header section="Projectos" />
       <main>
         <h1 className="sr-only">Estado em Contas</h1>
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm text-primary-dark">
-          <nav aria-label="Localização">
-            <Link href="/projectos">Projectos</Link> / <Link href="/projectos/economia-financas">Economia &amp; Finanças</Link>
-          </nav>
-          <a href={url.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Abrir o Estado em Contas em página própria</a>
-        </div>
+        <ProjectoAccessBar section="economia-financas">
+          <ProjectoEditionLink href={url.href} newWindow />
+        </ProjectoAccessBar>
         <iframe src={url.href} title="Estado em Contas — portal interactivo" className="block h-[90dvh] w-full border-0" />
       </main>
       <PostFooter />

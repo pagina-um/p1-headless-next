@@ -1,3 +1,4 @@
+import { ProjectoEditionLink } from "@/components/projectos/ProjectoEditionLink";
 import { Header } from "@/components/layout/Header";
 import { PostFooter } from "@/components/post/PostFooter";
 import { projectoMetadata } from "@/projectos/registry";
@@ -25,9 +26,7 @@ export default function ObservatorioDasUrgencias() {
           className="block h-[85dvh] w-full border-0"
         />
         <p className="mx-auto max-w-6xl px-4 py-3 text-sm">
-          <a className="underline" href={site} target="_blank" rel="noopener noreferrer">
-            Abrir o Observatório numa nova janela
-          </a>
+          <ProjectoEditionLink href={site} newWindow />
         </p>
       </main>
       <PostFooter />

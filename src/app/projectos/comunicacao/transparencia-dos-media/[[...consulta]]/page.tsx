@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ProjectoAccessBar } from "@/components/projectos/ProjectoAccessBar";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { PostFooter } from "@/components/post/PostFooter";
@@ -35,13 +35,7 @@ export default async function TransparenciaPage({ params, searchParams }: Props)
     <>
       <Header section="Projectos" />
       <main className="min-w-0 bg-white">
-        <nav aria-label="Localização" className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-3 text-sm">
-          <Link className="text-primary-dark underline underline-offset-4" href="/projectos">Projectos</Link>
-          <span aria-hidden="true">/</span>
-          <Link className="text-primary-dark underline underline-offset-4" href="/projectos/comunicacao">Comunicação</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Transparência dos Media</span>
-        </nav>
+        <ProjectoAccessBar section="comunicacao" currentPage="Transparência dos Media" />
         <h1 className="sr-only">Transparência dos Media</h1>
         <Consulta key={url.href} initialUrl={url.href} />
       </main>

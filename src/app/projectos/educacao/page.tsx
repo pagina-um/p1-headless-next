@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ProjectoBreadcrumbs } from "@/components/projectos/ProjectoAccessBar";
 import { Header } from "@/components/layout/Header";
 import { PostFooter } from "@/components/post/PostFooter";
 import { ProjectoCard } from "@/components/projectos/ProjectoCard";
@@ -26,9 +26,7 @@ export default function EducacaoPage() {
       <Header section="Projectos" />
       <main className="mx-auto max-w-7xl px-4 py-8 md:py-12">
         <header className="max-w-3xl">
-          <nav aria-label="Localização" className="text-sm font-semibold text-primary-dark">
-            <Link href="/projectos" className="underline underline-offset-4">Jornalismo de Dados</Link>
-          </nav>
+          <ProjectoBreadcrumbs />
           <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-stone-900 md:text-6xl">
             {section.title}
           </h1>
