@@ -59,7 +59,7 @@ export const SECCOES_PROJECTOS = {
   },
   educacao: {
     title: "Educação",
-    description: "Explore os percursos dos alunos, a conclusão dos ciclos de ensino e as diferenças entre escolas de Portugal continental.",
+    description: "Compare os percursos e os resultados das escolas de Portugal continental. No ensino superior, explore as condições de acesso aos cursos e o percurso dos alunos após a entrada.",
   },
 } as const;
 
@@ -122,6 +122,18 @@ export const PROJECTOS: Projecto[] = [
     icon: "book-open",
     color: "#24644E",
     colorDark: "#153F37",
+    publishedAt: "2026-12-09",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "atlas-dos-cursos-superiores",
+    seccao: "educacao",
+    title: "Atlas dos Cursos Superiores",
+    kicker: "Acesso e percurso no ensino superior",
+    description: "Compare as vagas, a procura e a nota do último colocado no mesmo curso em diferentes instituições. Consulte também a proporção de alunos que continuam no curso um ano depois.",
+    icon: "book-open",
+    color: "#61477E",
+    colorDark: "#39294C",
     publishedAt: "2026-12-09",
     credits: "PÁGINA UM",
   },
