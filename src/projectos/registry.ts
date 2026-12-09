@@ -51,7 +51,7 @@ export const SECCOES_PROJECTOS = {
   },
   desporto: {
     title: "Desporto",
-    description: "Consulte os projectos de jornalismo de dados do PÁGINA UM sobre o desporto português.",
+    description: "Explore a história do futebol em Portugal e no mundo e consulte as contas das sociedades anónimas desportivas portuguesas.",
   },
   saude: {
     title: "Saúde",
@@ -85,6 +85,18 @@ export interface Projecto {
 
 // Within a section, registry order determines the order shown to readers.
 export const PROJECTOS: Projecto[] = [
+  {
+    slug: "atlas-do-futebol",
+    seccao: "desporto",
+    title: "Atlas do Futebol",
+    kicker: "Das distritais às competições internacionais",
+    description: "Consulte resultados por jornada, marcadores e classificações de clubes e selecções. Compare o histórico de duas equipas e descubra o palmarés de cada clube.",
+    icon: "map",
+    color: "#17665F",
+    colorDark: "#124842",
+    publishedAt: "2026-12-09",
+    credits: "PÁGINA UM",
+  },
   {
     slug: "sad-em-contas",
     seccao: "desporto",
