@@ -24,7 +24,7 @@ export async function middleware(request: NextRequest) {
     const auth = await audienciasRequestAuthStatus(request.headers);
     if (auth !== "authorised") {
       const unavailable = auth === "unconfigured";
-      if (!unavailable && ["GET", "HEAD"].includes(request.method) && ["/audiencias", "/audiencias/"].includes(pathname)) {
+      if (!unavailable && ["GET", "HEAD"].includes(request.method) && ["/audiencias", "/audiencias/", "/audiencias/directo", "/audiencias/directo/"].includes(pathname)) {
         const response = NextResponse.redirect(new URL("/audiencias/entrar", request.url));
         for (const [name, value] of Object.entries(AUDIENCIAS_PRIVATE_HEADERS)) response.headers.set(name, value);
         return response;
