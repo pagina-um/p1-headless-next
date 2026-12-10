@@ -34,8 +34,8 @@ export const SECCOES_PROJECTOS = {
     description: "Consulte os registos de internamentos hospitalares e acompanhe a actividade dos serviços de urgência do SNS.",
   },
   justica: {
-    title: "Justiça",
-    description: "Processos judiciais e administrativos, decisões dos tribunais e os seus efeitos na vida pública portuguesa.",
+    title: "Justiça & Segurança",
+    description: "Consulte processos judiciais e administrativos e decisões dos tribunais. Explore a evolução da criminalidade em Portugal e compare os dados por concelho.",
   },
   politica: {
     title: "Política",
@@ -308,6 +308,18 @@ export const PROJECTOS: Projecto[] = [
     color: "#7043AC",
     colorDark: "#4E2D7C",
     publishedAt: "2026-12-03",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "atlas-da-seguranca",
+    seccao: "justica",
+    title: "Atlas da Segurança",
+    kicker: "Segurança interna em Portugal",
+    description: "Compare a evolução dos crimes registados por concelho, por mil habitantes e por quilómetro quadrado. Consulte também as séries sobre vítimas, justiça penal, polícias e protecção civil.",
+    icon: "map",
+    color: "#286449",
+    colorDark: "#173C31",
+    publishedAt: "2026-12-10",
     credits: "PÁGINA UM",
   },
   {
