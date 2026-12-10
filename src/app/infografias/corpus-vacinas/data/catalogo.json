@@ -1,0 +1,223 @@
+[
+  {
+    "slug": "difteria",
+    "key": "dift",
+    "title": "Difteria",
+    "lead": "Sete internamentos em cinco dos 25 anos observados.",
+    "compare": false,
+    "variants": [
+      {
+        "key": "dift",
+        "label": "Série da reportagem",
+        "series": [
+          "dift"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "rubeola",
+    "key": "rube",
+    "title": "Rubéola",
+    "lead": "Nove admissões por rubéola adquirida. A forma congénita tem uma codificação distinta.",
+    "compare": false,
+    "variants": [
+      {
+        "key": "rube",
+        "label": "Rubéola adquirida",
+        "series": [
+          "rube"
+        ]
+      },
+      {
+        "key": "rube_congen",
+        "label": "Rubéola congénita",
+        "series": [
+          "rube_congen"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "sarampo",
+    "key": "sara",
+    "title": "Sarampo",
+    "lead": "Em 2018, os hospitais registaram 26 dos 74 internamentos do período.",
+    "compare": false,
+    "variants": [
+      {
+        "key": "sara",
+        "label": "Série da reportagem",
+        "series": [
+          "sara"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "poliomielite",
+    "key": "poli",
+    "title": "Poliomielite",
+    "lead": "Nove episódios com código de poliomielite aguda. A base hospitalar não identifica a circulação do vírus selvagem.",
+    "compare": false,
+    "variants": [
+      {
+        "key": "poli",
+        "label": "Série da reportagem",
+        "series": [
+          "poli"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "tetano",
+    "key": "teta",
+    "title": "Tétano",
+    "lead": "Dos 187 internamentos, 145 ocorreram a partir dos 65 anos. Os 22 óbitos concentraram-se nessas idades.",
+    "compare": false,
+    "variants": [
+      {
+        "key": "teta",
+        "label": "Série da reportagem",
+        "series": [
+          "teta"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "doenca-meningococica",
+    "key": "meni",
+    "title": "Doença meningocócica",
+    "lead": "Nas crianças com menos de cinco anos, os internamentos passaram de 173 para sete.",
+    "compare": true,
+    "variants": [
+      {
+        "key": "meni",
+        "label": "Série da reportagem",
+        "series": [
+          "meni"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "hepatite-b",
+    "key": "hepb",
+    "title": "Hepatite B",
+    "lead": "Os códigos de hepatite B aguda ou crónica passaram de 402 internamentos em 2000 para 44 em 2024.",
+    "compare": false,
+    "variants": [
+      {
+        "key": "hepb",
+        "label": "Aguda ou crónica",
+        "series": [
+          "hepb"
+        ]
+      },
+      {
+        "key": "hepb+hepb_uns",
+        "label": "Incluir evolução não especificada",
+        "series": [
+          "hepb",
+          "hepb_uns"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "tosse-convulsa",
+    "key": "toss",
+    "title": "Tosse convulsa",
+    "lead": "Depois do pico de 2016 e do mínimo de 2022, os internamentos voltaram aos três dígitos em 2024.",
+    "compare": true,
+    "variants": [
+      {
+        "key": "toss",
+        "label": "Série da reportagem",
+        "series": [
+          "toss"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "haemophilus-influenzae",
+    "key": "haem",
+    "title": "Haemophilus influenzae",
+    "lead": "Em 2024, a série da reportagem contou 51 episódios. A pneumonia e a meningite por este agente tiveram códigos próprios.",
+    "compare": true,
+    "variants": [
+      {
+        "key": "haem",
+        "label": "Série da reportagem",
+        "series": [
+          "haem"
+        ]
+      },
+      {
+        "key": "haem_pneu",
+        "label": "Pneumonia",
+        "series": [
+          "haem_pneu"
+        ]
+      },
+      {
+        "key": "haem_men",
+        "label": "Meningite",
+        "series": [
+          "haem_men"
+        ]
+      },
+      {
+        "key": "haem+haem_pneu+haem_men",
+        "label": "Série da reportagem + pneumonia e meningite",
+        "series": [
+          "haem",
+          "haem_pneu",
+          "haem_men"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "parotidite-epidemica",
+    "key": "paro",
+    "title": "Parotidite epidémica",
+    "lead": "Em 2000, quatro dos 95 episódios ocorreram nos idosos. Em 2024, foram 23 em 44.",
+    "compare": true,
+    "variants": [
+      {
+        "key": "paro",
+        "label": "Série da reportagem",
+        "series": [
+          "paro"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "pneumococo",
+    "key": "pneu",
+    "title": "Carga hospitalar pneumocócica",
+    "lead": "Em 2000 entraram 427 crianças com menos de cinco anos e 963 pessoas com 65 ou mais. Em 2024, foram 57 e 1.525.",
+    "compare": true,
+    "variants": [
+      {
+        "key": "pneu",
+        "label": "Pneumonia, sépsis e meningite",
+        "series": [
+          "pneu"
+        ]
+      },
+      {
+        "key": "pneu_sm",
+        "label": "Apenas sépsis e meningite",
+        "series": [
+          "pneu_sm"
+        ]
+      }
+    ]
+  }
+]
