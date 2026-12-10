@@ -45,6 +45,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/2026/06/14/4-518-pessoas-morreram-com-covid-19-que-apanharam-nos-hospitais",
+        destination: "/2026/06/14/covid-19-nos-hospitais-internamentos-e-obitos",
+        permanent: true,
+      },
+      {
         source: "/projectos/financas/:path*",
         destination: "/projectos/economia-financas/:path*",
         permanent: true,
