@@ -31,6 +31,10 @@ export const INFOGRAFIAS: Record<string, Infografia> = {
     title: "Da bronquiolite às afecções do apêndice",
     load: () => import("@/app/infografias/corpus-2024-infancia/_components/Infografia"),
   },
+  "corpus-2024-maternidade": {
+    title: "Quanto pesa a maternidade em cada idade?",
+    load: () => import("@/app/infografias/corpus-2024-maternidade/_components/Infografia"),
+  },
 };
 
 export function getInfografia(slug: string): Infografia | null {
