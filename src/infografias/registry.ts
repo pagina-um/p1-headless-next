@@ -23,6 +23,10 @@ export const INFOGRAFIAS: Record<string, Infografia> = {
     title: "Património religioso atingido, 2022–2026",
     load: () => import("@/app/infografias/patrimonio-religioso/_components/Infografia"),
   },
+  "corpus-2024-volume": {
+    title: "Quantos internamentos houve na sua idade?",
+    load: () => import("@/app/infografias/corpus-2024-volume/_components/Infografia"),
+  },
 };
 
 export function getInfografia(slug: string): Infografia | null {
