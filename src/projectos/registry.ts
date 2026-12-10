@@ -63,7 +63,7 @@ export const SECCOES_PROJECTOS = {
   },
   ambiente: {
     title: "Ambiente",
-    description: "Consulte, por concelho, as emissões declaradas pelas instalações industriais e compare as antigas concessões mineiras com os direitos mineiros em vigor.",
+    description: "Consulte, por concelho, as emissões declaradas pelas instalações industriais e compare as antigas concessões mineiras com os direitos mineiros em vigor. Explore também as associações de ambiente, as suas contas e os apoios públicos que recebem.",
   },
   cultura: {
     title: "Cultura",
@@ -346,6 +346,18 @@ export const PROJECTOS: Projecto[] = [
     color: "#16554E",
     colorDark: "#102E31",
     publishedAt: "2026-12-09",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "atlas-associacoes-ambiente",
+    seccao: "ambiente",
+    title: "Atlas das Associações de Ambiente",
+    kicker: "Quem defende o ambiente em Portugal?",
+    description: "Pesquise as associações de ambiente, consulte as contas por exercício e identifique as subvenções públicas que receberam. Cada ficha reúne órgãos sociais, documentos e arquivo de imprensa.",
+    icon: "users",
+    color: "#286449",
+    colorDark: "#163E33",
+    publishedAt: "2026-12-10",
     credits: "PÁGINA UM",
   },
   {
