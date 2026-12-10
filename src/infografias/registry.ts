@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { vaccinationViews } from "@/app/infografias/corpus-vacinas/registo";
 
 /**
  * Registo das infografias: peças interactivas que pertencem a uma notícia.
@@ -19,6 +20,7 @@ export interface Infografia {
 }
 
 export const INFOGRAFIAS: Record<string, Infografia> = {
+  ...vaccinationViews,
   "patrimonio-religioso": {
     title: "Património religioso atingido, 2022–2026",
     load: () => import("@/app/infografias/patrimonio-religioso/_components/Infografia"),
