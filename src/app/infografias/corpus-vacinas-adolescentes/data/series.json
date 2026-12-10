@@ -1,0 +1,355 @@
+{
+  "source": "https://corpus.paginaum.pt/",
+  "ages": [
+    {
+      "label": "Menos de 12 anos",
+      "counts": [10, 9],
+      "male": [7, 7],
+      "female": [3, 2]
+    },
+    {
+      "label": "12–17 anos",
+      "counts": [18, 16],
+      "male": [11, 9],
+      "female": [7, 7]
+    },
+    {
+      "label": "18–29 anos",
+      "counts": [10, 10],
+      "male": [7, 7],
+      "female": [3, 3]
+    },
+    {
+      "label": "30–49 anos",
+      "counts": [29, 27],
+      "male": [14, 13],
+      "female": [15, 14]
+    },
+    {
+      "label": "50–64 anos",
+      "counts": [32, 32],
+      "male": [13, 13],
+      "female": [19, 19]
+    },
+    {
+      "label": "65–80 anos",
+      "counts": [43, 39],
+      "male": [17, 14],
+      "female": [26, 25]
+    },
+    {
+      "label": "Mais de 80 anos",
+      "counts": [33, 31],
+      "male": [16, 14],
+      "female": [17, 17]
+    }
+  ],
+  "years": [
+    {
+      "label": "2016",
+      "counts": [2, 2]
+    },
+    {
+      "label": "2017",
+      "counts": [6, 6]
+    },
+    {
+      "label": "2018",
+      "counts": [7, 7]
+    },
+    {
+      "label": "2019",
+      "counts": [4, 4]
+    },
+    {
+      "label": "2020",
+      "counts": [6, 5]
+    },
+    {
+      "label": "2021",
+      "counts": [124, 117]
+    },
+    {
+      "label": "2022",
+      "counts": [28, 26]
+    },
+    {
+      "label": "2023",
+      "counts": [15, 13]
+    },
+    {
+      "label": "2024",
+      "counts": [8, 8]
+    }
+  ],
+  "months": {
+    "entry": [
+      {
+        "label": "Janeiro",
+        "counts": [0, 0]
+      },
+      {
+        "label": "Fevereiro",
+        "counts": [0, 0]
+      },
+      {
+        "label": "Março",
+        "counts": [0, 0]
+      },
+      {
+        "label": "Abril",
+        "counts": [0, 0]
+      },
+      {
+        "label": "Maio",
+        "counts": [0, 0]
+      },
+      {
+        "label": "Junho",
+        "counts": [1, 1]
+      },
+      {
+        "label": "Julho",
+        "counts": [0, 0]
+      },
+      {
+        "label": "Agosto",
+        "counts": [2, 2]
+      },
+      {
+        "label": "Setembro",
+        "counts": [12, 11]
+      },
+      {
+        "label": "Outubro",
+        "counts": [2, 1]
+      },
+      {
+        "label": "Novembro",
+        "counts": [0, 0]
+      },
+      {
+        "label": "Dezembro",
+        "counts": [0, 0]
+      }
+    ],
+    "discharge": [
+      {
+        "label": "Janeiro",
+        "counts": [0, 0]
+      },
+      {
+        "label": "Fevereiro",
+        "counts": [0, 0]
+      },
+      {
+        "label": "Março",
+        "counts": [0, 0]
+      },
+      {
+        "label": "Abril",
+        "counts": [0, 0]
+      },
+      {
+        "label": "Maio",
+        "counts": [0, 0]
+      },
+      {
+        "label": "Junho",
+        "counts": [1, 1]
+      },
+      {
+        "label": "Julho",
+        "counts": [0, 0]
+      },
+      {
+        "label": "Agosto",
+        "counts": [2, 2]
+      },
+      {
+        "label": "Setembro",
+        "counts": [11, 10]
+      },
+      {
+        "label": "Outubro",
+        "counts": [3, 2]
+      },
+      {
+        "label": "Novembro",
+        "counts": [0, 0]
+      },
+      {
+        "label": "Dezembro",
+        "counts": [0, 0]
+      }
+    ]
+  },
+  "hospitals": [
+    {
+      "label": "ULS de Santo António",
+      "counts": [14, 14]
+    },
+    {
+      "label": "ULS de São João",
+      "counts": [14, 14]
+    },
+    {
+      "label": "ULS de Santa Maria",
+      "counts": [13, 13]
+    },
+    {
+      "label": "ULS de Coimbra",
+      "counts": [11, 9]
+    },
+    {
+      "label": "ULS do Algarve",
+      "counts": [9, 9]
+    },
+    {
+      "label": "Hospital de Cascais Dr. José de Almeida",
+      "counts": [8, 7]
+    },
+    {
+      "label": "ULS de Amadora / Sintra",
+      "counts": [8, 8]
+    },
+    {
+      "label": "ULS de Matosinhos",
+      "counts": [8, 8]
+    },
+    {
+      "label": "ULS de Loures / Odivelas",
+      "counts": [7, 7]
+    },
+    {
+      "label": "ULS de Trás-os-Montes e Alto Douro",
+      "counts": [6, 5]
+    },
+    {
+      "label": "ULS do Alto Alentejo",
+      "counts": [6, 4]
+    },
+    {
+      "label": "ULS do Tâmega e Sousa",
+      "counts": [6, 6]
+    },
+    {
+      "label": "ULS de Entre Douro e Vouga",
+      "counts": [5, 5]
+    },
+    {
+      "label": "ULS de Gaia / Espinho",
+      "counts": [5, 5]
+    },
+    {
+      "label": "ULS de São José",
+      "counts": [5, 5]
+    }
+  ],
+  "diagnoses": [
+    {
+      "label": "Miocardite aguda, sem outra especificação (I409)",
+      "counts": [8, 8]
+    },
+    {
+      "label": "Outra trombocitopenia secundária (D6959)",
+      "counts": [8, 8]
+    },
+    {
+      "label": "Síndrome de Guillain-Barré (G610)",
+      "counts": [8, 8]
+    },
+    {
+      "label": "Febre, sem outra especificação (R509)",
+      "counts": [7, 6]
+    },
+    {
+      "label": "Púrpura trombocitopénica imune (D693)",
+      "counts": [7, 7]
+    },
+    {
+      "label": "Outras miocardites agudas (I408)",
+      "counts": [6, 5]
+    },
+    {
+      "label": "Encefalite e encefalomielite agudas disseminadas pós-imunização (G0402)",
+      "counts": [5, 5]
+    },
+    {
+      "label": "Outras formas de pericardite aguda (I308)",
+      "counts": [5, 5]
+    },
+    {
+      "label": "Rabdomiólise (M6282)",
+      "counts": [5, 5]
+    },
+    {
+      "label": "Outra embolia pulmonar sem cor pulmonale agudo (I2699)",
+      "counts": [4, 4]
+    },
+    {
+      "label": "Pericardite aguda, sem outra especificação (I309)",
+      "counts": [4, 4]
+    },
+    {
+      "label": "Erupção cutânea generalizada por fármacos (L270)",
+      "counts": [3, 2]
+    },
+    {
+      "label": "Outras complicações após imunização (T881XXA)",
+      "counts": [3, 3]
+    },
+    {
+      "label": "Pericardite aguda idiopática inespecífica (I300)",
+      "counts": [3, 3]
+    },
+    {
+      "label": "Pneumonia por microrganismo não especificado (J189)",
+      "counts": [3, 3]
+    },
+    {
+      "label": "Reacção anafiláctica por fármaco correctamente administrado (T886XXA)",
+      "counts": [3, 3]
+    },
+    {
+      "label": "Doença cardíaca hipertensiva com insuficiência cardíaca (I110)",
+      "counts": [2, 2]
+    },
+    {
+      "label": "Doença hepática tóxica com hepatite não classificada noutra parte (K716)",
+      "counts": [2, 2]
+    },
+    {
+      "label": "Gastroenterite e colite tóxicas (K521)",
+      "counts": [2, 2]
+    },
+    {
+      "label": "Hemiplegia não especificada, lado esquerdo não dominante (G8194)",
+      "counts": [2, 1]
+    },
+    {
+      "label": "Miocardite, sem outra especificação (I514)",
+      "counts": [2, 2]
+    },
+    {
+      "label": "Síncope e colapso (R55)",
+      "counts": [2, 1]
+    },
+    {
+      "label": "Trombocitopenia, sem outra especificação (D696)",
+      "counts": [2, 2]
+    },
+    {
+      "label": "Trombose da veia porta (I81)",
+      "counts": [2, 2]
+    },
+    {
+      "label": "Vómitos, sem outra especificação (R1110)",
+      "counts": [2, 2]
+    },
+    {
+      "label": "Miocardite viral (B3322)",
+      "counts": [1, 1]
+    }
+  ]
+}

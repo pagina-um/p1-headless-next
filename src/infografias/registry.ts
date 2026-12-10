@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { adolescentVaccineViews } from "@/app/infografias/corpus-vacinas-adolescentes/registo";
 import { covidHospitalViews } from "@/app/infografias/corpus-covid-hospitais/registo";
 import { youthViews } from "@/app/infografias/corpus-ideacao-jovens/registo";
 import { vaccinationViews } from "@/app/infografias/corpus-vacinas/registo";
@@ -22,6 +23,7 @@ export interface Infografia {
 }
 
 export const INFOGRAFIAS: Record<string, Infografia> = {
+  ...adolescentVaccineViews,
   ...covidHospitalViews,
   ...youthViews,
   ...vaccinationViews,
