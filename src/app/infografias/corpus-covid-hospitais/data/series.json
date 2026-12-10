@@ -1,0 +1,334 @@
+{
+  "source": {
+    "id": "BDMH",
+    "label": "ACSS · Base de Dados de Morbilidade Hospitalar · CORPUS do PÁGINA UM",
+    "url": "https://corpus.paginaum.pt/"
+  },
+  "annual": [
+    {
+      "year": 2020,
+      "primary": 22312,
+      "long": 2907,
+      "other": 2358,
+      "primaryDeaths": 4876,
+      "longDeaths": 644,
+      "otherDeaths": 299,
+      "source": "BDMH"
+    },
+    {
+      "year": 2021,
+      "primary": 34400,
+      "long": 5077,
+      "other": 3156,
+      "primaryDeaths": 7979,
+      "longDeaths": 1091,
+      "otherDeaths": 410,
+      "source": "BDMH"
+    },
+    {
+      "year": 2022,
+      "primary": 22603,
+      "long": 14393,
+      "other": 10568,
+      "primaryDeaths": 4701,
+      "longDeaths": 1731,
+      "otherDeaths": 940,
+      "source": "BDMH"
+    },
+    {
+      "year": 2023,
+      "primary": 8813,
+      "long": 5369,
+      "other": 2119,
+      "primaryDeaths": 1612,
+      "longDeaths": 677,
+      "otherDeaths": 343,
+      "source": "BDMH"
+    },
+    {
+      "year": 2024,
+      "primary": 4698,
+      "long": 2660,
+      "other": 1097,
+      "primaryDeaths": 802,
+      "longDeaths": 375,
+      "otherDeaths": 165,
+      "source": "BDMH"
+    }
+  ],
+  "units": [
+    {
+      "name": "ULS da Arrábida",
+      "total": 3725,
+      "long": 607,
+      "deaths": 98,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS da Cova da Beira",
+      "total": 1986,
+      "long": 358,
+      "deaths": 50,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS da Guarda",
+      "total": 2527,
+      "long": 552,
+      "deaths": 88,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS da Lezíria",
+      "total": 3281,
+      "long": 1020,
+      "deaths": 207,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS da Póvoa de Varzim/Vila do Conde",
+      "total": 1100,
+      "long": 147,
+      "deaths": 21,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS da Região de Aveiro",
+      "total": 3446,
+      "long": 776,
+      "deaths": 101,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS da Região de Leiria",
+      "total": 3951,
+      "long": 741,
+      "deaths": 128,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de Almada/Seixal",
+      "total": 4959,
+      "long": 1485,
+      "deaths": 196,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de Amadora/Sintra",
+      "total": 6525,
+      "long": 1631,
+      "deaths": 204,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de Barcelos/Esposende",
+      "total": 1468,
+      "long": 156,
+      "deaths": 18,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de Braga",
+      "total": 4103,
+      "long": 901,
+      "deaths": 115,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de Castelo Branco",
+      "total": 1348,
+      "long": 224,
+      "deaths": 34,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de Coimbra",
+      "total": 8593,
+      "long": 1927,
+      "deaths": 299,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de Entre Douro e Vouga",
+      "total": 4687,
+      "long": 708,
+      "deaths": 116,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de Gaia/Espinho",
+      "total": 4410,
+      "long": 852,
+      "deaths": 144,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de Lisboa Ocidental",
+      "total": 4534,
+      "long": 1114,
+      "deaths": 175,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de Loures/Odivelas",
+      "total": 4192,
+      "long": 1021,
+      "deaths": 184,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de Matosinhos",
+      "total": 3313,
+      "long": 569,
+      "deaths": 65,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de Santa Maria",
+      "total": 6500,
+      "long": 1402,
+      "deaths": 183,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de Santo António",
+      "total": 4622,
+      "long": 902,
+      "deaths": 88,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de São José",
+      "total": 6230,
+      "long": 1174,
+      "deaths": 141,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de São João",
+      "total": 4760,
+      "long": 1145,
+      "deaths": 138,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de Trás-os-Montes e Alto Douro",
+      "total": 5475,
+      "long": 1177,
+      "deaths": 142,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS de Viseu Dão-Lafões",
+      "total": 4568,
+      "long": 892,
+      "deaths": 135,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS do Alentejo Central",
+      "total": 1859,
+      "long": 471,
+      "deaths": 89,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS do Algarve",
+      "total": 6153,
+      "long": 1361,
+      "deaths": 234,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS do Alto Alentejo",
+      "total": 1563,
+      "long": 326,
+      "deaths": 42,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS do Alto Ave",
+      "total": 3631,
+      "long": 684,
+      "deaths": 109,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS do Alto Minho",
+      "total": 3457,
+      "long": 749,
+      "deaths": 77,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS do Arco Ribeirinho",
+      "total": 2608,
+      "long": 637,
+      "deaths": 123,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS do Baixo Alentejo",
+      "total": 1317,
+      "long": 312,
+      "deaths": 61,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS do Baixo Mondego",
+      "total": 1352,
+      "long": 186,
+      "deaths": 26,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS do Estuário do Tejo",
+      "total": 3039,
+      "long": 596,
+      "deaths": 120,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS do Litoral Alentejano",
+      "total": 1110,
+      "long": 254,
+      "deaths": 40,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS do Médio Ave",
+      "total": 2396,
+      "long": 542,
+      "deaths": 94,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS do Médio Tejo",
+      "total": 3261,
+      "long": 668,
+      "deaths": 98,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS do Nordeste",
+      "total": 1993,
+      "long": 297,
+      "deaths": 29,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS do Oeste",
+      "total": 3220,
+      "long": 840,
+      "deaths": 159,
+      "source": "BDMH"
+    },
+    {
+      "name": "ULS do Tâmega e Sousa",
+      "total": 5268,
+      "long": 1002,
+      "deaths": 147,
+      "source": "BDMH"
+    }
+  ]
+}
