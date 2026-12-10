@@ -35,6 +35,10 @@ export const INFOGRAFIAS: Record<string, Infografia> = {
     title: "Quanto pesa a maternidade em cada idade?",
     load: () => import("@/app/infografias/corpus-2024-maternidade/_components/Infografia"),
   },
+  "corpus-2024-diagnosticos": {
+    title: "Que diagnóstico fica em primeiro lugar?",
+    load: () => import("@/app/infografias/corpus-2024-diagnosticos/_components/Infografia"),
+  },
 };
 
 export function getInfografia(slug: string): Infografia | null {
