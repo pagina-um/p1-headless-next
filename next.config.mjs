@@ -40,6 +40,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/2026/09/12/o-tragico-lado-do-vai-ficar-tudo-bem-ideacao-suicidada-nos-jovens-disparou",
+        destination: "/2026/09/12/ideacao-suicida-jovens-disparou",
+        permanent: true,
+      },
+      {
         source: "/projectos/financas/:path*",
         destination: "/projectos/economia-financas/:path*",
         permanent: true,
