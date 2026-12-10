@@ -51,6 +51,10 @@ export const INFOGRAFIAS: Record<string, Infografia> = {
     title: "O que leva os mais velhos ao hospital?",
     load: () => import("@/app/infografias/corpus-2024-longevidade/_components/Infografia"),
   },
+  "corpus-2024-friso": {
+    title: "Dos primeiros dias até aos 109 anos",
+    load: () => import("@/app/infografias/corpus-2024-friso/_components/Infografia"),
+  },
 };
 
 export function getInfografia(slug: string): Infografia | null {
