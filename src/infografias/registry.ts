@@ -47,6 +47,10 @@ export const INFOGRAFIAS: Record<string, Infografia> = {
     title: "Quando a pneumonia volta a disputar o primeiro lugar",
     load: () => import("@/app/infografias/corpus-2024-velhice/_components/Infografia"),
   },
+  "corpus-2024-longevidade": {
+    title: "O que leva os mais velhos ao hospital?",
+    load: () => import("@/app/infografias/corpus-2024-longevidade/_components/Infografia"),
+  },
 };
 
 export function getInfografia(slug: string): Infografia | null {
