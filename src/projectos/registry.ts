@@ -220,6 +220,19 @@ export const PROJECTOS: Projecto[] = [
     publishedAt: "2025-11-18",
   },
   {
+    slug: "atlas-dos-internamentos",
+    seccao: "saude",
+    title: "Atlas dos Internamentos",
+    kicker: "Diagnósticos nos hospitais do SNS",
+    description:
+      "Que doenças levam os doentes aos hospitais do SNS? Consulte os dados do CORPUS por diagnóstico e por unidade, de 2000 a 2024. Compare o número de internamentos com o de doentes internados em cada ano.",
+    icon: "bar-chart",
+    color: "#345D68",
+    colorDark: "#203F49",
+    publishedAt: "2026-12-10",
+    credits: "PÁGINA UM · CORPUS",
+  },
+  {
     slug: "observatorio-das-urgencias",
     seccao: "saude",
     title: "Observatório das Urgências",
