@@ -39,6 +39,10 @@ export const INFOGRAFIAS: Record<string, Infografia> = {
     title: "Que diagnóstico fica em primeiro lugar?",
     load: () => import("@/app/infografias/corpus-2024-diagnosticos/_components/Infografia"),
   },
+  "corpus-2024-reforma": {
+    title: "O que muda no hospital entre os 60 e os 75 anos?",
+    load: () => import("@/app/infografias/corpus-2024-reforma/_components/Infografia"),
+  },
 };
 
 export function getInfografia(slug: string): Infografia | null {
