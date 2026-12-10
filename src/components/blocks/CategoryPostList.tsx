@@ -10,8 +10,10 @@ import Image from "next/image";
 import { CategoryPostNode } from "@/hooks/useCategoryPosts";
 import { twMerge } from "tailwind-merge";
 
+type ListPost = Pick<CategoryPostNode, "id" | "uri" | "title" | "date" | "author">;
+
 interface CategoryPostListProps {
-  posts: CategoryPostNode[];
+  posts: ListPost[];
   categoryId: number;
   shouldLink: boolean;
 }
@@ -38,7 +40,7 @@ const ArticleContent = ({
   showAuthor,
   showDate,
 }: {
-  post: CategoryPostNode;
+  post: ListPost;
   showAuthor: boolean;
   showDate: boolean;
 }) => (

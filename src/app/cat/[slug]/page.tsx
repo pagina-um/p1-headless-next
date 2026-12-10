@@ -1,4 +1,7 @@
-import { GET_POSTS_BY_CATEGORY_SLUG, GET_CATEGORY_METADATA, getClient, cachedFor, ARCHIVE_CACHE_SECONDS, ARCHIVE_MAX_PAGE } from "@/services/wp-graphql";
+import {
+  GET_POSTS_BY_CATEGORY_SLUG, GET_CATEGORY_METADATA, GET_CORPUS_HIGHLIGHT,
+  getClient, cachedFor, ARCHIVE_CACHE_SECONDS, ARCHIVE_MAX_PAGE,
+} from "@/services/wp-graphql";
 import Link from "next/link";
 import Image from "next/image";
 import Pagination from "@/components/ui/Pagination";
@@ -59,20 +62,33 @@ export default async function CategoryPage({
 
   const afterCursor = after ? decodeURIComponent(after) : null;
 
-  const { data } = await getClient().query(
+  const client = getClient();
+  const cache = cachedFor(ARCHIVE_CACHE_SECONDS);
+  const isCorpus = slug === "corpus";
+  const featureResult = isCorpus ? await client.query(GET_CORPUS_HIGHLIGHT, {}, cache) : null;
+  if (featureResult?.error) throw featureResult.error;
+  const highlight = featureResult?.data?.posts?.nodes[0];
+  const showHighlight = !!highlight && currentPage === 1 && !afterCursor;
+
+  const { data, error } = await client.query(
     GET_POSTS_BY_CATEGORY_SLUG,
     {
       slug,
-      postsPerPage,
+      postsPerPage: showHighlight ? postsPerPage - 1 : postsPerPage,
       after: afterCursor,
+      excludePostIds: highlight ? [String(highlight.databaseId)] : undefined,
+      // Corpus has a WordPress editorial order. Its cursors must use that same order for backdated posts.
+      orderBy: isCorpus ? [{ field: "MENU_ORDER", order: "ASC" }, { field: "DATE", order: "DESC" }] : undefined,
     },
     // Cached across requests: crawlers paging the archive used to hit
     // WordPress twice per page, and the first page is the one readers see.
-    cachedFor(ARCHIVE_CACHE_SECONDS)
+    cache
   );
+  if (isCorpus && error) throw error;
 
   const category = data?.categories?.nodes[0];
-  const posts = data?.posts?.nodes;
+  const archivePosts = data?.posts?.nodes ?? [];
+  const posts = showHighlight ? [highlight, ...archivePosts] : archivePosts;
   const pageInfo = data?.posts?.pageInfo;
 
   return (
@@ -101,6 +117,9 @@ export default async function CategoryPage({
                 </div>
               )}
               <div className="p-6 pb-0">
+                {post.id === highlight?.id && post.postFields?.antetitulo && (
+                  <p className="mb-2 text-xs font-semibold text-primary-dark">{post.postFields.antetitulo}</p>
+                )}
                 <h2 className="text-xl font-serif font-bold mb-3 group-hover:text-primary transition-colors">
                   {post.title}
                 </h2>

@@ -111,11 +111,35 @@ export const GET_CATEGORIES = graphql(`
   }
 `);
 
+const corpusHighlightFields = graphql(`
+  fragment CorpusHighlightFields on Post @_unmask {
+    id
+    databaseId
+    slug
+    uri
+    title
+    date
+    postFields { antetitulo }
+    author { node { name slug avatar { url } } }
+    featuredImage { node { sourceUrl altText } }
+  }
+`);
+
+export const GET_CORPUS_HIGHLIGHT = graphql(`
+  query GetCorpusHighlight {
+    posts(first: 1, where: { categoryName: "corpus", tag: "destaque-corpus", status: PUBLISH }) {
+      nodes { ...CorpusHighlightFields }
+    }
+  }
+`, [corpusHighlightFields]);
+
 export const GET_POSTS_BY_CATEGORY_SLUG = graphql(`
   query GetPostsByCategorySlug(
     $slug: String!
     $postsPerPage: Int!
     $after: String
+    $excludePostIds: [ID!]
+    $orderBy: [PostObjectsConnectionOrderbyInput] = [{ field: DATE, order: DESC }]
   ) {
     categories(where: { slug: [$slug] }) {
       nodes {
@@ -127,8 +151,9 @@ export const GET_POSTS_BY_CATEGORY_SLUG = graphql(`
     posts(
       where: {
         categoryName: $slug
+        notIn: $excludePostIds
         status: PUBLISH
-        orderby: { field: DATE, order: DESC }
+        orderby: $orderBy
       }
       first: $postsPerPage
       after: $after
@@ -259,7 +284,14 @@ export const GET_POSTS_BY_CATEGORY = graphql(`
     $postsPerPage: Int!
     $after: String
     $excludePostIds: [ID!]
+    $includeCorpusHighlight: Boolean! = false
   ) {
+    corpusHighlight: posts(
+      first: 1
+      where: { categoryId: $categoryId, tag: "destaque-corpus", status: PUBLISH, notIn: $excludePostIds }
+    ) @include(if: $includeCorpusHighlight) {
+      nodes { ...CorpusHighlightFields }
+    }
     category(id: $sameCategoryIdAsString, idType: DATABASE_ID) {
       id
       name
@@ -322,7 +354,16 @@ export const GET_POSTS_BY_CATEGORY = graphql(`
       }
     }
   }
-`);
+`, [corpusHighlightFields]);
+
+export type CategoryFeed = ResultOf<typeof GET_POSTS_BY_CATEGORY>;
+
+export function getCategoryBlockPosts(data: CategoryFeed | undefined, limit: number) {
+  const posts = data?.posts?.nodes ?? [];
+  const highlight = data?.corpusHighlight?.nodes[0];
+  if (!highlight) return posts;
+  return [highlight, ...posts.filter(post => post.id !== highlight.id)].slice(0, limit);
+}
 
 export const GET_POST_BY_ID = graphql(`
   query GetPostById($id: ID!) {
