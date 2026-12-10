@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "ideacao",
+    "title": "Internamentos de menores por ideação suicida",
+    "lead": "Diagnóstico principal de ideação suicida · Menores de 18 anos · 2017–2024",
+    "years": [2019, 2022]
+  },
+  {
+    "slug": "lesao",
+    "title": "Internamentos de menores por tentativa de suicídio ou auto-lesão intencional",
+    "lead": "Diagnóstico principal de tentativa ou auto-lesão · Menores de 18 anos · 2017–2024",
+    "years": [2019, 2021]
+  },
+  {
+    "slug": "idades",
+    "title": "O salto de 2021 concentrou-se nos menores",
+    "lead": "Internamentos por tentativa de suicídio ou auto-lesão intencional · Todas as idades · 2017–2024",
+    "years": [2020, 2021]
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "ano": 2017,
+    "ideacaoF": 12,
+    "ideacaoM": 3,
+    "menores": 235,
+    "adultos": 1864,
+    "obitosMenores": 0,
+    "fonte": "ACSS · Base de Dados de Morbilidade Hospitalar · CORPUS do PÁGINA UM"
+  },
+  {
+    "ano": 2018,
+    "ideacaoF": 21,
+    "ideacaoM": 7,
+    "menores": 205,
+    "adultos": 1689,
+    "obitosMenores": 0,
+    "fonte": "ACSS · Base de Dados de Morbilidade Hospitalar · CORPUS do PÁGINA UM"
+  },
+  {
+    "ano": 2019,
+    "ideacaoF": 58,
+    "ideacaoM": 15,
+    "menores": 207,
+    "adultos": 1615,
+    "obitosMenores": 1,
+    "fonte": "ACSS · Base de Dados de Morbilidade Hospitalar · CORPUS do PÁGINA UM"
+  },
+  {
+    "ano": 2020,
+    "ideacaoF": 41,
+    "ideacaoM": 11,
+    "menores": 179,
+    "adultos": 1317,
+    "obitosMenores": 0,
+    "fonte": "ACSS · Base de Dados de Morbilidade Hospitalar · CORPUS do PÁGINA UM"
+  },
+  {
+    "ano": 2021,
+    "ideacaoF": 82,
+    "ideacaoM": 19,
+    "menores": 383,
+    "adultos": 1344,
+    "obitosMenores": 0,
+    "fonte": "ACSS · Base de Dados de Morbilidade Hospitalar · CORPUS do PÁGINA UM"
+  },
+  {
+    "ano": 2022,
+    "ideacaoF": 114,
+    "ideacaoM": 20,
+    "menores": 381,
+    "adultos": 1268,
+    "obitosMenores": 2,
+    "fonte": "ACSS · Base de Dados de Morbilidade Hospitalar · CORPUS do PÁGINA UM"
+  },
+  {
+    "ano": 2023,
+    "ideacaoF": 81,
+    "ideacaoM": 20,
+    "menores": 348,
+    "adultos": 1252,
+    "obitosMenores": 0,
+    "fonte": "ACSS · Base de Dados de Morbilidade Hospitalar · CORPUS do PÁGINA UM"
+  },
+  {
+    "ano": 2024,
+    "ideacaoF": 89,
+    "ideacaoM": 18,
+    "menores": 268,
+    "adultos": 1113,
+    "obitosMenores": 0,
+    "fonte": "ACSS · Base de Dados de Morbilidade Hospitalar · CORPUS do PÁGINA UM"
+  }
+]
