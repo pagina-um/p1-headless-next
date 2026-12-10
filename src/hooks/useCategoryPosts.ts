@@ -1,5 +1,6 @@
 import { useQuery } from "@urql/next";
 import { GET_POSTS_BY_CATEGORY } from "@/services/wp-graphql";
+import { SPECIAL_CATEGORIES } from "@/constants/categories";
 import { ResultOf } from "gql.tada";
 
 export function useCategoryPosts(
@@ -14,6 +15,7 @@ export function useCategoryPosts(
       categoryId: categoryId,
       postsPerPage,
       excludePostIds,
+      includeCorpusHighlight: categoryId === SPECIAL_CATEGORIES.CORPUS,
     },
   });
   return { fetching, error, data };

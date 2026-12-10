@@ -1,10 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { useQuery } from "urql";
-import {
-  GET_POSTS_BY_CATEGORY,
-  GET_POSTS_BY_CATEGORY_SLUG,
-} from "@/services/wp-graphql";
+import { useCategoryPosts } from "@/hooks/useCategoryPosts";
+import { getCategoryBlockPosts } from "@/services/wp-graphql";
 import {
   Carousel,
   CarouselContent,
@@ -32,23 +29,14 @@ export function CategoryCarouselClient({
   const [after, setAfter] = useState<string | null>(null);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
 
-  const [{ data, fetching, error }] = useQuery({
-    query: GET_POSTS_BY_CATEGORY,
-    variables: {
-      categoryId: block.wpCategoryId,
-      sameCategoryIdAsString: block.wpCategoryId.toString(),
-      postsPerPage: totalPosts,
-      excludePostIds,
-      after: null,
-    },
-  });
+  const { data, fetching, error } = useCategoryPosts(block.wpCategoryId, totalPosts, excludePostIds);
 
   useEffect(() => {
     if (data?.posts?.nodes) {
-      setAllPosts(data.posts.nodes);
+      setAllPosts(getCategoryBlockPosts(data, totalPosts));
       setAfter(data.posts.pageInfo.endCursor);
     }
-  }, [data]);
+  }, [data, totalPosts]);
 
   const loadMorePosts = async () => {
     if (!after || isLoadingMore) return;
@@ -155,7 +143,7 @@ export function CategoryCarouselClient({
                       </h3>
                     </div>
                   </div>
-                  <a href={post.uri!} className="absolute inset-0" />
+                  <a href={post.uri!} aria-label={post.title || undefined} className="absolute inset-0" />
                 </div>
               </CarouselItem>
             );

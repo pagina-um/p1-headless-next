@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { Loader } from "lucide-react";
 import { CategoryBlock as CategoryBlockType } from "../../types";
 import { useCategoryPosts } from "../../hooks/useCategoryPosts";
+import { getCategoryBlockPosts } from "@/services/wp-graphql";
 import { CategoryBlockHeader } from "./CategoryBlockHeader";
 import { CategoryPostList } from "./CategoryPostList";
 import { ErrorMessage } from "../ui/ErrorMessage";
@@ -29,7 +30,7 @@ export function CategoryBlockClient({
     error,
   } = useCategoryPosts(block.wpCategoryId, currentPostsPerPage, excludePostIds);
 
-  const posts = data?.posts?.nodes || [];
+  const posts = getCategoryBlockPosts(data, currentPostsPerPage);
   const category = data?.category;
   if (!block.wpCategoryId) {
     return (

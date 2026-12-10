@@ -1,8 +1,9 @@
 import {
   GET_POSTS_BY_CATEGORY,
-  GET_POSTS_BY_CATEGORY_SLUG,
+  getCategoryBlockPosts,
   getClient,
 } from "@/services/wp-graphql";
+import { SPECIAL_CATEGORIES } from "@/constants/categories";
 import {
   Carousel,
   CarouselContent,
@@ -36,6 +37,7 @@ export async function CategoryCarouselServer({
     sameCategoryIdAsString: block.wpCategoryId.toString(),
     postsPerPage: totalPosts,
     excludePostIds,
+    includeCorpusHighlight: block.wpCategoryId === SPECIAL_CATEGORIES.CORPUS,
   });
   // Throw instead of rendering an inline error: a swallowed error is cached by
   // Next.js as a valid render and served until the next manual purge.
@@ -45,7 +47,7 @@ export async function CategoryCarouselServer({
       { cause: error }
     );
   }
-  const posts = data?.posts?.nodes || [];
+  const posts = getCategoryBlockPosts(data, totalPosts);
   const category = data?.category;
   return (
     <div className={`relative ${className}`}>
@@ -109,7 +111,7 @@ export async function CategoryCarouselServer({
                       </h3>
                     </div>
                   </div>
-                  <a href={post.uri!} className="absolute inset-0" />
+                  <a href={post.uri!} aria-label={post.title || undefined} className="absolute inset-0" />
                 </div>
               </CarouselItem>
             );

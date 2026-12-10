@@ -2,7 +2,8 @@ import React from "react";
 import { CategoryBlock as CategoryBlockType } from "../../types";
 import { CategoryBlockHeader } from "./CategoryBlockHeader";
 import { CategoryPostList } from "./CategoryPostList";
-import { GET_POSTS_BY_CATEGORY, getClient } from "@/services/wp-graphql";
+import { GET_POSTS_BY_CATEGORY, getCategoryBlockPosts, getClient } from "@/services/wp-graphql";
+import { SPECIAL_CATEGORIES } from "@/constants/categories";
 
 export interface CategoryBlockProps {
   block: CategoryBlockType;
@@ -18,6 +19,7 @@ export async function CategoryBlockServer({
     sameCategoryIdAsString: block.wpCategoryId.toString(),
     postsPerPage: block.postsPerPage,
     excludePostIds,
+    includeCorpusHighlight: block.wpCategoryId === SPECIAL_CATEGORIES.CORPUS,
   });
   // Throw instead of degrading to a placeholder: a swallowed error is cached by
   // Next.js as a valid render and served until the next manual purge.
@@ -28,7 +30,7 @@ export async function CategoryBlockServer({
     );
   }
 
-  const posts = data?.posts?.nodes || [];
+  const posts = getCategoryBlockPosts(data, block.postsPerPage);
   const category = data?.category;
 
   if (!block.wpCategoryId) {
