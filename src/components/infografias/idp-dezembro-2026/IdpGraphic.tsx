@@ -71,7 +71,7 @@ export function IdpGraphic({ graphic }: { graphic: Graphic }) {
     <section
       aria-label={title}
       data-idp-graphic={graphic}
-      className="not-prose my-8 w-full min-w-0 border-y border-stone-300 bg-white py-4 text-left font-sans text-stone-900 sm:py-5"
+      className="not-prose my-8 w-full min-w-0 border-y border-stone-300 bg-white p-4 text-left font-sans text-stone-900 sm:px-6 sm:py-5"
     >
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-[11px] uppercase tracking-wider text-stone-600">
         <span className="font-semibold">Caderno Parlamentar</span>
