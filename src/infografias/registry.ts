@@ -27,6 +27,10 @@ export const INFOGRAFIAS: Record<string, Infografia> = {
     title: "Quantos internamentos houve na sua idade?",
     load: () => import("@/app/infografias/corpus-2024-volume/_components/Infografia"),
   },
+  "corpus-2024-infancia": {
+    title: "Da bronquiolite às afecções do apêndice",
+    load: () => import("@/app/infografias/corpus-2024-infancia/_components/Infografia"),
+  },
 };
 
 export function getInfografia(slug: string): Infografia | null {
