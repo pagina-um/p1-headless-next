@@ -34,7 +34,7 @@ describe("Editorial export", () => {
     expect(safeName("../../segredo")).not.toContain("/");
   });
   test("creates a valid stored ZIP with UTF-8 filenames and CRC32", async () => {
-    const bytes = new TextEncoder().encode("123456789");
+    const bytes = new Uint8Array(new TextEncoder().encode("123456789"));
     expect(crc32(bytes)).toBe(0xcbf43926);
     const blob = buildZip([{ name: "artigos/edição.html", bytes }]);
     const v = new DataView(await blob.arrayBuffer());
