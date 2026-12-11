@@ -67,7 +67,7 @@ async function endpoint(params: Record<string, string>, signal: AbortSignal) {
 }
 async function inventory(from: string, to: string, signal: AbortSignal, cutoff?: string): Promise<List> {
   const result: List = { items: [], next: null, cutoff: "", stories: [], infografias: {} };
-  const cursors = new Set<string>(), ids = new Set<number>();
+  const cursors = new Set<string>(), ids = new Map<number, string>();
   let next: string | null = null;
   do {
     const p: Record<string, string> = { kind: "list", from, to };
@@ -79,8 +79,13 @@ async function inventory(from: string, to: string, signal: AbortSignal, cutoff?:
     if (page.cutoff !== cutoff) throw new Error("Hora de fecho inconsistente.");
     if (!next) { result.stories = page.stories || []; result.infografias = page.infografias || {}; }
     for (const item of page.items) {
-      if (ids.has(item.databaseId)) throw new Error("Artigo duplicado na paginação. Repita a recolha.");
-      ids.add(item.databaseId); result.items.push(item);
+      const fingerprint = JSON.stringify([item.slug, item.date, item.dateGmt]);
+      const previous = ids.get(item.databaseId);
+      if (previous !== undefined) {
+        if (previous !== fingerprint) throw new Error("Artigo alterado durante a paginação. Repita a recolha.");
+        continue;
+      }
+      ids.set(item.databaseId, fingerprint); result.items.push(item);
     }
     next = page.next;
     if (next) {
