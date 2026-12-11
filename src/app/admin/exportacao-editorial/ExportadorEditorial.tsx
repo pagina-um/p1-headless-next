@@ -5,7 +5,7 @@ import { csvCell, lisbonDay, MAX_ZIP_BYTES, safeName, SITE, validRange } from "@
 import { editorialBooks, editorialLogo, editorialShop } from "@/services/editorial-export-brand";
 import { buildZip } from "@/services/editorial-export-zip";
 
-type Publication = { databaseId: number; slug: string; date: string; dateGmt?: string | null; url: string };
+type Publication = { databaseId: number; slug: string; title?: string; author?: { node?: { name?: string } }; categories?: { nodes?: { name: string }[] }; date: string; dateGmt?: string | null; url: string };
 type Taxonomy = { databaseId: number; name: string; slug: string; parentDatabaseId?: number };
 type Media = { databaseId?: number; sourceUrl?: string; altText?: string; caption?: string; description?: string; title?: string; srcSet?: string; mediaDetails?: { width?: number; height?: number } };
 type Article = Publication & {
@@ -59,7 +59,7 @@ function escape(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 async function endpoint(params: Record<string, string>, signal: AbortSignal) {
-  const r = await fetch("./exportacao-editorial/dados?" + new URLSearchParams(params), {
+  const r = await fetch("/admin/exportacao-editorial/dados?" + new URLSearchParams(params), {
     credentials: "same-origin", cache: "no-store", signal,
   });
   if (!r.ok) throw new Error("HTTP " + r.status);
@@ -203,8 +203,8 @@ export function ExportadorEditorial() {
         } catch (e) {
           if (signal.aborted) throw e;
           warnings.push(p.url + ": texto integral não recuperado.");
-          rows.push({ id: String(p.databaseId), title: p.slug, author: "", date: p.date, dateGmt: p.dateGmt || "",
-            modified: "", categories: "", tags: "", url: p.url, file: "", status: "TEXTO EM FALTA" });
+          rows.push({ id: String(p.databaseId), title: plain(p.title) || p.slug, author: p.author?.node?.name || "", date: p.date, dateGmt: p.dateGmt || "",
+            modified: "", categories: (p.categories?.nodes || []).map(x => x.name).join(" | "), tags: "", url: p.url, file: "", status: "TEXTO EM FALTA" });
           done++; continue;
         }
         const refs: Record<string, unknown>[] = [];
