@@ -15,7 +15,7 @@ query EditorialInventory($after: String, $range: DateQueryInput!) {
     orderby: [{field: DATE, order: DESC}, {field: SLUG, order: DESC}]
   }) {
     pageInfo { hasNextPage endCursor }
-    nodes { databaseId slug date dateGmt status hasPassword isRestricted isPreview isRevision }
+    nodes { databaseId slug title date dateGmt status hasPassword isRestricted isPreview isRevision author { node { name } } categories(first: 100) { nodes { name } } }
   }
 }`;
 const ARTICLE = `
@@ -34,6 +34,9 @@ query EditorialArticle($id: ID!) {
 type Publication = {
   databaseId: number;
   slug: string;
+  title?: string;
+  author?: { node?: { name?: string } };
+  categories?: { nodes?: { name: string }[] };
   date: string;
   dateGmt?: string | null;
   status?: string | null;
@@ -65,10 +68,18 @@ async function wp<T>(query: string, variables: Record<string, unknown>): Promise
 async function asset(url: string) {
   const permitted = allowedAsset(url, WP_URL);
   if (!permitted) return json({ error: "Origem de imagem não autorizada." }, 400);
-  const response = await fetch(permitted, {
-    cache: "no-store", redirect: "error", signal: AbortSignal.timeout(45000),
-    headers: { Accept: "image/*" },
-  });
+  // Follow redirects only after validating each destination against the same allowlist.
+  let current = permitted;
+  const signal = AbortSignal.timeout(45000);
+  let response = await fetch(current, { cache: "no-store", redirect: "manual", signal, headers: { Accept: "image/*" } });
+  for (let hop = 0; hop < 3 && [301,302,303,307,308].includes(response.status); hop++) {
+    const location = response.headers.get("location");
+    await response.body?.cancel();
+    const next = location && allowedAsset(new URL(location, current).href, WP_URL);
+    if (!next) return json({ error: "Redireccionamento de imagem não autorizado." }, 502);
+    current = next;
+    response = await fetch(current, { cache: "no-store", redirect: "manual", signal, headers: { Accept: "image/*" } });
+  }
   const mime = (response.headers.get("content-type") || "").split(";")[0].trim();
   const length = Number(response.headers.get("content-length") || 0);
   if (!response.ok || !response.body || !/^image\/(?:jpeg|png|gif|webp|avif|svg\+xml|tiff|bmp|x-icon|vnd\.microsoft\.icon)$/i.test(mime)) {
