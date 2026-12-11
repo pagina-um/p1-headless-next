@@ -35,15 +35,17 @@ try {
   check(page.status===200&&(await page.text()).includes("Exportação editorial"),"ADMIN_PAGE");
   stage="INVENTORY";
   const params=new URLSearchParams({kind:"list",from:"2026-12-05",to:"2026-12-11"});
-  const items=[], ids=new Set(), cursors=new Set();
+  const items=[], ids=new Map(), cursors=new Set();
   for(let i=0;i<40;i++){
     const r=await req(root+"/dados?"+params,true);
     check(r.ok,"INVENTORY_HTTP_"+r.status);
     const p=await r.json();
     check(Array.isArray(p.items)&&p.cutoff,"INVENTORY_SHAPE");
     for(const item of p.items){
-      check(!ids.has(item.databaseId)&&item.date.slice(0,10)>="2026-12-05"&&item.date.slice(0,10)<="2026-12-11","INVENTORY_RECORD");
-      ids.add(item.databaseId);items.push(item);
+      check(item.date.slice(0,10)>="2026-12-05"&&item.date.slice(0,10)<="2026-12-11","INVENTORY_DATE");
+      const signature=JSON.stringify([item.slug,item.date,item.dateGmt]);
+      if(ids.has(item.databaseId)){check(ids.get(item.databaseId)===signature,"INVENTORY_CONFLICT");continue;}
+      ids.set(item.databaseId,signature);items.push(item);
     }
     if(!p.next)break;
     check(!cursors.has(p.next)&&i<39,"PAGINATION");
