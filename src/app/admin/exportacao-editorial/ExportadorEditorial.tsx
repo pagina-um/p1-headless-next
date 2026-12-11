@@ -151,7 +151,7 @@ export function ExportadorEditorial() {
     const byUrl = new Map<string, Asset>(), byHash = new Map<string, Asset>();
     let total = 0;
     function add(name: string, data: string | Uint8Array<ArrayBuffer>) {
-      const bytes = typeof data === "string" ? enc.encode(data) : data;
+      const bytes = typeof data === "string" ? new Uint8Array(enc.encode(data)) : data;
       total += bytes.byteLength;
       if (total > MAX_ZIP_BYTES) throw new Error("Arquivo excede 450 MiB. Escolha um intervalo mais curto.");
       entries.push({ name, bytes });
