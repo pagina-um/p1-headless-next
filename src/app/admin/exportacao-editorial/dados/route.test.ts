@@ -15,9 +15,12 @@ const mockFetch = jest.fn();
 const originalFetch = global.fetch;
 
 beforeEach(() => {
+  jest.useFakeTimers({ doNotFake: ["nextTick", "setImmediate", "clearImmediate"] });
+  jest.setSystemTime(new Date("2026-12-11T18:00:00Z"));
   mockFetch.mockReset();
   global.fetch = mockFetch;
 });
+afterEach(() => { jest.useRealTimers(); });
 afterAll(() => { global.fetch = originalFetch; });
 
 const post = { databaseId: 7, slug: "teste", date: "2026-12-11T10:00:00", dateGmt: "2026-12-11T10:00:00",
