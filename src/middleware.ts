@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { editorialExportAuth, editorialExportDenied, EDITORIAL_EXPORT_HEADERS } from "./services/editorial-export-auth";
 import { AUDIENCIAS_PRIVATE_HEADERS, audienciasRequestAuthStatus, isAudienciasPath } from "./services/audiencias-auth";
 import {
   ADMIN_USERNAME,
@@ -9,6 +10,14 @@ import {
 } from "./services/config";
 
 export async function middleware(request: NextRequest) {
+  const editorialPath = request.nextUrl.pathname;
+  if (editorialPath === "/admin/exportacao-editorial" || editorialPath.startsWith("/admin/exportacao-editorial/")) {
+    const auth = editorialExportAuth(request.headers);
+    if (auth !== "ok") return editorialExportDenied(auth);
+    const response = NextResponse.next();
+    for (const [name, value] of Object.entries(EDITORIAL_EXPORT_HEADERS)) response.headers.set(name, value);
+    return response;
+  }
   // Audience data stays private in every environment, including preview builds.
   if (isAudienciasPath(request.nextUrl.pathname)) {
     const pathname = request.nextUrl.pathname;

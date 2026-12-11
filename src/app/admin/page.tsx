@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AdminPanel } from "@/components/admin/AdminPanel";
 import { ADMIN_PASSWORD, ADMIN_USERNAME } from "@/services/config";
 import { headers } from "next/headers";
@@ -33,6 +34,7 @@ export default function AdminPage() {
   if (process.env.NODE_ENV === "production") verifyBasicAuth();
   return (
     <main className="max-w-7xl mx-auto px-4 py-8">
+      <div className="mb-4"><Link href="/admin/exportacao-editorial" prefetch={false} className="inline-flex items-center bg-gray-900 hover:bg-gray-700 text-white px-4 py-2">Exportação editorial · Revistas</Link></div>
       <AdminPanel showPromotions historias={historiasMeta()} />
     </main>
   );
