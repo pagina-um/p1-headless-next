@@ -10,9 +10,9 @@ export const maxDuration = 60;
 
 const LIST = `
 query EditorialInventory($after: String, $range: DateQueryInput!) {
-  posts(first: 30, after: $after, where: {
+  posts(first: 100, after: $after, where: {
     status: PUBLISH, hasPassword: false, dateQuery: $range,
-    orderby: [{field: DATE, order: DESC}, {field: SLUG, order: DESC}]
+    orderby: [{field: DATE, order: DESC}]
   }) {
     pageInfo { hasNextPage endCursor }
     nodes { databaseId slug title date dateGmt status hasPassword isRestricted isPreview isRevision author { node { name } } categories(first: 100) { nodes { name } } }
