@@ -37,6 +37,10 @@ export const SECCOES_PROJECTOS = {
     title: "Justiça & Segurança",
     description: "Consulte processos judiciais e administrativos e decisões dos tribunais. Explore a evolução da criminalidade em Portugal e compare os dados por concelho.",
   },
+  transparencia: {
+    title: "Transparência",
+    description: "Acompanhe o acesso à informação pública em Portugal. Saiba que documentos foram pedidos, a que entidades e com que resultado.",
+  },
   politica: {
     title: "Política",
     description: "Acompanhe o trabalho parlamentar e consulte os registos da Assembleia da República.",
@@ -97,6 +101,18 @@ export interface Projecto {
 
 // Within a section, registry order determines the order shown to readers.
 export const PROJECTOS: Projecto[] = [
+  {
+    slug: "pareceres-cada",
+    seccao: "transparencia",
+    title: "Pareceres da CADA",
+    kicker: "Acesso aos documentos administrativos",
+    description: "Pesquise os pareceres da Comissão de Acesso aos Documentos Administrativos desde 1995. Consulte as queixas e os pedidos de consulta por tema, ano e entidade e compare as instituições mais visadas.",
+    icon: "file-search",
+    color: "#006551",
+    colorDark: "#093F36",
+    publishedAt: "2026-12-12",
+    credits: "PÁGINA UM",
+  },
   {
     slug: "atlas-do-futebol",
     seccao: "desporto",
