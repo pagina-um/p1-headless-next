@@ -28,7 +28,7 @@ async function command(path:string,body:unknown,timeout:number):Promise<unknown>
   return await r.json();
 }
 export async function recordOpening(n:number,source:Source,device:Device,now=new Date()){
-  const r=await command("",["EVAL",INCREMENT_SCRIPT,1,statsKey(n),String(now.getTime()),lisbonDay(now),source,device],1800) as {result?:unknown;error?:unknown};
+  const r=await command("",["EVAL",INCREMENT_SCRIPT,1,statsKey(n),String(now.getTime()),lisbonDay(now),source,device],4000) as {result?:unknown;error?:unknown};
   if(r?.error||Number(r?.result)!==1)throw Error("Counter write failed");
 }
 export async function readStatistics(numbers:number[]):Promise<Stats[]>{
