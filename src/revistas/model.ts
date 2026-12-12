@@ -17,6 +17,9 @@ export const MAX_COVER_LENGTH = 200000;
 
 export function issueId(n: number) { return String(n).padStart(3, "0"); }
 export function issuePath(n: number) { return "/revistas/" + issueId(n); }
+export function readIssuePath(n: number, source?: "homepage" | "arquivo" | "edicao") {
+  return issuePath(n) + "/ler" + (source ? "?origem=" + source : "");
+}
 export function validDate(s: unknown): s is string {
   return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) &&
     Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0,10) === s;

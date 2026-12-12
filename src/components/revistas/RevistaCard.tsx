@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BookOpen, ArrowUpRight } from "lucide-react";
-import { issuePeriod, issueSize, type Revista } from "@/revistas/model";
+import { issuePeriod, issueSize, readIssuePath, type Revista } from "@/revistas/model";
 
 export function MagazineCover({issue,large=false}:{issue:Revista;large?:boolean}) {
   return <Image src={issue.coverUrl || "/icon.png"} alt={"Capa da Revista Semanal, edição n.º "+issue.number}
@@ -20,9 +20,9 @@ export function RevistaCard({issue,isAdmin=false}:{issue:Revista;isAdmin?:boolea
       <span className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-primary-dark"><BookOpen size={16}/> Ler revista <ArrowUpRight size={13}/></span>
     </div>
   </div>;
-  return <div className="h-full min-w-0 border border-gray-200 border-t-4 border-t-primary rounded-md bg-gradient-to-br from-white to-stone-50 shadow-sm overflow-hidden flex flex-col justify-center">
-    {isAdmin ? body : <a className="block hover:bg-stone-100/70 focus-visible:outline focus-visible:outline-primary transition-colors" href={issue.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={"Ler edição n.º "+issue.number+" em PDF"}>{body}</a>}
-    <div className="border-t border-gray-200 px-3 py-2 text-xs text-stone-600">
+  return <div className="h-full min-w-0 border border-[#d9d3cb] border-t-4 border-t-primary rounded-md bg-[#f3f1ed] shadow-sm overflow-hidden flex flex-col justify-center">
+    {isAdmin ? body : <a className="block hover:bg-[#eae6e0] focus-visible:outline focus-visible:outline-primary transition-colors" href={readIssuePath(issue.number,"homepage")} target="_blank" rel="noopener noreferrer" aria-label={"Ler edição n.º "+issue.number+" em PDF"}>{body}</a>}
+    <div className="border-t border-[#d9d3cb] bg-[#ebe7e1] px-3 py-2 text-xs text-stone-600">
       {isAdmin ? "Arquivo das revistas" : <Link className="hover:text-primary hover:underline" href="/revistas">Arquivo das revistas</Link>}
     </div>
   </div>;
