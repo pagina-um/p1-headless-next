@@ -14,6 +14,7 @@ const archiveModule = ts.transpileModule(archiveSource, {
   },
 }).outputText;
 const {
+  applyEdition,
   buildIndex,
   summaryRows,
   filterIndex,
@@ -27,9 +28,10 @@ const {
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const read = (name) =>
   JSON.parse(fs.readFileSync(path.join(dir, name + ".json"), "utf8"));
-const cases = read("casos"),
+const edition = read("edicao");
+const cases = applyEdition(read("casos"), edition.casos),
   documents = read("documentos"),
-  people = read("pessoas"),
+  people = applyEdition(read("pessoas"), edition.pessoas),
   parties = read("partidos"),
   manifest = read("manifesto");
 const records = [...cases, ...documents];
@@ -71,10 +73,10 @@ for (const party of parties) {
     verifyDisplayDate(party.extinguished, `${party.id}.extinguished`);
 }
 
-assert.equal(cases.length, 516);
+assert.equal(cases.length, 524);
 assert.equal(cases.length, manifest.cases);
 assert.equal(documents.length, 1);
-assert.equal(people.length, 607);
+assert.equal(people.length, 611);
 assert.equal(people.length, manifest.people);
 assert.equal(parties.filter((p) => !p.historical).length, 24);
 assert.equal(parties.filter((p) => p.historical).length, 4);
