@@ -1,4 +1,5 @@
 import React from "react";
+import { RevistaPreview } from "../revistas/RevistaPreview";
 import { Layout, Mail, Mic, Tag } from "lucide-react";
 import { StaticBlock as StaticBlockType } from "../../types";
 import { STATIC_BLOCKS } from "../../constants/blocks";
@@ -37,6 +38,10 @@ export function StaticBlock({ block, isAdmin }: StaticBlockProps) {
     gridColumn: `span ${block.gridPosition?.width || 1}`,
     gridRow: `span ${block.gridPosition?.height || 1}`,
   };
+
+  if (block.type === "revistaSemanal") {
+    return <RevistaPreview />;
+  }
 
   if (isDivider) {
     return (

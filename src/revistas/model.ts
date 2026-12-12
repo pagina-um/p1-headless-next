@@ -50,7 +50,7 @@ export function parseMagazine(raw: unknown): Revista {
   if (!pdfUrl) throw new Error("Indique o endereço HTTPS do PDF na Biblioteca Multimédia do PÁGINA UM (Amazon S3).");
   const cover = typeof r.coverUrl === "string" ? r.coverUrl.trim() : "";
   if (cover && !magazineMediaUrl(cover,"image") && !validCoverData(cover) &&
-      !(number === 1 && cover === "/revistas/capa-001.svg"))
+      !(number === 1 && cover === "/revistas/capa-001.webp"))
     throw new Error("Capa inválida. Utilize uma imagem do alojamento do jornal ou carregue um JPEG/PNG/WebP.");
   const headline = typeof r.headline === "string" ? r.headline.trim() : "";
   const description = typeof r.description === "string" ? r.description.trim() : "";

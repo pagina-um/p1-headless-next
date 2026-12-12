@@ -51,6 +51,7 @@ export function PostFooter() {
         {/* Footer Links */}
         <div className="pt-8 border-t border-slate-700">
           <nav className="grid grid-cols-2 md:grid-cols-4 lg:flex lg:flex-wrap lg:justify-center gap-4 lg:gap-3 mb-8">
+            <Link href="/revistas" className="hover:text-primary transition-colors duration-200 text-sm uppercase tracking-wider text-slate-400">Revistas digitais</Link>
             <Link
               href="/contactos"
               className="hover:text-primary transition-colors duration-200 text-sm uppercase tracking-wider text-slate-400"

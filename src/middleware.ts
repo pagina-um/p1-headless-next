@@ -11,7 +11,7 @@ import {
 
 export async function middleware(request: NextRequest) {
   const editorialPath = request.nextUrl.pathname;
-  if (editorialPath === "/admin/exportacao-editorial" || editorialPath.startsWith("/admin/exportacao-editorial/")) {
+  if (editorialPath === "/admin/exportacao-editorial" || editorialPath.startsWith("/admin/exportacao-editorial/") || editorialPath === "/admin/revistas" || editorialPath.startsWith("/admin/revistas/")) {
     const auth = editorialExportAuth(request.headers);
     if (auth !== "ok") return editorialExportDenied(auth);
     const response = NextResponse.next();

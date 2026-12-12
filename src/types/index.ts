@@ -81,6 +81,7 @@ export const STATIC_BLOCK_TYPES = [
   "culturaBanner",
   "projecto",
   "historias",
+  "revistaSemanal",
 ] as const;
 
 export type StaticBlockType = (typeof STATIC_BLOCK_TYPES)[number];

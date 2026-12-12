@@ -9,7 +9,7 @@ export const FIRST_ISSUE: Revista = {
   headline: "Cancro: o país sem números",
   description: "A semana de jornalismo independente do PÁGINA UM, reunida numa revista. Investigações sobre saúde, justiça, ambiente, sociedade, jornalismo de dados e opinião.",
   pdfUrl: "https://p1-media-uploads.s3-accelerate.amazonaws.com/2026%2F12%2FPagina_UM_Revista_Semanal_001.pdf",
-  coverUrl: "/revistas/capa-001.svg",
+  coverUrl: "/revistas/capa-001.webp",
   pages: 118,
   bytes: 44371888,
 };
