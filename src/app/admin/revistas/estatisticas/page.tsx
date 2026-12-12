@@ -6,11 +6,12 @@ import { listRevistas } from "@/revistas/store";
 import { readStatistics } from "@/revistas/analytics-store";
 import { calendarCount, dailySeries, lisbonDay, SOURCES, DEVICES, SOURCE_LABELS, DEVICE_LABELS, WINDOWS, type Stats } from "@/revistas/analytics-core";
 import { issuePeriod } from "@/revistas/model";
+import { StatisticsRefresh } from "@/components/revistas/StatisticsRefresh";
 
 export const dynamic="force-dynamic";
 export const metadata:Metadata={title:"Estatísticas das revistas | PÁGINA UM",robots:{index:false,follow:false}};
 const fmt=(n:number)=>n.toLocaleString("pt-PT");
-const dateTime=(n:number)=>new Intl.DateTimeFormat("pt-PT",{timeZone:"Europe/Lisbon",dateStyle:"short",timeStyle:"short"}).format(new Date(n));
+const dateTime=(n:number)=>new Intl.DateTimeFormat("pt-PT",{timeZone:"Europe/Lisbon",dateStyle:"short",timeStyle:"medium"}).format(new Date(n));
 const root="/admin/revistas/estatisticas";
 function Breakdown({title,items,total}:{title:string;items:{label:string;count:number}[];total:number}){
   return <section className="min-w-0 rounded-md border border-gray-200 bg-white p-4">
@@ -35,7 +36,7 @@ export default async function StatisticsPage({searchParams}:{searchParams:Promis
       <Link href="/admin/revistas" prefetch={false} className="text-sm font-semibold text-primary-dark">‹ Gerir revistas</Link>
       <h1 className="mt-4 font-serif text-3xl font-bold">Estatísticas de leitura</h1>
       <p role="alert" className="mt-4 border border-red-200 bg-white p-4">Não foi possível consultar a base de dados. Os valores não estão disponíveis; não devem ser interpretados como zero.</p>
-      <a href={root} className="mt-4 inline-block underline">Tentar novamente</a>
+      <div className="mt-4"><StatisticsRefresh /></div>
     </main>;
   }
   const q=(await searchParams).edicao;
@@ -56,7 +57,7 @@ export default async function StatisticsPage({searchParams}:{searchParams:Promis
     <div className="flex flex-wrap items-center justify-between gap-3">
       <Link href="/admin/revistas" prefetch={false} className="text-sm font-semibold text-primary-dark hover:underline">‹ Gerir revistas</Link>
       <div className="flex flex-wrap gap-3">
-        <a href={root+qs} className="rounded border border-stone-300 bg-white px-3 py-2 text-sm font-semibold">Actualizar</a>
+        <StatisticsRefresh />
         <a href={root+"/csv"+qs} className="rounded bg-stone-900 px-3 py-2 text-sm font-semibold text-white">Exportar CSV</a>
       </div>
     </div>
