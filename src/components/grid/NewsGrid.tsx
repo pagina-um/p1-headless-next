@@ -1,4 +1,5 @@
 import { Block, StoryBlock } from "@/types";
+import { RevistaBlockServer } from "../revistas/RevistaBlock.server";
 import { NewsStoryServer } from "../blocks/NewsStory/NewsStory.server";
 import { StaticBlock as StaticBlockComponent } from "../blocks/StaticBlock";
 import { CulturaBannerServer } from "../blocks/CulturaBanner.server";
@@ -142,6 +143,8 @@ export async function NewsGrid({ blocks = [] }: NewsGridProps) {
               )
             ) : block.blockType === "static" && block.type === "culturaBanner" ? (
               <CulturaBannerServer block={block} />
+            ) : block.blockType === "static" && block.type === "revistaSemanal" ? (
+              <RevistaBlockServer />
             ) : block.blockType === "static" && block.type === "historias" ? (
               <HistoriasBlockServer block={block} />
             ) : (

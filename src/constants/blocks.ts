@@ -104,6 +104,12 @@ export const STATIC_BLOCKS: Record<string, StaticBlockDefinition> = {
       "Cartão do projecto especial escolhido em src/config/destaques.ts (blocoHomepage).",
     defaultSize: { width: 3, height: 3 },
   },
+  revistaSemanal: {
+    type: "revistaSemanal",
+    title: "Revista Semanal",
+    content: "Capa e ligação directa à edição mais recente. Actualiza-se quando é publicada uma revista.",
+    defaultSize: { width: 4, height: 4 },
+  },
   historias: {
     type: "historias",
     title: "Histórias do repositório",
