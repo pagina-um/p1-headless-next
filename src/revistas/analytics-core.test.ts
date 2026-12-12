@@ -33,3 +33,10 @@ test("consistent snapshots and calendar aggregation",()=>{
   expect(dailySeries([a,b],"2026-12-13",2)).toEqual([{day:"2026-12-12",count:2},{day:"2026-12-13",count:0}]);
   expect(()=>decodeStats(1,{total:5})).toThrow();
 });
+
+test("messaging-app webviews are readers, bare link-preview agents are not",()=>{
+  expect(shouldCount(req({"user-agent":browser+" WhatsApp/2.26.1"}),"production")).toBe(true);
+  expect(shouldCount(req({"user-agent":browser+" Telegram/12.0"}),"production")).toBe(true);
+  expect(shouldCount(req({"user-agent":"WhatsApp/2.26.1"}),"production")).toBe(false);
+  expect(shouldCount(req({"user-agent":"TelegramBot (like TwitterBot)"}),"production")).toBe(false);
+});
