@@ -6,7 +6,7 @@ export type Device=typeof DEVICES[number];
 export const SOURCE_LABELS:Record<Source,string>={homepage:"Homepage",arquivo:"Arquivo",edicao:"Página da edição",social:"Redes sociais",pesquisa:"Motores de pesquisa",externo:"Outros sites",directo:"Directo / desconhecido"};
 export const DEVICE_LABELS:Record<Device,string>={telemovel:"Telemóvel",tablet:"Tablet",computador:"Computador",desconhecido:"Não identificado"};
 const hosts=new Set(["paginaum.pt","www.paginaum.pt"]);
-const bot=/bot\b|crawler|spider|slurp|facebookexternalhit|whatsapp|telegram|preview|headless|curl\/|wget\/|python-requests|go-http-client|lighthouse|uptimerobot|monitoring|^node$|^undici$/i;
+const bot=/bot\b|crawler|spider|slurp|facebookexternalhit|telegrambot|preview|headless|curl\/|wget\/|python-requests|go-http-client|lighthouse|uptimerobot|monitoring|^node$|^undici$/i;
 export function lisbonDay(date:Date){
   const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);
   const p=(type:string)=>parts.find(x=>x.type===type)?.value||"";
@@ -18,7 +18,7 @@ export function shiftDay(day:string,offset:number){
 export function shouldCount(r:Request,env:string|undefined){
   if(env!=="production"||r.method!=="GET"||!hosts.has(new URL(r.url).hostname))return false;
   const h=r.headers,ua=h.get("user-agent")||"";
-  if(!ua||bot.test(ua)||h.has("range")||h.has("authorization"))return false;
+  if(!ua||bot.test(ua)||/^(WhatsApp|Telegram)(?:[\s\/]|$)/i.test(ua)||h.has("range")||h.has("authorization"))return false;
   if(["purpose","sec-purpose","x-purpose","x-moz"].some(k=>/prefetch|prerender|preview/i.test(h.get(k)||"")))return false;
   if(["next-router-prefetch","next-router-segment-prefetch","rsc"].some(k=>h.has(k)))return false;
   return (!h.has("sec-fetch-mode")||h.get("sec-fetch-mode")==="navigate")&&(!h.has("sec-fetch-dest")||h.get("sec-fetch-dest")==="document");
