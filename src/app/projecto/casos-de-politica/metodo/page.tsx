@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { projectoMetadata } from "@/projectos/registry";
 import { BASE, PROTOTYPE, SLUG, formatDate } from "../_lib/archive";
-import { manifest } from "../_lib/data";
+import { cases, manifest } from "../_lib/data";
 import { Downloads, SourceLink } from "../_components/Common";
 export const metadata = {
   ...projectoMetadata(SLUG),
@@ -21,7 +21,7 @@ export default function Page() {
           históricas identificadas nas fichas.
         </p>
         <p>
-          Esta edição contém {manifest.cases} casos, incluindo sete decisões
+          Esta edição contém {manifest.cases} casos, incluindo {cases.filter((r) => r.topic === "Contas partidárias").length} decisões
           sobre contas partidárias, e {manifest.documents} documento oficial de
           consulta. Inclui {manifest.people} pessoas, {manifest.currentParties}{" "}
           partidos actuais e {manifest.historicalParties} históricos. As fontes

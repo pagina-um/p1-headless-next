@@ -1,20 +1,22 @@
 import { createHash } from "node:crypto";
 import casesJSON from "../data/casos.json";
+import editionJSON from "../data/edicao.json";
 import documentsJSON from "../data/documentos.json";
 import partiesJSON from "../data/partidos.json";
 import peopleJSON from "../data/pessoas.json";
 import localImages from "../data/fotografias-locais.json";
 import manifestJSON from "../data/manifesto.json";
 import type { CaseRecord, Party, Person } from "./types";
-import { buildIndex, summaryRows } from "./archive";
+import { applyEdition, buildIndex, summaryRows } from "./archive";
 
 // Import this module only in server pages and the download route.
-export const cases = casesJSON as CaseRecord[];
+export const cases = applyEdition(casesJSON as CaseRecord[], editionJSON.casos as CaseRecord[]);
 export const documents = documentsJSON as CaseRecord[];
 export const records = [...cases, ...documents];
 export const parties = partiesJSON as Party[];
 const cachedImages = new Set(localImages);
-export const people: Person[] = (peopleJSON as Person[]).map((person) => {
+const editionPeople = applyEdition(peopleJSON as Person[], editionJSON.pessoas as Person[]);
+export const people: Person[] = editionPeople.map((person) => {
   const source = person.portraitSource;
   if (!source?.imageUrl) return person;
   const key = createHash("sha256").update(source.imageUrl).digest("hex").slice(0, 24);

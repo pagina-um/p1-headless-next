@@ -1,0 +1,1567 @@
+{
+  "casos": [
+    {
+      "id": "socrates-marques",
+      "parties": [
+        "PS"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Acusações e julgamentos",
+      "status": "Julgamento principal em curso · apensação recusada",
+      "date": "2026-12-11",
+      "dateLabel": "2026-12-11",
+      "datePrecision": "day",
+      "dateKind": "Despacho que recusa a apensação",
+      "year": 2026,
+      "title": "José Sócrates: julgamento da Operação Marquês e decisão sobre processo conexo",
+      "summary": "Em 11 de Dezembro, a juíza Susana Seca recusou juntar ao julgamento principal da Operação Marquês o processo secundário contra José Sócrates e Carlos Santos Silva. Ordenou a devolução dos autos ao juiz titular do Juízo 18 do Tribunal Central Criminal de Lisboa.",
+      "detail": "O julgamento principal começou em 3 de Julho de 2025. Em Janeiro de 2026, a Relação de Lisboa decidiu um conflito anterior a favor do julgamento separado. Em 27 de Outubro, o juiz Rúben Vieira determinou a remessa dos autos secundários para o processo principal. No despacho de 11 de Dezembro, consultado pelo Observador, Susana Seca considerou já ter decidido a apensação e ordenou a devolução do processo 16017/21.9T8LSB. Sócrates tem negado a prática de crimes.",
+      "affiliation": "PS · antigo secretário-geral e primeiro-ministro. Desfiliou-se em 2018. A associação é histórica, não uma indicação de militância actual.",
+      "finality": "O despacho de 11 de Dezembro decide a tramitação. Não aprecia a culpa dos arguidos. Um eventual novo conflito de competência ficou por confirmar.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "122/13.8TELSB",
+      "court": "Tribunal Central Criminal de Lisboa",
+      "location": "",
+      "topic": "",
+      "procedureType": "",
+      "reference": "Observador · despacho de Susana Seca de 11 de Dezembro",
+      "sourceName": "Imprensa · consulta de despacho",
+      "source": {
+        "label": "Observador · despacho de Susana Seca de 11 de Dezembro",
+        "href": "https://observador.pt/2026/12/11/marques-juiza-susana-seca-volta-a-recusar-juntar-processo-secundario-de-socrates-e-santos-silva-ao-julgamento-do-caso-principal/"
+      },
+      "checkedAt": "2026-12-12",
+      "researchBatch": "",
+      "related": [
+        "socrates-freeport-arquivamento",
+        "socrates-licenciatura-inquerito",
+        "socrates-estado-indemnizacao-segredo-justica"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "jose-socrates",
+          "name": "José Sócrates",
+          "fullName": "",
+          "role": "Antigo primeiro-ministro e secretário-geral do PS. Arguido no processo principal da Operação Marquês.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2018-05-04",
+          "dateLabel": "2018-05-04",
+          "datePrecision": "day",
+          "text": "Saída do PS noticiada pela RTP."
+        },
+        {
+          "date": "2025-07-03",
+          "dateLabel": "2025-07-03",
+          "datePrecision": "day",
+          "text": "Início do julgamento do processo principal."
+        },
+        {
+          "date": "2026-01-09",
+          "dateLabel": "2026-01-09",
+          "datePrecision": "day",
+          "text": "A Lusa noticia a decisão da Relação de Lisboa de manter separado o processo secundário."
+        },
+        {
+          "date": "2026-10-27",
+          "dateLabel": "2026-10-27",
+          "datePrecision": "day",
+          "text": "Despacho do processo secundário determina remessa para o principal após trânsito."
+        },
+        {
+          "date": "2026-12-11",
+          "dateLabel": "2026-12-11",
+          "datePrecision": "day",
+          "text": "Susana Seca recusa a apensação e manda devolver os autos ao Juízo 18."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Observador · despacho sobre o processo secundário",
+          "href": "https://observador.pt/2026/10/28/operacao-marques-juiz-recusa-iniciar-julgamento-do-caso-secundario-e-remete-autos-para-o-processo-principal/",
+          "kind": "Imprensa · consulta de despacho"
+        },
+        {
+          "label": "Renascença / Lusa · contexto do processo principal",
+          "href": "https://rr.pt/noticia/pais/2026/10/19/operacao-marques-jose-socrates-comeca-a-ser-julgado-por-branqueamento/489714/",
+          "kind": "Imprensa · Lusa"
+        },
+        {
+          "label": "RTP Arquivos · saída do PS",
+          "href": "https://arquivos.rtp.pt/conteudos/jose-socrates-abandona-o-ps/",
+          "kind": "Imprensa"
+        },
+        {
+          "label": "Lusa / DIÁRIO de Notícias da Madeira · decisão da Relação sobre a separação dos processos",
+          "href": "https://www.dnoticias.pt/2026/1/9/476786-relacao-decide-que-processo-pequeno-deve-ser-julgado-em-separado",
+          "kind": "Imprensa · decisão consultada pela Lusa"
+        },
+        {
+          "label": "Observador · despacho de Susana Seca de 11 de Dezembro",
+          "href": "https://observador.pt/2026/12/11/marques-juiza-susana-seca-volta-a-recusar-juntar-processo-secundario-de-socrates-e-santos-silva-ao-julgamento-do-caso-principal/",
+          "kind": "Imprensa · consulta de despacho"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "socrates-estado-indemnizacao-segredo-justica",
+      "parties": [
+        "PS"
+      ],
+      "category": "Casos",
+      "nature": "Administrativo",
+      "phase": "Decisões administrativas",
+      "status": "Pedido parcialmente procedente em primeira instância · recurso anunciado pelo Ministério Público",
+      "date": "2026-06-29",
+      "dateLabel": "2026-06-29",
+      "datePrecision": "day",
+      "dateKind": "Divulgação pública da sentença",
+      "year": 2026,
+      "title": "Segredo de justiça na Operação Marquês — Estado condenado a indemnizar José Sócrates",
+      "summary": "O Tribunal Administrativo de Círculo de Lisboa atribuiu a José Sócrates 15.000 euros por danos não patrimoniais causados pela divulgação de informação protegida por segredo de justiça. Rejeitou o pedido relativo à duração do inquérito criminal.",
+      "detail": "O antigo primeiro-ministro pediu 205.000 euros ao Estado. A sentença reconheceu a responsabilidade civil do Estado pela divulgação de actos da investigação e deixou por identificar a pessoa que transmitiu a informação. Em 30 de Junho, a Procuradoria-Geral da República confirmou ao Correio da Manhã a intenção de recorrer.",
+      "affiliation": "PS · antigo secretário-geral e primeiro-ministro. Desfiliou-se em 2018. A associação é histórica, não uma indicação de militância actual. Nesta acção, Sócrates figura como autor e o Estado como réu.",
+      "finality": "Sentença de primeira instância. A interposição efectiva do recurso, o seu eventual desfecho e o pagamento da indemnização ficaram por confirmar.",
+      "penalty": "Indemnização de 15.000 euros a cargo do Estado.",
+      "amount": 15000,
+      "caseNumber": "",
+      "court": "Tribunal Administrativo de Círculo de Lisboa",
+      "location": "Lisboa",
+      "topic": "",
+      "procedureType": "",
+      "reference": "RTP · sentença do Tribunal Administrativo de Círculo de Lisboa, divulgada em 29 de Junho",
+      "sourceName": "Imprensa · sentença citada",
+      "source": {
+        "label": "RTP · sentença do Tribunal Administrativo de Círculo de Lisboa, divulgada em 29 de Junho",
+        "href": "https://www.rtp.pt/noticias/pais/operacao-marques-tribunal-condena-estado-a-pagar-15-mil-euros-a-socrates-por-violacoes-do-segredo-de-justica_n1750298"
+      },
+      "checkedAt": "2026-12-12",
+      "researchBatch": "",
+      "related": [
+        "socrates-marques"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "jose-socrates",
+          "name": "José Sócrates",
+          "fullName": "",
+          "role": "Autor da acção de responsabilidade civil contra o Estado. Antigo primeiro-ministro.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-06-29",
+          "dateLabel": "2026-06-29",
+          "datePrecision": "day",
+          "text": "Divulgada a sentença que julga a acção parcialmente procedente."
+        },
+        {
+          "date": "2026-06-30",
+          "dateLabel": "2026-06-30",
+          "datePrecision": "day",
+          "text": "A Procuradoria-Geral da República anuncia a intenção de recorrer."
+        }
+      ],
+      "sources": [
+        {
+          "label": "RTP · sentença do Tribunal Administrativo de Círculo de Lisboa, divulgada em 29 de Junho",
+          "href": "https://www.rtp.pt/noticias/pais/operacao-marques-tribunal-condena-estado-a-pagar-15-mil-euros-a-socrates-por-violacoes-do-segredo-de-justica_n1750298",
+          "kind": "Imprensa · sentença citada"
+        },
+        {
+          "label": "Correio da Manhã · Procuradoria-Geral da República anuncia recurso, 30 de Junho",
+          "href": "https://www.cmjornal.pt/portugal/detalhe/mp-vai-recorrer-da-condenacao-do-estado-a-pagar-15-mil-euros-a-socrates",
+          "kind": "Imprensa · confirmação da PGR"
+        },
+        {
+          "label": "RTP Arquivos · saída do PS",
+          "href": "https://arquivos.rtp.pt/conteudos/jose-socrates-abandona-o-ps/",
+          "kind": "Imprensa"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "coelho-difamacao",
+      "parties": [
+        "PTP"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Condenações criminais",
+      "status": "Condenação · pena de prisão suspensa",
+      "date": "2020-03-04",
+      "dateLabel": "2020-03-04",
+      "datePrecision": "day",
+      "dateKind": "Acórdão descrito pela Lusa",
+      "year": 2020,
+      "title": "José Manuel Coelho: Relação suspendeu a execução de três anos e meio de prisão",
+      "summary": "O antigo deputado e dirigente do PTP foi condenado por difamação agravada e desobediência qualificada. Em recurso, a pena deixou de ser efectiva.",
+      "detail": "A sentença de Julho de 2019 aplicara três anos e seis meses de prisão efectiva. O acórdão de 4 de Março de 2020 suspendeu a execução por igual período, condicionada ao pagamento de indemnizações. O arquivo destaca a alteração em recurso, sem apresentar como actual a ordem inicial de prisão efectiva.",
+      "affiliation": "PTP · antigo deputado e dirigente do partido na Madeira, conforme a notícia.",
+      "finality": "Decisão em recurso documentada por notícia que descreve o acórdão. Trânsito e cumprimento das condições não verificados. No processo europeu 40764/20, o TEDH considerou a pena desproporcionada. A defesa admitiu pedir a revisão. A decisão europeia consta de ficha própria.",
+      "penalty": "3 anos e 6 meses de prisão, com execução suspensa. Indemnizações de 28.000 euros indicadas na notícia.",
+      "amount": null,
+      "caseNumber": "",
+      "court": "",
+      "location": "",
+      "topic": "",
+      "procedureType": "",
+      "reference": "Jornal Económico / Lusa · decisão da Relação",
+      "sourceName": "Imprensa · Lusa com acesso ao acórdão",
+      "source": {
+        "label": "Jornal Económico / Lusa · decisão da Relação",
+        "href": "https://jornaleconomico.sapo.pt/noticias/tribunal-da-relacao-suspendeu-pena-de-tres-anos-e-meio-de-prisao-de-jose-manuel-coelho-ex-dirigente-do-ptp-555449/"
+      },
+      "checkedAt": "2026-12-08",
+      "researchBatch": "",
+      "related": [
+        "coelho-garcia-pereira",
+        "garajau-pedra-absolvicao",
+        "vieira-coelho-portugal-tedh-difamacao"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "jose-manuel-coelho",
+          "name": "José Manuel Coelho",
+          "fullName": "",
+          "role": "Antigo deputado e dirigente do PTP na Madeira. Condenado por difamação agravada e desobediência qualificada.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-07-05",
+          "dateLabel": "2019-07-05",
+          "datePrecision": "day",
+          "text": "Sentença de primeira instância determina prisão efectiva."
+        },
+        {
+          "date": "2020-03-04",
+          "dateLabel": "2020-03-04",
+          "datePrecision": "day",
+          "text": "Relação suspende a execução da pena."
+        },
+        {
+          "date": "2026-01-13",
+          "dateLabel": "2026-01-13",
+          "datePrecision": "day",
+          "text": "O TEDH considera que a sanção aplicada violou a liberdade de expressão."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Tribunal Europeu dos Direitos Humanos · Vieira Coelho c. Portugal, 13 de Janeiro de 2026",
+          "href": "https://hudoc.echr.coe.int/?i=001-247831",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "RTP Madeira · decisão europeia e reacção da defesa, 13 de Janeiro de 2026",
+          "href": "https://madeira.rtp.pt/politica/tribunal-europeu-diz-que-coelho-foi-vitima-de-interferencia-no-seu-direito-a-liberdade-de-expressao/",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Jornal Económico / Lusa · decisão da Relação",
+          "href": "https://jornaleconomico.sapo.pt/noticias/tribunal-da-relacao-suspendeu-pena-de-tres-anos-e-meio-de-prisao-de-jose-manuel-coelho-ex-dirigente-do-ptp-555449/",
+          "kind": "Imprensa · Lusa com acesso ao acórdão"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "lima-rosalina-ribeiro",
+      "parties": [
+        "PSD"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Acusações e julgamentos",
+      "status": "Em julgamento · pedido de prescrição rejeitado",
+      "date": "2026-11-27",
+      "dateLabel": "2026-11-27",
+      "datePrecision": "day",
+      "dateKind": "Data da notícia sobre a testemunha e a próxima sessão",
+      "year": 2026,
+      "title": "Duarte Lima: julgamento pela morte de Rosalina Ribeiro",
+      "summary": "O julgamento de Duarte Lima pela morte de Rosalina Ribeiro começou em Sintra em 5 de Novembro de 2026. Na sessão de 26 de Novembro, o tribunal voltou a pedir apoio ao Ministério dos Negócios Estrangeiros para localizar testemunhas no Brasil. A quarta sessão ficou marcada para 15 de Dezembro, às 13h45.",
+      "detail": "A acusação respeita ao homicídio ocorrido no Brasil em 2009. Na sessão de 19 de Novembro de 2026, o tribunal rejeitou o pedido de prescrição da defesa. O julgamento prosseguiu com a produção de prova.",
+      "affiliation": "PSD · antigo deputado e líder parlamentar. A imputação respeita a factos posteriores ao exercício desse cargo.",
+      "finality": "O julgamento decorre em primeira instância. A quarta sessão estava anunciada para 15 de Dezembro de 2026, às 13h45.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "",
+      "court": "Tribunal de Sintra",
+      "location": "",
+      "topic": "",
+      "procedureType": "",
+      "reference": "Lusa / DIÁRIO de Notícias da Madeira · sessão de julgamento de 26-11-2026",
+      "sourceName": "Imprensa · Lusa",
+      "source": {
+        "label": "Lusa / DIÁRIO de Notícias da Madeira · sessão de julgamento de 26-11-2026",
+        "href": "https://www.dnoticias.pt/2026/11/26/514421-tribunal-pede-ajuda-ao-mne-para-localizar-testemunhas-no-caso-de-duarte-lima/"
+      },
+      "checkedAt": "2026-12-08",
+      "researchBatch": "history-2026-11-20",
+      "related": [
+        "lima-homeland"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "duarte-lima",
+          "name": "Duarte Lima",
+          "fullName": "",
+          "role": "Antigo deputado e líder parlamentar do PSD; arguido.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-09-23",
+          "dateLabel": "2026-09-23",
+          "datePrecision": "day",
+          "text": "DN noticia recepção de documentos e vídeos enviados pelo Brasil."
+        },
+        {
+          "date": "2026-11-05",
+          "dateLabel": "2026-11-05",
+          "datePrecision": "day",
+          "text": "Início do julgamento."
+        },
+        {
+          "date": "2026-11-19",
+          "dateLabel": "2026-11-19",
+          "datePrecision": "day",
+          "text": "Tribunal rejeita a prescrição e prossegue a prova."
+        },
+        {
+          "date": "2026-11-26",
+          "dateLabel": "2026-11-26",
+          "datePrecision": "day",
+          "text": "Na terceira sessão do julgamento, o tribunal volta a solicitar apoio ao Ministério dos Negócios Estrangeiros para localizar testemunhas no Brasil."
+        },
+        {
+          "date": "2026-11-27",
+          "dateLabel": "2026-11-27",
+          "datePrecision": "day",
+          "text": "O gestor de fortunas Michel Canals declara ao Observador que não recebeu a notificação para depor. O jornal indica 15 de Dezembro como data da quarta sessão."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Observador · testemunha esclarece falta de notificação e jornal indica a próxima sessão, 27 de Novembro de 2026",
+          "href": "https://observador.pt/2026/11/27/duarte-lima-gestor-de-fortunas-suico-nao-apareceu-para-depor-porque-nao-foi-notificado-pelo-tribunal-de-sintra/",
+          "kind": "Imprensa nacional"
+        },
+        {
+          "label": "Lusa / DIÁRIO de Notícias da Madeira · sessão de julgamento de 26-11-2026",
+          "href": "https://www.dnoticias.pt/2026/11/26/514421-tribunal-pede-ajuda-ao-mne-para-localizar-testemunhas-no-caso-de-duarte-lima/",
+          "kind": "Imprensa · Lusa"
+        },
+        {
+          "label": "Diário de Notícias · documentação e marcação do julgamento",
+          "href": "https://www.dn.pt/sociedade/julgamento-do-ex-deputado-duarte-lima-vai-avanar-acusado-pelo-homicdio-de-rosalina-ribeiro-no-brasil",
+          "kind": "Imprensa nacional"
+        },
+        {
+          "label": "RTP · início do julgamento e posição da defesa",
+          "href": "https://www.rtp.pt/noticias/pais/duarte-lima-comeca-a-ser-julgado-pelo-homicidio-de-rosalina-ribeiro_n1777000",
+          "kind": "Imprensa nacional"
+        },
+        {
+          "label": "Observador · sessão de 19 de Novembro de 2026",
+          "href": "https://observador.pt/especiais/prescricao-chumbada-e-a-chamada-para-o-rio-de-janeiro-as-duas-derrotas-de-duarte-lima-em-tribunal/",
+          "kind": "Imprensa nacional"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "gaudencio-nortada",
+      "parties": [
+        "PSD"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Acusações e julgamentos",
+      "status": "Em julgamento · alegações finais marcadas para 7 de Janeiro de 2027",
+      "date": "2026-11-24",
+      "dateLabel": "2026-11-24",
+      "datePrecision": "day",
+      "dateKind": "Data do adiamento das alegações finais",
+      "year": 2026,
+      "title": "Alexandre Gaudêncio: Operação Nortada em julgamento",
+      "summary": "A baixa médica do procurador levou ao adiamento das alegações finais da Operação Nortada. A nova data é 7 de Janeiro de 2027. Entre os oito arguidos estão Alexandre Gaudêncio, antigo presidente da Câmara da Ribeira Grande, e Hernâni Costa, antigo presidente da Junta da Matriz.",
+      "detail": "O julgamento começou em 9 de Junho de 2026. A pronúncia abrangeu abuso de poderes, peculato, corrupção passiva e danificação ou subtracção de documento. As notícias descrevem alegados favorecimentos em apoios e contratação municipal. Gaudêncio negou favorecimentos. Hernâni Costa, antigo presidente da Junta da Matriz e do IROA, é também arguido. Quatro dos 12 inicialmente acusados não foram pronunciados; não são tratados como estando em julgamento.",
+      "affiliation": "PSD · Gaudêncio foi presidente da Câmara e líder do PSD/Açores. A imprensa identifica Hernâni Costa como militante à data dos factos.",
+      "finality": "O julgamento prosseguia na data do adiamento. A última marcação documentada para as alegações finais é 7 de Janeiro de 2027.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "",
+      "court": "Juízo Central Cível e Criminal de Ponta Delgada",
+      "location": "Ribeira Grande, Açores",
+      "topic": "",
+      "procedureType": "",
+      "reference": "Açoriano Oriental · adiamento das alegações finais, 24 de Novembro de 2026",
+      "sourceName": "Imprensa regional",
+      "source": {
+        "label": "Açoriano Oriental · adiamento das alegações finais, 24 de Novembro de 2026",
+        "href": "https://www.acorianooriental.pt/noticia/adiadas-alegacoes-finais-da-operacao-nortada-para-7-de-janeiro-382370"
+      },
+      "checkedAt": "2026-12-08",
+      "researchBatch": "history-2026-11-20",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "alexandre-gaudencio",
+          "name": "Alexandre Gaudêncio",
+          "fullName": "",
+          "role": "Antigo presidente da Câmara da Ribeira Grande.",
+          "proceduralStatus": {
+            "code": "arguido",
+            "label": "Arguido em julgamento",
+            "asOf": "2026-11-24",
+            "source": {
+              "label": "Açoriano Oriental · adiamento das alegações finais, 24 de Novembro de 2026",
+              "href": "https://www.acorianooriental.pt/noticia/adiadas-alegacoes-finais-da-operacao-nortada-para-7-de-janeiro-382370"
+            }
+          }
+        },
+        {
+          "id": "hernani-costa",
+          "name": "Hernâni Costa",
+          "fullName": "",
+          "role": "Antigo presidente da Junta da Matriz e do IROA; arguido.",
+          "proceduralStatus": {
+            "code": "arguido",
+            "label": "Arguido em julgamento",
+            "asOf": "2026-11-24",
+            "source": {
+              "label": "Açoriano Oriental · adiamento das alegações finais, 24 de Novembro de 2026",
+              "href": "https://www.acorianooriental.pt/noticia/adiadas-alegacoes-finais-da-operacao-nortada-para-7-de-janeiro-382370"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-02-24",
+          "dateLabel": "2025-02-24",
+          "datePrecision": "day",
+          "text": "Pronúncia parcial: oito arguidos seguem para julgamento."
+        },
+        {
+          "date": "2026-06-09",
+          "dateLabel": "2026-06-09",
+          "datePrecision": "day",
+          "text": "Início do julgamento; Gaudêncio nega favorecimentos."
+        },
+        {
+          "date": "2026-10-27",
+          "dateLabel": "2026-10-27",
+          "datePrecision": "day",
+          "text": "Alegações finais anunciadas para 24 de Novembro."
+        },
+        {
+          "date": "2026-11-24",
+          "dateLabel": "2026-11-24",
+          "datePrecision": "day",
+          "text": "A sessão das alegações finais foi adiada para 7 de Janeiro de 2027 devido a baixa médica do procurador."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Açoriano Oriental · adiamento das alegações finais, 24 de Novembro de 2026",
+          "href": "https://www.acorianooriental.pt/noticia/adiadas-alegacoes-finais-da-operacao-nortada-para-7-de-janeiro-382370",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "RTP Açores · nova data das alegações finais, 24 de Novembro de 2026",
+          "href": "https://acores.rtp.pt/politica/operacao-nortada-alegacoes-finais-adiadas-por-baixa-medica-do-procurador-da-republica/",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Açoriano Oriental · andamento de Outubro de 2026",
+          "href": "https://www.acorianooriental.pt/noticia/alegacoes-finais-do-processo-nortada-marcadas-para-dia-24-de-novembro-381503",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "RTP Açores · início do julgamento e defesa",
+          "href": "https://acores.rtp.pt/politica/julgamento-nortada-gaudencio-nega-qualquer-tipo-de-favorecimento/",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Diário de Leiria / Agências · pronúncia e não pronúncias",
+          "href": "https://www.diarioleiria.pt/2025/02/24/autarca-da-ribeira-grande-vai-a-julgamento-no-caso-operacao-nortada/",
+          "kind": "Imprensa · agências"
+        },
+        {
+          "label": "Açoriano Oriental · intervenientes no julgamento",
+          "href": "https://www.acorianooriental.pt/noticia/alexandre-gaudencio-realca-que-se-fosse-hoje-teria-procedido-de-forma-diferente-378032",
+          "kind": "Imprensa regional"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "vortex-espinho-reis-pinto-moreira",
+      "parties": [
+        "PS",
+        "PSD"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Acusações e julgamentos",
+      "status": "Em julgamento · leitura prevista para 21 de Dezembro, às 10h30",
+      "date": "2026-12-09",
+      "dateLabel": "2026-12-09",
+      "datePrecision": "day",
+      "dateKind": "Publicação das respostas do juiz presidente do colectivo",
+      "year": 2026,
+      "title": "Vórtex: Miguel Reis e Pinto Moreira aguardam acórdão no processo de Espinho",
+      "summary": "Miguel Reis e Joaquim Pinto Moreira, antigos presidentes da Câmara de Espinho, aguardam o acórdão no processo dos licenciamentos urbanísticos. Em resposta ao Observador, o juiz Carlos Azevedo admitiu a possibilidade de novo adiamento da leitura marcada para 21 de Dezembro, às 10h30.",
+      "detail": "A acusação atribui a Miguel Reis crimes de corrupção passiva e prevaricação e a Joaquim Pinto Moreira corrupção passiva, tráfico de influência e violação de regras urbanísticas. O juiz de instrução confirmou a acusação em Novembro de 2023. O julgamento começou em Setembro de 2024. O pedido de condenação do Ministério Público nas alegações não é uma decisão do tribunal.",
+      "affiliation": "Miguel Reis foi presidente da Câmara pelo PS. Joaquim Pinto Moreira presidiu à autarquia e foi deputado pelo PSD.",
+      "finality": "Em 10 de Dezembro, a última marcação documentada continuava a ser 21 de Dezembro. O juiz esclareceu que uma eventual alteração seria formalizada no processo e comunicada aos intervenientes.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "1536/22.8KRPRT",
+      "court": "Tribunal de Espinho / Tribunal de Santa Maria da Feira",
+      "location": "Espinho",
+      "topic": "",
+      "procedureType": "",
+      "reference": "MP · acusação de 10 Julho 2023",
+      "sourceName": "Comunicado oficial",
+      "source": {
+        "label": "MP · acusação de 10 Julho 2023",
+        "href": "https://pgreg-porto.ministeriopublico.pt/destaque/corrupcao-ativa-e-passiva-prevaricacao-acusacao-ministerio-publico-no-diap-regional-do-0"
+      },
+      "checkedAt": "2026-12-10",
+      "researchBatch": "round11-arguidos-2026-11-20",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "miguel-reis",
+          "name": "Miguel Reis",
+          "fullName": "",
+          "role": "Antigo presidente da Câmara de Espinho pelo PS; arguido em julgamento.",
+          "proceduralStatus": {
+            "code": "arguido",
+            "label": "Arguido em julgamento; acórdão ainda não proferido na fonte",
+            "asOf": "2026-11-02",
+            "source": {
+              "label": "Fonte do estatuto processual",
+              "href": "https://observador.pt/2026/11/02/vortex-leitura-do-acordao-marcada-para-dezembro-depois-de-quatro-adiamentos/"
+            }
+          }
+        },
+        {
+          "id": "joaquim-pinto-moreira",
+          "name": "Joaquim Pinto Moreira",
+          "fullName": "",
+          "role": "Antigo presidente da Câmara de Espinho e antigo deputado do PSD; arguido em julgamento.",
+          "proceduralStatus": {
+            "code": "arguido",
+            "label": "Arguido em julgamento; acórdão ainda não proferido na fonte",
+            "asOf": "2026-11-02",
+            "source": {
+              "label": "Fonte do estatuto processual",
+              "href": "https://observador.pt/2026/11/02/vortex-leitura-do-acordao-marcada-para-dezembro-depois-de-quatro-adiamentos/"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-07-10",
+          "dateLabel": "2023-07-10",
+          "datePrecision": "day",
+          "text": "Dedução de acusação."
+        },
+        {
+          "date": "2023-11-24",
+          "dateLabel": "2023-11-24",
+          "datePrecision": "day",
+          "text": "Pronúncia para julgamento."
+        },
+        {
+          "date": "2024-09-05",
+          "dateLabel": "2024-09-05",
+          "datePrecision": "day",
+          "text": "Início do julgamento."
+        },
+        {
+          "date": "2026-10-26",
+          "dateLabel": "2026-10-26",
+          "datePrecision": "day",
+          "text": "O juiz marca a continuação da audiência para 21 de Dezembro, às 10h30, com previsão de leitura do acórdão, segundo o despacho consultado pela Lusa."
+        },
+        {
+          "date": "2026-11-02",
+          "dateLabel": "2026-11-02",
+          "datePrecision": "day",
+          "text": "Noticiada a marcação da leitura para Dezembro, após quatro adiamentos."
+        },
+        {
+          "date": "2026-12-06",
+          "dateLabel": "2026-12-06",
+          "datePrecision": "day",
+          "text": "O Observador noticia que o acórdão continua por ler e descreve o contraditório sobre a alteração não substancial dos factos. A leitura permanece prevista para 21 de Dezembro."
+        },
+        {
+          "date": "2026-12-09",
+          "dateLabel": "2026-12-09",
+          "datePrecision": "day",
+          "text": "O Observador publica as respostas do juiz presidente do colectivo sobre a possibilidade de nova alteração da data de leitura."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Observador · acompanhamento do processo e contraditório das defesas, 6 de Dezembro de 2026",
+          "href": "https://observador.pt/especiais/vortex-leitura-da-sentenca-esta-pendente-ha-9-meses-devido-a-acumulacao-de-cargos-de-juiz-presidente/",
+          "kind": "Imprensa nacional"
+        },
+        {
+          "label": "MP · acusação de 10 Julho 2023",
+          "href": "https://pgreg-porto.ministeriopublico.pt/destaque/corrupcao-ativa-e-passiva-prevaricacao-acusacao-ministerio-publico-no-diap-regional-do-0",
+          "kind": "Comunicado oficial"
+        },
+        {
+          "label": "MP · pronúncia de 24 Novembro 2023",
+          "href": "https://pgreg-porto.ministeriopublico.pt/destaque/corrupcao-ativa-e-passiva-prevaricacao-pronuncia-ministerio-publico-no-juizo-de-instrucao",
+          "kind": "Comunicado oficial"
+        },
+        {
+          "label": "Observador / Lusa · nova data para leitura do acórdão, 2 Novembro 2026",
+          "href": "https://observador.pt/2026/11/02/vortex-leitura-do-acordao-marcada-para-dezembro-depois-de-quatro-adiamentos/",
+          "kind": "Imprensa"
+        },
+        {
+          "label": "ECO · identificação partidária e contexto, 1 Setembro 2026",
+          "href": "https://eco.sapo.pt/2026/09/01/do-marques-ao-caso-besa-casos-mediaticos-fazem-rentree-no-palco-da-justica/",
+          "kind": "Imprensa"
+        },
+        {
+          "label": "CM · defesa de Pinto Moreira pede absolvição, 9 Janeiro 2026",
+          "href": "https://www.cmjornal.pt/sociedade/detalhe/nao-ha-uma-escuta-que-mostre-pinto-moreira-a-pedir-dinheiro-defesa-pede-absolvicao-do-ex-deputado-na-operacao-vortex",
+          "kind": "Imprensa"
+        },
+        {
+          "label": "Observador · respostas escritas do juiz Carlos Azevedo, 9 de Dezembro de 2026",
+          "href": "https://observador.pt/2026/12/09/vortex-juiz-presidente-admite-voltar-a-adiar-a-leitura-da-sentenca-que-esta-pendente-ha-9-meses/",
+          "kind": "Imprensa"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "medio-tejo-centro-hospitalar-recurso-financeiro",
+      "parties": [
+        "PS"
+      ],
+      "category": "Casos",
+      "nature": "Financeira",
+      "phase": "Acusações e julgamentos",
+      "status": "Recurso ordinário de responsabilidade financeira distribuído",
+      "date": "2026-11-23",
+      "dateLabel": "2026-11-23",
+      "datePrecision": "day",
+      "dateKind": "Distribuição do recurso na 3.ª Secção",
+      "year": 2026,
+      "title": "Médio Tejo — Casimiro Ramos e quatro outros demandados recorrem ao Tribunal de Contas",
+      "summary": "A 3.ª Secção do Tribunal de Contas distribuiu o recurso de cinco demandados no processo sobre o antigo Centro Hospitalar do Médio Tejo. Entre os recorrentes está Casimiro Ramos, antigo presidente do conselho de administração e antigo deputado do PS.",
+      "detail": "A auditoria abrange os anos de 2016 ao primeiro semestre de 2025. O processo de primeira instância identificou dez demandados. O recurso deu entrada em 18 de Novembro de 2026 e foi distribuído em 23 de Novembro.",
+      "affiliation": "Deputado pelo PS nas VII e VIII legislaturas, Casimiro Ramos presidiu à Comissão Política Concelhia de Arruda dos Vinhos. A documentação partidária respeita a este recorrente.",
+      "finality": "A distribuição identifica os recorrentes. O teor da decisão de primeira instância e o resultado do recurso permanecem por apurar.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "27/2025-JRF · recurso 5/2026-RO",
+      "court": "Tribunal de Contas · 3.ª Secção",
+      "location": "Médio Tejo",
+      "topic": "",
+      "procedureType": "",
+      "reference": "Tribunal de Contas · distribuição do recurso em 23 de Novembro de 2026",
+      "sourceName": "Documento oficial",
+      "source": {
+        "label": "Tribunal de Contas · distribuição do recurso em 23 de Novembro de 2026",
+        "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx"
+      },
+      "checkedAt": "2026-12-08",
+      "researchBatch": "revisao-2026-12-08",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "casimiro-ramos",
+          "name": "Casimiro Ramos",
+          "fullName": "Casimiro Francisco Ramos",
+          "role": "Antigo presidente do conselho de administração do Centro Hospitalar do Médio Tejo e antigo deputado do PS.",
+          "proceduralStatus": {
+            "code": "recorrente",
+            "label": "Demandado em primeira instância e recorrente",
+            "asOf": "2026-11-23",
+            "source": {
+              "label": "Tribunal de Contas · distribuição do recurso em 23 de Novembro de 2026",
+              "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-12-09",
+          "dateLabel": "2025-12-09",
+          "datePrecision": "day",
+          "text": "Distribuição do processo de responsabilidade financeira, com dez demandados."
+        },
+        {
+          "date": "2026-11-18",
+          "dateLabel": "2026-11-18",
+          "datePrecision": "day",
+          "text": "Entrada do recurso ordinário de cinco demandados."
+        },
+        {
+          "date": "2026-11-23",
+          "dateLabel": "2026-11-23",
+          "datePrecision": "day",
+          "text": "Distribuição do recurso na 3.ª Secção."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Tribunal de Contas · distribuição do recurso em 23 de Novembro de 2026",
+          "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Tribunal de Contas · distribuição do processo 27/2025-JRF",
+          "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao-anos-anteriores.aspx",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Tribunal de Contas · tabelas de audiência do processo do Médio Tejo",
+          "href": "https://www.tcontas.pt/pt-pt/Transparencia/TabelasJulgamentos/Paginas/tabelas-de-julgamentos.aspx",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Diário da República · nomeação para a presidência do Centro Hospitalar do Médio Tejo",
+          "href": "https://diariodarepublica.pt/dr/detalhe/despacho/5853-2021-165106005",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Assembleia da República · Casimiro Ramos, deputado eleito por Lisboa pelo PS",
+          "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=1176",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Acção Socialista · presidência da concelhia de Arruda dos Vinhos, 9 de Maio de 2002, p. 16",
+          "href": "https://as.ps.pt/pdf/2002/as1153.pdf#page=16",
+          "kind": "Imprensa partidária"
+        }
+      ],
+      "mandate": null,
+      "entityCases": [
+        {
+          "name": "Centro Hospitalar do Médio Tejo, EPE",
+          "kind": "public",
+          "type": "Entidade pública empresarial",
+          "municipality": "Médio Tejo",
+          "people": [
+            "Casimiro Ramos"
+          ],
+          "connection": "O recurso decorre do processo de responsabilidade financeira relativo ao antigo Centro Hospitalar, actual ULS do Médio Tejo.",
+          "entityEvidence": [
+            {
+              "person": "",
+              "party": "",
+              "description": "O despacho identifica o Centro Hospitalar como entidade pública empresarial.",
+              "period": "2021",
+              "source": {
+                "label": "Diário da República · nomeação para a presidência do Centro Hospitalar do Médio Tejo",
+                "href": "https://diariodarepublica.pt/dr/detalhe/despacho/5853-2021-165106005"
+              }
+            }
+          ],
+          "roleEvidence": [
+            {
+              "person": "Casimiro Ramos",
+              "party": "",
+              "description": "Nomeado presidente do conselho de administração.",
+              "period": "2021",
+              "source": {
+                "label": "Diário da República · nomeação para a presidência do Centro Hospitalar do Médio Tejo",
+                "href": "https://diariodarepublica.pt/dr/detalhe/despacho/5853-2021-165106005"
+              }
+            }
+          ],
+          "membershipEvidence": [
+            {
+              "person": "Casimiro Ramos",
+              "party": "PS",
+              "description": "Identificado como presidente da Comissão Política Concelhia de Arruda dos Vinhos.",
+              "period": "Maio de 2002",
+              "source": {
+                "label": "Acção Socialista · presidência da concelhia de Arruda dos Vinhos, 9 de Maio de 2002, p. 16",
+                "href": "https://as.ps.pt/pdf/2002/as1153.pdf#page=16"
+              }
+            }
+          ],
+          "politicalRoleEvidence": [
+            {
+              "person": "Casimiro Ramos",
+              "party": "PS",
+              "description": "Eleito deputado por Lisboa pelo PS.",
+              "period": "VII e VIII legislaturas",
+              "source": {
+                "label": "Assembleia da República · Casimiro Ramos, deputado eleito por Lisboa pelo PS",
+                "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=1176"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ana-gomes-aguiar-branco-estaleiros-arquivamento",
+      "parties": [
+        "PS"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Arquivamentos",
+      "status": "Inquérito arquivado pelo Ministério Público",
+      "date": "2019-11-21",
+      "dateLabel": "2019-11-21",
+      "datePrecision": "day",
+      "dateKind": "Data do despacho de arquivamento",
+      "year": 2019,
+      "title": "Estaleiros de Viana — Ministério Público arquiva queixa de Aguiar-Branco contra Ana Gomes",
+      "summary": "O DIAP de Lisboa arquivou a queixa por difamação apresentada pelo então ministro da Defesa, José Pedro Aguiar-Branco, e pela sua sociedade de advogados contra a eurodeputada Ana Gomes. Em causa estavam declarações num debate televisivo sobre os Estaleiros Navais de Viana do Castelo.",
+      "detail": "O Parlamento Europeu manteve a imunidade de Ana Gomes em Novembro de 2014. Depois do fim do mandato, o Ministério Público ouviu-a como arguida. O despacho de 21 de Novembro de 2019 enquadrou as declarações no exercício da liberdade de expressão. A imprensa divulgou o arquivamento em 4 de Dezembro.",
+      "affiliation": "Ana Gomes foi eleita para o Parlamento Europeu pelo PS. José Pedro Aguiar-Branco interveio como queixoso.",
+      "finality": "Despacho de arquivamento do inquérito pelo Ministério Público.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "8773/13.4TDLSB",
+      "court": "DIAP de Lisboa · 3.ª Secção",
+      "location": "Lisboa",
+      "topic": "",
+      "procedureType": "",
+      "reference": "DIAP de Lisboa · despacho de arquivamento de 21 de Novembro de 2019, p. 7, cópia disponibilizada por Ana Gomes",
+      "sourceName": "Documento oficial",
+      "source": {
+        "label": "DIAP de Lisboa · despacho de arquivamento de 21 de Novembro de 2019, p. 7, cópia disponibilizada por Ana Gomes",
+        "href": "https://www.anagomes.eu/PublicDocs/8dddf80a-918d-43f4-af19-7be98f883b22.pdf"
+      },
+      "checkedAt": "2026-12-08",
+      "researchBatch": "revisao-2026-12-08",
+      "related": [
+        "ana-gomes-atlantida-nao-pronuncia"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "ana-gomes",
+          "name": "Ana Gomes",
+          "fullName": "Ana Maria Rosa Martins Gomes",
+          "role": "Eurodeputada à data das declarações. Ouvida como arguida depois do fim do mandato.",
+          "proceduralStatus": {
+            "code": "arquivado",
+            "label": "Inquérito arquivado",
+            "asOf": "2019-11-21",
+            "source": {
+              "label": "DIAP de Lisboa · despacho de arquivamento de 21 de Novembro de 2019, p. 7, cópia disponibilizada por Ana Gomes",
+              "href": "https://www.anagomes.eu/PublicDocs/8dddf80a-918d-43f4-af19-7be98f883b22.pdf"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2013-11-29",
+          "dateLabel": "2013-11-29",
+          "datePrecision": "day",
+          "text": "Declarações em debate televisivo sobre os estaleiros."
+        },
+        {
+          "date": "2014-11-13",
+          "dateLabel": "2014-11-13",
+          "datePrecision": "day",
+          "text": "O Parlamento Europeu decide manter a imunidade."
+        },
+        {
+          "date": "2019-11-21",
+          "dateLabel": "2019-11-21",
+          "datePrecision": "day",
+          "text": "O DIAP de Lisboa arquiva o inquérito."
+        },
+        {
+          "date": "2019-12-04",
+          "dateLabel": "2019-12-04",
+          "datePrecision": "day",
+          "text": "A Lusa noticia o despacho."
+        }
+      ],
+      "sources": [
+        {
+          "label": "DIAP de Lisboa · despacho de arquivamento de 21 de Novembro de 2019, p. 7, cópia disponibilizada por Ana Gomes",
+          "href": "https://www.anagomes.eu/PublicDocs/8dddf80a-918d-43f4-af19-7be98f883b22.pdf",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Lusa / 24 Notícias · divulgação do arquivamento, 4 de Dezembro de 2019",
+          "href": "https://24noticias.sapo.pt/atualidade/artigos/ministerio-publico-arquiva-queixa-de-aguiar-branco-contra-ana-gomes-por-difamacao",
+          "kind": "Imprensa · Lusa"
+        },
+        {
+          "label": "Parlamento Europeu · decisão sobre a imunidade, 13 de Novembro de 2014",
+          "href": "https://eur-lex.europa.eu/legal-content/PT/TXT/PDF/?uri=CELEX%3A52014DP0046",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Parlamento Europeu · Ana Gomes, eleita pelo PS",
+          "href": "https://historicalarchives.europarl.europa.eu/en/members/ana-gomes",
+          "kind": "Documento oficial"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "ana-gomes-atlantida-nao-pronuncia",
+      "parties": [
+        "PS"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Arquivamentos",
+      "status": "Não pronúncia confirmada em recurso",
+      "date": "2022-04-04",
+      "dateLabel": "2022-04-04",
+      "datePrecision": "day",
+      "dateKind": "Data do acórdão da Relação",
+      "year": 2022,
+      "title": "Ferry Atlântida — Relação confirma não pronúncia de Ana Gomes",
+      "summary": "A Relação de Guimarães rejeitou o recurso de Pluris Investments, Mystic Cruises e DouroAzul contra a decisão de não levar Ana Gomes a julgamento. As três empresas tinham deduzido acusação particular por declarações acerca da venda do ferry Atlântida.",
+      "detail": "As declarações foram publicadas numa entrevista de 29 de Abril de 2016. O Parlamento Europeu manteve a imunidade da então deputada em 2017. O Juízo Local Criminal de Peso da Régua considerou insuficientes os indícios relativos aos três crimes de ofensa a pessoa colectiva. A Relação manteve a não pronúncia.",
+      "affiliation": "Ana Gomes representava o PS no Parlamento Europeu à data da entrevista.",
+      "finality": "Não pronúncia mantida pela Relação de Guimarães. O acórdão consultado não contém certidão de trânsito.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "430/16.6T9LSB.G2",
+      "court": "Tribunal da Relação de Guimarães · Secção Penal",
+      "location": "Peso da Régua",
+      "topic": "",
+      "procedureType": "",
+      "reference": "Relação de Guimarães · acórdão de 4 de Abril de 2022, cópia disponibilizada por Ana Gomes",
+      "sourceName": "Documento oficial",
+      "source": {
+        "label": "Relação de Guimarães · acórdão de 4 de Abril de 2022, cópia disponibilizada por Ana Gomes",
+        "href": "https://www.anagomes.eu/PublicDocs/d00a3d87-14cb-4ce0-84b7-c3e1e2c88bfa.pdf"
+      },
+      "checkedAt": "2026-12-08",
+      "researchBatch": "revisao-2026-12-08",
+      "related": [
+        "ana-gomes-aguiar-branco-estaleiros-arquivamento",
+        "ana-gomes-ferreira-escroque",
+        "ana-gomes-ferreira-aviacao"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "ana-gomes",
+          "name": "Ana Gomes",
+          "fullName": "Ana Maria Rosa Martins Gomes",
+          "role": "Eurodeputada à data das declarações.",
+          "proceduralStatus": {
+            "code": "nao-pronunciada",
+            "label": "Não pronúncia confirmada em recurso",
+            "asOf": "2022-04-04",
+            "source": {
+              "label": "Relação de Guimarães · acórdão de 4 de Abril de 2022, cópia disponibilizada por Ana Gomes",
+              "href": "https://www.anagomes.eu/PublicDocs/d00a3d87-14cb-4ce0-84b7-c3e1e2c88bfa.pdf"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2016-04-29",
+          "dateLabel": "2016-04-29",
+          "datePrecision": "day",
+          "text": "Publicação da entrevista sobre a venda do ferry."
+        },
+        {
+          "date": "2017-11-30",
+          "dateLabel": "2017-11-30",
+          "datePrecision": "day",
+          "text": "O Parlamento Europeu mantém a imunidade de Ana Gomes."
+        },
+        {
+          "date": "2022-04-04",
+          "dateLabel": "2022-04-04",
+          "datePrecision": "day",
+          "text": "A Relação rejeita o recurso das três empresas e mantém a não pronúncia."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Relação de Guimarães · acórdão de 4 de Abril de 2022, cópia disponibilizada por Ana Gomes",
+          "href": "https://www.anagomes.eu/PublicDocs/d00a3d87-14cb-4ce0-84b7-c3e1e2c88bfa.pdf",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Parlamento Europeu · decisão sobre a imunidade de Ana Gomes, 30 de Novembro de 2017",
+          "href": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv%3AOJ.C_.2018.356.01.0137.01.ENG",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Parlamento Europeu · Ana Gomes, eleita pelo PS",
+          "href": "https://historicalarchives.europarl.europa.eu/en/members/ana-gomes",
+          "kind": "Documento oficial"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "tc-407-2026-mais-corvo",
+      "parties": [
+        "PPM"
+      ],
+      "category": "Casos",
+      "nature": "Contra-ordenacional",
+      "phase": "Condenações contra-ordenacionais",
+      "status": "Coimas confirmadas pelo Tribunal Constitucional",
+      "date": "2026-05-05",
+      "dateLabel": "2026-05-05",
+      "datePrecision": "day",
+      "dateKind": "Data do acórdão do Tribunal Constitucional",
+      "year": 2026,
+      "title": "Mais Corvo — Constitucional confirma coimas ao PPM e a Paulo Estêvão",
+      "summary": "O Tribunal Constitucional confirmou a coima de 4.388,10 euros ao PPM e a de 438,81 euros a Paulo Estêvão, mandatário financeiro da campanha Mais Corvo nas eleições regionais açorianas de 2020.",
+      "detail": "As contas da coligação PPM/CDS-PP incluíam uma contribuição partidária de 11.110 euros sem a certificação exigida e duas despesas de refeições de 300 e 349,90 euros sem comprovativos. O plenário julgou improcedentes os recursos do PPM e do mandatário financeiro.",
+      "affiliation": "Paulo Estêvão foi presidente do PPM e exerceu a função de mandatário financeiro da campanha. Os recorrentes neste acórdão são o PPM e Paulo Estêvão.",
+      "finality": "O plenário do Tribunal Constitucional confirmou as duas coimas aplicadas pela Entidade das Contas e Financiamentos Políticos.",
+      "penalty": "4.388,10 euros ao PPM e 438,81 euros a Paulo Estêvão.",
+      "amount": null,
+      "caseNumber": "1237/25 · Acórdão 407/2026",
+      "court": "Tribunal Constitucional · plenário",
+      "location": "Corvo, Açores",
+      "topic": "Contas partidárias",
+      "procedureType": "",
+      "reference": "Tribunal Constitucional · Acórdão 407/2026, publicado no Diário da República em 1 de Junho",
+      "sourceName": "Documento oficial",
+      "source": {
+        "label": "Tribunal Constitucional · Acórdão 407/2026, publicado no Diário da República em 1 de Junho",
+        "href": "https://diariodarepublica.pt/dr/detalhe/acordao/407-2026-1128499585"
+      },
+      "checkedAt": "2026-12-08",
+      "researchBatch": "revisao-2026-12-08",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "paulo-estevao",
+          "name": "Paulo Estêvão",
+          "fullName": "Paulo Jorge Abraços Estêvão",
+          "role": "Mandatário financeiro da campanha Mais Corvo, antigo presidente do PPM.",
+          "proceduralStatus": {
+            "code": "coima-confirmada",
+            "label": "Coima pessoal de 438,81 euros confirmada em recurso",
+            "asOf": "2026-05-05",
+            "source": {
+              "label": "Tribunal Constitucional · Acórdão 407/2026, publicado no Diário da República em 1 de Junho",
+              "href": "https://diariodarepublica.pt/dr/detalhe/acordao/407-2026-1128499585"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-10-25",
+          "dateLabel": "2020-10-25",
+          "datePrecision": "day",
+          "text": "Eleições para a Assembleia Legislativa da Região Autónoma dos Açores."
+        },
+        {
+          "date": "2025-07-09",
+          "dateLabel": "2025-07-09",
+          "datePrecision": "day",
+          "text": "A Entidade das Contas aplica as coimas."
+        },
+        {
+          "date": "2026-05-05",
+          "dateLabel": "2026-05-05",
+          "datePrecision": "day",
+          "text": "O Tribunal Constitucional confirma as duas coimas."
+        },
+        {
+          "date": "2026-06-01",
+          "dateLabel": "2026-06-01",
+          "datePrecision": "day",
+          "text": "Publicação do acórdão no Diário da República."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Tribunal Constitucional · Acórdão 407/2026, publicado no Diário da República em 1 de Junho",
+          "href": "https://diariodarepublica.pt/dr/detalhe/acordao/407-2026-1128499585",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "RTP / Lusa · percurso de Paulo Estêvão na direcção do PPM",
+          "href": "https://www.rtp.pt/noticias/politica/paulo-estevao-nao-concorre-mas-ppm-indica-o-como-candidato-a-primeiro-ministro_n1644982",
+          "kind": "Imprensa · Lusa"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "mpt-contas-anuais-2017-jose-inacio-faria",
+      "parties": [
+        "MPT"
+      ],
+      "category": "Casos",
+      "nature": "Contra-ordenacional",
+      "phase": "Condenações contra-ordenacionais",
+      "status": "Coima pessoal confirmada em recurso · reclamação indeferida",
+      "date": "2026-10-07",
+      "dateLabel": "2026-10-07",
+      "datePrecision": "day",
+      "dateKind": "Data da decisão sobre as nulidades e o pedido de reforma",
+      "year": 2026,
+      "title": "Contas de 2017 do MPT — Constitucional mantém coima pessoal de 8.578 euros a José Inácio Faria",
+      "summary": "O Tribunal Constitucional manteve a coima de 8.578 euros aplicada a José Inácio Faria pela falta de entrega das contas anuais de 2017 do Partido da Terra. O antigo eurodeputado era o responsável financeiro do partido.",
+      "detail": "A Entidade das Contas e Financiamentos Políticos decidiu o procedimento em Março de 2023. Em Maio de 2026, o Constitucional confirmou a coima pessoal no recurso de Faria. Em Outubro, o plenário indeferiu as nulidades e o pedido de reforma. Os dois acórdãos pertencem ao mesmo processo.",
+      "affiliation": "José Inácio Faria foi eurodeputado eleito pelo MPT entre 2014 e 2019 e responsável financeiro do partido nas contas anuais em causa.",
+      "finality": "O acórdão sobre a reclamação foi publicado em 9 de Novembro de 2026. A data de trânsito não foi apurada.",
+      "penalty": "Coima pessoal de 8.578 euros a José Inácio Faria.",
+      "amount": 8578,
+      "caseNumber": "761/2023 · Acórdãos 459/2026 e 849/2026",
+      "court": "Tribunal Constitucional · plenário",
+      "location": "Portugal",
+      "topic": "Contas partidárias",
+      "procedureType": "",
+      "reference": "Tribunal Constitucional · Acórdão 849/2026, reclamação decidida em 7 de Outubro",
+      "sourceName": "Documento oficial",
+      "source": {
+        "label": "Tribunal Constitucional · Acórdão 849/2026, reclamação decidida em 7 de Outubro",
+        "href": "https://diariodarepublica.pt/dr/detalhe/acordao/849-2026-1192521086"
+      },
+      "checkedAt": "2026-12-08",
+      "researchBatch": "revisao-2026-12-08",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "jose-inacio-faria",
+          "name": "José Inácio Faria",
+          "fullName": "José Inácio da Silva Ramos Antunes de Faria",
+          "role": "Antigo eurodeputado e responsável financeiro do MPT.",
+          "proceduralStatus": {
+            "code": "coima-confirmada",
+            "label": "Coima pessoal de 8.578 euros confirmada",
+            "asOf": "2026-05-19",
+            "source": {
+              "label": "Tribunal Constitucional · Acórdão 459/2026, recurso da coima decidido em 19 de Maio",
+              "href": "https://diariodarepublica.pt/dr/detalhe/acordao/459-2026-1134465190"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-03-22",
+          "dateLabel": "2023-03-22",
+          "datePrecision": "day",
+          "text": "Decisão sancionatória da Entidade das Contas e Financiamentos Políticos."
+        },
+        {
+          "date": "2026-05-19",
+          "dateLabel": "2026-05-19",
+          "datePrecision": "day",
+          "text": "O Tribunal Constitucional confirma a coima individual."
+        },
+        {
+          "date": "2026-10-07",
+          "dateLabel": "2026-10-07",
+          "datePrecision": "day",
+          "text": "O plenário indefere as nulidades e o pedido de reforma."
+        },
+        {
+          "date": "2026-11-09",
+          "dateLabel": "2026-11-09",
+          "datePrecision": "day",
+          "text": "Publicação do segundo acórdão no Diário da República."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Tribunal Constitucional · Acórdão 849/2026, reclamação decidida em 7 de Outubro",
+          "href": "https://diariodarepublica.pt/dr/detalhe/acordao/849-2026-1192521086",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Tribunal Constitucional · Acórdão 459/2026, recurso da coima decidido em 19 de Maio",
+          "href": "https://diariodarepublica.pt/dr/detalhe/acordao/459-2026-1134465190",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Parlamento Europeu · mandato de José Inácio Faria pelo Partido da Terra",
+          "href": "https://www.europarl.europa.eu/meps/pt/125101/JOSE+INACIO_FARIA/history/8",
+          "kind": "Documento oficial"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "vieira-coelho-portugal-tedh-difamacao",
+      "parties": [
+        "PTP"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Decisões internacionais",
+      "status": "TEDH declara violação da liberdade de expressão por Portugal",
+      "date": "2026-01-13",
+      "dateLabel": "2026-01-13",
+      "datePrecision": "day",
+      "dateKind": "Data do acórdão do TEDH",
+      "year": 2026,
+      "title": "Madeira — TEDH dá razão a José Manuel Coelho sobre a pena de prisão por difamação",
+      "summary": "O Tribunal Europeu dos Direitos Humanos considerou desproporcionada a pena de prisão aplicada ao antigo deputado regional José Manuel Coelho. Mesmo depois de suspensa pela Relação de Lisboa, a sanção violou a liberdade de expressão garantida pelo artigo 10.º da Convenção.",
+      "detail": "O processo português incidiu sobre crimes de difamação agravada e desobediência qualificada. O TEDH declarou inadmissível a queixa relativa às garantias de defesa. Coelho não apresentou pedido de reparação e o tribunal europeu não fixou indemnização.",
+      "affiliation": "José Manuel Coelho foi deputado regional e dirigente do PTP. Neste processo foi requerente contra o Estado português.",
+      "finality": "Decisão europeia sobre a proporcionalidade da sanção. A defesa admitiu pedir revisão em Portugal. As fontes consultadas não documentam uma revisão da condenação portuguesa.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "40764/20",
+      "court": "Tribunal Europeu dos Direitos Humanos · 4.ª Secção",
+      "location": "Madeira / Estrasburgo",
+      "topic": "",
+      "procedureType": "",
+      "reference": "Tribunal Europeu dos Direitos Humanos · Vieira Coelho c. Portugal, 13 de Janeiro de 2026",
+      "sourceName": "Documento oficial",
+      "source": {
+        "label": "Tribunal Europeu dos Direitos Humanos · Vieira Coelho c. Portugal, 13 de Janeiro de 2026",
+        "href": "https://hudoc.echr.coe.int/?i=001-247831"
+      },
+      "checkedAt": "2026-12-08",
+      "researchBatch": "revisao-2026-12-08",
+      "related": [
+        "coelho-difamacao"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "jose-manuel-coelho",
+          "name": "José Manuel Coelho",
+          "fullName": "",
+          "role": "Antigo deputado regional e requerente no Tribunal Europeu dos Direitos Humanos.",
+          "proceduralStatus": {
+            "code": "requerente",
+            "label": "Requerente perante o TEDH",
+            "asOf": "2026-01-13",
+            "source": {
+              "label": "Tribunal Europeu dos Direitos Humanos · Vieira Coelho c. Portugal, 13 de Janeiro de 2026",
+              "href": "https://hudoc.echr.coe.int/?i=001-247831"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-07-05",
+          "dateLabel": "2019-07-05",
+          "datePrecision": "day",
+          "text": "Condenação penal em primeira instância na Madeira."
+        },
+        {
+          "date": "2020-03-04",
+          "dateLabel": "2020-03-04",
+          "datePrecision": "day",
+          "text": "A Relação de Lisboa suspende a execução da pena de prisão."
+        },
+        {
+          "date": "2026-01-13",
+          "dateLabel": "2026-01-13",
+          "datePrecision": "day",
+          "text": "O TEDH declara que Portugal violou o artigo 10.º da Convenção."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Tribunal Europeu dos Direitos Humanos · Vieira Coelho c. Portugal, 13 de Janeiro de 2026",
+          "href": "https://hudoc.echr.coe.int/?i=001-247831",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Ministério Público · índice de acórdãos do TEDH relativos a Portugal",
+          "href": "https://dcjri.ministeriopublico.pt/faq/acordaos-relativos-portugal",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "RTP Madeira · decisão europeia e reacção da defesa, 13 de Janeiro de 2026",
+          "href": "https://madeira.rtp.pt/politica/tribunal-europeu-diz-que-coelho-foi-vitima-de-interferencia-no-seu-direito-a-liberdade-de-expressao/",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Jornal Económico / Lusa · decisão da Relação",
+          "href": "https://jornaleconomico.sapo.pt/noticias/tribunal-da-relacao-suspendeu-pena-de-tres-anos-e-meio-de-prisao-de-jose-manuel-coelho-ex-dirigente-do-ptp-555449/",
+          "kind": "Imprensa · Lusa com acesso ao acórdão"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "francisco-assis-guerreiro-imunidade",
+      "parties": [
+        "PS"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Acusações e julgamentos",
+      "status": "Abertura de instrução requerida · imunidade parlamentar levantada",
+      "date": "2026-09-15",
+      "dateLabel": "2026-09-15",
+      "datePrecision": "day",
+      "dateKind": "Data da decisão do Parlamento Europeu",
+      "year": 2026,
+      "title": "Francisco Assis — Parlamento Europeu levanta imunidade após queixa de Alexandre Guerreiro",
+      "summary": "O Parlamento Europeu levantou a imunidade de Francisco Assis a pedido do juiz de instrução de Almada. O Ministério Público arquivara a queixa por alegada difamação agravada. O queixoso, Alexandre Guerreiro, contestou o arquivamento e requereu a abertura de instrução.",
+      "detail": "A queixa tem origem em declarações de Março de 2022, quando Assis presidia ao Conselho Económico e Social. O Ministério Público entendeu que as declarações estavam abrangidas pela liberdade de expressão e considerou a exposição pública dos dois intervenientes. Em 2026, o juiz requereu ao Parlamento Europeu autorização para que o processo prosseguisse.",
+      "affiliation": "Francisco Assis é eurodeputado eleito pelo PS. Na data das declarações ainda não exercia esse mandato.",
+      "finality": "A decisão europeia limita-se à imunidade. Não foi localizada decisão instrutória portuguesa sobre a queixa.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "",
+      "court": "Juízo de Instrução Criminal de Almada / Parlamento Europeu",
+      "location": "Almada",
+      "topic": "",
+      "procedureType": "",
+      "reference": "Parlamento Europeu · decisão sobre a imunidade de Francisco Assis, 15 de Setembro de 2026",
+      "sourceName": "Documento oficial",
+      "source": {
+        "label": "Parlamento Europeu · decisão sobre a imunidade de Francisco Assis, 15 de Setembro de 2026",
+        "href": "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1914938"
+      },
+      "checkedAt": "2026-12-08",
+      "researchBatch": "revisao-2026-12-08",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "francisco-assis",
+          "name": "Francisco Assis",
+          "fullName": "",
+          "role": "Presidente do Conselho Económico e Social à data das declarações e eurodeputado socialista à data do pedido de levantamento da imunidade.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-03-31",
+          "dateLabel": "2022-03-31",
+          "datePrecision": "day",
+          "text": "Declarações que motivaram a queixa."
+        },
+        {
+          "date": "2026-03-18",
+          "dateLabel": "2026-03-18",
+          "datePrecision": "day",
+          "text": "O juiz de instrução criminal de Almada pede o levantamento da imunidade."
+        },
+        {
+          "date": "2026-09-15",
+          "dateLabel": "2026-09-15",
+          "datePrecision": "day",
+          "text": "O Parlamento Europeu levanta a imunidade no procedimento europeu 2026/2033(IMM)."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Parlamento Europeu · decisão sobre a imunidade de Francisco Assis, 15 de Setembro de 2026",
+          "href": "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1914938",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "ECO / Lusa · identificação do queixoso e das declarações, 26 de Março de 2026",
+          "href": "https://eco.sapo.pt/2026/03/26/autoridades-portuguesas-pediram-levantamento-de-imunidade-parlamentar-de-francisco-assis/",
+          "kind": "Imprensa · Lusa"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    }
+  ],
+  "pessoas": [
+    {
+      "id": "ana-gomes",
+      "name": "Ana Gomes",
+      "fullNames": [],
+      "recordIds": [
+        "ana-gomes-ferreira-escroque",
+        "ana-gomes-ferreira-aviacao",
+        "ana-gomes-aguiar-branco-estaleiros-arquivamento",
+        "ana-gomes-atlantida-nao-pronuncia"
+      ],
+      "source": {
+        "label": "Relação do Porto · cópia do acórdão publicada pela visada",
+        "href": "https://www.anagomes.eu/PublicDocs/d4eccf88-9975-49bf-9276-504823bb3579.pdf"
+      },
+      "portraitSource": null,
+      "portrait": {
+        "src": "/projectos/casos-de-politica/fotografias/ana-gomes.jpg",
+        "credit": "Foto-AG Gymnasium Melle",
+        "license": "CC BY-SA 4.0",
+        "source": {
+          "label": "Origem da fotografia",
+          "href": "https://commons.wikimedia.org/wiki/File:Ana_Gomes.jpg"
+        },
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "position": 50,
+        "approval": "Licença identificada no arquivo de origem."
+      }
+    },
+    {
+      "id": "jose-manuel-coelho",
+      "name": "José Manuel Coelho",
+      "fullNames": [],
+      "recordIds": [
+        "coelho-difamacao",
+        "coelho-garcia-pereira",
+        "garajau-pedra-absolvicao",
+        "vieira-coelho-portugal-tedh-difamacao"
+      ],
+      "source": {
+        "label": "Jornal Económico / Lusa · decisão da Relação",
+        "href": "https://jornaleconomico.sapo.pt/noticias/tribunal-da-relacao-suspendeu-pena-de-tres-anos-e-meio-de-prisao-de-jose-manuel-coelho-ex-dirigente-do-ptp-555449/"
+      },
+      "portraitSource": null,
+      "portrait": {
+        "src": "/projectos/casos-de-politica/fotografias/jose-manuel-coelho.png",
+        "credit": "zyberchema (Flickr);\nB.Lameira, derivative work",
+        "license": "CC BY-SA 2.0",
+        "source": {
+          "label": "Origem da fotografia",
+          "href": "https://commons.wikimedia.org/wiki/File:JoseManuelCoelho.png"
+        },
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "position": 50,
+        "approval": "Licença identificada no arquivo de origem."
+      }
+    },
+    {
+      "id": "jose-socrates",
+      "name": "José Sócrates",
+      "fullNames": [],
+      "recordIds": [
+        "socrates-marques",
+        "socrates-freeport-arquivamento",
+        "socrates-licenciatura-inquerito",
+        "socrates-estado-indemnizacao-segredo-justica"
+      ],
+      "source": {
+        "label": "Observador · despacho sobre o processo secundário",
+        "href": "https://observador.pt/2026/10/28/operacao-marques-juiz-recusa-iniciar-julgamento-do-caso-secundario-e-remete-autos-para-o-processo-principal/"
+      },
+      "portraitSource": null,
+      "portrait": {
+        "src": "/projectos/casos-de-politica/fotografias/jose-socrates.jpg",
+        "credit": "José Cruz/ABr",
+        "license": "CC BY 3.0 BR",
+        "source": {
+          "label": "Origem da fotografia",
+          "href": "https://commons.wikimedia.org/wiki/File:Josesocrates09082006.jpg"
+        },
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+        "position": 50,
+        "approval": "Licença identificada no arquivo de origem."
+      }
+    },
+    {
+      "id": "casimiro-ramos",
+      "name": "Casimiro Ramos",
+      "fullNames": [
+        "Casimiro Francisco Ramos"
+      ],
+      "recordIds": [
+        "medio-tejo-centro-hospitalar-recurso-financeiro"
+      ],
+      "source": {
+        "label": "Tribunal de Contas · distribuição do recurso em 23 de Novembro de 2026",
+        "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx"
+      },
+      "portraitSource": null,
+      "portrait": null
+    },
+    {
+      "id": "paulo-estevao",
+      "name": "Paulo Estêvão",
+      "fullNames": [
+        "Paulo Jorge Abraços Estêvão"
+      ],
+      "recordIds": [
+        "tc-407-2026-mais-corvo"
+      ],
+      "source": {
+        "label": "Tribunal Constitucional · Acórdão 407/2026, publicado no Diário da República em 1 de Junho",
+        "href": "https://diariodarepublica.pt/dr/detalhe/acordao/407-2026-1128499585"
+      },
+      "portraitSource": null,
+      "portrait": null
+    },
+    {
+      "id": "jose-inacio-faria",
+      "name": "José Inácio Faria",
+      "fullNames": [
+        "José Inácio da Silva Ramos Antunes de Faria"
+      ],
+      "recordIds": [
+        "mpt-contas-anuais-2017-jose-inacio-faria"
+      ],
+      "source": {
+        "label": "Tribunal Constitucional · Acórdão 849/2026, reclamação decidida em 7 de Outubro",
+        "href": "https://diariodarepublica.pt/dr/detalhe/acordao/849-2026-1192521086"
+      },
+      "portraitSource": null,
+      "portrait": null
+    },
+    {
+      "id": "francisco-assis",
+      "name": "Francisco Assis",
+      "fullNames": [],
+      "recordIds": [
+        "francisco-assis-guerreiro-imunidade"
+      ],
+      "source": {
+        "label": "Parlamento Europeu · decisão sobre a imunidade de Francisco Assis, 15 de Setembro de 2026",
+        "href": "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1914938"
+      },
+      "portraitSource": null,
+      "portrait": null
+    }
+  ]
+}

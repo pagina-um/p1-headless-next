@@ -1,5 +1,11 @@
 import type { CaseIndex, CaseRecord, Filters, Party } from "./types";
 
+export function applyEdition<T extends { id: string }>(base: T[], revisions: T[]): T[] {
+  const byId = new Map(base.map((record) => [record.id, record]));
+  for (const record of revisions) byId.set(record.id, record);
+  return Array.from(byId.values());
+}
+
 export const SLUG = "casos-de-politica";
 export const BASE = `/projecto/${SLUG}`;
 export const PROTOTYPE = "https://arquivo-politico-pav.pav-1969.chatgpt.site";

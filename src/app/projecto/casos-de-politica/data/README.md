@@ -3,11 +3,12 @@
 Imported on 2026-11-20 from the published prototype, version 21, source commit
 `51afb264c9b2ceabd00f53116a9faa5baea4c877`.
 
-- `casos.json`: 516 cases (464 imported and 52 added in subsequent editorial reviews), including 7 party-account decisions.
+- `casos.json`: base collection of 516 cases.
 - `documentos.json`: 1 reference document, excluded from case totals.
-- `pessoas.json`: 607 people (including the two officials previously indexed together as José Graça); 477 records display a photograph.
+- `pessoas.json`: base directory of 607 people, including the two officials previously indexed together as José Graça.
+- `edicao.json`: cumulative additions and revisions by stable ID. A revised record replaces its base record. Apply the supplement to both collections when reading the source files. For future revisions, update the supplement for IDs already listed there. The site and its JSON/CSV downloads serve the combined collections.
 - `partidos.json`: 24 current and 4 historical parties, with registration sources and symbol provenance.
-- `manifesto.json`: edition metadata, coverage and the preserved case alias.
+- `manifesto.json`: edition metadata, coverage, counts and case aliases.
 
 Each entity has a source (`label`, `href`). All records within an entity share
 the same fields. Unknown fields are blank or null. Complete dates use YYYY-MM-DD.
