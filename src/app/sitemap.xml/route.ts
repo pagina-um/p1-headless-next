@@ -37,6 +37,9 @@ export async function GET() {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">'
   );
 
+  // The canonical data journalism index is a native route, not a WP article.
+  xmlBuilder.push(`<url><loc>${BASE_URL}/datapolis</loc></url>`);
+
   while (hasNextPage) {
     try {
       const result: OperationResult<any> = await getClient()

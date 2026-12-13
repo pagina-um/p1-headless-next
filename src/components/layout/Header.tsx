@@ -55,7 +55,7 @@ export function Header({ section, accentColor }: HeaderProps = {}) {
                   }
                 `}
               >
-                <Link href={section ? `/${section.toLowerCase()}` : "/"} className="flex flex-col items-center md:items-start">
+                <Link href={section === "Projectos" ? "/datapolis" : section ? `/${section.toLowerCase()}` : "/"} className="flex flex-col items-center md:items-start">
                   <Logo />
                   {section && (
                     <span className="font-serif text-[10px] md:text-xs tracking-[0.3em] uppercase text-stone-500 -mt-1 md:-mt-1.5">

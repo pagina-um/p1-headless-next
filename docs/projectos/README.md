@@ -19,14 +19,14 @@ na raiz do repositório (regras gerais, ortografia, como entra o trabalho) e o
 | O registo do projecto (nome, lema, cor, ícone, data) | `src/projectos/registry.ts`, lista `PROJECTOS` |
 | Onde o projecto é promovido (faixa do topo, bloco da homepage) | `src/config/destaques.ts` |
 | A moldura comum (cabeçalho do projecto, navegação, rodapé) | `src/components/projectos/ProjectoShell.tsx` |
-| O cartão usado em `/projectos` e na homepage | `src/components/projectos/ProjectoCard.tsx` |
+| O cartão usado em `/datapolis` e na homepage | `src/components/projectos/ProjectoCard.tsx` |
 | O modelo para copiar | `docs/projectos/template/` |
 
-DATAPOLIS é a marca editorial dos projectos de Jornalismo de Dados do Página UM. O cabeçalho, o índice e a navegação apresentam esta marca, mantendo os endereços existentes.
+DATAPOLIS é a marca editorial dos projectos de Jornalismo de Dados do Página UM. O cabeçalho, o índice e a navegação apresentam esta marca, mantendo os endereços de cada projecto e secção temática.
 
 O URL público é `https://paginaum.pt/projectos/<slug>`. A lista de todos os
-projectos está em `https://paginaum.pt/projectos` e é gerada a partir do
-registo.
+projectos está em `https://paginaum.pt/datapolis` e é gerada a partir do
+registo. O antigo índice `/projectos` redirecciona em permanência para `/datapolis`. As rotas individuais e os ficheiros em `src/app/projectos/<slug>/` permanecem inalterados.
 
 Para integrar uma edição autónoma, use `ProjectoEmbed` com o `slug` do
 registo e o endereço público da edição. Todas as páginas em `/projectos`
@@ -106,7 +106,7 @@ npm run build
 
 Os três comandos têm de terminar sem erros. Depois, `npm run dev` e abrir
 `http://localhost:3000/projectos/<slug>` num ecrã largo e a 390 px de
-largura. Confirme que `/projectos` lista o projecto e que a faixa e o bloco
+largura. Confirme que `/datapolis` lista o projecto e que a faixa e o bloco
 mostram o que `destaques.ts` manda.
 
 ## O PR

@@ -4,7 +4,7 @@ import { ProjectoIcon } from "@/projectos/icons";
 
 interface ProjectoCardProps {
   projecto: Projecto;
-  /** "block" preenche uma célula da grelha da homepage; "list" é um cartão em /projectos. */
+  /** "block" preenche uma célula da grelha da homepage; "list" é um cartão em /datapolis. */
   variant: "block" | "list";
   heading?: "h2" | "h3";
 }
