@@ -1,3 +1,4 @@
+import { ContractSummary } from "./_components/ContractSummary";
 import Link from "next/link";
 import { ProjectoShell } from "@/components/projectos/ProjectoShell";
 import { buyerKind, entityStats, supplierRanking, tally } from "./parties";
@@ -43,10 +44,10 @@ export default async function Page({
     (r) => scope === "todos" || r.scope === scope
   );
   const categories = distinct(categoryRows.map((r) => r.category))
-    .map((name) => ({
-      name,
-      amount: sum(categoryRows.filter((r) => r.category === name)),
-    }))
+    .map((name) => {
+      const rows = categoryRows.filter((r) => r.category === name);
+      return { name, count: rows.length, amount: sum(rows) };
+    })
     .sort((a, b) => b.amount - a.amount);
   const top = sorted(
     indexed.filter((r) => r.scope === "Quadra" && r.amount != null),
@@ -181,53 +182,24 @@ export default async function Page({
           Os valores referem-se à contratação, antes da verificação dos
           pagamentos.
         </p>
-        <table className="my-4 w-full table-fixed">
-          <thead>
-            <tr>
-              <th className="w-10 text-left" scope="col">
-                N.º
-              </th>
-              <th className="text-left" scope="col">
-                Adjudicatário
-              </th>
-              <th className="w-[18%] text-right" scope="col">
-                Contratos
-              </th>
-              <th className="w-[27%] text-right" scope="col">
-                Valor
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {suppliers.map((g, i) => (
-              <tr className="border-t border-gray-200" key={g.key}>
-                <td className="py-2">{i + 1}</td>
-                <th
-                  className="break-words pr-2 text-left font-medium"
-                  scope="row"
-                >
-                  <Link
-                    prefetch={false}
-                    className="normal-case underline"
-                    href={href(catalog, {
-                      adjudicatario: g.key,
-                      valor:
-                        basis === "documentado" ? "documentado" : undefined,
-                      unico: "1",
-                      ordem: "valor",
-                    })}
-                  >
-                    {g.name}
-                  </Link>
-                </th>
-                <td className="text-right tabular-nums">{g.count}</td>
-                <td className="text-right text-sm font-semibold tabular-nums">
-                  {euros(g.amount)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ol role="list" className="my-4 list-none p-0">
+          {suppliers.map((g, i) => (
+            <li key={g.key}>
+              <ContractSummary
+                rank={i + 1}
+                name={g.name}
+                count={g.count}
+                amount={g.amount}
+                href={href(catalog, {
+                  adjudicatario: g.key,
+                  valor: basis === "documentado" ? "documentado" : undefined,
+                  unico: "1",
+                  ordem: "valor",
+                })}
+              />
+            </li>
+          ))}
+        </ol>
       </section>
       <section className="my-10" id="entidades-publicas">
         <h2>Quem adjudica os contratos?</h2>
@@ -235,7 +207,7 @@ export default async function Page({
           Contratos indexados por tipo de entidade adjudicante e valor
           documentado para a quadra.
         </p>
-        <ul className="divide-y divide-gray-200">
+        <ul role="list" className="list-none p-0">
           {byType
             .sort(
               (a, b) =>
@@ -243,17 +215,13 @@ export default async function Page({
                 (documentedByType.get(a.key) ?? 0)
             )
             .map((g) => (
-              <li
-                key={g.key}
-                className="flex flex-wrap justify-between gap-2 py-2"
-              >
-                <Link
-                  className="underline"
+              <li key={g.key}>
+                <ContractSummary
+                  name={g.key}
+                  amount={documentedByType.get(g.key) ?? 0}
+                  count={g.count}
                   href={href(catalog, { grupotipo: g.key, ordem: "valor" })}
-                >
-                  {g.key} · {g.count} {g.count === 1 ? "contrato" : "contratos"}
-                </Link>
-                <strong>{euros(documentedByType.get(g.key) ?? 0)}</strong>
+                />
               </li>
             ))}
         </ul>
@@ -281,45 +249,37 @@ export default async function Page({
           {categoryRows.length} contratos · {euros(sum(categoryRows))} de valor
           global.
         </p>
-        <dl className="mt-3 grid gap-x-8 sm:grid-cols-2">
+        <ul role="list" className="mt-3 grid list-none gap-x-8 p-0 sm:grid-cols-2">
           {categories.map((c) => (
-            <div
-              key={c.name}
-              className="flex flex-wrap justify-between gap-2 border-b border-gray-200 py-2"
-            >
-              <dt>
-                <Link
-                  className="underline"
-                  href={href(catalog, {
-                    ambito: scope === "todos" ? undefined : scope,
-                    categoria: c.name,
-                    ordem: "valor",
-                  })}
-                >
-                  {c.name}
-                </Link>
-              </dt>
-              <dd className="font-semibold tabular-nums">{euros(c.amount)}</dd>
-            </div>
+            <li key={c.name} className="min-w-0">
+              <ContractSummary
+                name={c.name}
+                count={c.count}
+                amount={c.amount}
+                href={href(catalog, {
+                  ambito: scope === "todos" ? undefined : scope,
+                  categoria: c.name,
+                  ordem: "valor",
+                })}
+              />
+            </li>
           ))}
-        </dl>
+        </ul>
       </section>
       <div className="grid gap-8 lg:grid-cols-2">
         <section>
           <h2>Os dez maiores contratos da quadra</h2>
           <p>Contratos exclusivos da quadra, por ordem decrescente de valor.</p>
-          <ol>
-            {top.map((r) => (
-              <li key={r.key} className="border-b border-gray-200 py-2">
-                <Link
-                  className="inline-block py-1 font-semibold underline"
+          <ol role="list" className="list-none p-0">
+            {top.map((r, i) => (
+              <li key={r.key}>
+                <ContractSummary
+                  rank={i + 1}
+                  name={r.places.join(" e ") || r.buyer}
+                  amount={r.amount}
+                  detail={`${r.category} · ${r.subject}`}
                   href={`${catalog}/${r.routeKey}`}
-                >
-                  {r.places.join(" e ") || r.buyer} · {euros(r.amount)}
-                </Link>
-                <span className="block text-sm text-stone-600">
-                  {r.category} · {r.subject}
-                </span>
+                />
               </li>
             ))}
           </ol>
@@ -356,23 +316,21 @@ export default async function Page({
                 Soma dos contratos exclusivos da quadra, em todas as categorias,
                 com valor conhecido e um único concelho identificado.
               </p>
-              <ol>
-                {rankingByTown().map((g) => (
-                  <li key={g.name} className="border-b border-gray-200 py-2">
-                    <Link
-                      className="inline-block py-1 font-semibold underline"
+              <ol role="list" className="list-none p-0">
+                {rankingByTown().map((g, i) => (
+                  <li key={g.name}>
+                    <ContractSummary
+                      rank={i + 1}
+                      name={g.name}
+                      count={g.count}
+                      amount={g.amount}
                       href={href(catalog, {
                         concelho: g.name,
                         ambito: "Quadra",
                         ordem: "valor",
                         agregado: "1",
                       })}
-                    >
-                      {g.name} · {euros(g.amount)}
-                    </Link>
-                    <span className="block text-sm text-stone-600">
-                      {g.count} {g.count === 1 ? "contrato" : "contratos"}
-                    </span>
+                    />
                   </li>
                 ))}
               </ol>
@@ -384,23 +342,21 @@ export default async function Page({
                 freguesias e pelas entidades do sector local com vínculo a um
                 único município.
               </p>
-              <ol>
-                {local.map((g) => (
-                  <li key={g.key} className="border-b border-gray-200 py-2">
-                    <Link
-                      className="inline-block py-1 font-semibold underline"
+              <ol role="list" className="list-none p-0">
+                {local.map((g, i) => (
+                  <li key={g.key}>
+                    <ContractSummary
+                      rank={i + 1}
+                      name={g.key}
+                      count={g.count}
+                      amount={g.amount}
                       href={href(catalog, {
                         municipio: g.key,
                         autarquico: "1",
                         valor: "documentado",
                         ordem: "valor",
                       })}
-                    >
-                      {g.key} · {euros(g.amount)}
-                    </Link>
-                    <span className="block text-sm text-stone-600">
-                      {g.count} contratos
-                    </span>
+                    />
                   </li>
                 ))}
               </ol>
