@@ -64,11 +64,6 @@ export function ProjectoShell({
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-[#102e32] via-transparent to-transparent md:bg-gradient-to-r md:from-[#102e32] md:from-0% md:via-transparent md:via-25%"
               />
-              {isNatal && (
-                <div className="absolute right-4 top-3 w-28 rounded-sm bg-white/95 px-2.5 py-2 text-black shadow-sm md:right-6 md:top-6 md:w-40 md:px-4 md:py-3">
-                  <Logo className="block" />
-                </div>
-              )}
             </div>
           )}
           <div className="relative mx-auto max-w-7xl px-4">
@@ -99,11 +94,17 @@ export function ProjectoShell({
               >
                 {projecto.description}
               </p>
-              <p
-                className={`mt-5 text-[11px] uppercase tracking-wider ${headerImage ? "text-stone-300" : "text-stone-500"}`}
-              >
-                {isNatal ? "PÁGINA UM" : `${projecto.credits ?? "Página UM"} · ${published}`}
-              </p>
+              {isNatal ? (
+                <div className="mt-5 w-32 md:w-40">
+                  <Logo white className="block" />
+                </div>
+              ) : (
+                <p
+                  className={`mt-5 text-[11px] uppercase tracking-wider ${headerImage ? "text-stone-300" : "text-stone-500"}`}
+                >
+                  {projecto.credits ?? "Página UM"} · {published}
+                </p>
+              )}
             </div>
           </div>
         </div>
