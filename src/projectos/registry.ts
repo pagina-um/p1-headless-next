@@ -73,6 +73,10 @@ export const SECCOES_PROJECTOS = {
     title: "Cultura",
     description: "Arquivos e bases de dados sobre a criação artística, o seu financiamento e os públicos da cultura em Portugal.",
   },
+  multitematico: {
+    title: "Multitemático",
+    description: "Explore séries históricas, publicações, inquéritos e indicadores estatísticos sobre Portugal, organizados por tema e território.",
+  },
 } as const;
 
 export interface Projecto {
@@ -101,6 +105,18 @@ export interface Projecto {
 
 // Within a section, registry order determines the order shown to readers.
 export const PROJECTOS: Projecto[] = [
+  {
+    slug: "memoria-estatistica-portugal",
+    seccao: "multitematico",
+    title: "Memória Estatística de Portugal",
+    kicker: "Séries históricas do Instituto Nacional de Estatística",
+    description: "Explore séries históricas, publicações e inquéritos do Instituto Nacional de Estatística. Consulte os indicadores por tema e território e compare a evolução ao longo do tempo.",
+    icon: "database",
+    color: "#225C49",
+    colorDark: "#143D32",
+    publishedAt: "2026-12-13",
+    credits: "PÁGINA UM",
+  },
   {
     slug: "pareceres-cada",
     seccao: "transparencia",
