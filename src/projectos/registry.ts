@@ -29,6 +29,10 @@ export const PROJECTO_ICONS = [
 export type ProjectoIconName = (typeof PROJECTO_ICONS)[number];
 
 export const SECCOES_PROJECTOS = {
+  multitematico: {
+    title: "Multitemático",
+    description: "Explore séries históricas, publicações, inquéritos e indicadores estatísticos sobre Portugal, organizados por tema e território.",
+  },
   saude: {
     title: "Saúde",
     description: "Consulte os internamentos hospitalares, acompanhe a actividade das urgências do SNS e explore a evolução da mortalidade em Portugal.",
@@ -72,10 +76,6 @@ export const SECCOES_PROJECTOS = {
   cultura: {
     title: "Cultura",
     description: "Arquivos e bases de dados sobre a criação artística, o seu financiamento e os públicos da cultura em Portugal.",
-  },
-  multitematico: {
-    title: "Multitemático",
-    description: "Explore séries históricas, publicações, inquéritos e indicadores estatísticos sobre Portugal, organizados por tema e território.",
   },
 } as const;
 
