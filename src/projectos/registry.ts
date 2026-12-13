@@ -31,7 +31,7 @@ export type ProjectoIconName = (typeof PROJECTO_ICONS)[number];
 export const SECCOES_PROJECTOS = {
   saude: {
     title: "Saúde",
-    description: "Consulte os registos de internamentos hospitalares e acompanhe a actividade dos serviços de urgência do SNS.",
+    description: "Consulte os internamentos hospitalares, acompanhe a actividade das urgências do SNS e explore a evolução da mortalidade em Portugal.",
   },
   justica: {
     title: "Justiça & Segurança",
@@ -259,6 +259,19 @@ export const PROJECTOS: Projecto[] = [
     color: "#245BA7",
     colorDark: "#173755",
     publishedAt: "2026-12-08",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "atlas-da-mortalidade",
+    seccao: "saude",
+    title: "Atlas da Mortalidade",
+    kicker: "Óbitos, taxas de mortalidade e alertas",
+    description:
+      "Compare os óbitos em Portugal com a média dos cinco anos anteriores. Explore a mortalidade por território e grupo etário, consulte as taxas e os alertas estatísticos e acompanhe a evolução na Europa.",
+    icon: "map",
+    color: "#24654A",
+    colorDark: "#113F36",
+    publishedAt: "2026-12-13",
     credits: "PÁGINA UM",
   },
   {
