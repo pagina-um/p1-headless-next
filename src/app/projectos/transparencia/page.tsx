@@ -8,11 +8,11 @@ const section = SECCOES_PROJECTOS.transparencia;
 const canonical = "https://paginaum.pt/projectos/transparencia";
 
 export const metadata: Metadata = {
-  title: "Transparência | Jornalismo de Dados | Página UM",
+  title: "Transparência | DATAPOLIS | Página UM",
   description: section.description,
   alternates: { canonical },
   openGraph: {
-    title: "Transparência | Jornalismo de Dados do PÁGINA UM",
+    title: "Transparência | DATAPOLIS — Jornalismo de Dados do PÁGINA UM",
     description: section.description,
     url: canonical,
   },

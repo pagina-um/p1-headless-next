@@ -8,11 +8,11 @@ const section = SECCOES_PROJECTOS.saude;
 const canonical = "https://paginaum.pt/projectos/saude";
 
 export const metadata: Metadata = {
-  title: "Saúde | Projectos | Página UM",
+  title: "Saúde | DATAPOLIS | Página UM",
   description: section.description,
   alternates: { canonical },
   openGraph: {
-    title: "Saúde | Projectos do PÁGINA UM",
+    title: "Saúde | DATAPOLIS — Jornalismo de Dados do PÁGINA UM",
     description: section.description,
     url: canonical,
   },

@@ -8,10 +8,10 @@ const section = SECCOES_PROJECTOS.politica;
 const canonical = "https://paginaum.pt/projectos/politica";
 
 export const metadata: Metadata = {
-  title: "Política | Projectos | Página UM",
+  title: "Política | DATAPOLIS | Página UM",
   description: section.description,
   alternates: { canonical },
-  openGraph: { title: "Política | Projectos do PÁGINA UM", description: section.description, url: canonical },
+  openGraph: { title: "Política | DATAPOLIS — Jornalismo de Dados do PÁGINA UM", description: section.description, url: canonical },
 };
 
 export default function PoliticaPage() {

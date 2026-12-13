@@ -8,10 +8,10 @@ const section = SECCOES_PROJECTOS["economia-financas"];
 const canonical = "https://paginaum.pt/projectos/economia-financas";
 
 export const metadata: Metadata = {
-  title: `${section.title} | Projectos | Página UM`,
+  title: `${section.title} | DATAPOLIS | Página UM`,
   description: section.description,
   alternates: { canonical },
-  openGraph: { title: `${section.title} | Projectos do PÁGINA UM`, description: section.description, url: canonical },
+  openGraph: { title: `${section.title} | DATAPOLIS — Jornalismo de Dados do PÁGINA UM`, description: section.description, url: canonical },
 };
 
 export default function EconomiaFinancasPage() {

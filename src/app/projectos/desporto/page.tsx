@@ -8,11 +8,11 @@ const section = SECCOES_PROJECTOS.desporto;
 const canonical = "https://paginaum.pt/projectos/desporto";
 
 export const metadata: Metadata = {
-  title: "Desporto | Jornalismo de Dados | Página UM",
+  title: "Desporto | DATAPOLIS | Página UM",
   description: section.description,
   alternates: { canonical },
   openGraph: {
-    title: "Desporto | Jornalismo de Dados do PÁGINA UM",
+    title: "Desporto | DATAPOLIS — Jornalismo de Dados do PÁGINA UM",
     description: section.description,
     url: canonical,
   },

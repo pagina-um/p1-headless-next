@@ -8,10 +8,10 @@ const section = SECCOES_PROJECTOS.comunicacao;
 const canonical = "https://paginaum.pt/projectos/comunicacao";
 
 export const metadata: Metadata = {
-  title: "Comunicação | Projectos | Página UM",
+  title: "Comunicação | DATAPOLIS | Página UM",
   description: section.description,
   alternates: { canonical },
-  openGraph: { title: "Comunicação | Projectos do PÁGINA UM", description: section.description, url: canonical },
+  openGraph: { title: "Comunicação | DATAPOLIS — Jornalismo de Dados do PÁGINA UM", description: section.description, url: canonical },
 };
 
 export default function ComunicacaoPage() {

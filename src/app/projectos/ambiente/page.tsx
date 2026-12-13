@@ -8,11 +8,11 @@ const section = SECCOES_PROJECTOS.ambiente;
 const canonical = "https://paginaum.pt/projectos/ambiente";
 
 export const metadata: Metadata = {
-  title: "Ambiente | Jornalismo de Dados | Página UM",
+  title: "Ambiente | DATAPOLIS | Página UM",
   description: section.description,
   alternates: { canonical },
   openGraph: {
-    title: "Ambiente | Jornalismo de Dados do PÁGINA UM",
+    title: "Ambiente | DATAPOLIS — Jornalismo de Dados do PÁGINA UM",
     description: section.description,
     url: canonical,
   },
