@@ -1,4 +1,4 @@
-# Projectos especiais
+# DATAPOLIS — Jornalismo de Dados
 
 Um **projecto especial** é uma secção autónoma do paginaum.pt: um arquivo, um
 observatório, uma base de dados com pesquisa. Vive dentro do site, com o
@@ -21,6 +21,8 @@ na raiz do repositório (regras gerais, ortografia, como entra o trabalho) e o
 | A moldura comum (cabeçalho do projecto, navegação, rodapé) | `src/components/projectos/ProjectoShell.tsx` |
 | O cartão usado em `/projectos` e na homepage | `src/components/projectos/ProjectoCard.tsx` |
 | O modelo para copiar | `docs/projectos/template/` |
+
+DATAPOLIS é a marca editorial dos projectos de Jornalismo de Dados do Página UM. O cabeçalho, o índice e a navegação apresentam esta marca, mantendo os endereços existentes.
 
 O URL público é `https://paginaum.pt/projectos/<slug>`. A lista de todos os
 projectos está em `https://paginaum.pt/projectos` e é gerada a partir do

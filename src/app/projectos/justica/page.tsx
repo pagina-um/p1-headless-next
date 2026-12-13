@@ -8,10 +8,10 @@ const section = SECCOES_PROJECTOS.justica;
 const canonical = "https://paginaum.pt/projectos/justica";
 
 export const metadata: Metadata = {
-  title: `${section.title} | Jornalismo de Dados | Página UM`,
+  title: `${section.title} | DATAPOLIS | Página UM`,
   description: section.description,
   alternates: { canonical },
-  openGraph: { title: `${section.title} | Jornalismo de Dados do PÁGINA UM`, description: section.description, url: canonical },
+  openGraph: { title: `${section.title} | DATAPOLIS — Jornalismo de Dados do PÁGINA UM`, description: section.description, url: canonical },
 };
 
 export default function JusticaPage() {

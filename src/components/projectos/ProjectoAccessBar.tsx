@@ -19,9 +19,9 @@ export function ProjectoBreadcrumbs({
     <nav aria-label="Localização" className="min-w-0 text-sm">
       <ol className="flex flex-wrap items-center gap-x-1.5">
         <li>
-          <Link href="/projectos" aria-label="Índice de Jornalismo de Dados" className={trailLink}>
+          <Link href="/projectos" aria-label="Índice do DATAPOLIS" className={trailLink}>
             {section && <span className="sm:hidden">Índice</span>}
-            <span className={section ? "hidden sm:inline" : undefined}>Jornalismo de Dados</span>
+            <span className={section ? "hidden sm:inline" : undefined}>DATAPOLIS</span>
           </Link>
         </li>
         {section && (

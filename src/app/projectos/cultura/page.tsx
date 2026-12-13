@@ -8,11 +8,11 @@ const section = SECCOES_PROJECTOS.cultura;
 const canonical = "https://paginaum.pt/projectos/cultura";
 
 export const metadata: Metadata = {
-  title: "Cultura | Jornalismo de Dados | Página UM",
+  title: "Cultura | DATAPOLIS | Página UM",
   description: section.description,
   alternates: { canonical },
   openGraph: {
-    title: "Cultura | Jornalismo de Dados do PÁGINA UM",
+    title: "Cultura | DATAPOLIS — Jornalismo de Dados do PÁGINA UM",
     description: section.description,
     url: canonical,
   },

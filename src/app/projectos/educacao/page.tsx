@@ -8,11 +8,11 @@ const section = SECCOES_PROJECTOS.educacao;
 const canonical = "https://paginaum.pt/projectos/educacao";
 
 export const metadata: Metadata = {
-  title: "Educação | Jornalismo de Dados | Página UM",
+  title: "Educação | DATAPOLIS | Página UM",
   description: section.description,
   alternates: { canonical },
   openGraph: {
-    title: "Educação | Jornalismo de Dados do PÁGINA UM",
+    title: "Educação | DATAPOLIS — Jornalismo de Dados do PÁGINA UM",
     description: section.description,
     url: canonical,
   },

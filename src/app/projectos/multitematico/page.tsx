@@ -8,11 +8,11 @@ const section = SECCOES_PROJECTOS.multitematico;
 const canonical = "https://paginaum.pt/projectos/multitematico";
 
 export const metadata: Metadata = {
-  title: "Multitemático | Jornalismo de Dados | Página UM",
+  title: "Multitemático | DATAPOLIS | Página UM",
   description: section.description,
   alternates: { canonical },
   openGraph: {
-    title: "Multitemático | Jornalismo de Dados do PÁGINA UM",
+    title: "Multitemático | DATAPOLIS — Jornalismo de Dados do PÁGINA UM",
     description: section.description,
     url: canonical,
   },

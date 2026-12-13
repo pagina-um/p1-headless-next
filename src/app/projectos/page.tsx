@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PostFooter } from "@/components/post/PostFooter";
+import { DatapolisBrand } from "@/components/projectos/DatapolisBrand";
 import { ProjectoCard } from "@/components/projectos/ProjectoCard";
 import { PROJECTOS, SECCOES_PROJECTOS } from "@/projectos/registry";
 
 export const metadata: Metadata = {
-  title: "Jornalismo de Dados | Página UM",
+  title: "DATAPOLIS | Jornalismo de Dados | Página UM",
   description:
     "Arquivos, observatórios e bases de dados do Página UM, abertos ao escrutínio dos leitores.",
 };
@@ -19,13 +20,8 @@ export default function ProjectosPage() {
     <>
       <main className="max-w-7xl mx-auto px-4 py-8 md:py-12">
         <header className="max-w-3xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-primary-dark">
-            Página UM
-          </p>
-          <h1 className="mt-3 font-serif text-4xl md:text-6xl font-bold leading-[1.05] text-stone-900">
-            Jornalismo de Dados
-          </h1>
-          <p className="mt-4 text-lg md:text-xl leading-relaxed text-stone-600">
+          <DatapolisBrand />
+          <p className="mt-5 text-lg md:text-xl leading-relaxed text-stone-600">
             Arquivos, observatórios e bases de dados que o jornalismo do Página
             UM foi construindo. Todos com fontes, método e dados abertos.
           </p>
