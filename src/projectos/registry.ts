@@ -6,7 +6,7 @@ import type { Metadata } from "next";
  * Um projecto especial é uma secção autónoma do site (um arquivo, um
  * observatório, uma base de dados) que vive em `src/app/projectos/<slug>/`.
  * Esta lista é a única fonte de verdade para o que aparece em
- * `/projectos`, no bloco da homepage e na faixa de destaque do topo
+ * `/datapolis`, no bloco da homepage e na faixa de destaque do topo
  * (ver `src/config/destaques.ts`).
  *
  * Projectos alojados fora do site (como o Corpus) entram aqui com `href`.

@@ -2,7 +2,7 @@
 
 Uma **infografia** é uma peça interactiva que pertence a uma notícia: um
 mapa, uma cronologia, uma tabela explorável, um gráfico com filtros. Não é um
-projecto especial (não aparece em `/projectos`) e não tem promoção própria. O
+projecto especial (não aparece em `/datapolis`) e não tem promoção própria. O
 artigo mostra-a no meio do texto, como se fosse um parágrafo.
 
 Leia antes o `AGENTS.md` na raiz do repositório e o `docs/design.md`. Este

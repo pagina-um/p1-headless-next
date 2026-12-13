@@ -50,6 +50,12 @@ const nextConfig = {
         permanent: true,
       },
       {
+        // Only the index moves; all existing nested routes remain unchanged.
+        source: "/projectos",
+        destination: "/datapolis",
+        permanent: true,
+      },
+      {
         source: "/projectos/financas/:path*",
         destination: "/projectos/economia-financas/:path*",
         permanent: true,

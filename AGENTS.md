@@ -108,7 +108,7 @@ kind below, written in the repository.
   for every story, never for one story. Contract: `docs/noticias/README.md`.
 
 - A **special project** is a section of its own (an archive, an observatory,
-  a searchable dataset), listed at `/projectos`. Contract:
+  a searchable dataset), listed at `/datapolis` (individual routes remain under `/projectos` or their existing prefixes). Contract:
   `docs/projectos/README.md`.
 - A **story written in the repository** (uma *história*) bypasses WordPress:
   its body is JSX in `src/historias/<slug>/Historia.tsx`, its title, lede,
