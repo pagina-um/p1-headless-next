@@ -9,6 +9,7 @@ import {
   edition,
   euros,
   formatDate,
+  headerImage,
   href,
   labelledSources,
   nav,
@@ -66,7 +67,7 @@ export default async function Page({ params, searchParams }: Props) {
     ["Artistas e grupos", r.artists],
   ];
   return (
-    <ProjectoShell slug={slug} nav={nav}>
+    <ProjectoShell slug={slug} nav={nav} headerImage={headerImage}>
       <p>
         <Link href={href(catalog, query)} className="inline-block py-1">
           Voltar à pesquisa
