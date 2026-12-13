@@ -1,3 +1,4 @@
+import december12 from "./data/actualizacao-12-dezembro.json";
 import sector from "./data/sector-local.json";
 import directoryData from "./data/entidades.json";
 import {
@@ -30,12 +31,13 @@ export const nav = [
   { label: "Metodologia e fontes", href: `${base}/metodo` },
 ];
 export const { edition } = source;
-export const date = current.date;
+export const date = december12.date;
 
 const methodUpdates: Record<string, string> = {
   ...update.methodUpdates,
   ...latest.methodUpdates,
   ...current.methodUpdates,
+  ...december12.methodUpdates,
 };
 export const method = [
   ...source.method.map(([title, detail]) => [
@@ -46,6 +48,7 @@ export const method = [
   latest.method,
   current.method,
   ...sector.method,
+  december12.method,
   [
     "Repartição por edição",
     methodUpdates["Repartição por edição"] ?? review.method,
@@ -129,11 +132,20 @@ const december = [
   ...current.records,
 ];
 const sectorIds = new Set(sector.records.map((row) => row.id));
-const dataset = [
+const beforeReview = [
   ...december.filter((row) => !sectorIds.has(row.id)),
   ...sector.records,
 ];
-export const directory = createDirectory(directoryData, dataset);
+const replacedInReview = new Set<string>(december12.replacedKeys);
+const dataset = [
+  ...beforeReview.filter((row) => !replacedInReview.has(row.key)),
+  ...december12.records,
+];
+export const directory = createDirectory({
+  entities: { ...directoryData.entities, ...december12.entities },
+  buyers: { ...directoryData.buyers, ...december12.buyers },
+  contracts: { ...directoryData.contracts, ...december12.contracts },
+}, dataset);
 export const records = dataset.map((row) => {
   const parties = attachParties(directory, row.id);
   const allocation = allocations[row.id] ?? null;

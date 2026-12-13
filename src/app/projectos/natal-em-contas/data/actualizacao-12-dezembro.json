@@ -1,0 +1,1316 @@
+{
+  "date": "2026-12-12",
+  "methodUpdates": {
+    "Data de referência": "Revisão de 12 de Dezembro de 2026. A última publicação contratual incluída data de 11 de Dezembro."
+  },
+  "method": [
+    "Revisão de 12 de Dezembro",
+    "À extracção nacional de 6 de Dezembro juntaram-se 28 contratos publicados de 7 a 11 de Dezembro, identificados nas reproduções dos registos BASE no Contribuinte.pt e no Contrato Público. A pesquisa complementar incluiu o El Vínculo, anúncios do Diário da República e programas locais. Só entraram contratos com preço confirmado ao cêntimo. A pesquisa posterior à extracção é parcial. Os contratos da Calheta e de Santana substituem os anúncios anteriores. Os cabazes de Campolide contam como apoio social e os de Tavira aguardam repartição."
+  ],
+  "replacedKeys": [
+    "pista-26553/2026",
+    "pista-27144/2026",
+    "pista-27233/2026"
+  ],
+  "records": [
+    {
+      "state": "Registo indexado",
+      "category": "Mercados e eventos",
+      "scope": "Quadra",
+      "id": "16082648",
+      "published": "2026-12-07",
+      "signed": "2026-12-07",
+      "buyer": "Município de Condeixa-a-Nova",
+      "supplier": "Letras Atrativas – Unipessoal, Lda.",
+      "amount": 6200000,
+      "basePrice": 6200000,
+      "procedure": "Contratação excluída II",
+      "cpv": "79952100",
+      "subject": "Animação e logística do Natal de 2026 e passagem de ano de 2026/27",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16082648",
+      "source": "https://contribuinte.pt/contratos/contrato/16082648/aquisicao-de-servicos-aquisicao-de-servicos-de-animacao-e-logistica-para-a",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16082648/aquisicao-de-servicos-aquisicao-de-servicos-de-animacao-e-logistica-para-a",
+      "locator": "BASE n.º 16082648 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/aquisicao-de-servicos-de-animacao-e-logistica-para-a-realizacao-do-evento-natal-11407403",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16082648",
+      "municipalities": [
+        "Condeixa-a-Nova"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16082648/aquisicao-de-servicos-aquisicao-de-servicos-de-animacao-e-logistica-para-a"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Mercados e eventos",
+      "scope": "Quadra",
+      "id": "16082778",
+      "published": "2026-12-07",
+      "signed": "2026-12-07",
+      "buyer": "Município de Felgueiras",
+      "supplier": "Etapas Assíduas, Unipessoal, Lda.",
+      "amount": 2900000,
+      "basePrice": 2900000,
+      "procedure": "Ajuste directo",
+      "cpv": "79952000",
+      "subject": "Natal na Praça 2026 – produção do vídeo de Natal, espectáculo de circo, Gala do Desporto e Cantar de Reis",
+      "note": "O programa municipal inclui a Gala do Desporto e o Cantar de Reis no Natal na Praça.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16082778",
+      "source": "https://contribuinte.pt/contratos/contrato/16082778/aquisicao-de-servicos-aquisicao-de-servicos-de-producao-executiva-e-tecnica",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16082778/aquisicao-de-servicos-aquisicao-de-servicos-de-producao-executiva-e-tecnica",
+      "locator": "BASE n.º 16082778 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/aquisicao-de-servicos-de-producao-executiva-e-tecnica-para-o-video-de-natal-espe-11407397",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [
+        "https://cm-felgueiras.pt/felgueiras-apresenta-programacao-de-natal-2026/"
+      ],
+      "group": "indexado",
+      "key": "indexado-16082778",
+      "municipalities": [
+        "Felgueiras"
+      ],
+      "placeBasis": "Concelho da autarquia adjudicante",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16082778/aquisicao-de-servicos-aquisicao-de-servicos-de-producao-executiva-e-tecnica"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Música e animação",
+      "scope": "Quadra",
+      "id": "16083472",
+      "published": "2026-12-07",
+      "signed": "2026-12-07",
+      "buyer": "Município de Barcelos",
+      "supplier": "Call Us Arteventz Unipessoal, Lda.",
+      "amount": 3569000,
+      "basePrice": 4253875,
+      "procedure": "Consulta prévia",
+      "cpv": "79952100",
+      "subject": "Animação de rua itinerante e desfile de Natal de 2026",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16083472",
+      "source": "https://contribuinte.pt/contratos/contrato/16083472/aquisicao-de-servicos-animacao-de-rua-itinerante-e-desfile-de-natal-2026",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16083472/aquisicao-de-servicos-animacao-de-rua-itinerante-e-desfile-de-natal-2026",
+      "locator": "BASE n.º 16083472 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/animacao-de-rua-itinerante-e-desfile-de-natal-2026-11407336",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16083472",
+      "municipalities": [
+        "Barcelos"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16083472/aquisicao-de-servicos-animacao-de-rua-itinerante-e-desfile-de-natal-2026"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Cabazes e ofertas",
+      "scope": "Misto/plurianual",
+      "id": "16084056",
+      "published": "2026-12-07",
+      "signed": "2026-12-02",
+      "buyer": "Município de Tavira",
+      "supplier": "Companhia dos Cabazes, Unipessoal, Lda.",
+      "amount": 12859430,
+      "basePrice": 15659320,
+      "procedure": "Concurso público",
+      "cpv": "15890000",
+      "subject": "Cabazes de produtos alimentares para o Natal de 2026",
+      "note": "O procedimento reúne cabazes para trabalhadores e para apoio social. Os preços base dos lotes não permitem repartir o preço contratado. O valor fica fora de ambas as somas.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16084056",
+      "source": "https://contribuinte.pt/contratos/contrato/16084056/aquisicao-de-bens-moveis-aquisicao-de-cabazes-de-produtos-alimentares-epoca",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16084056/aquisicao-de-bens-moveis-aquisicao-de-cabazes-de-produtos-alimentares-epoca",
+      "locator": "BASE n.º 16084056 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/aquisicao-de-cabazes-de-produtos-alimentares-epoca-natalicia-2026-11407258",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [
+        "https://files.diariodarepublica.pt/cp_hora/2026/10/209/419976231.pdf#page=2"
+      ],
+      "group": "indexado",
+      "key": "indexado-16084056",
+      "municipalities": [
+        "Tavira"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16084056/aquisicao-de-bens-moveis-aquisicao-de-cabazes-de-produtos-alimentares-epoca"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Mercados e eventos",
+      "scope": "Quadra",
+      "id": "16084385",
+      "published": "2026-12-07",
+      "signed": "2026-12-03",
+      "buyer": "Município de Vila Verde",
+      "supplier": "Ases One, Lda.",
+      "amount": 780000,
+      "basePrice": 780000,
+      "procedure": "Ajuste directo",
+      "cpv": "79952000",
+      "subject": "Animação da abertura do Mercado de Natal e aluguer de expositores",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16084385",
+      "source": "https://contribuinte.pt/contratos/contrato/16084385/aquisicao-de-servicos-aquisicao-de-servicos-de-animacao-para-momento-de",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16084385/aquisicao-de-servicos-aquisicao-de-servicos-de-animacao-para-momento-de",
+      "locator": "BASE n.º 16084385 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/aquisicao-de-servicos-de-animacao-para-momento-de-abertura-do-mercado-de-natal-e-11407152",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16084385",
+      "municipalities": [
+        "Vila Verde"
+      ],
+      "placeBasis": "Concelho da autarquia adjudicante",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16084385/aquisicao-de-servicos-aquisicao-de-servicos-de-animacao-para-momento-de"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Música e animação",
+      "scope": "Quadra",
+      "id": "16079607",
+      "published": "2026-12-07",
+      "signed": "2026-12-07",
+      "buyer": "Município de Macedo de Cavaleiros",
+      "supplier": "Alpendre de Talentos, Unipessoal, Lda.",
+      "amount": 1120000,
+      "basePrice": 1120000,
+      "procedure": "Ajuste directo",
+      "cpv": "79952000",
+      "subject": "Produção e organização das paradas de Natal em Macedo de Cavaleiros",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16079607",
+      "source": "https://contribuinte.pt/contratos/contrato/16079607/aquisicao-de-servicos-aquisicao-de-servicos-de-concecao-producao-organizacao-e",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16079607/aquisicao-de-servicos-aquisicao-de-servicos-de-concecao-producao-organizacao-e",
+      "locator": "BASE n.º 16079607 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/aquisicao-de-servicos-de-concecao-producao-organizacao-e-execucao-de-paradas-de-11406933",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16079607",
+      "municipalities": [
+        "Macedo de Cavaleiros"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16079607/aquisicao-de-servicos-aquisicao-de-servicos-de-concecao-producao-organizacao-e"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Iluminação e decoração",
+      "scope": "Quadra",
+      "id": "16076006",
+      "published": "2026-12-07",
+      "signed": "2026-12-04",
+      "buyer": "Município de Sines",
+      "supplier": "Multitendas – Comércio e Aluguer de Tendas, S.A.",
+      "amount": 6341465,
+      "basePrice": 6342000,
+      "procedure": "Ajuste directo",
+      "cpv": "79952100",
+      "subject": "Iluminação pública de Natal",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16076006",
+      "source": "https://contribuinte.pt/contratos/contrato/16076006/aquisicao-de-servicos-aquisicao-de-servico-de-iluminacao-publica-de-natal",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16076006/aquisicao-de-servicos-aquisicao-de-servico-de-iluminacao-publica-de-natal",
+      "locator": "BASE n.º 16076006 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/aquisicao-de-servico-de-iluminacao-publica-de-natal-11406412",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16076006",
+      "municipalities": [
+        "Sines"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16076006/aquisicao-de-servicos-aquisicao-de-servico-de-iluminacao-publica-de-natal"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Cabazes solidários",
+      "scope": "Apoio social",
+      "id": "16084946",
+      "published": "2026-12-08",
+      "signed": "2026-11-30",
+      "buyer": "Freguesia de Campolide",
+      "supplier": "António Carvalho Ferreira Carlos – Armazém de Mercearias, Lda.",
+      "amount": 2853750,
+      "basePrice": null,
+      "procedure": "Ajuste directo",
+      "cpv": "15800000",
+      "subject": "Géneros alimentares para os cabazes de Natal solidários de Campolide",
+      "note": "Cabazes destinados a apoio social, contabilizados em separado.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16084946",
+      "source": "https://contratopublico.pt/contract/16084946",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contratopublico.pt/contract/16084946",
+      "locator": "BASE n.º 16084946 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/fornecimento-de-bens-alimentares-para-composicao-dos-cabazes-de-natal-solidarios-11412430",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [
+        "https://www.jf-campolide.pt/2026/11/12/acao-social-cabaz-de-natal-2026-inscricoes-abertas/"
+      ],
+      "group": "indexado",
+      "key": "indexado-16084946",
+      "municipalities": [
+        "Lisboa"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contratopublico.pt/contract/16084946"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Mercados e eventos",
+      "scope": "Quadra",
+      "id": "16084933",
+      "published": "2026-12-08",
+      "signed": "2026-12-07",
+      "buyer": "Município de Oliveira do Hospital",
+      "supplier": "Conquista Adrenalina – Animação, Lda.",
+      "amount": 6156200,
+      "basePrice": 6156200,
+      "procedure": "Ajuste directo",
+      "cpv": "79952100",
+      "subject": "Aluguer de equipamentos e animação da programação de Natal",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16084933",
+      "source": "https://contribuinte.pt/contratos/contrato/16084933/aquisicao-de-servicos-locacao-de-equipamentos-e-servicos-de-animacao-para-a",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16084933/aquisicao-de-servicos-locacao-de-equipamentos-e-servicos-de-animacao-para-a",
+      "locator": "BASE n.º 16084933 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/locacao-de-equipamentos-e-servicos-de-animacao-para-a-programacao-de-natal-2026-11412423",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16084933",
+      "municipalities": [
+        "Oliveira do Hospital"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16084933/aquisicao-de-servicos-locacao-de-equipamentos-e-servicos-de-animacao-para-a"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Iluminação e decoração",
+      "scope": "Quadra",
+      "id": "16088206",
+      "published": "2026-12-09",
+      "signed": "2026-12-04",
+      "buyer": "Município da Calheta (Madeira)",
+      "supplier": "Idelma-Iluminações e Decorações da Madeira, Lda.",
+      "amount": 26898700,
+      "basePrice": 26900000,
+      "procedure": "Concurso público",
+      "cpv": "71318100",
+      "subject": "Montagem e desmontagem da iluminação de Natal e fim de ano na Calheta",
+      "note": "O procedimento 79/2026-PPC, com preço base de 269 000 €, abrange a iluminação festiva do concelho sem divisão em lotes, com propostas até 26 de Novembro. O caderno fixa o encerramento geral em 10 de Janeiro de 2027 e a desmontagem até 31 de Janeiro. Prevê pagar 150 000 € após a montagem e o remanescente após a desmontagem.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16088206",
+      "source": "https://contratopublico.pt/contract/16088206",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Caderno de encargos",
+      "document": "https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE1NzgzNA",
+      "locator": "Anúncio 26553/2026, procedimento 79/2026-PPC. Caderno, cláusula 15.ª, e anexo 8, Calendário Iluminações.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/construcao-montagem-e-desmontagem-das-iluminacoes-decorativas-nas-festas-de-nata-11414459",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [
+        "https://diariodarepublica.pt/dr/detalhe/anuncio-procedimento/26553-2026-1191088957"
+      ],
+      "group": "indexado",
+      "key": "indexado-16088206",
+      "municipalities": [
+        "Calheta (Madeira)"
+      ],
+      "placeBasis": "Concelho da autarquia adjudicante",
+      "placeSource": "https://contratopublico.pt/contract/16088206"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Mercados e eventos",
+      "scope": "Quadra",
+      "id": "16088170",
+      "published": "2026-12-09",
+      "signed": "2026-12-07",
+      "buyer": "Município de São Pedro do Sul",
+      "supplier": "FrenetikSmile Unipessoal, Lda.",
+      "amount": 7289500,
+      "basePrice": 7289500,
+      "procedure": "Ajuste directo",
+      "cpv": "79952000",
+      "subject": "Aluguer de pista de gelo, carrossel e comboio de Natal",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16088170",
+      "source": "https://contribuinte.pt/contratos/contrato/16088170/aquisicao-de-servicos-contratacao-do-servico-de-aluguer-de-estruturas-para",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16088170/aquisicao-de-servicos-contratacao-do-servico-de-aluguer-de-estruturas-para",
+      "locator": "BASE n.º 16088170 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/contratacao-do-servico-de-aluguer-de-estruturas-para-comemoracao-do-natal-2026-p-11414443",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16088170",
+      "municipalities": [
+        "São Pedro do Sul"
+      ],
+      "placeBasis": "Concelho da autarquia adjudicante",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16088170/aquisicao-de-servicos-contratacao-do-servico-de-aluguer-de-estruturas-para"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Mercados e eventos",
+      "scope": "Quadra",
+      "id": "16088169",
+      "published": "2026-12-09",
+      "signed": "2026-12-07",
+      "buyer": "Município de São Pedro do Sul",
+      "supplier": "Letras Atrativas – Unipessoal, Lda.",
+      "amount": 5157000,
+      "basePrice": 5157000,
+      "procedure": "Ajuste directo",
+      "cpv": "79952000",
+      "subject": "Aluguer de equipamento para o Mercado de Natal",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16088169",
+      "source": "https://contribuinte.pt/contratos/contrato/16088169/aquisicao-de-servicos-aluguer-de-equipamento-para-mercado-de-natal-2026",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16088169/aquisicao-de-servicos-aluguer-de-equipamento-para-mercado-de-natal-2026",
+      "locator": "BASE n.º 16088169 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/aluguer-de-equipamento-para-mercado-de-natal-2026-11414442",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16088169",
+      "municipalities": [
+        "São Pedro do Sul"
+      ],
+      "placeBasis": "Concelho da autarquia adjudicante",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16088169/aquisicao-de-servicos-aluguer-de-equipamento-para-mercado-de-natal-2026"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Som, palcos e logística",
+      "scope": "Quadra",
+      "id": "16088093",
+      "published": "2026-12-09",
+      "signed": "2026-12-09",
+      "buyer": "Município de Pampilhosa da Serra",
+      "supplier": "UN Party, Unipessoal, Lda.",
+      "amount": 7490000,
+      "basePrice": 7490000,
+      "procedure": "Consulta prévia",
+      "cpv": "79952100",
+      "subject": "Audiovisuais, estruturas e apoio logístico para o Natal Serrano",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16088093",
+      "source": "https://contribuinte.pt/contratos/contrato/16088093/aquisicao-de-servicos-aluguer-de-audiovisuais-estruturas-e-apoio-logistico-para",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16088093/aquisicao-de-servicos-aluguer-de-audiovisuais-estruturas-e-apoio-logistico-para",
+      "locator": "BASE n.º 16088093 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/aluguer-de-audiovisuais-estruturas-e-apoio-logistico-para-o-natal-serrano-2026-11414377",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16088093",
+      "municipalities": [
+        "Pampilhosa da Serra"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16088093/aquisicao-de-servicos-aluguer-de-audiovisuais-estruturas-e-apoio-logistico-para"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Som, palcos e logística",
+      "scope": "Quadra",
+      "id": "16087754",
+      "published": "2026-12-09",
+      "signed": "2026-12-09",
+      "buyer": "Município de Pedrógão Grande",
+      "supplier": "Tiago Dias – Produções Unipessoal, Lda.",
+      "amount": 900000,
+      "basePrice": 900000,
+      "procedure": "Consulta prévia",
+      "cpv": "79952100",
+      "subject": "Aluguer de equipamentos para actividades natalícias",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16087754",
+      "source": "https://contribuinte.pt/contratos/contrato/16087754/aquisicao-de-servicos-aquisicao-de-servicos-de-aluguer-de-equipamentos-para",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16087754/aquisicao-de-servicos-aquisicao-de-servicos-de-aluguer-de-equipamentos-para",
+      "locator": "BASE n.º 16087754 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/aquisicao-de-servicos-de-aluguer-de-equipamentos-para-atividades-natalicias-11414262",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16087754",
+      "municipalities": [
+        "Pedrógão Grande"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16087754/aquisicao-de-servicos-aquisicao-de-servicos-de-aluguer-de-equipamentos-para"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Mercados e eventos",
+      "scope": "Quadra",
+      "id": "16087222",
+      "published": "2026-12-09",
+      "signed": "2026-12-09",
+      "buyer": "Município de Esposende",
+      "supplier": "Ricardo Agency, Unipessoal, Lda.",
+      "amount": 1140000,
+      "basePrice": 1140000,
+      "procedure": "Ajuste directo",
+      "cpv": "79952000",
+      "subject": "Organização da passagem de ano de 2026/27 em Esposende",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16087222",
+      "source": "https://contribuinte.pt/contratos/contrato/16087222/aquisicao-de-servicos-aquisicao-de-servicos-de-organizacao-da-passagem-de-ano",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16087222/aquisicao-de-servicos-aquisicao-de-servicos-de-organizacao-da-passagem-de-ano",
+      "locator": "BASE n.º 16087222 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/aquisicao-de-servicos-de-organizacao-da-passagem-de-ano-2026-2027-do-municipio-d-11414168",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16087222",
+      "municipalities": [
+        "Esposende"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16087222/aquisicao-de-servicos-aquisicao-de-servicos-de-organizacao-da-passagem-de-ano"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Música e animação",
+      "scope": "Quadra",
+      "id": "16087057",
+      "published": "2026-12-09",
+      "signed": "2026-12-04",
+      "buyer": "Município da Guarda",
+      "supplier": "Associação Cultural e Desportiva da Vela",
+      "amount": 900000,
+      "basePrice": 900000,
+      "procedure": "Ajuste directo",
+      "cpv": "79952100",
+      "subject": "Espectáculo Violoncelos de Natal, vol. 3",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16087057",
+      "source": "https://contribuinte.pt/contratos/contrato/16087057/aquisicao-de-servicos-aquisicao-de-servicos-para-espetaculo-violoncelos-de",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16087057/aquisicao-de-servicos-aquisicao-de-servicos-para-espetaculo-violoncelos-de",
+      "locator": "BASE n.º 16087057 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/aquisicao-de-servicos-para-espetaculo-violoncelos-de-natal-vol-3-11414120",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16087057",
+      "municipalities": [
+        "Guarda"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16087057/aquisicao-de-servicos-aquisicao-de-servicos-para-espetaculo-violoncelos-de"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Som, palcos e logística",
+      "scope": "Quadra",
+      "id": "16086372",
+      "published": "2026-12-09",
+      "signed": "2026-12-04",
+      "buyer": "Município da Ribeira Grande",
+      "supplier": "Jason Pacheco Sousa",
+      "amount": 2200000,
+      "basePrice": 5650000,
+      "procedure": "Concurso público",
+      "cpv": "79952000",
+      "subject": "Som para as festividades e a Aldeia de Natal da Ribeira Grande",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16086372",
+      "source": "https://contribuinte.pt/contratos/contrato/16086372/aquisicao-de-servicos-concurso-publico-para-prestacao-de-servicos-de-som-para-a",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16086372/aquisicao-de-servicos-concurso-publico-para-prestacao-de-servicos-de-som-para-a",
+      "locator": "BASE n.º 16086372 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/concurso-publico-para-prestacao-de-servicos-de-som-para-a-realizacao-festividade-11413966",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16086372",
+      "municipalities": [
+        "Ribeira Grande"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16086372/aquisicao-de-servicos-concurso-publico-para-prestacao-de-servicos-de-som-para-a"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Mercados e eventos",
+      "scope": "Quadra",
+      "id": "16086011",
+      "published": "2026-12-09",
+      "signed": "2026-12-03",
+      "buyer": "Município de Lagoa (Algarve)",
+      "supplier": "YesWemakit Events, Unipessoal, Lda.",
+      "amount": 13400000,
+      "basePrice": 13400000,
+      "procedure": "Ajuste directo",
+      "cpv": "79952100",
+      "subject": "Lagoa Natal 2026 – produção artística e decoração dos Mercadinhos de Natal",
+      "note": "Programa de 8 de Dezembro de 2026 a 8 de Janeiro de 2027.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16086011",
+      "source": "https://contribuinte.pt/contratos/contrato/16086011/aquisicao-de-servicos-para-realizacao-do-evento-lagoa-natal2026-a-decorrer-no",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16086011/aquisicao-de-servicos-para-realizacao-do-evento-lagoa-natal2026-a-decorrer-no",
+      "locator": "BASE n.º 16086011 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/para-realizacao-do-evento-lagoa-natal-2026-a-decorrer-no-concelho-de-lagoa-com-p-11413886",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16086011",
+      "municipalities": [
+        "Lagoa (Algarve)"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16086011/aquisicao-de-servicos-para-realizacao-do-evento-lagoa-natal2026-a-decorrer-no"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Iluminação e decoração",
+      "scope": "Quadra",
+      "id": "16085473",
+      "published": "2026-12-09",
+      "signed": "2026-11-26",
+      "buyer": "Município de Santana",
+      "supplier": "Electrolouro – Joel Louro Abreu, Unipessoal, Lda.",
+      "amount": 7000000,
+      "basePrice": 7000000,
+      "procedure": "Concurso público",
+      "cpv": "71318100",
+      "subject": "Iluminação de Natal no concelho de Santana",
+      "note": "O preço base global de 149 000 € divide-se entre a freguesia de Santana (79 000 €) e a iluminação pelo concelho (70 000 €). O caderno exige as luzes em funcionamento de 8 de Dezembro de 2026 a 10 de Janeiro de 2027 e prevê duas prestações de 50%, após a entrada em funcionamento e depois da desmontagem.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16085473",
+      "source": "https://contribuinte.pt/contratos/contrato/16085473/aquisicao-de-servicos-servicos-para-a-execucao-da-iluminacao-decorativa-do",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Caderno de encargos",
+      "document": "https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE2OTQzOQ",
+      "locator": "Procedimento 53/2026, caderno, cláusulas 12.ª, 13.ª e 23.ª, preço base de cada lote, pagamentos e calendário.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/servicos-para-a-execucao-da-iluminacao-decorativa-do-natal-2026-11413758",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [
+        "https://files.diariodarepublica.pt/cp_hora/2026/11/220/419977475.pdf"
+      ],
+      "group": "indexado",
+      "key": "indexado-16085473",
+      "municipalities": [
+        "Santana"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16085473/aquisicao-de-servicos-servicos-para-a-execucao-da-iluminacao-decorativa-do"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Iluminação e decoração",
+      "scope": "Quadra",
+      "id": "16085385",
+      "published": "2026-12-09",
+      "signed": "2026-11-26",
+      "buyer": "Município de Santana",
+      "supplier": "Teixeira Couto Luz & Eventos, Unipessoal, Lda.",
+      "amount": 7900000,
+      "basePrice": 7900000,
+      "procedure": "Concurso público",
+      "cpv": "71318100",
+      "subject": "Iluminação de Natal na freguesia de Santana",
+      "note": "O preço base global de 149 000 € divide-se entre a freguesia de Santana (79 000 €) e a iluminação pelo concelho (70 000 €). O caderno exige as luzes em funcionamento de 8 de Dezembro de 2026 a 10 de Janeiro de 2027 e prevê duas prestações de 50%, após a entrada em funcionamento e depois da desmontagem.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16085385",
+      "source": "https://contribuinte.pt/contratos/contrato/16085385/aquisicao-de-servicos-servicos-para-a-execucao-da-iluminacao-decorativa-do",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Caderno de encargos",
+      "document": "https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE2OTQzOQ",
+      "locator": "Procedimento 53/2026, caderno, cláusulas 12.ª, 13.ª e 23.ª, preço base de cada lote, pagamentos e calendário.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/servicos-para-a-execucao-da-iluminacao-decorativa-do-natal-2026-11413741",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [
+        "https://files.diariodarepublica.pt/cp_hora/2026/11/220/419977475.pdf"
+      ],
+      "group": "indexado",
+      "key": "indexado-16085385",
+      "municipalities": [
+        "Santana"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16085385/aquisicao-de-servicos-servicos-para-a-execucao-da-iluminacao-decorativa-do"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Música e animação",
+      "scope": "Quadra",
+      "id": "16085088",
+      "published": "2026-12-09",
+      "signed": "2026-12-04",
+      "buyer": "Município de Esposende",
+      "supplier": "EDOC – Associação Cultural e Recreativa",
+      "amount": 1250000,
+      "basePrice": 1250000,
+      "procedure": "Ajuste directo",
+      "cpv": "79952000",
+      "subject": "Animação de rua e festa de Natal no Mercado de Natal",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16085088",
+      "source": "https://contribuinte.pt/contratos/contrato/16085088/aquisicao-de-servicos-aquisicao-de-servicos-de-animacao-de-rua-e-festa-de-natal",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16085088/aquisicao-de-servicos-aquisicao-de-servicos-de-animacao-de-rua-e-festa-de-natal",
+      "locator": "BASE n.º 16085088 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/aquisicao-de-servicos-de-animacao-de-rua-e-festa-de-natal-no-ambito-do-mercado-d-11413698",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16085088",
+      "municipalities": [
+        "Esposende"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16085088/aquisicao-de-servicos-aquisicao-de-servicos-de-animacao-de-rua-e-festa-de-natal"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Cabazes e ofertas",
+      "scope": "Quadra",
+      "id": "16085018",
+      "published": "2026-12-09",
+      "signed": "2026-12-09",
+      "buyer": "Município de Oeiras",
+      "supplier": "Pingo Doce – Distribuição Alimentar, S.A.",
+      "amount": 3528000,
+      "basePrice": 3528000,
+      "procedure": "Ajuste directo",
+      "cpv": "15812200",
+      "subject": "Aquisição de 4.200 bolos-rei",
+      "note": "O preço contratado corresponde a 8,40 € por bolo-rei.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16085018",
+      "source": "https://contribuinte.pt/contratos/contrato/16085018/aquisicao-de-bens-moveis-aquisicao-de-4200-bolos-rei",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16085018/aquisicao-de-bens-moveis-aquisicao-de-4200-bolos-rei",
+      "locator": "BASE n.º 16085018 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/aquisicao-de-4-200-bolos-rei-11413682",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16085018",
+      "municipalities": [
+        "Oeiras"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16085018/aquisicao-de-bens-moveis-aquisicao-de-4200-bolos-rei"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Som, palcos e logística",
+      "scope": "Quadra",
+      "id": "16088218",
+      "published": "2026-12-10",
+      "signed": "2026-12-04",
+      "buyer": "Município de Pombal",
+      "supplier": "Palcos Alinhados – Comércio e Serviços, Lda.",
+      "amount": 885000,
+      "basePrice": 885000,
+      "procedure": "Ajuste directo",
+      "cpv": "79952100",
+      "subject": "Aluguer de som e luz para o Natal em Pombal",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16088218",
+      "source": "https://contribuinte.pt/contratos/contrato/16088218/aquisicao-de-servicos-aluguer-de-equipamento-som-e-luz-para-natal-em-pombal",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16088218/aquisicao-de-servicos-aluguer-de-equipamento-som-e-luz-para-natal-em-pombal",
+      "locator": "BASE n.º 16088218 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/aluguer-de-equipamento-som-e-luz-para-natal-em-pombal-processo-n-o-95-2026-ucp-a-11414470",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16088218",
+      "municipalities": [
+        "Pombal"
+      ],
+      "placeBasis": "Concelho da autarquia adjudicante",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16088218/aquisicao-de-servicos-aluguer-de-equipamento-som-e-luz-para-natal-em-pombal"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Segurança e vigilância",
+      "scope": "Quadra",
+      "id": "16088214",
+      "published": "2026-12-10",
+      "signed": "2026-12-07",
+      "buyer": "Município de Montemor-o-Velho",
+      "supplier": "Cruz Vermelha Portuguesa",
+      "amount": 1895000,
+      "basePrice": 1895000,
+      "procedure": "Ajuste directo",
+      "cpv": "79624000",
+      "subject": "Emergência pré-hospitalar no Castelo Mágico 2026",
+      "note": "O programa municipal identifica o Castelo Mágico como evento de Natal.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16088214",
+      "source": "https://contratopublico.pt/contract/16088214",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contratopublico.pt/contract/16088214",
+      "locator": "BASE n.º 16088214 – objecto, partes, preço e datas.",
+      "additionalUrl": "https://el-vinculo.com/pt/concurso/aquisicao-de-servicos-de-emergencia-pre-hospitalar-castelo-magico-2026-11414467",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [
+        "https://www.cm-montemorvelho.pt/index.php/municipio/comunicacao/item/12176-castelo-magico-regressa-a-montemor-o-velho-com-10-novas-atracoes-e-uma-ligacao-reforcada-ao-concelho"
+      ],
+      "group": "indexado",
+      "key": "indexado-16088214",
+      "municipalities": [
+        "Montemor-o-Velho"
+      ],
+      "placeBasis": "Concelho da autarquia adjudicante",
+      "placeSource": "https://contratopublico.pt/contract/16088214"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Mercados e eventos",
+      "scope": "Quadra",
+      "id": "16086892",
+      "published": "2026-12-09",
+      "signed": "2026-12-04",
+      "buyer": "Município de Loulé",
+      "supplier": "ProSpiritEvents, Lda.",
+      "amount": 17000000,
+      "basePrice": 17000000,
+      "procedure": "Concurso público",
+      "cpv": "79952000",
+      "subject": "Decoração, equipamentos e animação da Aldeia de Natal de Loulé",
+      "note": "O concurso de Loulé abrange três aldeias de Natal. Os três contratos somam 312 000 €. Esta ficha inclui apenas o preço do respectivo lote.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16086892",
+      "source": "https://contribuinte.pt/contratos/contrato/16086892/aquisicao-de-servicos-contratacao-de-servicos-de-concecao-locacao-montagem",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16086892/aquisicao-de-servicos-contratacao-de-servicos-de-concecao-locacao-montagem",
+      "locator": "BASE n.º 16086892 – objecto, partes, preço e datas.",
+      "additionalUrl": null,
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [
+        "https://diariodarepublica.pt/dr/detalhe/anuncio-procedimento/25586-2026-1182897134"
+      ],
+      "group": "indexado",
+      "key": "indexado-16086892",
+      "municipalities": [
+        "Loulé"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16086892/aquisicao-de-servicos-contratacao-de-servicos-de-concecao-locacao-montagem"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Mercados e eventos",
+      "scope": "Quadra",
+      "id": "16087084",
+      "published": "2026-12-09",
+      "signed": "2026-12-04",
+      "buyer": "Município de Loulé",
+      "supplier": "ProSpiritEvents, Lda.",
+      "amount": 13200000,
+      "basePrice": 13200000,
+      "procedure": "Concurso público",
+      "cpv": "79952000",
+      "subject": "Decoração, equipamentos e animação da Aldeia de Natal de Quarteira",
+      "note": "O concurso de Loulé abrange três aldeias de Natal. Os três contratos somam 312 000 €. Esta ficha inclui apenas o preço do respectivo lote.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16087084",
+      "source": "https://contribuinte.pt/contratos/contrato/16087084/aquisicao-de-servicos-contratacao-de-servicos-de-concecao-locacao-montagem",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16087084/aquisicao-de-servicos-contratacao-de-servicos-de-concecao-locacao-montagem",
+      "locator": "BASE n.º 16087084 – objecto, partes, preço e datas.",
+      "additionalUrl": null,
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [
+        "https://diariodarepublica.pt/dr/detalhe/anuncio-procedimento/25586-2026-1182897134"
+      ],
+      "group": "indexado",
+      "key": "indexado-16087084",
+      "municipalities": [
+        "Loulé"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16087084/aquisicao-de-servicos-contratacao-de-servicos-de-concecao-locacao-montagem"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Mercados e eventos",
+      "scope": "Quadra",
+      "id": "16087139",
+      "published": "2026-12-09",
+      "signed": "2026-12-04",
+      "buyer": "Município de Loulé",
+      "supplier": "ProSpiritEvents, Lda.",
+      "amount": 1000000,
+      "basePrice": 1000000,
+      "procedure": "Concurso público",
+      "cpv": "79952000",
+      "subject": "Decoração, equipamentos e animação da Aldeia de Natal de Almancil",
+      "note": "O concurso de Loulé abrange três aldeias de Natal. Os três contratos somam 312 000 €. Esta ficha inclui apenas o preço do respectivo lote.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16087139",
+      "source": "https://contribuinte.pt/contratos/contrato/16087139/aquisicao-de-servicos-contratacao-de-servicos-de-concecao-locacao-montagem",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contribuinte.pt",
+      "documentType": "Ficha contratual",
+      "document": "https://contribuinte.pt/contratos/contrato/16087139/aquisicao-de-servicos-contratacao-de-servicos-de-concecao-locacao-montagem",
+      "locator": "BASE n.º 16087139 – objecto, partes, preço e datas.",
+      "additionalUrl": null,
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [
+        "https://diariodarepublica.pt/dr/detalhe/anuncio-procedimento/25586-2026-1182897134"
+      ],
+      "group": "indexado",
+      "key": "indexado-16087139",
+      "municipalities": [
+        "Loulé"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contribuinte.pt/contratos/contrato/16087139/aquisicao-de-servicos-contratacao-de-servicos-de-concecao-locacao-montagem"
+    },
+    {
+      "state": "Registo indexado",
+      "category": "Cabazes e ofertas",
+      "scope": "Quadra",
+      "id": "16102070",
+      "published": "2026-12-11",
+      "signed": "2026-12-09",
+      "buyer": "Município de Vila do Conde",
+      "supplier": "Buffet Varziela, Lda.",
+      "amount": 585000,
+      "basePrice": 585000,
+      "procedure": "Ajuste directo",
+      "cpv": "15812100",
+      "subject": "Bolos-rei para as iniciativas municipais da quadra natalícia",
+      "note": "Preço contratual indicado na ficha para a prestação descrita.",
+      "baseUrl": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=16102070",
+      "source": "https://contratopublico.pt/contract/16102070",
+      "artists": null,
+      "evidence": "Registo BASE reproduzido em Contrato Público",
+      "documentType": "Ficha contratual",
+      "document": "https://contratopublico.pt/contract/16102070",
+      "locator": "BASE n.º 16102070 – objecto, partes, preço e datas.",
+      "additionalUrl": null,
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "indexado",
+      "key": "indexado-16102070",
+      "municipalities": [
+        "Vila do Conde"
+      ],
+      "placeBasis": "Local de execução identificado na ficha",
+      "placeSource": "https://contratopublico.pt/contract/16102070"
+    },
+    {
+      "state": "Lote por confirmar",
+      "category": "Pirotecnia",
+      "scope": "Quadra",
+      "id": "27233/2026",
+      "published": "2026-11-13",
+      "signed": null,
+      "buyer": "Município de Montalegre",
+      "supplier": null,
+      "amount": null,
+      "basePrice": 600000,
+      "procedure": "Concurso público",
+      "cpv": "92360000",
+      "subject": "Pirotecnia: lote 1 relativo à passagem de ano",
+      "note": "O lote 1 reserva 6 000 € de preço base ao espectáculo de 31 de Dezembro de 2026. O preço base de 21 300 € abrange seis lotes, incluindo o 25 de Abril, o Dia do Trabalhador, o feriado municipal, as festas de Agosto e o RallyX de Outubro de 2027. O prazo das propostas terminou a 19 de Novembro. O preço adjudicado do lote de passagem de ano continua por confirmar. A ficha BASE 16083580 indica 6 000 € e identifica a Pirofafe, mas o objecto abrange vários eventos e não identifica o lote.",
+      "baseUrl": null,
+      "source": "https://diariodarepublica.pt/dr/detalhe/anuncio-procedimento/27233-2026-1194586769",
+      "artists": null,
+      "evidence": "Anúncio oficial e discriminação dos lotes consultados",
+      "documentType": "Anúncio de procedimento",
+      "document": "https://files.diariodarepublica.pt/cp_hora/2026/11/221/419977576.pdf",
+      "locator": "Anúncio 27233/2026, procedimento DF n.º 167/2026, pontos 5, 6 e 13.",
+      "additionalUrl": "https://contribuinte.pt/contratos/contrato/16083580/aquisicao-de-servicos-aquisicao-de-servicos-pirotecnicos-e-piromusicais-para",
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "pista",
+      "key": "pista-27233/2026",
+      "municipalities": [
+        "Montalegre"
+      ],
+      "placeBasis": "Concelho da autarquia adjudicante",
+      "placeSource": null
+    },
+    {
+      "state": "Anúncio sem contrato localizado",
+      "category": "Mercados e eventos",
+      "scope": "Quadra",
+      "id": "28834/2026",
+      "published": "2026-12-07",
+      "signed": null,
+      "buyer": "Município da Figueira da Foz",
+      "supplier": null,
+      "amount": null,
+      "basePrice": 9500000,
+      "procedure": "Concurso público",
+      "cpv": "79952100",
+      "subject": "Produção executiva da passagem de ano de 2026/27 na Figueira da Foz",
+      "note": "O prazo para propostas terminou a 10 de Dezembro. O preço base não entra na soma.",
+      "baseUrl": null,
+      "source": "https://diariodarepublica.pt/dr/detalhe/anuncio-procedimento/28834-2026-1202922868",
+      "artists": null,
+      "evidence": "Anúncio de procedimento",
+      "documentType": "Anúncio de procedimento",
+      "document": "https://diariodarepublica.pt/dr/detalhe/anuncio-procedimento/28834-2026-1202922868",
+      "locator": "Anúncio 28834/2026, procedimento CP 48/2026.",
+      "additionalUrl": null,
+      "seasonAmount": null,
+      "seasonBasis": null,
+      "extraSources": [],
+      "group": "pista",
+      "key": "pista-28834/2026",
+      "municipalities": [
+        "Figueira da Foz"
+      ],
+      "placeBasis": "Concelho da autarquia adjudicante",
+      "placeSource": null
+    }
+  ],
+  "entities": {
+    "s16082778": "Etapas Assíduas, Unipessoal, Lda.",
+    "s16084385": "Ases One, Lda.",
+    "s16079607": "Alpendre de Talentos, Unipessoal, Lda.",
+    "b16084946": "Freguesia de Campolide",
+    "s16084946": "António Carvalho Ferreira Carlos – Armazém de Mercearias, Lda.",
+    "s16088093": "UN Party, Unipessoal, Lda.",
+    "s16087222": "Ricardo Agency, Unipessoal, Lda.",
+    "s16087057": "Associação Cultural e Desportiva da Vela",
+    "s16086372": "Jason Pacheco Sousa",
+    "s16085473": "Electrolouro – Joel Louro Abreu, Unipessoal, Lda.",
+    "s16085088": "EDOC – Associação Cultural e Recreativa",
+    "s16088218": "Palcos Alinhados – Comércio e Serviços, Lda.",
+    "s16088214": "Cruz Vermelha Portuguesa",
+    "s16102070": "Buffet Varziela, Lda."
+  },
+  "buyers": {
+    "b16084946": {
+      "name": "Freguesia de Campolide",
+      "municipalities": [
+        "Lisboa"
+      ],
+      "type": "Freguesia",
+      "parish": "Campolide",
+      "source": "https://www.jf-campolide.pt/2026/11/12/acao-social-cabaz-de-natal-2026-inscricoes-abertas/"
+    }
+  },
+  "contracts": {
+    "16076006": {
+      "b": [
+        "e4bacd90abbcf"
+      ],
+      "s": [
+        "e5d9f23309230"
+      ]
+    },
+    "16079607": {
+      "b": [
+        "e88e8ec9b4c5f"
+      ],
+      "s": [
+        "s16079607"
+      ]
+    },
+    "16082648": {
+      "b": [
+        "eabc61c96835e"
+      ],
+      "s": [
+        "ed3603cb66dbe"
+      ]
+    },
+    "16082778": {
+      "b": [
+        "eebb118122451"
+      ],
+      "s": [
+        "s16082778"
+      ]
+    },
+    "16083472": {
+      "b": [
+        "ee14bb0af6454"
+      ],
+      "s": [
+        "e33265dcdfc84"
+      ]
+    },
+    "16084056": {
+      "b": [
+        "e68aa9bbefb50"
+      ],
+      "s": [
+        "e9dbd76177470"
+      ]
+    },
+    "16084385": {
+      "b": [
+        "e3a9311ed0392"
+      ],
+      "s": [
+        "s16084385"
+      ]
+    },
+    "16084933": {
+      "b": [
+        "e476fd46380d4"
+      ],
+      "s": [
+        "e0901550a07e2"
+      ]
+    },
+    "16084946": {
+      "b": [
+        "b16084946"
+      ],
+      "s": [
+        "s16084946"
+      ]
+    },
+    "16085018": {
+      "b": [
+        "eb50625cf39c9"
+      ],
+      "s": [
+        "e1588bd2fca6e"
+      ]
+    },
+    "16085088": {
+      "b": [
+        "e129c6a4fadbf"
+      ],
+      "s": [
+        "s16085088"
+      ]
+    },
+    "16085385": {
+      "b": [
+        "eab432dd2c63e"
+      ],
+      "s": [
+        "e76c59a897932"
+      ]
+    },
+    "16085473": {
+      "b": [
+        "eab432dd2c63e"
+      ],
+      "s": [
+        "s16085473"
+      ]
+    },
+    "16086011": {
+      "b": [
+        "e91cf2e67cb84"
+      ],
+      "s": [
+        "ef2b2b4f2cc0e"
+      ]
+    },
+    "16086372": {
+      "b": [
+        "eef83a7d8d48b"
+      ],
+      "s": [
+        "s16086372"
+      ]
+    },
+    "16086892": {
+      "b": [
+        "eaad16938b9b2"
+      ],
+      "s": [
+        "e3ed7cfb4a1f7"
+      ]
+    },
+    "16087057": {
+      "b": [
+        "e22151ef627fa"
+      ],
+      "s": [
+        "s16087057"
+      ]
+    },
+    "16087084": {
+      "b": [
+        "eaad16938b9b2"
+      ],
+      "s": [
+        "e3ed7cfb4a1f7"
+      ]
+    },
+    "16087139": {
+      "b": [
+        "eaad16938b9b2"
+      ],
+      "s": [
+        "e3ed7cfb4a1f7"
+      ]
+    },
+    "16087222": {
+      "b": [
+        "e129c6a4fadbf"
+      ],
+      "s": [
+        "s16087222"
+      ]
+    },
+    "16087754": {
+      "b": [
+        "eac592f24107e"
+      ],
+      "s": [
+        "e360260b55fa1"
+      ]
+    },
+    "16088093": {
+      "b": [
+        "e5a8b4a351662"
+      ],
+      "s": [
+        "s16088093"
+      ]
+    },
+    "16088169": {
+      "b": [
+        "e4151a5792b8c"
+      ],
+      "s": [
+        "ed3603cb66dbe"
+      ]
+    },
+    "16088170": {
+      "b": [
+        "e4151a5792b8c"
+      ],
+      "s": [
+        "e9957f11fb2f6"
+      ]
+    },
+    "16088206": {
+      "b": [
+        "e48bca21ebc22"
+      ],
+      "s": [
+        "e4fe1820f7c21"
+      ]
+    },
+    "16088214": {
+      "b": [
+        "eadfd444c1fdd"
+      ],
+      "s": [
+        "s16088214"
+      ]
+    },
+    "16088218": {
+      "b": [
+        "e4e45156b41c7"
+      ],
+      "s": [
+        "s16088218"
+      ]
+    },
+    "16102070": {
+      "b": [
+        "e676a86b68464"
+      ],
+      "s": [
+        "s16102070"
+      ]
+    },
+    "28834/2026": {
+      "b": [
+        "e519134f3ff03"
+      ],
+      "s": []
+    }
+  }
+}
