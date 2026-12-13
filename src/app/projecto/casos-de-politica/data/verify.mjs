@@ -73,10 +73,10 @@ for (const party of parties) {
     verifyDisplayDate(party.extinguished, `${party.id}.extinguished`);
 }
 
-assert.equal(cases.length, 524);
+assert.equal(cases.length, 530);
 assert.equal(cases.length, manifest.cases);
 assert.equal(documents.length, 1);
-assert.equal(people.length, 611);
+assert.equal(people.length, 617);
 assert.equal(people.length, manifest.people);
 assert.equal(parties.filter((p) => !p.historical).length, 24);
 assert.equal(parties.filter((p) => p.historical).length, 4);
@@ -151,6 +151,15 @@ for (const r of records) {
   )
     assert.notEqual(r.phase, "Perdas de mandato", r.id);
 }
+const flight = "pedro-pinto-joao-ribeiro-voo-tap-2026";
+const flightCase = cases.find((r) => r.id === flight);
+assert(flightCase && !isInquest(flightCase));
+assert(people.find((p) => p.id === "joao-filipe-dias-ribeiro")?.recordIds.includes(flight));
+const namesake = people.find((p) => p.id === "joao-ribeiro");
+assert(namesake && !namesake.recordIds.includes(flight));
+const brito = people.find((p) => p.id === "humberto-fernando-leao-pacheco-de-brito");
+assert(brito?.recordIds.includes("humberto-brito-pacos-urbanismo-2026"));
+assert(brito?.recordIds.includes("humberto-brito-difamacao-2026"));
 const louleCase = "loule-piscinas-quarteira";
 const pedrogaoCase = "pedrogao-incendios-absolvicoes";
 for (const [personId, caseId, unrelatedCase] of [

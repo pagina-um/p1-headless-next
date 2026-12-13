@@ -1414,6 +1414,727 @@
       ],
       "mandate": null,
       "entityCases": []
+    },
+    {
+      "id": "humberto-brito-pacos-urbanismo-2026",
+      "parties": [
+        "PS"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Investigações",
+      "status": "Imunidade parlamentar levantada para constituição como arguido; inquérito em curso",
+      "date": "2026-12-10",
+      "dateLabel": "2026-12-10",
+      "datePrecision": "day",
+      "dateKind": "Levantamento da imunidade parlamentar",
+      "year": 2026,
+      "title": "Paços de Ferreira: imunidade de Humberto Brito levantada em inquérito sobre urbanismo",
+      "summary": "A Assembleia da República levantou a imunidade parlamentar de Humberto Brito para responder num inquérito por suspeitas de prevaricação, violação de regras urbanísticas e abuso de poder. Não foi localizada acusação nem decisão judicial.",
+      "detail": "O parecer parlamentar identifica o inquérito 782/23.1T9PFR, no Juízo de Instrução Criminal de Penafiel. A notícia da Lusa refere que a diligência se destina à constituição do deputado como arguido e que os factos investigados se relacionam com a sua anterior presidência da Câmara de Paços de Ferreira. Humberto Brito invocou a origem anónima da denúncia, a alegada falta de indicação de fortes indícios e a atribuição dos actos de instrução urbanística a trabalhadores municipais e a outro membro do executivo. O levantamento da imunidade permite a diligência; não equivale a acusação ou condenação.",
+      "affiliation": "PS · deputado eleito pelo Porto e antigo presidente da Câmara Municipal de Paços de Ferreira; a biografia oficial da Assembleia da República identifica o grupo parlamentar e os cargos.",
+      "finality": "Inquérito em curso. O levantamento da imunidade foi noticiado em 10-12-2026. A constituição efectiva como arguido, uma acusação ou decisão final posterior não foram localizadas na pesquisa de 12-12-2026.",
+      "penalty": "Sem pena; inquérito em curso.",
+      "amount": null,
+      "caseNumber": "782/23.1T9PFR",
+      "court": "Tribunal Judicial da Comarca do Porto Este · Juízo de Instrução Criminal de Penafiel",
+      "location": "Paços de Ferreira",
+      "topic": "Urbanismo municipal",
+      "procedureType": "inquerito-criminal",
+      "reference": "Assembleia da República · parecer de 9 de Dezembro de 2026",
+      "sourceName": "Parecer oficial",
+      "source": {
+        "label": "Assembleia da República · parecer de 9 de Dezembro de 2026",
+        "href": "https://app.parlamento.pt/webutils/docs/doc.pdf?Inline=true&fich=06.+Publica%C3%A7%C3%A3o_Humberto+Brito_Levantamento+Imunidade+(09.12.2026).pdf&path=d5678df1-bb94-46ed-af5c-a47f52ed4bd6"
+      },
+      "checkedAt": "2026-12-12",
+      "researchBatch": "actualizacao-diaria-2026-12-12",
+      "related": [
+        "humberto-brito-difamacao-2026"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "humberto-fernando-leao-pacheco-de-brito",
+          "name": "Humberto Brito",
+          "fullName": "Humberto Fernando Leão Pacheco de Brito",
+          "role": "Deputado do PS e antigo presidente da Câmara de Paços de Ferreira; levantamento da imunidade autorizado para a diligência requerida no inquérito.",
+          "proceduralStatus": {
+            "code": "imunidade-levantada",
+            "label": "Imunidade levantada para constituição como arguido; constituição efectiva por confirmar",
+            "asOf": "2026-12-10",
+            "source": {
+              "label": "Lusa · levantamento da imunidade e objecto do inquérito",
+              "href": "https://www.noticiasaominuto.com/politica/3097594/humberto-brito-ps-com-imunidade-parlamentar-levantada-por-alegado-crime-de-prevaricacao"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-09",
+          "dateLabel": "2026-12-09",
+          "datePrecision": "day",
+          "text": "A Comissão de Transparência emite parecer favorável ao levantamento da imunidade parlamentar no inquérito 782/23.1T9PFR."
+        },
+        {
+          "date": "2026-12-10",
+          "dateLabel": "2026-12-10",
+          "datePrecision": "day",
+          "text": "A Assembleia da República levanta a imunidade parlamentar para permitir a constituição como arguido, segundo a Lusa."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Assembleia da República · parecer de 9 de Dezembro de 2026",
+          "href": "https://app.parlamento.pt/webutils/docs/doc.pdf?Inline=true&fich=06.+Publica%C3%A7%C3%A3o_Humberto+Brito_Levantamento+Imunidade+(09.12.2026).pdf&path=d5678df1-bb94-46ed-af5c-a47f52ed4bd6",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Lusa · levantamento da imunidade e objecto do inquérito, 10 Dezembro 2026",
+          "href": "https://www.noticiasaominuto.com/politica/3097594/humberto-brito-ps-com-imunidade-parlamentar-levantada-por-alegado-crime-de-prevaricacao",
+          "kind": "Imprensa"
+        },
+        {
+          "label": "Assembleia da República · biografia de Humberto Brito",
+          "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=9484",
+          "kind": "Ligação política e cargos"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "pedro-pinto-joao-ribeiro-voo-tap-2026",
+      "parties": [
+        "CH"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Investigações",
+      "status": "Imunidade parlamentar levantada para constituição como arguidos; inquérito em curso",
+      "date": "2026-11-17",
+      "dateLabel": "2026-11-17",
+      "datePrecision": "day",
+      "dateKind": "Parecer parlamentar sobre levantamento da imunidade",
+      "year": 2026,
+      "title": "Voo da TAP: imunidade de Pedro Pinto e João Ribeiro levantada em inquérito criminal",
+      "summary": "A Comissão de Transparência autorizou o levantamento da imunidade parlamentar de Pedro Pinto e João Ribeiro no inquérito 8993/25.9T9LSB, relativo a alegadas injúrias e gravações ou fotografias ilícitas num voo. Não foi localizada acusação nem decisão judicial.",
+      "detail": "O parecer oficial de 17 de Novembro identifica os dois deputados e o inquérito, que corre no Tribunal Central de Instrução Criminal. A Lusa noticiou que a queixa respeita a um incidente ocorrido num voo entre Lisboa e Bruxelas e que a diligência se destinava à constituição dos deputados como arguidos. Ambos não se opuseram ao levantamento da imunidade. A queixa e o levantamento da imunidade não provam a prática dos crimes imputados.",
+      "affiliation": "CH · as biografias oficiais da Assembleia da República identificam Pedro Pinto e João Ribeiro como deputados do grupo parlamentar do Chega.",
+      "finality": "Inquérito em curso. Parecer parlamentar de 17-11-2026; pesquisa até 12-12-2026 sem acusação, julgamento ou decisão final localizada.",
+      "penalty": "Sem pena; inquérito em curso.",
+      "amount": null,
+      "caseNumber": "8993/25.9T9LSB",
+      "court": "Tribunal Central de Instrução Criminal · Juiz 5",
+      "location": "Lisboa",
+      "topic": "Alegadas injúrias e captação ilícita de imagem ou som",
+      "procedureType": "inquerito-criminal",
+      "reference": "Assembleia da República · parecer de 17 de Novembro de 2026",
+      "sourceName": "Parecer oficial",
+      "source": {
+        "label": "Assembleia da República · relatórios da Comissão de Transparência",
+        "href": "https://www.parlamento.pt/sites/COM/XVIILeg/15CTED/Paginas/Relatorios.aspx"
+      },
+      "checkedAt": "2026-12-12",
+      "researchBatch": "actualizacao-diaria-2026-12-12",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "pedro-miguel-soares-pinto",
+          "name": "Pedro Pinto",
+          "fullName": "Pedro Miguel Soares Pinto",
+          "role": "Deputado e líder parlamentar do Chega; levantamento da imunidade autorizado no inquérito.",
+          "proceduralStatus": {
+            "code": "imunidade-levantada",
+            "label": "Imunidade levantada para constituição como arguido; constituição efectiva por confirmar",
+            "asOf": "2026-11-17",
+            "source": {
+              "label": "Assembleia da República · relatórios da Comissão de Transparência",
+              "href": "https://www.parlamento.pt/sites/COM/XVIILeg/15CTED/Paginas/Relatorios.aspx"
+            }
+          }
+        },
+        {
+          "id": "joao-filipe-dias-ribeiro",
+          "name": "João Ribeiro",
+          "fullName": "João Filipe Dias Ribeiro",
+          "role": "Deputado do Chega; levantamento da imunidade autorizado no inquérito.",
+          "proceduralStatus": {
+            "code": "imunidade-levantada",
+            "label": "Imunidade levantada para constituição como arguido; constituição efectiva por confirmar",
+            "asOf": "2026-11-17",
+            "source": {
+              "label": "Assembleia da República · relatórios da Comissão de Transparência",
+              "href": "https://www.parlamento.pt/sites/COM/XVIILeg/15CTED/Paginas/Relatorios.aspx"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-12-09",
+          "dateLabel": "2025-12-09",
+          "datePrecision": "day",
+          "text": "Incidente alegado num voo da TAP entre Lisboa e Bruxelas, segundo a queixa descrita pela Lusa."
+        },
+        {
+          "date": "2026-11-17",
+          "dateLabel": "2026-11-17",
+          "datePrecision": "day",
+          "text": "Parecer favorável ao levantamento da imunidade dos dois deputados no inquérito 8993/25.9T9LSB."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Assembleia da República · relatórios da Comissão de Transparência",
+          "href": "https://www.parlamento.pt/sites/COM/XVIILeg/15CTED/Paginas/Relatorios.aspx",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Observador / Lusa · objecto do inquérito e levantamento da imunidade, 18 Novembro 2026",
+          "href": "https://observador.pt/2026/11/18/chega-pedro-pinto-vai-responder-num-processo-por-injuria-gravacoes-e-fotografias-ilicitas/",
+          "kind": "Imprensa"
+        },
+        {
+          "label": "Assembleia da República · biografia de Pedro Pinto",
+          "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=7336",
+          "kind": "Ligação política e cargos"
+        },
+        {
+          "label": "Assembleia da República · biografia de João Ribeiro",
+          "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=8591",
+          "kind": "Ligação política e cargos"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "humberto-brito-difamacao-2026",
+      "parties": [
+        "PS"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Investigações",
+      "status": "Imunidade parlamentar levantada para constituição como arguido; inquérito em curso",
+      "date": "2026-05-15",
+      "dateLabel": "2026-05-15",
+      "datePrecision": "day",
+      "dateKind": "Aprovação parlamentar do levantamento da imunidade",
+      "year": 2026,
+      "title": "Humberto Brito: imunidade levantada em inquérito por alegada difamação",
+      "summary": "A Assembleia da República levantou a imunidade parlamentar de Humberto Brito no inquérito 420/25.8T9PFR, relativo a uma queixa por alegadas difamação, injúria e ofensa à memória de pessoa falecida.",
+      "detail": "O parecer oficial identifica o inquérito e o Juízo de Instrução Criminal de Penafiel. A notícia da Lusa refere que os factos alegados são anteriores e alheios ao mandato parlamentar e que a diligência se destinava à constituição do deputado como arguido. Humberto Brito pediu elementos complementares, invocando insuficiência factual e falta de individualização do ofendido. O levantamento da imunidade não equivale a acusação ou condenação.",
+      "affiliation": "PS · deputado eleito pelo Porto e antigo presidente da Câmara Municipal de Paços de Ferreira; a biografia oficial da Assembleia da República identifica o grupo parlamentar e os cargos.",
+      "finality": "Inquérito em curso. A Assembleia da República aprovou o levantamento da imunidade em 15-05-2026. Pesquisa até 12-12-2026 sem acusação ou decisão final localizada.",
+      "penalty": "Sem pena; inquérito em curso.",
+      "amount": null,
+      "caseNumber": "420/25.8T9PFR",
+      "court": "Tribunal Judicial da Comarca do Porto Este · Juízo de Instrução Criminal de Penafiel · Juiz 1",
+      "location": "Penafiel",
+      "topic": "Alegada difamação, injúria e ofensa à memória de pessoa falecida",
+      "procedureType": "inquerito-criminal",
+      "reference": "Assembleia da República · parecer de 13 de Maio de 2026",
+      "sourceName": "Parecer oficial",
+      "source": {
+        "label": "Assembleia da República · parecer de 13 de Maio de 2026",
+        "href": "https://app.parlamento.pt/webutils/docs/doc.pdf?Inline=true&fich=Publica%C3%A7%C3%A3o_Humberto+Brito_Levantamento+Imunidade+(13.05.2026).pdf&path=9935e9fe-77d0-4eea-9b0a-1d4970c74694"
+      },
+      "checkedAt": "2026-12-12",
+      "researchBatch": "actualizacao-diaria-2026-12-12",
+      "related": [
+        "humberto-brito-pacos-urbanismo-2026"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "humberto-fernando-leao-pacheco-de-brito",
+          "name": "Humberto Brito",
+          "fullName": "Humberto Fernando Leão Pacheco de Brito",
+          "role": "Deputado do PS e antigo presidente da Câmara de Paços de Ferreira; levantamento da imunidade autorizado no inquérito.",
+          "proceduralStatus": {
+            "code": "imunidade-levantada",
+            "label": "Imunidade levantada para constituição como arguido; constituição efectiva por confirmar",
+            "asOf": "2026-05-15",
+            "source": {
+              "label": "Correio da Manhã / Lusa · aprovação parlamentar",
+              "href": "https://www.cmjornal.pt/politica/detalhe/humberto-brito-com-imunidade-parlamentar-levantada-para-responder-em-tribunal"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-05-13",
+          "dateLabel": "2026-05-13",
+          "datePrecision": "day",
+          "text": "Parecer favorável da Comissão de Transparência ao levantamento da imunidade no inquérito 420/25.8T9PFR."
+        },
+        {
+          "date": "2026-05-15",
+          "dateLabel": "2026-05-15",
+          "datePrecision": "day",
+          "text": "A Assembleia da República aprova por unanimidade o levantamento da imunidade parlamentar, segundo a Lusa."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Assembleia da República · parecer de 13 de Maio de 2026",
+          "href": "https://app.parlamento.pt/webutils/docs/doc.pdf?Inline=true&fich=Publica%C3%A7%C3%A3o_Humberto+Brito_Levantamento+Imunidade+(13.05.2026).pdf&path=9935e9fe-77d0-4eea-9b0a-1d4970c74694",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Correio da Manhã / Lusa · aprovação parlamentar e objecto da queixa, 15 Maio 2026",
+          "href": "https://www.cmjornal.pt/politica/detalhe/humberto-brito-com-imunidade-parlamentar-levantada-para-responder-em-tribunal",
+          "kind": "Imprensa"
+        },
+        {
+          "label": "Assembleia da República · biografia de Humberto Brito",
+          "href": "https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=9484",
+          "kind": "Ligação política e cargos"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "category": "Casos",
+      "nature": "Criminal",
+      "dateLabel": "2026-03-12",
+      "datePrecision": "day",
+      "year": 2026,
+      "amount": null,
+      "caseNumber": "",
+      "procedureType": "processo-criminal",
+      "reference": "Mensageiro de Bragança · arquivamentos, 7 de Abril de 2026",
+      "sourceName": "Imprensa regional",
+      "source": {
+        "label": "Mensageiro de Bragança · arquivamentos, 7 de Abril de 2026",
+        "href": "https://www.mdb.pt/noticia/arquivados-inqueritos-do-mp-sobre-ex-presidente-da-junta-de-freguesia-de-avantos-e-romeu"
+      },
+      "checkedAt": "2026-12-13",
+      "researchBatch": "2026-12-13-segunda-ronda",
+      "related": [],
+      "partyOutcomes": {},
+      "mandate": null,
+      "entityCases": [],
+      "id": "mirandela-bernardino-pereira-avantos-romeu",
+      "parties": [
+        "PSD"
+      ],
+      "phase": "Arquivamentos",
+      "date": "2026-03-12",
+      "dateKind": "Despacho de arquivamento citado pelo Mensageiro de Bragança",
+      "title": "Mirandela — Ministério Público arquiva inquéritos sobre Bernardino Pereira",
+      "status": "Inquéritos arquivados pelo Ministério Público",
+      "summary": "O Ministério Público arquivou os inquéritos em que Bernardino Pereira, antigo presidente da União das Freguesias de Avantos e Romeu, foi constituído arguido. Em parte dos factos não encontrou indícios suficientes. Noutros concluiu que a conduta não constituía crime.",
+      "detail": "Na contratação de uma empreitada de pavimentação em Carvalhais, o Ministério Público afastou a prevaricação. Também arquivou as averiguações sobre fornecimento de refeições, contratação de uma empresa de um familiar, um projecto de arquitectura e abastecimentos de combustível. Quanto a um alegado levantamento de 600 euros em Fevereiro de 2020, o extracto bancário mostrou que a operação não existiu. O Mensageiro de Bragança consultou um despacho de 12 de Março e noticiou os vários arquivamentos em 7 de Abril de 2026.",
+      "affiliation": "A Assembleia Municipal de Mirandela identifica Bernardino Pereira como presidente da União das Freguesias de Avantos e Romeu pelo PSD. Antes da agregação presidiu à Junta do Romeu.",
+      "finality": "Arquivamentos em inquérito. A fonte não discrimina os números dos autos nem a data de cada despacho. Os vários inquéritos contam como uma única ficha. Não foi localizada reabertura até 13 de Dezembro de 2026.",
+      "penalty": "Sem pena.",
+      "court": "Ministério Público · DIAP Regional do Norte",
+      "location": "Avantos e Romeu, Mirandela",
+      "topic": "Contratação pública e despesas autárquicas",
+      "people": [
+        {
+          "id": "bernardino-pereira",
+          "name": "Bernardino Pereira",
+          "fullName": "",
+          "role": "Presidente da União das Freguesias de Avantos e Romeu à data dos factos. Arguido nos inquéritos arquivados.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-03-12",
+          "dateLabel": "2026-03-12",
+          "datePrecision": "day",
+          "text": "Data do despacho citado pelo Mensageiro de Bragança. O jornal não individualiza a data de todos os arquivamentos."
+        },
+        {
+          "date": "2026-04-07",
+          "dateLabel": "2026-04-07",
+          "datePrecision": "day",
+          "text": "O Mensageiro de Bragança noticia o arquivamento dos inquéritos e descreve os fundamentos do Ministério Público."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Mensageiro de Bragança · arquivamentos, 7 de Abril de 2026",
+          "href": "https://www.mdb.pt/noticia/arquivados-inqueritos-do-mp-sobre-ex-presidente-da-junta-de-freguesia-de-avantos-e-romeu",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Assembleia Municipal de Mirandela · acta de 28 de Fevereiro de 2025",
+          "href": "https://www.cm-mirandela.pt/cmmirandela/uploads/document/file/7188/ata_28_fevereiro.pdf",
+          "kind": "Acta municipal"
+        },
+        {
+          "label": "Mensageiro de Bragança · percurso autárquico, 31 de Julho de 2025",
+          "href": "https://www.mdb.pt/noticia/dinossauro-e-presidente-de-junta-de-freguesia-ha-46-anos",
+          "kind": "Imprensa regional"
+        }
+      ]
+    },
+    {
+      "category": "Casos",
+      "nature": "Criminal",
+      "dateLabel": "2018",
+      "datePrecision": "year",
+      "year": 2018,
+      "amount": null,
+      "caseNumber": "",
+      "procedureType": "processo-criminal",
+      "reference": "Lidador Notícias · decisão de primeira instância, notícia de 3 de Julho de 2018",
+      "sourceName": "Imprensa regional",
+      "source": {
+        "label": "Lidador Notícias · decisão de primeira instância, notícia de 3 de Julho de 2018",
+        "href": "https://lidadornoticias.pt/mertola-ex-presidente-de-ipss-de-moreanes-condenado-por-peculato/"
+      },
+      "checkedAt": "2026-12-13",
+      "researchBatch": "2026-12-13-segunda-ronda",
+      "related": [],
+      "partyOutcomes": {},
+      "mandate": null,
+      "entityCases": [],
+      "id": "mertola-jose-rodrigues-simao-moreanes-2018",
+      "parties": [],
+      "phase": "Condenações criminais",
+      "date": null,
+      "dateKind": "Ano da decisão em primeira instância. A notícia de 3 de Julho não indica o dia do acórdão.",
+      "title": "Mértola — pena suspensa para José Rodrigues Simão no processo do centro de idosos de Moreanes",
+      "status": "Condenação em primeira instância · trânsito não confirmado",
+      "summary": "O Tribunal de Beja condenou José Rodrigues Simão, antigo presidente do Centro de Apoio a Idosos de Moreanes, a um ano e seis meses de prisão, com pena suspensa, por peculato e detenção de arma proibida. Dos 25 mil euros referidos na acusação, o tribunal deu como provado um prejuízo de 250 euros por peculato.",
+      "detail": "O colectivo considerou que o centro suportou 250 euros que cabiam a outra pessoa no pagamento de uma contra-ordenação. A maior parte das imputações relativas à gestão da instituição ficou por provar. O tribunal fixou um ano de prisão por cada crime. Em cúmulo jurídico, suspendeu a execução da pena única de 18 meses por igual período, sob condição de pagamento ao centro de 250 euros, acrescidos de juros, em 30 dias.",
+      "affiliation": "José Rodrigues Simão presidiu à Junta de Freguesia de Santana de Cambas e foi vereador em Mértola. A Comissão Nacional de Eleições regista a eleição para a Câmara pela coligação PCP-PEV (CDU). A lista eleitoral não permite atribuir filiação individual num dos partidos.",
+      "finality": "O Lidador Notícias indicava que a decisão admitia recurso. Não se confirmou interposição de recurso, decisão posterior ou trânsito em julgado até 13 de Dezembro de 2026.",
+      "penalty": "Um ano e seis meses de prisão, com execução suspensa por igual período e sujeita a pagamento de 250 euros e juros à instituição.",
+      "court": "Tribunal de Beja",
+      "location": "Moreanes, Mértola",
+      "topic": "Gestão de uma instituição particular de solidariedade social",
+      "people": [
+        {
+          "id": "jose-rodrigues-simao",
+          "name": "José Rodrigues Simão",
+          "fullName": "José Rodrigues Simão",
+          "role": "Antigo autarca de Mértola, julgado enquanto antigo presidente da instituição de Moreanes. Condenado em primeira instância.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2018-04-27",
+          "dateLabel": "2018-04-27",
+          "datePrecision": "day",
+          "text": "O Lidador Notícias divulga a acusação do Ministério Público de Beja."
+        },
+        {
+          "date": "2018-05-25",
+          "dateLabel": "2018-05-25",
+          "datePrecision": "day",
+          "text": "A Rádio Pax noticia que o julgamento já começou em Beja."
+        },
+        {
+          "date": "2018-07-03",
+          "dateLabel": "2018-07-03",
+          "datePrecision": "day",
+          "text": "O Lidador Notícias noticia a condenação e as condições da suspensão da pena. A notícia não precisa a data da leitura do acórdão."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Lidador Notícias · decisão de primeira instância, notícia de 3 de Julho de 2018",
+          "href": "https://lidadornoticias.pt/mertola-ex-presidente-de-ipss-de-moreanes-condenado-por-peculato/",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Rádio Pax · identificação e julgamento, 25 de Maio de 2018",
+          "href": "https://www.radiopax.com/mertola-ex-vereador-da-cdu-julgado-por-peculato/",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Comissão Nacional de Eleições · eleitos para a Câmara de Mértola, código 020900",
+          "href": "https://www.cne.pt/sites/default/files/dl/eleitos.pdf#page=25",
+          "kind": "Resultados eleitorais"
+        },
+        {
+          "label": "Lidador Notícias · acusação, 27 de Abril de 2018",
+          "href": "https://lidadornoticias.pt/mertola-ex-presidente-de-ipss-de-moreanes-julgado-por-peculato/",
+          "kind": "Imprensa regional"
+        }
+      ]
+    },
+    {
+      "id": "jose-farias-ajuda-bretanha-corrupcao-eleitor-2025",
+      "parties": [
+        "PSD"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Arquivamentos",
+      "status": "Acusação arquivada pelo tribunal por insuficiência de prova",
+      "date": null,
+      "dateLabel": "2025",
+      "datePrecision": "year",
+      "dateKind": "Ano do arquivamento; dia exacto não indicado na fonte aberta",
+      "year": 2025,
+      "title": "Ajuda da Bretanha — tribunal arquiva acusação contra José Farias",
+      "summary": "O Tribunal Judicial de Ponta Delgada arquivou a acusação contra José Farias por fraude e corrupção de eleitor, por considerar insuficiente a prova que a sustentava.",
+      "detail": "O Açoriano Oriental noticiou em 15 de Dezembro de 2025 que o processo resultara de um inquérito extraído de outro processo e que o tribunal mandara arquivar a acusação do Ministério Público. A parte aberta da notícia não identifica o número do processo nem o dia exacto da decisão. Por isso, a ficha conserva apenas o ano do acto e separa-o da data da publicação. Não foi localizado recurso ou decisão posterior na pesquisa concluída em 13 de Dezembro de 2026.",
+      "affiliation": "PSD · José Manuel Pavão Farias presidiu à Junta de Freguesia da Ajuda da Bretanha e foi deputado municipal por inerência. A acta oficial da Assembleia Municipal de Ponta Delgada de 3 de Fevereiro de 2025 identifica-o expressamente como deputado municipal do PSD.",
+      "finality": "Arquivamento judicial por insuficiência de prova, segundo a notícia regional. Não foi localizado recurso ou acto posterior até 13-12-2026. A fonte aberta não indica o número do processo nem o dia exacto da decisão.",
+      "penalty": "Sem pena; acusação arquivada.",
+      "amount": null,
+      "caseNumber": "",
+      "court": "Tribunal Judicial de Ponta Delgada",
+      "location": "Ajuda da Bretanha, Ponta Delgada, Açores",
+      "topic": "Fraude e corrupção de eleitor",
+      "procedureType": "processo-criminal",
+      "reference": "Açoriano Oriental · notícia de 15 de Dezembro de 2025",
+      "sourceName": "Imprensa regional · decisão judicial noticiada",
+      "source": {
+        "label": "Açoriano Oriental · notícia de 15 de Dezembro de 2025",
+        "href": "https://www.acorianooriental.pt/noticia/arquivado-processo-contra-antigo-autarca-da-ajuda-da-bretanha-373570"
+      },
+      "checkedAt": "2026-12-13",
+      "researchBatch": "actualizacao-diaria-2026-12-13",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "jose-manuel-pavao-farias",
+          "name": "José Farias",
+          "fullName": "José Manuel Pavão Farias",
+          "role": "Antigo presidente da Junta de Freguesia da Ajuda da Bretanha, eleito pelo PSD; acusado no processo e beneficiário do arquivamento judicial.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": null,
+          "dateLabel": "2025",
+          "datePrecision": "year",
+          "text": "O Tribunal Judicial de Ponta Delgada arquiva a acusação por insuficiência de prova; o dia exacto da decisão não consta da fonte aberta."
+        },
+        {
+          "date": "2025-12-15",
+          "dateLabel": "2025-12-15",
+          "datePrecision": "day",
+          "text": "O Açoriano Oriental noticia o arquivamento."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Açoriano Oriental · arquivamento da acusação, 15 Dezembro 2025",
+          "href": "https://www.acorianooriental.pt/noticia/arquivado-processo-contra-antigo-autarca-da-ajuda-da-bretanha-373570",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Assembleia Municipal de Ponta Delgada · acta de 3 de Fevereiro de 2025",
+          "href": "https://www.cm-pontadelgada.pt/cmpontadelgada/uploads/document/file/6256/ata_da_assembleia_municipal_no_1_de_3_02_2025.pdf",
+          "kind": "Documento oficial · cargo e ligação política"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "mocinha-elvas-limpeza",
+      "parties": [
+        "PS"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Absolvições",
+      "status": "Absolvição · recurso do MP anunciado",
+      "date": "2026-10-06",
+      "dateLabel": "2026-10-06",
+      "datePrecision": "day",
+      "dateKind": "Acórdão de absolvição em primeira instância",
+      "year": 2026,
+      "title": "Nuno Mocinha: absolvição no processo dos serviços de limpeza de Elvas",
+      "summary": "O Tribunal de Portalegre absolveu o antigo presidente da Câmara e Paulo Dias, ex-director financeiro, de prevaricação. No dia seguinte, o Ministério Público anunciou recurso.",
+      "detail": "O processo respeita a ajustes directos para serviços de limpeza durante o mandato de Mocinha. O tribunal considerou não provada a prática do crime. A defesa sustentara a legalidade dos procedimentos e o autarca reafirmou a sua inocência. Segundo o DIAP Regional de Évora, a acusação incidia em quatro contratos municipais entre Junho de 2016 e Fevereiro de 2018 e num contrato de uma junta de freguesia. O Ministério Público anunciou a intenção de recorrer em 7 de Outubro. Não se confirmou a interposição do recurso nem o trânsito em julgado.",
+      "affiliation": "PS · presidente da Câmara de Elvas entre 2013 e 2021 e vereador socialista em 2026.",
+      "finality": "Absolvição em primeira instância. Recurso anunciado pelo Ministério Público em 7 de Outubro de 2026, sem decisão posterior localizada.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "1099/18.9T9EVR",
+      "court": "Juízo Central Cível e Criminal de Portalegre",
+      "location": "Elvas",
+      "topic": "Contratação de serviços de limpeza",
+      "procedureType": "",
+      "reference": "Linhas de Elvas · absolvição",
+      "sourceName": "Imprensa regional",
+      "source": {
+        "label": "Linhas de Elvas · absolvição",
+        "href": "https://linhasdeelvas.pt/2026/10/06/nuno-mocinha-e-paulo-dias-absolvidos/"
+      },
+      "checkedAt": "2026-12-13",
+      "researchBatch": "aprofundamento-imprensa-2026-11-20",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "nuno-mocinha",
+          "name": "Nuno Mocinha",
+          "fullName": "",
+          "role": "Antigo presidente da Câmara de Elvas. Absolvido neste processo em primeira instância.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-02-07",
+          "dateLabel": "2025-02-07",
+          "datePrecision": "day",
+          "text": "O DIAP Regional de Évora divulga a acusação no processo 1099/18.9T9EVR."
+        },
+        {
+          "date": "2026-10-06",
+          "dateLabel": "2026-10-06",
+          "datePrecision": "day",
+          "text": "Absolvição pelo Tribunal de Portalegre."
+        },
+        {
+          "date": "2026-10-07",
+          "dateLabel": "2026-10-07",
+          "datePrecision": "day",
+          "text": "Ministério Público anuncia recurso."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Linhas de Elvas · absolvição",
+          "href": "https://linhasdeelvas.pt/2026/10/06/nuno-mocinha-e-paulo-dias-absolvidos/",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Correio da Manhã / Lusa · recurso anunciado e posição do autarca",
+          "href": "https://www.cmjornal.pt/portugal/amp/ministerio-publico-vai-recorrer-da-absolvicao-de-ex-autarca-de-elvas-de-prevaricacao-de-titular-de-cargo-politico",
+          "kind": "Imprensa · Lusa"
+        },
+        {
+          "label": "Procuradoria de Portalegre · decisão de 6 de Outubro e anúncio de recurso, 7 de Outubro de 2026",
+          "href": "https://comarca-portalegre.ministeriopublico.pt/destaque/prevaricacao-de-titular-de-cargo-politico-absolvicao-recurso-mp-juizo-central-civel-e",
+          "kind": "Ministério Público"
+        },
+        {
+          "label": "DIAP Regional de Évora · divulgação da acusação, 7 de Fevereiro de 2025",
+          "href": "https://pgreg-evora.ministeriopublico.pt/destaque/prevaricacao-de-titular-de-cargo-politico-acusacao-mp-diap-regional-de-evora",
+          "kind": "Ministério Público"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "rodrigues-pimentel-rotunda-frades",
+      "parties": [
+        "PS"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Condenações criminais",
+      "status": "Condenações confirmadas pela Relação",
+      "date": "2026-05-18",
+      "dateLabel": "2026-05-18",
+      "datePrecision": "day",
+      "dateKind": "Notícia sobre o acórdão da Relação",
+      "year": 2026,
+      "title": "Ricardo Rodrigues e Carlos Pimentel: condenações confirmadas no caso da Rotunda dos Frades",
+      "summary": "A Relação confirmou as penas suspensas e a perda de mandato no processo da concessão de um restaurante ao irmão do antigo presidente de Vila Franca do Campo.",
+      "detail": "A Relação de Lisboa interveio em duas fases. Em 8 de Maio de 2024 revogou a decisão de não pronúncia de 9 de Outubro de 2023, a pedido do Ministério Público. A sentença de 4 de Abril de 2025 condenou Ricardo Rodrigues a três anos e quatro meses e Carlos Pimentel a dois anos e oito meses por prevaricação. O irmão do presidente, Luís Rodrigues, recebeu três anos e quatro meses, igualmente suspensos. Segundo o Ministério Público, o tribunal considerou provado um plano para atribuir o espaço ao familiar. O Açoriano Oriental noticiou a confirmação em recurso em Maio de 2026. A data de 18 de Maio de 2026 corresponde à publicação da notícia. O dia do acórdão que confirmou as condenações não consta dessa fonte.",
+      "affiliation": "PS · Ricardo Rodrigues presidiu à Câmara de Vila Franca do Campo; Carlos Pimentel integrava o executivo socialista. Não se atribui filiação partidária ao familiar.",
+      "finality": "Condenações confirmadas pela Relação. A notícia ainda fazia depender a saída do autarca do trânsito; não foi localizada certidão desse trânsito.",
+      "penalty": "Ricardo Rodrigues: 3 anos e 4 meses; Carlos Pimentel: 2 anos e 8 meses, suspensos, com perda de mandato.",
+      "amount": null,
+      "caseNumber": "1261/18.4T9PDL",
+      "court": "Juízo de Competência Genérica de Vila Franca do Campo / Relação de Lisboa",
+      "location": "Vila Franca do Campo, Açores",
+      "topic": "",
+      "procedureType": "",
+      "reference": "Ministério Público dos Açores · sentença e número do processo",
+      "sourceName": "Comunicado oficial",
+      "source": {
+        "label": "Ministério Público dos Açores · sentença e número do processo",
+        "href": "https://comarca-acores.ministeriopublico.pt/destaque/prevaricacao-perda-de-mandato-condenacao-mp-juizo-de-competencia-generica-de-vila-franca"
+      },
+      "checkedAt": "2026-12-13",
+      "researchBatch": "history-2026-11-20",
+      "related": [
+        "ricardo-rodrigues-gravadores"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "ricardo-rodrigues",
+          "name": "Ricardo Rodrigues",
+          "fullName": "",
+          "role": "Presidente da Câmara à data dos factos. Condenado a três anos e quatro meses de prisão, com pena suspensa, e a perda de mandato. A Relação confirmou a decisão.",
+          "proceduralStatus": null
+        },
+        {
+          "id": "carlos-pimentel",
+          "name": "Carlos Pimentel",
+          "fullName": "",
+          "role": "Vereador à data dos factos e vice-presidente à data da notícia sobre o recurso. Condenado a dois anos e oito meses de prisão, com pena suspensa, e a perda de mandato. A Relação confirmou a decisão.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-10-09",
+          "dateLabel": "2023-10-09",
+          "datePrecision": "day",
+          "text": "O Juízo de Instrução Criminal de Ponta Delgada decide não pronunciar três arguidos, entre eles o presidente e um vereador."
+        },
+        {
+          "date": "2024-05-08",
+          "dateLabel": "2024-05-08",
+          "datePrecision": "day",
+          "text": "A Relação de Lisboa dá provimento ao recurso do Ministério Público, revoga a não pronúncia e manda proferir despacho de pronúncia para julgamento."
+        },
+        {
+          "date": "2025-04-04",
+          "dateLabel": "2025-04-04",
+          "datePrecision": "day",
+          "text": "Condenações em primeira instância."
+        },
+        {
+          "date": "2026-05-18",
+          "dateLabel": "2026-05-18",
+          "datePrecision": "day",
+          "text": "Açoriano Oriental noticia a confirmação pela Relação."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Ministério Público dos Açores · sentença e número do processo · 7 de Abril de 2025",
+          "href": "https://comarca-acores.ministeriopublico.pt/destaque/prevaricacao-perda-de-mandato-condenacao-mp-juizo-de-competencia-generica-de-vila-franca",
+          "kind": "Comunicado oficial"
+        },
+        {
+          "label": "Açoriano Oriental · confirmação em recurso · 18 de Maio de 2026",
+          "href": "https://www.acorianooriental.pt/noticia/relacao-confirma-condenacao-de-autarcas-377551",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Jornal Económico / Lusa · condenação e posição da defesa",
+          "href": "https://jornaleconomico.sapo.pt/noticias/autarca-de-vila-franca-do-campo-vai-recorrer-da-sentenca-que-o-condenou-por-prevaricacao/",
+          "kind": "Imprensa · Lusa"
+        },
+        {
+          "label": "Procuradoria dos Açores · recurso da não pronúncia, comunicado de 28 de Junho de 2024",
+          "href": "https://comarca-acores.ministeriopublico.pt/destaque/abuso-de-poderes-e-prevaricacao-provimento-do-recurso-interposto-pelo-ministerio-publico",
+          "kind": "Ministério Público"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
     }
   ],
   "pessoas": [
@@ -1559,6 +2280,99 @@
       "source": {
         "label": "Parlamento Europeu · decisão sobre a imunidade de Francisco Assis, 15 de Setembro de 2026",
         "href": "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1914938"
+      },
+      "portraitSource": null,
+      "portrait": null
+    },
+    {
+      "id": "humberto-fernando-leao-pacheco-de-brito",
+      "name": "Humberto Brito",
+      "fullNames": [
+        "Humberto Fernando Leão Pacheco de Brito"
+      ],
+      "recordIds": [
+        "humberto-brito-pacos-urbanismo-2026",
+        "humberto-brito-difamacao-2026"
+      ],
+      "source": {
+        "label": "Assembleia da República · parecer de 9 de Dezembro de 2026",
+        "href": "https://app.parlamento.pt/webutils/docs/doc.pdf?Inline=true&fich=06.+Publica%C3%A7%C3%A3o_Humberto+Brito_Levantamento+Imunidade+(09.12.2026).pdf&path=d5678df1-bb94-46ed-af5c-a47f52ed4bd6"
+      },
+      "portraitSource": null,
+      "portrait": null
+    },
+    {
+      "id": "pedro-miguel-soares-pinto",
+      "name": "Pedro Pinto",
+      "fullNames": [
+        "Pedro Miguel Soares Pinto"
+      ],
+      "recordIds": [
+        "pedro-pinto-joao-ribeiro-voo-tap-2026"
+      ],
+      "source": {
+        "label": "Assembleia da República · relatórios da Comissão de Transparência",
+        "href": "https://www.parlamento.pt/sites/COM/XVIILeg/15CTED/Paginas/Relatorios.aspx"
+      },
+      "portraitSource": null,
+      "portrait": null
+    },
+    {
+      "id": "joao-filipe-dias-ribeiro",
+      "name": "João Ribeiro",
+      "fullNames": [
+        "João Filipe Dias Ribeiro"
+      ],
+      "recordIds": [
+        "pedro-pinto-joao-ribeiro-voo-tap-2026"
+      ],
+      "source": {
+        "label": "Assembleia da República · relatórios da Comissão de Transparência",
+        "href": "https://www.parlamento.pt/sites/COM/XVIILeg/15CTED/Paginas/Relatorios.aspx"
+      },
+      "portraitSource": null,
+      "portrait": null
+    },
+    {
+      "id": "bernardino-pereira",
+      "name": "Bernardino Pereira",
+      "fullNames": [],
+      "recordIds": [
+        "mirandela-bernardino-pereira-avantos-romeu"
+      ],
+      "source": {
+        "label": "Mensageiro de Bragança · arquivamentos, 7 de Abril de 2026",
+        "href": "https://www.mdb.pt/noticia/arquivados-inqueritos-do-mp-sobre-ex-presidente-da-junta-de-freguesia-de-avantos-e-romeu"
+      },
+      "portraitSource": null,
+      "portrait": null
+    },
+    {
+      "id": "jose-rodrigues-simao",
+      "name": "José Rodrigues Simão",
+      "fullNames": [],
+      "recordIds": [
+        "mertola-jose-rodrigues-simao-moreanes-2018"
+      ],
+      "source": {
+        "label": "Lidador Notícias · decisão de primeira instância, notícia de 3 de Julho de 2018",
+        "href": "https://lidadornoticias.pt/mertola-ex-presidente-de-ipss-de-moreanes-condenado-por-peculato/"
+      },
+      "portraitSource": null,
+      "portrait": null
+    },
+    {
+      "id": "jose-manuel-pavao-farias",
+      "name": "José Farias",
+      "fullNames": [
+        "José Manuel Pavão Farias"
+      ],
+      "recordIds": [
+        "jose-farias-ajuda-bretanha-corrupcao-eleitor-2025"
+      ],
+      "source": {
+        "label": "Açoriano Oriental · notícia de 15 de Dezembro de 2025",
+        "href": "https://www.acorianooriental.pt/noticia/arquivado-processo-contra-antigo-autarca-da-ajuda-da-bretanha-373570"
       },
       "portraitSource": null,
       "portrait": null
