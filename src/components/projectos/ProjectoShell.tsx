@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Logo } from "@/components/ui/Logo";
 import { PostFooter } from "@/components/post/PostFooter";
 import { getProjecto } from "@/projectos/registry";
 import { ProjectoIcon } from "@/projectos/icons";
@@ -27,6 +28,7 @@ export function ProjectoShell({
   children,
 }: ProjectoShellProps) {
   const projecto = getProjecto(slug);
+  const isNatal = slug === "natal-em-contas";
   const published = new Date(projecto.publishedAt).toLocaleDateString("pt-PT", {
     day: "numeric",
     month: "long",
@@ -92,11 +94,17 @@ export function ProjectoShell({
               >
                 {projecto.description}
               </p>
-              <p
-                className={`mt-5 text-[11px] uppercase tracking-wider ${headerImage ? "text-stone-300" : "text-stone-500"}`}
-              >
-                {projecto.credits ?? "Página UM"} · {published}
-              </p>
+              {isNatal ? (
+                <div className="mt-5 w-32 md:w-40">
+                  <Logo white className="block" />
+                </div>
+              ) : (
+                <p
+                  className={`mt-5 text-[11px] uppercase tracking-wider ${headerImage ? "text-stone-300" : "text-stone-500"}`}
+                >
+                  {projecto.credits ?? "Página UM"} · {published}
+                </p>
+              )}
             </div>
           </div>
         </div>
