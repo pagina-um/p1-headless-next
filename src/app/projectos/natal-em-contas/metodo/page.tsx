@@ -1,3 +1,4 @@
+import { ContractSummary } from "../_components/ContractSummary";
 import Link from "next/link";
 import { ProjectoShell } from "@/components/projectos/ProjectoShell";
 import {
@@ -62,18 +63,17 @@ export default function Page() {
           </a>
         </p>
         <h3 className="mt-8">Valores globais por âmbito</h3>
-        <ul>
+        <ul role="list" className="list-none p-0">
           {distinct(indexed.map((r) => r.scope)).map((scope) => {
             const rows = indexed.filter((r) => r.scope === scope);
             return (
               <li key={scope}>
-                <Link
+                <ContractSummary
+                  name={scope}
+                  count={rows.length}
+                  amount={sum(rows)}
                   href={href(catalog, { ambito: scope })}
-                  className="underline"
-                >
-                  {scope}
-                </Link>{" "}
-                · {rows.length} contratos · {euros(sum(rows))}
+                />
               </li>
             );
           })}

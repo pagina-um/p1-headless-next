@@ -1,0 +1,75 @@
+.entry {
+  container-type: inline-size;
+  min-width: 0;
+  border-bottom: 1px solid #cbd0d5;
+  padding: .8rem 0;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(48%);
+  align-items: center;
+  gap: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.identity {
+  display: flex;
+  gap: .55rem;
+  align-items: baseline;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rank {
+  min-width: 2ch;
+  color: #57534e;
+  font-size: .875rem;
+  text-align: right;
+}
+
+.identity a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.count {
+  display: block;
+  margin-top: .2rem;
+  font-size: .875rem;
+  line-height: 1.4;
+  color: #57534e;
+}
+
+.amount {
+  padding-left: .85rem;
+  border-left: 1px solid #b5bbc2;
+  text-align: right;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 24rem) {
+  .line {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .45rem;
+  }
+
+  .amount {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .6rem;
+    padding: .45rem 0 0;
+    border-left: 0;
+    border-top: 1px solid #d5d9de;
+  }
+
+  .amount::before {
+    content: "Valor";
+    color: #57534e;
+    font-weight: 400;
+    font-size: .875rem;
+  }
+}
