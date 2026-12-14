@@ -1,3 +1,4 @@
+import { Apresentacao } from "./Apresentacao";
 import { Logo } from "@/components/ui/Logo";
 import {
   PROJECTOS,
@@ -146,12 +147,14 @@ function tema(slug: string) {
 }
 export function Cabecalho({ slug }: { slug: string }) {
   const p = getProjecto(slug);
-  if (!(slug in fichas)) return null;
+  if (slug !== "casos-de-politica" && slug !== "natal-em-contas") {
+    return (
+      <h1 id="dp-inicio" tabIndex={-1} className="sr-only">
+        {p.title}
+      </h1>
+    );
+  }
   const resumo: Record<string, string> = {
-    "memoria-estatistica-portugal":
-      "Explore dois séculos de estatísticas portuguesas por tema, território e ano.",
-    "observatorio-das-urgencias":
-      "Compare a afluência e os tempos de espera nos serviços de urgência do SNS.",
     "casos-de-politica":
       "Consulte processos, decisões judiciais e documentos relativos a titulares de cargos políticos.",
   };
@@ -168,23 +171,7 @@ export function Cabecalho({ slug }: { slug: string }) {
               {p.seccao && SECCOES_PROJECTOS[p.seccao].title}
             </a>
             <h1>
-              <a href={projectoHref(p)}>
-                {slug === "memoria-estatistica-portugal" ? (
-                  <>
-                    Memória Estatística
-                    <br />
-                    de Portugal
-                  </>
-                ) : slug === "observatorio-das-urgencias" ? (
-                  <>
-                    Observatório
-                    <br />
-                    das Urgências
-                  </>
-                ) : (
-                  p.title
-                )}
-              </a>
+              <a href={projectoHref(p)}>{p.title}</a>
             </h1>
             <p>{resumo[slug] || p.description}</p>
           </div>
@@ -214,9 +201,16 @@ export function Ficha({ slug, revisto }: { slug: string; revisto?: string }) {
           </div>
           <Salto topo />
         </div>
-        <div className="dp-cols">
-          <div>
-            <h3>{par ? "Parceria editorial" : "Edição"}</h3>
+
+        <div className="my-4 divide-y divide-stone-300 border-y border-stone-300">
+          <Painel title="Sobre o DATAPOLIS">
+            <Apresentacao />
+          </Painel>
+          <Painel title={"Apresentação · " + p.title}>
+            <p className="font-semibold">{p.kicker}</p>
+            <p>{p.description}</p>
+          </Painel>
+          <Painel title={par ? "Parceria editorial" : "Edição e direcção"}>
             <Assinatura par={par} />
             <p>
               {par
@@ -224,20 +218,16 @@ export function Ficha({ slug, revisto }: { slug: string; revisto?: string }) {
                 : "Jornalismo de dados do PÁGINA UM"}
             </p>
             <p>
-              Direcção do PÁGINA UM
-              <br />
-              <strong>Pedro Almeida Vieira</strong>
+              Direcção do PÁGINA UM · <strong>Pedro Almeida Vieira</strong>
             </p>
-          </div>
-          <div>
-            <h3>Fontes e metodologia</h3>
+          </Painel>
+          <Painel title="Fontes e metodologia">
             <a href={f.url} target="_blank" rel="noopener noreferrer">
               {f.source} ↗
             </a>
             <p>{f.method}</p>
-          </div>
-          <div>
-            <h3>Actualização</h3>
+          </Painel>
+          <Painel title="Actualização">
             <p>{f.period}</p>
             <strong>
               {revisto
@@ -247,19 +237,31 @@ export function Ficha({ slug, revisto }: { slug: string; revisto?: string }) {
                     f.reference.split("-").reverse().join("/")
                   : "Consulte as datas indicadas nos registos."}
             </strong>
-            <h3>Correcções e sugestões</h3>
-            <a href="mailto:pavieira@paginaum.pt">pavieira@paginaum.pt</a>
-          </div>
-        </div>
-        <div className="dp-outros">
-          <a href="/datapolis">
-            <strong>Outros projectos DATAPOLIS</strong>
-          </a>
-          {outros.map((o) => (
-            <a key={o.slug} href={projectoHref(o)}>
-              {o.title} →
+          </Painel>
+          <Painel title="Correcções e sugestões">
+            <p>
+              Indique o registo em causa e, se possível, a fonte que permite
+              verificar a informação.
+            </p>
+            <a
+              href={
+                "mailto:pavieira@paginaum.pt?subject=" +
+                encodeURIComponent("DATAPOLIS · " + p.title)
+              }
+            >
+              pavieira@paginaum.pt
             </a>
-          ))}
+          </Painel>
+          <Painel title="Outros projectos DATAPOLIS">
+            {outros.map((o) => (
+              <a className="block" key={o.slug} href={projectoHref(o)}>
+                {o.title} →
+              </a>
+            ))}
+            <a className="block" href="/datapolis">
+              Ver todos os projectos →
+            </a>
+          </Painel>
         </div>
         <div className="dp-final">
           <Marca />
@@ -272,5 +274,27 @@ export function Ficha({ slug, revisto }: { slug: string; revisto?: string }) {
         </div>
       </div>
     </div>
+  );
+}
+
+function Painel({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <details className="group">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-base font-semibold text-[var(--dp-ink)] hover:underline [&::-webkit-details-marker]:hidden">
+        {title}
+        <span aria-hidden className="text-xl font-normal group-open:rotate-45">
+          +
+        </span>
+      </summary>
+      <div className="grid max-w-3xl gap-3 pb-5 pr-3 text-[15px] leading-relaxed text-stone-700 [&_a]:!underline [&_a]:underline-offset-4 [&_.dp-p1_svg]:!w-32 [&_.dp-cp_span]:!w-20">
+        {children}
+      </div>
+    </details>
   );
 }

@@ -1,4 +1,11 @@
 {
+  "corpus": {
+    "source": "CORPUS · Observatório de dados em saúde",
+    "method": "Os registos referem-se a episódios de internamento. Uma pessoa pode ter vários internamentos no mesmo período.",
+    "url": "https://corpus.paginaum.pt/",
+    "period": "A cobertura temporal de cada análise consta da respectiva publicação.",
+    "reference": null
+  },
   "memoria-estatistica-portugal": {
     "source": "INE · Censos e séries estatísticas",
     "method": "Compare os anos, a unidade de medida e os limites territoriais de cada série.",
