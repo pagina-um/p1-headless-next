@@ -1,0 +1,67 @@
+name: DATAPOLIS autonomous audit
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/datapolis/**'
+      - 'src/projectos/registry.ts'
+      - '.github/workflows/datapolis-audit.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '59 23 * * *'
+      timezone: Europe/Lisbon
+    - cron: '59 4 * * *'
+      timezone: Europe/Lisbon
+
+permissions:
+  contents: read
+
+concurrency:
+  group: datapolis-audit-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the auditor and inventory
+        run: |
+          node --version
+          node --check scripts/datapolis/audit.mjs
+          node scripts/datapolis/audit.mjs --self-test
+      - name: Inspect public production
+        if: github.event_name != 'pull_request'
+        env:
+          AUDIT_SCHEDULE: ${{ github.event.schedule }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          case "${AUDIT_SCHEDULE:-}" in
+            '59 23 * * *') args=(--close) ;;
+            '59 4 * * *') args=(--previous-day) ;;
+          esac
+          # Never publish per-project operational reports or source content in this public repository.
+          result="$(mktemp)"
+          trap 'rm -f "$result"' EXIT
+          rc=0
+          node scripts/datapolis/audit.mjs "${args[@]}" >"$result" || rc=$?
+          if [ "$rc" -eq 1 ]; then
+            echo "::error::The auditor failed; inspect the configuration."
+            exit 1
+          fi
+          node --input-type=module - "$result" <<'JS'
+          import fs from "node:fs";
+          const audit=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));
+          console.log("Civil date:", audit.day, "| projects:", audit.rows.length);
+          console.log("Read-only audit completed; independent dataset validation was not performed.");
+          JS
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::Incomplete audit: at least one project lacks a valid, current manifest or reachable production."
+            exit "$rc"
+          fi
