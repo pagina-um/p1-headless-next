@@ -49,8 +49,22 @@ A actualização editorial de Casos de Política mantém verificação humana/do
 
 O inventário classifica 8 projectos com rotina técnica existente, 1 com rotina editorial, 2 com fonte de acesso condicionado e 15 para os quais falta localizar/validar o colector autónomo. Estes estados são um mapa de migração, não um certificado de execução. Só activar um manifesto no inventário após verificar o seu URL e contrato, e só desactivar uma rotina antiga após comprovar o funcionamento autónomo, a recuperação de falhas e a publicação. O painel privado mantém o controlo editorial e o histórico de falhas.
 
+
+## Evidência das edições nativas e colector BASE
+
+Os endereços `/projecto/casos-de-politica/edicao-publica` e `/projectos/natal-em-contas/edicao-publica` devolvem exclusivamente a data da edição, o SHA-256 calculado sobre os registos públicos efectivamente utilizados pela aplicação e as contagens. Não certificam recolha de fontes, validação editorial ou hora de publicação. O auditor regista essa evidência num estado intermédio, sem considerar concluído o fecho diário. Os endereços não têm efeitos de escrita nem exigem uma nova base.
+
+O programa `scripts/datapolis/base-candidates.mjs` prepara a recolha de candidatos para o Natal em Contas. Os testes são locais, sem credenciais, e não provam compatibilidade com uma resposta autenticada real. A recolha permanece desactivada no workflow público. Antes da activação, obter autorização do IMPIC, guardar o token BASE_API_TOKEN no mecanismo de segredos do executor autorizado e confirmar o contrato e os limites da API com uma resposta real. Executar a recolha num ambiente autorizado, sem publicar o resultado nos logs públicos. Uma lista de candidatos não equivale a uma cobertura completa: é necessário conferir objecto, adjudicantes, adjudicatários, preço, âmbito, datas, documentos, duplicados e alterações de contratos anteriores. Nenhum candidato é inserido automaticamente na edição.
+
+Os comandos de teste são:
+
+```sh
+node --check scripts/datapolis/base-candidates.mjs
+node scripts/datapolis/base-candidates.mjs --self-test
+```
+
 ## Limites e custos
 
 Não contratar serviços, activar servidores pagos, criar novas credenciais ou mudar permissões sem autorização. A fase de leitura usa o alojamento de execução gratuito standard do repositório público, sem armazenamento adicional de artefactos. A eventual publicação automática nos alojamentos existentes exige confirmar limites e facturação antes de a activar. O GitHub pode atrasar disparos e suspender agendamentos de repositórios públicos inactivos. Manter a Central actual enquanto durar a transição.
 
-Esta intervenção é transversal à DATAPOLIS e acrescenta apenas scripts, documentação e um workflow de fiscalização; não muda a interface, as bases, a configuração da Vercel, WordPress ou os endereços públicos.
+Esta intervenção é transversal à DATAPOLIS e acrescenta scripts, documentação, um workflow de fiscalização e dois endereços de metadados públicos; não muda a interface, as bases, a configuração da Vercel, WordPress ou os endereços públicos.
