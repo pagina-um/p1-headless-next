@@ -1,12 +1,11 @@
 "use client";
 
 import { ProjectoAccessBar } from "@/components/projectos/ProjectoAccessBar";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { archiveUrl, newspaperPath, SITE } from "./arquivo";
 
 export function Leitor({ initialUrl }: { initialUrl: string }) {
   const frame = useRef<HTMLIFrameElement>(null);
-  const [standalone, setStandalone] = useState(initialUrl);
 
   function requestLocation() {
     frame.current?.contentWindow?.postMessage({ type: "paginaum.erc.obter-localizacao" }, SITE);
@@ -20,7 +19,6 @@ export function Leitor({ initialUrl }: { initialUrl: string }) {
           (message.path !== "/" && message.path !== "/leitor")) return;
       const active = archiveUrl(new URLSearchParams(message.search), message.path === "/leitor");
       const address = newspaperPath(active);
-      setStandalone(active.href);
       if (address !== location.pathname + location.search) {
         window.history.replaceState(window.history.state, "", address);
       }
@@ -32,7 +30,7 @@ export function Leitor({ initialUrl }: { initialUrl: string }) {
 
   return (
     <>
-      <ProjectoAccessBar section="comunicacao" editionHref={standalone} />
+      <ProjectoAccessBar section="comunicacao" />
       <iframe
         ref={frame}
         src={initialUrl}

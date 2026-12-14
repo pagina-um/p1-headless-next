@@ -12,13 +12,11 @@ function isFragment(value: unknown): value is string {
 export function Caderno() {
   const frame = useRef<HTMLIFrameElement>(null);
   const [source, setSource] = useState("");
-  const [editionHash, setEditionHash] = useState("");
   const [height, setHeight] = useState<number>();
 
   useEffect(() => {
     const show = () => {
       const hash = window.location.hash;
-      setEditionHash(hash);
       frame.current?.contentWindow?.postMessage(
         { type: "caderno:show", hash },
         origin
@@ -51,7 +49,6 @@ export function Caderno() {
       )
         return;
       const hash = message.hash === "#idp" ? "" : message.hash;
-      setEditionHash(hash);
       const changed = window.location.hash !== hash;
       const sectionChanged =
         window.location.hash.split("?")[0] !== hash.split("?")[0];
@@ -77,7 +74,6 @@ export function Caderno() {
     window.addEventListener("message", receive);
     window.addEventListener("hashchange", show);
     window.addEventListener("popstate", show);
-    setEditionHash(window.location.hash);
     setSource(origin + "/?paginaum=1&tema=hemiciclo-integral" + window.location.hash);
     return () => {
       window.removeEventListener("message", receive);
@@ -88,7 +84,7 @@ export function Caderno() {
 
   return (
     <>
-      <ProjectoAccessBar section="politica" editionHref={origin + "/" + editionHash} />
+      <ProjectoAccessBar section="politica" />
       {source && (
         <iframe
           ref={frame}
