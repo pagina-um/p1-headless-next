@@ -5,17 +5,22 @@ import {
 } from "@/services/editorial-export-auth";
 import { catalog } from "../../catalogo";
 import { access } from "../arquivo";
-import { settings } from "../motor";
+import { choose, fresh, eligible, settings } from "../motor";
 import { defaults, stages, type Radar } from "../modelo";
 export const dynamic = "force-dynamic";
 const slugs = Object.keys(catalog);
-const view = ({ version, settings, items, digest, dispatch }: Radar) => ({
-  version,
-  settings,
-  items,
-  digest,
-  dispatch,
-});
+const view = (r: Radar) => {
+  const { version, settings, items, digest, dispatch } = r;
+  return {
+    recent: items.filter((i) => fresh(i.observed)).map((i) => i.id),
+    available: items.filter((i) => eligible(r, i)).map((i) => i.id),
+    version,
+    settings,
+    items,
+    digest,
+    dispatch,
+  };
+};
 const reply = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: EDITORIAL_EXPORT_HEADERS });
 export async function GET(req: Request) {
@@ -45,11 +50,15 @@ export async function POST(req: Request) {
         defaults(slugs),
         (r) => {
           if (r.version !== data.version) throw Error("conflict");
-          if (data.action === "settings")
+          if (data.action === "choose") choose(r, data.id, data.selected);
+          else if (data.action === "settings")
             r.settings = settings(data.settings, slugs);
           else if (data.action === "stage" && stages.includes(data.stage)) {
             const item = r.items.find((i) => i.id === data.id);
-            if (!item) throw Error("invalid");
+            if (!item || r.dispatch?.ids.includes(item.id))
+              throw Error("invalid");
+            if (["Publicado", "Arquivar", "Descartar"].includes(data.stage))
+              delete item.requested;
             item.stage = data.stage;
             item.reviewed = new Date().toISOString();
           } else throw Error("invalid");

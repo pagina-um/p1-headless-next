@@ -6,9 +6,22 @@ import { defaults, types } from "../../src/app/admin/datapolis/radar/modelo.ts";
 import { access } from "../../src/app/admin/datapolis/radar/arquivo.ts";
 import {
   admit,
+  eligible,
+  confirm,
+  writeDraft,
   reserve,
   delivered,
 } from "../../src/app/admin/datapolis/radar/motor.ts";
+function evidence(state) {
+  if (!state.check?.hash || state.check.error) return;
+  return state.history.find(
+    (x) =>
+      ["published", "unchanged"].includes(x.outcome) &&
+      x.proof === state.check.hash &&
+      x.digest &&
+      x.edition
+  );
+}
 async function main() {
   const input = createInterface({ input: process.stdin, terminal: false });
   const [url, token, cmd] = JSON.parse(
@@ -17,15 +30,56 @@ async function main() {
   input.close();
   process.stdin.pause();
   const initial = defaults(Object.keys(catalog));
-  const use = (f, write = false) => access(initial, f, write, url, token);
+  const withRadar = (f, write = false) =>
+    access(
+      initial,
+      (r) => {
+        const result = f(r);
+        if (write && result !== null) r.version++;
+        return result;
+      },
+      write,
+      url,
+      token
+    );
   if (cmd.action === "rules")
-    return use((r) => ({
+    return withRadar((r) => ({
       settings: r.settings,
       dispatch: r.dispatch,
       topics: r.items.map((i) => [i.slug, i.key, i.period, i.stage]),
     }));
+  if (cmd.action === "scan") {
+    const slugs = await withRadar((r) =>
+      Object.keys(catalog).filter(
+        (k) => r.settings.enabled && r.settings.rules[k].alert
+      )
+    );
+    if (!slugs.length) return [];
+    const rows = await new Store(catalog, url, token).read(slugs);
+    return rows.map(({ slug, state }) => {
+      const record = evidence(state);
+      return {
+        slug,
+        probe: catalog[slug].probe,
+        receipt: record?.id ?? null,
+        digest: record?.digest,
+        edition: record?.edition,
+        sourceDate: record?.sourceDate,
+      };
+    });
+  }
+  if (cmd.action === "pending")
+    return withRadar((r) =>
+      r.items.filter((x) => x.requested && !x.article && eligible(r, x))
+    );
+  if (cmd.action === "draft")
+    return withRadar((r) => {
+      writeDraft(r, cmd.id, cmd.requested, cmd.copy);
+      return "ready";
+    }, true);
+  if (cmd.action === "confirm") return withRadar((r) => confirm(r, cmd.id));
   if (cmd.action === "release")
-    return use((r) => {
+    return withRadar((r) => {
       if (
         !r.dispatch ||
         r.dispatch.id !== cmd.id ||
@@ -35,9 +89,9 @@ async function main() {
       delete r.dispatch;
       return "released";
     }, true);
-  if (cmd.action === "reserve") return use((r) => reserve(r), true);
+  if (cmd.action === "reserve") return withRadar((r) => reserve(r), true);
   if (cmd.action === "sent")
-    return use((r) => {
+    return withRadar((r) => {
       delivered(r, cmd.id, cmd.message);
       return "sent";
     }, true);
@@ -45,16 +99,15 @@ async function main() {
     const story = cmd.story;
     const db = new Store(catalog, url, token);
     const [row] = await db.read([story.slug]);
-    const receipt = row.state.history.find(
-      (x) =>
-        x.id === cmd.receipt &&
-        x.outcome === "published" &&
-        x.edition === story.edition &&
-        x.digest === cmd.digest
-    );
-    if (!receipt || !receipt.proof || receipt.proof !== row.state.check?.hash)
+    const receipt = evidence(row.state);
+    if (
+      !receipt ||
+      receipt.id !== cmd.receipt ||
+      receipt.edition !== story.edition ||
+      receipt.digest !== cmd.digest
+    )
       throw Error("evidence");
-    return use((r) => admit(r, story, types), true);
+    return withRadar((r) => admit(r, story, types), true);
   }
   throw Error("invalid");
 }

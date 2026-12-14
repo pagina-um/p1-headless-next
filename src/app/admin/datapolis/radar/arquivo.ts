@@ -30,6 +30,15 @@ export async function access<T>(
   const state: Radar = raw
     ? JSON.parse(raw)
     : { version: 0, settings: initial, seen: [], items: [] };
+  // Enable the complete catalogue once, then honour subsequent opt-outs.
+  for (const [slug, rule] of Object.entries(initial.rules)) {
+    const saved = (state.settings.rules[slug] ??= { ...rule });
+    if (!state.selectionMode) {
+      saved.alert = true;
+      saved.draft = true;
+    }
+  }
+  state.selectionMode = true;
   const result = change(state);
   if (write) {
     const next = JSON.stringify(state);

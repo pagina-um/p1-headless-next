@@ -51,6 +51,7 @@ export type Story = {
   next: string;
   links: string[];
   period: string;
+  observed: string;
   edition: string;
   scores: number[];
   short?: string;
@@ -64,11 +65,14 @@ export type Item = Story & {
   at: string;
   score: number;
   adjustment: number;
+  requested?: string;
+  corroboration?: string;
   sent?: string;
   delivery?: string;
   reviewed?: string;
 };
 export type Radar = {
+  selectionMode?: boolean;
   version: number;
   settings: Settings;
   items: Item[];
@@ -87,13 +91,11 @@ export function defaults(slugs: string[]): Settings {
   const rules: Record<string, Rule> = {};
   for (const slug of slugs) {
     if (slug === "corpus") continue;
-    const alert = slug !== "atlas-do-futebol";
+    const alert = true;
     rules[slug] = {
       alert,
       pitch: alert,
-      draft:
-        alert &&
-        !["portugal-mineiro", "cinema-portugues-em-contas"].includes(slug),
+      draft: true,
       minimum: 75,
     };
   }
