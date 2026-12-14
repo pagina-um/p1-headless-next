@@ -33,7 +33,7 @@ const paths: Record<string, string[]> = {
     "/data/actual/manifest.json",
     "/data/actual/donors.json.gz",
   ],
-  "atlas-demografico": ["/dados/catalogo.json"],
+  "atlas-demografico": ["/edicao/actual.json"],
   "sad-em-contas": ["/data.js"],
   "estado-em-contas": ["/data/manifest.json"],
   "observatorio-das-urgencias": ["/data/current.json"],
@@ -131,6 +131,15 @@ export async function records(slug: string, signal: AbortSignal) {
   for (const p of paths[slug] ?? []) {
     try {
       let value = await read(slug, p, signal);
+      if (slug === "atlas-demografico") {
+        if (!/^[a-f0-9]{64}$/.test(value.versao))
+          throw Error("Invalid edition");
+        value = await read(
+          slug,
+          "/edicoes/" + value.versao + "/dados/catalogo.json",
+          signal
+        );
+      }
       if (slug === "estado-em-contas") {
         if (!/^catalogo-[a-f0-9]+\.bin$/.test(value.catalog))
           throw Error("Invalid edition");
