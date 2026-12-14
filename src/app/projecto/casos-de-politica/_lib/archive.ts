@@ -81,6 +81,11 @@ export const normalize = (text: string) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLocaleLowerCase("pt-PT");
+export function capitaliseMonth(word: string) {
+  return /^(janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)$/.test(word)
+    ? word[0].toUpperCase() + word.slice(1) : word;
+}
+
 export function formatDate(value: string | null) {
   if (!value) return "Data não indicada";
   if (/^\d{4}$/.test(value)) return value;
@@ -89,13 +94,13 @@ export function formatDate(value: string | null) {
       month: "long",
       year: "numeric",
       timeZone: "UTC",
-    }).format(new Date(`${value}-01T12:00:00Z`));
+    }).format(new Date(`${value}-01T12:00:00Z`)).replace(/[A-Za-zÀ-ÿ]+/g, capitaliseMonth);
   return new Intl.DateTimeFormat("pt-PT", {
     day: "numeric",
     month: "long",
     year: "numeric",
     timeZone: "UTC",
-  }).format(new Date(`${value}T12:00:00Z`));
+  }).format(new Date(`${value}T12:00:00Z`)).replace(/[A-Za-zÀ-ÿ]+/g, capitaliseMonth);
 }
 export const belongs = (r: Pick<CaseIndex, "parties">, party: string) =>
   party === "independentes"

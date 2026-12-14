@@ -36,7 +36,7 @@
   },
   "escolas-em-contexto": {
     "source": "DGEEC · InfoEscolas",
-    "method": "Compare escolas do mesmo ciclo e considere o contexto socioeconómico dos alunos.",
+    "method": "Compare escolas do mesmo ciclo e considere o contexto sócio-económico dos alunos.",
     "url": "https://infoescolas.medu.pt/bds.asp",
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
     "reference": "2026"

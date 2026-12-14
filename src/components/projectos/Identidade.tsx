@@ -1,11 +1,6 @@
 import { Apresentacao } from "./Apresentacao";
 import { Logo } from "@/components/ui/Logo";
-import {
-  PROJECTOS,
-  SECCOES_PROJECTOS,
-  getProjecto,
-  projectoHref,
-} from "@/projectos/registry";
+import { PROJECTOS, getProjecto, projectoHref } from "@/projectos/registry";
 import { ProjectoIcon } from "@/projectos/icons";
 import fichas from "./fichas.json";
 import { Salto } from "./Salto";
@@ -145,40 +140,84 @@ function tema(slug: string) {
   const area = getProjecto(slug).seccao;
   return "dp-id dp-" + area + (slug === "casos-de-politica" ? " dp-dupla" : "");
 }
+const introductions: Record<string, string> = {
+  "memoria-estatistica-portugal":
+    "Compare a evolução dos indicadores por região e por ano. Consulte os censos, inquéritos e publicações do INE.",
+  "pareceres-cada":
+    "Consulte as queixas e os pedidos de parecer desde 1995. Pesquise por tema, ano ou entidade pública.",
+  "atlas-do-futebol":
+    "Consulte resultados, classificações e marcadores. Compare os confrontos entre clubes ou selecções.",
+  "sad-em-contas":
+    "Compare as receitas, as dívidas e os resultados das sociedades desportivas ao longo das épocas.",
+  "escolas-em-contexto":
+    "Compare as notas e as taxas de conclusão de cada escola com as de alunos de perfil semelhante.",
+  "atlas-dos-cursos-superiores":
+    "Compare vagas, procura e notas de entrada. Saiba quantos alunos continuam no curso no ano seguinte.",
+  "estado-em-contas":
+    "Compare o orçamento de cada organismo com os pagamentos efectuados e acompanhe a execução mensal.",
+  "beneficios-fiscais-portugal":
+    "Pesquise por nome ou NIF e consulte os montantes de cada benefício por ano, imposto e incentivo.",
+  "atlas-dos-apoios-publicos":
+    "Consulte os montantes atribuídos por cada entidade pública e identifique os beneficiários por ano.",
+  "transparencia-dos-media":
+    "Saiba quem detém cada órgão de comunicação social e consulte as contas anuais declaradas à ERC.",
+  "deliberacoes-erc":
+    "Pesquise decisões por ano, tema ou órgão de comunicação. Leia a síntese e consulte o documento original.",
+  corpus:
+    "Explore os registos de internamento que o PÁGINA UM obteve após uma longa batalha judicial.",
+  "atlas-dos-internamentos":
+    "Compare o número de internamentos e de doentes por diagnóstico e unidade hospitalar, de 2000 a 2024.",
+  "observatorio-das-urgencias":
+    "Compare a afluência e os tempos de espera por hospital. Consulte os relatórios diários e os alertas.",
+  "atlas-da-mortalidade":
+    "Compare os óbitos por idade e território com a média dos cinco anos anteriores e consulte os alertas.",
+  "atlas-demografico":
+    "Acompanhe a evolução da população do seu concelho nos censos e compare nascimentos, óbitos e migrações.",
+  "atlas-imigracao":
+    "Explore os dados dos 308 concelhos por nacionalidade e consulte os registos de residência e emprego.",
+  "caderno-parlamentar":
+    "Compare o trabalho dos deputados e consulte as intervenções em plenário e nas comissões parlamentares.",
+  "patrimonio-publico-doado":
+    "Consulte as doações declaradas desde 2013. Identifique quem doou, quem recebeu e o valor dos bens.",
+  "natal-em-contas":
+    "Compare os contratos das festas de 2026/27 por concelho e consulte os documentos de cada despesa.",
+  "atlas-da-seguranca":
+    "Compare os crimes registados em cada concelho, por mil habitantes e por quilómetro quadrado.",
+  "casos-de-politica":
+    "Siga os processos que envolvem titulares de cargos políticos e consulte as decisões dos tribunais.",
+  "mapa-das-emissoes-industriais":
+    "Pesquise por instalação ou concelho e compare as emissões anuais para o ar, a água e o solo desde 2007.",
+  "portugal-mineiro":
+    "Sobreponha as antigas concessões aos direitos mineiros em vigor e consulte os contratos por concelho.",
+  "atlas-associacoes-ambiente":
+    "Conheça os dirigentes das associações e consulte as contas, as subvenções e os relatórios de actividades.",
+  "cinema-portugues-em-contas":
+    "Consulte os apoios à produção, o número de espectadores e as receitas dos filmes estreados desde 1975.",
+};
+
 export function Cabecalho({ slug }: { slug: string }) {
   const p = getProjecto(slug);
-  if (slug !== "casos-de-politica" && slug !== "natal-em-contas") {
-    return (
-      <h1 id="dp-inicio" tabIndex={-1} className="sr-only">
-        {p.title}
-      </h1>
-    );
-  }
-  const resumo: Record<string, string> = {
-    "casos-de-politica":
-      "Consulte processos, decisões judiciais e documentos relativos a titulares de cargos políticos.",
-  };
   return (
-    <div role="banner" id="dp-inicio" tabIndex={-1} className={tema(slug)}>
-      <div className="dp-wrap dp-row dp-cab">
-        <Marca />
-        <Assinatura par={slug === "casos-de-politica"} />
-      </div>
-      <div className="dp-hero">
-        <div className="dp-wrap dp-row">
-          <div className="dp-intro">
-            <a className="dp-tag" href={"/projectos/" + p.seccao}>
-              {p.seccao && SECCOES_PROJECTOS[p.seccao].title}
-            </a>
-            <h1>
+    <header id="dp-inicio" tabIndex={-1} className={tema(slug)}>
+      <div className="bg-[var(--dp-bg)]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-5 sm:py-7">
+          <div className="min-w-0">
+            <h1 className="!m-0 !text-[clamp(1.95rem,4.2vw,3.5rem)] !leading-[1.08]">
               <a href={projectoHref(p)}>{p.title}</a>
             </h1>
-            <p>{resumo[slug] || p.description}</p>
+            <p className="!mt-2 text-[17px] font-semibold leading-tight text-[var(--dp-tone)] sm:text-[22px]">
+              {p.kicker}
+            </p>
+            <p className="!mt-3 max-w-[58ch] text-pretty text-[15px] leading-[1.45] text-stone-800 sm:text-[17px]">
+              {introductions[slug] ?? p.description}
+            </p>
           </div>
-          <Figura slug={slug} />
+          <div className="hidden w-[22%] max-w-[248px] shrink-0 md:block [&_.dp-arte]:w-full">
+            <Figura slug={slug} />
+          </div>
         </div>
       </div>
-    </div>
+    </header>
   );
 }
 export function Ficha({ slug, revisto }: { slug: string; revisto?: string }) {
