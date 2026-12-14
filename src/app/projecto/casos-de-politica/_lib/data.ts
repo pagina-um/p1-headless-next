@@ -7,22 +7,10 @@ import peopleJSON from "../data/pessoas.json";
 import localImages from "../data/fotografias-locais.json";
 import manifestJSON from "../data/manifesto.json";
 import type { CaseRecord, Party, Person } from "./types";
-import { capitaliseMonth, applyEdition, buildIndex, summaryRows } from "./archive";
+import { tradicional as editCopy } from "@/projectos/ortografia/grafia";
+import { applyEdition, buildIndex, summaryRows } from "./archive";
 
-// Only edit newsroom copy. Keep the imported archive, quotations, source
-// labels, names, stable IDs and links unchanged.
-const spellings: Record<string, string> = {
-  Diretor: "Director", coautoria: "co-autoria", afetação: "afectação",
-  infração: "infracção", infrações: "infracções", ação: "acção",
-  correção: "correcção", contraordenação: "contra-ordenação",
-  faturas: "facturas", atos: "actos", atuação: "actuação",
-  Retificação: "Rectificação", retificação: "rectificação",
-  retificou: "rectificou", respetivamente: "respectivamente",
-};
-function editCopy(value: string) {
-  return value?.replace(/«[^»]*»|“[^”]*”|"[^"]*"|https?:\/\/\S+|[A-Za-zÀ-ÿ]+/g,
-    word => Object.hasOwn(spellings, word) ? spellings[word] : capitaliseMonth(word));
-}
+// Keep original source objects, identifiers and links in the imported archive.
 function editCase(record: CaseRecord): CaseRecord {
   return {
     ...record,

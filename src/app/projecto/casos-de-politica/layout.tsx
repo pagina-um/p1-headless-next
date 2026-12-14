@@ -1,3 +1,4 @@
+import { Grafia } from "@/components/projectos/Grafia";
 import "@/components/projectos/identidade.css";
 import { Cabecalho, Ficha } from "@/components/projectos/Identidade";
 import type { ReactNode } from "react";
@@ -12,6 +13,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   return (
     <>
+      <Grafia />
       <Cabecalho slug={SLUG} />
       <ProjectoAccessBar section={project.seccao} />
       <div className="bg-white">

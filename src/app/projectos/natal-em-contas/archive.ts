@@ -1,3 +1,4 @@
+import { tradicional } from "@/projectos/ortografia/grafia";
 import december12 from "./data/actualizacao-12-dezembro.json";
 import sector from "./data/sector-local.json";
 import directoryData from "./data/entidades.json";
@@ -153,6 +154,7 @@ export const records = dataset.map((row) => {
   const procedure = row.procedure || "Por apurar";
   return {
     ...row,
+    subject: tradicional(row.subject),
     parties,
     allocation,
     seasonAmount: allocation?.documented ?? row.seasonAmount,
@@ -168,6 +170,7 @@ export const records = dataset.map((row) => {
       [
         row.id,
         row.subject,
+        tradicional(row.subject),
         row.buyer,
         row.supplier,
         ...[...parties.buyerIds, ...parties.supplierIds].map((id) =>
@@ -213,7 +216,7 @@ export function euros(cents: number | null) {
   return cents == null ? "Por apurar" : currency.format(cents / 100);
 }
 export function formatDate(value: string | null) {
-  return value ? day.format(new Date(value + "T12:00:00Z")) : "Por apurar";
+  return value ? tradicional(day.format(new Date(value + "T12:00:00Z"))) : "Por apurar";
 }
 export function seasonAmount(r: Contract) {
   if (r.group !== "indexado" || r.scope === "Apoio social") return null;

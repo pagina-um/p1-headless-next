@@ -1,3 +1,4 @@
+import { Grafia } from "@/components/projectos/Grafia";
 import type { Metadata } from "next";
 import { PostFooter } from "@/components/post/PostFooter";
 import { Catalogo } from "./Catalogo";
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
 export default function DatapolisPage() {
   return (
     <>
+      <Grafia />
       <main className="mx-auto max-w-7xl px-4 pb-16 md:px-8">
         <div className="grid items-center gap-6 border-b-[3px] border-stone-900 py-7 md:grid-cols-2 md:gap-10 md:py-12">
           <h1 className="flex items-center gap-[3%] text-black">

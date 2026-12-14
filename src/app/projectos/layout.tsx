@@ -1,4 +1,5 @@
 "use client";
+import { Grafia } from "@/components/projectos/Grafia";
 import "@/components/projectos/identidade.css";
 import { usePathname } from "next/navigation";
 import fichas from "@/components/projectos/fichas.json";
@@ -14,6 +15,7 @@ export default function JornalismoDeDadosLayout({
   const projecto = path.split("/").some((part) => Object.hasOwn(fichas, part));
   return (
     <>
+      <Grafia />
       {!projecto && <Header section="DATAPOLIS" />}
       {children}
     </>
