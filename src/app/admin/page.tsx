@@ -34,6 +34,7 @@ export default function AdminPage() {
   if (process.env.NODE_ENV === "production") verifyBasicAuth();
   return (
     <main className="max-w-7xl mx-auto px-4 py-8">
+      <div className="mb-4"><Link href="/admin/datapolis" prefetch={false} className="inline-flex items-center bg-red-800 hover:bg-red-900 text-white px-4 py-2">DATAPOLIS · Central de actualizações</Link></div>
       <div className="mb-4"><Link href="/admin/exportacao-editorial" prefetch={false} className="inline-flex items-center bg-gray-900 hover:bg-gray-700 text-white px-4 py-2">Exportação editorial · Revistas</Link></div>
       <div className="mb-4"><Link href="/admin/revistas" prefetch={false} className="inline-flex items-center bg-gray-900 hover:bg-gray-700 text-white px-4 py-2">Gerir revistas digitais</Link></div>
       <AdminPanel showPromotions historias={historiasMeta()} />
