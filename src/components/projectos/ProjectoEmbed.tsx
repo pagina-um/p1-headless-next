@@ -1,5 +1,5 @@
 import { Cabecalho, Ficha } from "@/components/projectos/Identidade";
-import { PostFooter } from "@/components/post/PostFooter";
+
 import { getProjecto } from "@/projectos/registry";
 import { ProjectoAccessBar } from "./ProjectoAccessBar";
 
@@ -17,13 +17,9 @@ export function ProjectoEmbed({
   const project = getProjecto(slug);
   return (
     <>
-      {slug === "corpus" ? (
-        <h1 className="sr-only">{project.title}</h1>
-      ) : (
-        <Cabecalho slug={slug} />
-      )}
+      <Cabecalho slug={slug} />
       <main className="min-w-0 bg-white">
-        <ProjectoAccessBar section={project.seccao} ficha={slug !== "corpus"} />
+        <ProjectoAccessBar section={project.seccao} />
         <iframe
           src={src}
           title={title ?? project.title}
@@ -31,7 +27,7 @@ export function ProjectoEmbed({
           className="block h-[90dvh] w-full border-0"
         />
       </main>
-      {slug === "corpus" ? <PostFooter /> : <Ficha slug={slug} />}
+      <Ficha slug={slug} />
     </>
   );
 }

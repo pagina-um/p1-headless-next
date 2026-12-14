@@ -4,7 +4,7 @@ import { Header } from "@/components/layout/Header";
 export default function DatapolisLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <Header section="DATAPOLIS" />
+      <Header />
       {children}
     </>
   );

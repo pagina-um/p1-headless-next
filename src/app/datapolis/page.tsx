@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PostFooter } from "@/components/post/PostFooter";
-import { DatapolisBrand } from "@/components/projectos/DatapolisBrand";
-import { ProjectoCard } from "@/components/projectos/ProjectoCard";
-import { PROJECTOS, SECCOES_PROJECTOS } from "@/projectos/registry";
+import { Catalogo } from "./Catalogo";
+import { Apresentacao } from "@/components/projectos/Apresentacao";
 
 export const metadata: Metadata = {
   title: "DATAPOLIS | Jornalismo de Dados | Página UM",
   alternates: { canonical: "https://paginaum.pt/datapolis" },
   openGraph: {
     title: "DATAPOLIS — Jornalismo de Dados do PÁGINA UM",
-    description: "Arquivos, observatórios e bases de dados do Página UM, abertos ao escrutínio dos leitores.",
+    description:
+      "Arquivos, observatórios e bases de dados do Página UM, abertos ao escrutínio dos leitores.",
     url: "https://paginaum.pt/datapolis",
     type: "website",
     locale: "pt_PT",
@@ -20,46 +19,52 @@ export const metadata: Metadata = {
 };
 
 export default function DatapolisPage() {
-  const projectos = PROJECTOS.slice().sort((a, b) =>
-    b.publishedAt.localeCompare(a.publishedAt)
-  );
-
   return (
     <>
-      <main className="max-w-7xl mx-auto px-4 py-8 md:py-12">
-        <header className="max-w-3xl">
-          <DatapolisBrand />
-          <p className="mt-5 text-lg md:text-xl leading-relaxed text-stone-600">
-            Arquivos, observatórios e bases de dados que o jornalismo do Página
-            UM foi construindo. Todos com fontes, método e dados abertos.
-          </p>
-        </header>
-        {Object.entries(SECCOES_PROJECTOS).map(([slug, section]) => {
-          const entries = PROJECTOS.filter((projecto) => projecto.seccao === slug);
-          if (!entries.length) return null;
-          return (
-            <section key={slug} aria-labelledby={slug} className="mt-10 border-t border-gray-300 pt-5">
-              <h2 id={slug} className="font-serif text-2xl font-bold text-stone-900 md:text-3xl">
-                <Link href={`/projectos/${slug}`} className="underline decoration-gray-300 underline-offset-4 hover:text-stone-700">
-                  {section.title}
-                </Link>
-              </h2>
-              <div className="mt-4 grid gap-5 md:grid-cols-2">
-                {entries.map((projecto) => (
-                  <ProjectoCard key={projecto.slug} projecto={projecto} variant="list" heading="h3" />
-                ))}
-              </div>
-            </section>
-          );
-        })}
-        <section aria-labelledby="outros-projectos" className="mt-10 border-t border-gray-300 pt-5">
-          <h2 id="outros-projectos" className="font-serif text-2xl font-bold text-stone-900 md:text-3xl">Outros projectos</h2>
-          <div className="mt-4 grid gap-5 md:grid-cols-2">
-            {projectos.filter((projecto) => !projecto.seccao).map((projecto) => (
-              <ProjectoCard key={projecto.slug} projecto={projecto} variant="list" heading="h3" />
-            ))}
+      <main className="mx-auto max-w-7xl px-4 pb-16 md:px-8">
+        <div className="grid items-center gap-6 border-b-[3px] border-stone-900 py-7 md:grid-cols-2 md:gap-10 md:py-12">
+          <h1 className="flex items-center gap-[3%] text-black">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 76 76"
+              className="w-[15%] shrink-0"
+              fill="#e10012"
+            >
+              {[
+                1, 0.96, 0.88, 0.62, 1, 0.9, 0.68, 0.48, 0.98, 0.74, 0.54, 0.34,
+                0.9, 0.6, 0.38, 0.22,
+              ].map((opacity, i) => (
+                <rect
+                  key={i}
+                  x={(i % 4) * 20}
+                  y={Math.floor(i / 4) * 20}
+                  width="16"
+                  height="16"
+                  rx="2.5"
+                  opacity={opacity}
+                />
+              ))}
+            </svg>
+            <span className="font-sans text-[clamp(2rem,10vw,4.6rem)] font-black leading-none tracking-[-.065em] md:text-[min(5.3vw,4.6rem)]">
+              DATA<span className="text-[#e10012]">POLIS</span>
+              <span className="mt-2 block text-[.24em] font-semibold uppercase tracking-[.24em]">
+                Jornalismo de dados
+              </span>
+            </span>
+          </h1>
+          <div>
+            <p className="font-serif text-2xl font-bold leading-tight md:text-3xl">
+              Conhecer a sociedade através dos dados.
+            </p>
+            <details className="mt-3 text-base leading-relaxed text-stone-700">
+              <summary className="cursor-pointer font-semibold text-[#ae0010] underline underline-offset-4">
+                Sobre o DATAPOLIS
+              </summary>
+              <Apresentacao />
+            </details>
           </div>
-        </section>
+        </div>
+        <Catalogo />
       </main>
       <PostFooter />
     </>
