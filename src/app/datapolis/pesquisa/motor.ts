@@ -110,11 +110,14 @@ function match({ folded, raw }: Data, groups: string[][]) {
         line.length;
       if (score > rank) {
         rank = score;
-        const start = Math.max(left, pos - 48);
+        let start = Math.max(left, pos - 48);
+        while (start > left && raw[start - 1] !== " ") start--;
+        let stop = Math.min(start + 145, right);
+        while (stop < right && raw[stop] !== " ") stop++;
         best =
           (start > left ? "…" : "") +
-          raw.slice(start, Math.min(start + 145, right)) +
-          (right > start + 145 ? "…" : "");
+          raw.slice(start, stop) +
+          (right > stop ? "…" : "");
         if (score > 19900) return best;
       }
     }

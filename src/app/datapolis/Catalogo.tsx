@@ -91,7 +91,9 @@ export function Catalogo() {
           className="flex items-center gap-3 text-sm font-semibold"
         >
           <span>
-            {count} {count === 1 ? "projecto" : "projectos"}
+            {waiting
+              ? "A pesquisar…"
+              : count + (count === 1 ? " projecto" : " projectos")}
           </span>
           <span className="border-l border-stone-300 pl-3 text-stone-600">
             {visible.length} {visible.length === 1 ? "secção" : "secções"}
@@ -140,7 +142,8 @@ export function Catalogo() {
               {current?.unavailable.length ? (
                 <details className="mt-1">
                   <summary className="cursor-pointer text-red-800">
-                    Cobertura parcial · {current.unavailable.length} bases com
+                    Cobertura parcial · {current.unavailable.length}{" "}
+                    {current.unavailable.length === 1 ? "base" : "bases"} com
                     falhas de leitura
                   </summary>
                   {PROJECTOS.filter((p) => current.unavailable.includes(p.slug))
