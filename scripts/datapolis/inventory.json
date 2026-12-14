@@ -119,7 +119,7 @@
       "source": "Assembleia da República",
       "editionUrl": "https://caderno-parlamentar.pav-1969.chatgpt.site/",
       "legacyManifest": "https://caderno-parlamentar.pav-1969.chatgpt.site/data/idp/relatorio.json",
-      "manifestUrl": null
+      "manifestUrl": "https://caderno-parlamentar.pav-1969.chatgpt.site/datapolis-manifest.json"
     },
     "patrimonio-publico-doado": {
       "migration": "collector-needed",
