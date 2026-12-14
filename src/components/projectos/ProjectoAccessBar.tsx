@@ -1,3 +1,4 @@
+import { Salto } from "./Salto";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SECCOES_PROJECTOS } from "@/projectos/registry";
@@ -19,22 +20,35 @@ export function ProjectoBreadcrumbs({
     <nav aria-label="Localização" className="min-w-0 text-sm">
       <ol className="flex flex-wrap items-center gap-x-1.5">
         <li>
-          <Link href="/datapolis" aria-label="Índice do DATAPOLIS" className={trailLink}>
+          <Link
+            href="/datapolis"
+            aria-label="Índice do DATAPOLIS"
+            className={trailLink}
+          >
             {section && <span className="sm:hidden">Índice</span>}
-            <span className={section ? "hidden sm:inline" : undefined}>DATAPOLIS</span>
+            <span className={section ? "hidden sm:inline" : undefined}>
+              DATAPOLIS
+            </span>
           </Link>
         </li>
         {section && (
           <li className="inline-flex items-center gap-1.5">
-            <span aria-hidden="true" className="text-stone-400">/</span>
+            <span aria-hidden="true" className="text-stone-400">
+              /
+            </span>
             <Link href={`/projectos/${section}`} className={trailLink}>
               {SECCOES_PROJECTOS[section].title}
             </Link>
           </li>
         )}
         {currentPage && (
-          <li aria-current="page" className="inline-flex items-center gap-1.5 text-stone-700">
-            <span aria-hidden="true" className="text-stone-400">/</span>
+          <li
+            aria-current="page"
+            className="inline-flex items-center gap-1.5 text-stone-700"
+          >
+            <span aria-hidden="true" className="text-stone-400">
+              /
+            </span>
             {currentPage}
           </li>
         )}
@@ -46,15 +60,20 @@ export function ProjectoBreadcrumbs({
 export function ProjectoAccessBar({
   section,
   children,
+  ficha = true,
 }: {
   section?: Section;
   children?: ReactNode;
+  ficha?: boolean;
 }) {
   return (
     <div className="shrink-0 border-b border-gray-200 bg-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-1 gap-y-1 px-2 py-1 min-[360px]:gap-x-2 min-[360px]:px-3 sm:px-4">
         <ProjectoBreadcrumbs section={section} />
-        {children ?? <ProjectoEditionLink />}
+        <div className="flex items-center gap-3">
+          {ficha && <Salto />}
+          {children ?? <ProjectoEditionLink />}
+        </div>
       </div>
     </div>
   );

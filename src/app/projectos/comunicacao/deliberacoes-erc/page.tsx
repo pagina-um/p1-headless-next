@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PostFooter } from "@/components/post/PostFooter";
+import { Cabecalho, Ficha } from "@/components/projectos/Identidade";
 import { projectoMetadata } from "@/projectos/registry";
 import { archiveUrl, PATH } from "./arquivo";
 import { Leitor } from "./Leitor.client";
@@ -15,7 +15,11 @@ export const metadata: Metadata = {
 
 type Query = Record<string, string | string[] | undefined>;
 
-export default async function DeliberacoesPage({ searchParams }: { searchParams: Promise<Query> }) {
+export default async function DeliberacoesPage({
+  searchParams,
+}: {
+  searchParams: Promise<Query>;
+}) {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(await searchParams)) {
     const first = Array.isArray(value) ? value[0] : value;
@@ -24,11 +28,11 @@ export default async function DeliberacoesPage({ searchParams }: { searchParams:
   const url = archiveUrl(params, params.get("original") === "1");
   return (
     <>
+      <Cabecalho slug="deliberacoes-erc" />
       <main className="min-w-0 bg-white">
-        <h1 className="sr-only">Arquivo das Deliberações da ERC</h1>
         <Leitor key={url.href} initialUrl={url.href} />
       </main>
-      <PostFooter />
+      <Ficha slug="deliberacoes-erc" />
     </>
   );
 }
