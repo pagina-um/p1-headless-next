@@ -2135,6 +2135,412 @@
       ],
       "mandate": null,
       "entityCases": []
+    },
+    {
+      "id": "luis-neves-atrelado-pacoba",
+      "parties": [],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Investigações",
+      "status": "Inquérito criminal confirmado pelo procurador-geral da República em Setembro de 2026",
+      "date": "2026-09-03",
+      "dateLabel": "2026-09-03",
+      "datePrecision": "day",
+      "dateKind": "Data das declarações do procurador-geral da República",
+      "year": 2026,
+      "title": "Luís Neves e a guarda do atrelado apreendido na Operação Pacoba",
+      "summary": "O Ministério Público investiga em que circunstâncias um atrelado apreendido pela Polícia Judiciária foi parar às instalações da Construbarcelos, em Barcelos. Luís Neves assumiu a decisão de o guardar naquele local.",
+      "detail": "O atrelado continha produtos químicos e tinha estado no parque de apreendidos do Seixal. O então director nacional da PJ defendeu que a solução permitia guardá-lo em segurança e negou ter favorecido alguém. O inquérito incide sobre a guarda dos bens. A acusação por tráfico no processo de origem não é imputada a Luís Neves.",
+      "affiliation": "Luís Neves dirigiu a Polícia Judiciária antes de ser nomeado ministro da Administração Interna do XXV Governo Constitucional, por decreto de 23 de Fevereiro de 2026. Não se atribui filiação partidária.",
+      "finality": "As fontes consultadas não confirmam a constituição de Luís Neves como arguido, uma acusação ou um despacho final neste inquérito.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "",
+      "court": "Ministério Público · DIAP de Lisboa",
+      "location": "Seixal e Barcelos",
+      "topic": "Guarda de bens apreendidos",
+      "procedureType": "Inquérito criminal",
+      "reference": "Diário de Notícias · resposta da Procuradoria-Geral da República, 17 de Julho de 2026",
+      "sourceName": "Imprensa nacional",
+      "source": {
+        "label": "Diário de Notícias · resposta da Procuradoria-Geral da República, 17 de Julho de 2026",
+        "href": "https://www.dn.pt/sociedade/caso-lus-neves-o-que-se-soube-o-que-se-sabe-e-o-que-falta-saber"
+      },
+      "checkedAt": "2026-12-14",
+      "researchBatch": "actualizacao-2026-12-14",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "luis-neves",
+          "name": "Luís Neves",
+          "fullName": "Luís António Trindade Nunes das Neves",
+          "role": "Dirigia a PJ quando foi decidida a transferência do atrelado. Defendeu a decisão de armazenamento.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-07-17",
+          "dateLabel": "2026-07-17",
+          "datePrecision": "day",
+          "text": "A Procuradoria-Geral da República confirma ao Diário de Notícias a existência de um inquérito sobre bens apreendidos na Operação Pacoba."
+        },
+        {
+          "date": "2026-07-22",
+          "dateLabel": "2026-07-22",
+          "datePrecision": "day",
+          "text": "O Observador noticia que o Ministério Público dirige o inquérito sem delegar a investigação na PJ."
+        },
+        {
+          "date": "2026-09-03",
+          "dateLabel": "2026-09-03",
+          "datePrecision": "day",
+          "text": "O procurador-geral inclui o caso do atrelado entre os inquéritos classificados como urgentes."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Diário de Notícias · resposta da Procuradoria-Geral da República, 17 de Julho de 2026",
+          "href": "https://www.dn.pt/sociedade/caso-lus-neves-o-que-se-soube-o-que-se-sabe-e-o-que-falta-saber"
+        },
+        {
+          "label": "Observador · direcção do inquérito pelo Ministério Público, 22 de Julho de 2026",
+          "href": "https://observador.pt/2026/07/22/ministerio-publico-nao-delega-na-pj-a-investigacao-do-caso-do-atrelado-encontrado-na-empresa-de-amigo-de-luis-neves/"
+        },
+        {
+          "label": "Observador · processos e respostas do ministro, 3 de Setembro de 2026",
+          "href": "https://observador.pt/especiais/cinco-processos-um-carro-e-um-atrelado-afinal-porque-e-que-luis-neves-esta-a-ser-investigado/"
+        },
+        {
+          "label": "Diário de Notícias · declarações do procurador-geral da República, 3 de Setembro de 2026",
+          "href": "https://www.dn.pt/sociedade/caso-lus-neves-pgr-analisa-uso-de-carro-de-traficante-e-confirma-cinco-processos-abertos"
+        },
+        {
+          "label": "Diário da República · Decreto do Presidente da República n.º 64-B/2026, 23 de Fevereiro",
+          "href": "https://diariodarepublica.pt/dr/detalhe/decreto-presidente-republica/64-b-2026-1058500630"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "luis-neves-viatura-apreendida",
+      "parties": [],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Investigações",
+      "status": "Inquérito criminal confirmado pelo procurador-geral da República em Setembro de 2026",
+      "date": "2026-09-03",
+      "dateLabel": "2026-09-03",
+      "datePrecision": "day",
+      "dateKind": "Data das declarações do procurador-geral da República",
+      "year": 2026,
+      "title": "Luís Neves e a utilização de uma viatura apreendida pela Polícia Judiciária",
+      "summary": "O procurador-geral da República confirmou um inquérito sobre o uso por Luís Neves de uma viatura apreendida pela PJ. O automóvel continuou ao serviço do governante depois de este ter deixado a direcção da polícia.",
+      "detail": "Segundo o Observador, a PJ cedeu o automóvel ao Ministério da Administração Interna por contrato de comodato. Luís Neves defendeu a legalidade da utilização de bens apreendidos ao serviço do Estado. O inquérito sobre a utilização do veículo é distinto do processo em que ocorreu a apreensão.",
+      "affiliation": "Luís Neves dirigiu a Polícia Judiciária antes de ser nomeado ministro da Administração Interna do XXV Governo Constitucional, por decreto de 23 de Fevereiro de 2026. Não se atribui filiação partidária.",
+      "finality": "As fontes consultadas não confirmam a constituição de Luís Neves como arguido, uma acusação ou um despacho final neste inquérito.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "",
+      "court": "Ministério Público · DIAP de Lisboa",
+      "location": "Lisboa",
+      "topic": "Utilização de viatura apreendida",
+      "procedureType": "Inquérito criminal",
+      "reference": "Diário de Notícias · declarações do procurador-geral da República, 3 de Setembro de 2026",
+      "sourceName": "Imprensa nacional",
+      "source": {
+        "label": "Diário de Notícias · declarações do procurador-geral da República, 3 de Setembro de 2026",
+        "href": "https://www.dn.pt/sociedade/caso-lus-neves-pgr-analisa-uso-de-carro-de-traficante-e-confirma-cinco-processos-abertos"
+      },
+      "checkedAt": "2026-12-14",
+      "researchBatch": "actualizacao-2026-12-14",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "luis-neves",
+          "name": "Luís Neves",
+          "fullName": "Luís António Trindade Nunes das Neves",
+          "role": "Utilizador da viatura enquanto director nacional da PJ e, depois, ministro da Administração Interna.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-09-03",
+          "dateLabel": "2026-09-03",
+          "datePrecision": "day",
+          "text": "Amadeu Guerra confirma que o Ministério Público está a analisar a utilização do automóvel."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Diário de Notícias · declarações do procurador-geral da República, 3 de Setembro de 2026",
+          "href": "https://www.dn.pt/sociedade/caso-lus-neves-pgr-analisa-uso-de-carro-de-traficante-e-confirma-cinco-processos-abertos"
+        },
+        {
+          "label": "RTP · declarações do procurador-geral e resposta do ministro, Setembro de 2026",
+          "href": "https://www.rtp.pt/noticias/pais/ministerio-publico-tem-tres-inqueritos-abertos-sobre-as-polemicas-de-luis-neves_n1763229"
+        },
+        {
+          "label": "ECO · objecto dos processos e departamentos competentes, 4 de Setembro de 2026",
+          "href": "https://eco.sapo.pt/2026/09/04/luis-neves-no-labirinto-dos-inqueritos-crime-a-mocao-de-censura/"
+        },
+        {
+          "label": "Observador · processos e respostas do ministro, 3 de Setembro de 2026",
+          "href": "https://observador.pt/especiais/cinco-processos-um-carro-e-um-atrelado-afinal-porque-e-que-luis-neves-esta-a-ser-investigado/"
+        },
+        {
+          "label": "Diário da República · Decreto do Presidente da República n.º 64-B/2026, 23 de Fevereiro",
+          "href": "https://diariodarepublica.pt/dr/detalhe/decreto-presidente-republica/64-b-2026-1058500630"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "luis-neves-odemira-obras",
+      "parties": [],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Investigações",
+      "status": "Inquérito criminal confirmado pelo procurador-geral da República em Setembro de 2026",
+      "date": "2026-09-03",
+      "dateLabel": "2026-09-03",
+      "datePrecision": "day",
+      "dateKind": "Data das declarações do procurador-geral da República",
+      "year": 2026,
+      "title": "Obras em Odemira e contratos da PJ com o mesmo empreiteiro",
+      "summary": "O Ministério Público investiga se existe relação entre as obras numa propriedade de Luís Neves em São Teotónio e as empreitadas adjudicadas pela Polícia Judiciária à mesma empresa.",
+      "detail": "A Construbarcelos executou trabalhos particulares e prestou serviços à PJ. Segundo o ECO, os investigadores procuram apurar se houve favorecimento. Luís Neves afirmou que a maioria dos contratos públicos antecedeu a sua amizade com o empreiteiro e negou irregularidades. A verificação urbanística das obras tem objecto distinto.",
+      "affiliation": "Luís Neves dirigiu a Polícia Judiciária antes de ser nomeado ministro da Administração Interna do XXV Governo Constitucional, por decreto de 23 de Fevereiro de 2026. Não se atribui filiação partidária.",
+      "finality": "As fontes consultadas não confirmam a constituição de Luís Neves como arguido, uma acusação ou um despacho final neste inquérito.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "",
+      "court": "Ministério Público · DIAP de Évora",
+      "location": "São Teotónio, Odemira",
+      "topic": "Obras particulares e contratação pública",
+      "procedureType": "Inquérito criminal",
+      "reference": "Diário de Notícias · declarações do procurador-geral da República, 3 de Setembro de 2026",
+      "sourceName": "Imprensa nacional",
+      "source": {
+        "label": "Diário de Notícias · declarações do procurador-geral da República, 3 de Setembro de 2026",
+        "href": "https://www.dn.pt/sociedade/caso-lus-neves-pgr-analisa-uso-de-carro-de-traficante-e-confirma-cinco-processos-abertos"
+      },
+      "checkedAt": "2026-12-14",
+      "researchBatch": "actualizacao-2026-12-14",
+      "related": [
+        "luis-neves-odemira-urbanismo"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "luis-neves",
+          "name": "Luís Neves",
+          "fullName": "Luís António Trindade Nunes das Neves",
+          "role": "Contratou o empreiteiro para obras particulares enquanto dirigia a PJ. Negou favorecimento.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-09-03",
+          "dateLabel": "2026-09-03",
+          "datePrecision": "day",
+          "text": "O procurador-geral identifica o inquérito criminal relativo às obras de Odemira como urgente."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Diário de Notícias · declarações do procurador-geral da República, 3 de Setembro de 2026",
+          "href": "https://www.dn.pt/sociedade/caso-lus-neves-pgr-analisa-uso-de-carro-de-traficante-e-confirma-cinco-processos-abertos"
+        },
+        {
+          "label": "ECO · objecto dos processos e departamentos competentes, 4 de Setembro de 2026",
+          "href": "https://eco.sapo.pt/2026/09/04/luis-neves-no-labirinto-dos-inqueritos-crime-a-mocao-de-censura/"
+        },
+        {
+          "label": "Observador · processos e respostas do ministro, 3 de Setembro de 2026",
+          "href": "https://observador.pt/especiais/cinco-processos-um-carro-e-um-atrelado-afinal-porque-e-que-luis-neves-esta-a-ser-investigado/"
+        },
+        {
+          "label": "RTP · declarações do procurador-geral e resposta do ministro, Setembro de 2026",
+          "href": "https://www.rtp.pt/noticias/pais/ministerio-publico-tem-tres-inqueritos-abertos-sobre-as-polemicas-de-luis-neves_n1763229"
+        },
+        {
+          "label": "Diário da República · Decreto do Presidente da República n.º 64-B/2026, 23 de Fevereiro",
+          "href": "https://diariodarepublica.pt/dr/detalhe/decreto-presidente-republica/64-b-2026-1058500630"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "luis-neves-odemira-urbanismo",
+      "parties": [],
+      "category": "Casos",
+      "nature": "Administrativo",
+      "phase": "Investigações",
+      "status": "Averiguação administrativa confirmada em Setembro de 2026",
+      "date": "2026-09-03",
+      "dateLabel": "2026-09-03",
+      "datePrecision": "day",
+      "dateKind": "Data das declarações do procurador-geral da República",
+      "year": 2026,
+      "title": "Odemira — averiguação da legalidade urbanística das obras de Luís Neves",
+      "summary": "O procurador-geral da República confirmou uma investigação administrativa em Beja sobre a conformidade urbanística das intervenções numa propriedade de Luís Neves em Odemira.",
+      "detail": "A Câmara de Odemira informou a Lusa em Julho de que estava a verificar a legalidade das obras. Luís Neves disse ter entendido que estas dispensavam licença. A verificação municipal é um antecedente. O procedimento administrativo referido pelo procurador-geral distingue-se do inquérito criminal sobre a relação com o empreiteiro.",
+      "affiliation": "Luís Neves dirigiu a Polícia Judiciária antes de ser nomeado ministro da Administração Interna do XXV Governo Constitucional, por decreto de 23 de Fevereiro de 2026. Não se atribui filiação partidária.",
+      "finality": "Não foi localizada decisão que declare as obras ilegais nem confirmação da propositura de uma acção judicial.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "",
+      "court": "Ministério Público junto do Tribunal Administrativo e Fiscal de Beja",
+      "location": "São Teotónio, Odemira",
+      "topic": "Legalidade urbanística",
+      "procedureType": "Averiguação administrativa",
+      "reference": "Diário de Notícias · declarações do procurador-geral da República, 3 de Setembro de 2026",
+      "sourceName": "Imprensa nacional",
+      "source": {
+        "label": "Diário de Notícias · declarações do procurador-geral da República, 3 de Setembro de 2026",
+        "href": "https://www.dn.pt/sociedade/caso-lus-neves-pgr-analisa-uso-de-carro-de-traficante-e-confirma-cinco-processos-abertos"
+      },
+      "checkedAt": "2026-12-14",
+      "researchBatch": "actualizacao-2026-12-14",
+      "related": [
+        "luis-neves-odemira-obras"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "luis-neves",
+          "name": "Luís Neves",
+          "fullName": "Luís António Trindade Nunes das Neves",
+          "role": "Titular do imóvel onde se realizaram as obras em apreciação.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-07-14",
+          "dateLabel": "2026-07-14",
+          "datePrecision": "day",
+          "text": "A Lusa noticia a resposta da Câmara de Odemira sobre a verificação municipal."
+        },
+        {
+          "date": "2026-09-03",
+          "dateLabel": "2026-09-03",
+          "datePrecision": "day",
+          "text": "O procurador-geral distingue a averiguação administrativa em Beja do inquérito criminal em Évora."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Diário de Notícias · declarações do procurador-geral da República, 3 de Setembro de 2026",
+          "href": "https://www.dn.pt/sociedade/caso-lus-neves-pgr-analisa-uso-de-carro-de-traficante-e-confirma-cinco-processos-abertos"
+        },
+        {
+          "label": "ECO · objecto dos processos e departamentos competentes, 4 de Setembro de 2026",
+          "href": "https://eco.sapo.pt/2026/09/04/luis-neves-no-labirinto-dos-inqueritos-crime-a-mocao-de-censura/"
+        },
+        {
+          "label": "O Digital / Lusa · resposta do Município de Odemira, 14 de Julho de 2026",
+          "href": "https://odigital.sapo.pt/camara-odemira-verifica-legalidade-obras-imovel-luis-neves-sao-teotonio/"
+        },
+        {
+          "label": "Observador · processos e respostas do ministro, 3 de Setembro de 2026",
+          "href": "https://observador.pt/especiais/cinco-processos-um-carro-e-um-atrelado-afinal-porque-e-que-luis-neves-esta-a-ser-investigado/"
+        },
+        {
+          "label": "Diário da República · Decreto do Presidente da República n.º 64-B/2026, 23 de Fevereiro",
+          "href": "https://diariodarepublica.pt/dr/detalhe/decreto-presidente-republica/64-b-2026-1058500630"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "luis-neves-pj-8-2026-jrf",
+      "parties": [],
+      "category": "Casos",
+      "nature": "Financeira",
+      "phase": "Acusações e julgamentos",
+      "status": "Processo distribuído para julgamento de responsabilidade financeira",
+      "date": "2026-06-29",
+      "dateLabel": "2026-06-29",
+      "datePrecision": "day",
+      "dateKind": "Distribuição no Tribunal de Contas",
+      "year": 2026,
+      "title": "Tribunal de Contas — Luís Neves demandado no processo das despesas da PJ",
+      "summary": "O Tribunal de Contas identifica Luís Neves e Maria Luísa Lambelho Proença como demandados no processo de responsabilidade financeira relativo à Polícia Judiciária. Os autos têm origem na auditoria n.º 25/2023 da 2.ª Secção.",
+      "detail": "Segundo o ECO, o Ministério Público pediu uma sanção por despesas de viagens. Luís Neves anunciou que contestaria o pedido e invocou a urgência e a confidencialidade de uma operação policial. A tabela de distribuição identifica ambos os demandados sem discriminar a responsabilidade de cada um.",
+      "affiliation": "Luís Neves dirigiu a Polícia Judiciária antes de ser nomeado ministro da Administração Interna do XXV Governo Constitucional, por decreto de 23 de Fevereiro de 2026. Não se atribui filiação partidária.",
+      "finality": "Não foi localizada sentença sobre a responsabilidade individual dos demandados. A distribuição não equivale a condenação.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "8/2026-JRF",
+      "court": "Tribunal de Contas · 3.ª Secção",
+      "location": "Lisboa",
+      "topic": "Despesas de viagens da Polícia Judiciária",
+      "procedureType": "Julgamento de responsabilidade financeira",
+      "reference": "Tribunal de Contas · distribuição de 29 de Junho de 2026, processo 8/2026-JRF",
+      "sourceName": "Tribunal de Contas",
+      "source": {
+        "label": "Tribunal de Contas · distribuição de 29 de Junho de 2026, processo 8/2026-JRF",
+        "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx"
+      },
+      "checkedAt": "2026-12-14",
+      "researchBatch": "actualizacao-2026-12-14",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "luis-neves",
+          "name": "Luís Neves",
+          "fullName": "Luís António Trindade Nunes das Neves",
+          "role": "Director nacional da PJ à data dos factos. Demandado no processo de responsabilidade financeira.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-06-24",
+          "dateLabel": "2026-06-24",
+          "datePrecision": "day",
+          "text": "Entrada do processo 8/2026-JRF no Tribunal de Contas."
+        },
+        {
+          "date": "2026-06-29",
+          "dateLabel": "2026-06-29",
+          "datePrecision": "day",
+          "text": "Distribuição na 3.ª Secção para julgamento de responsabilidade financeira."
+        },
+        {
+          "date": "2026-08-06",
+          "dateLabel": "2026-08-06",
+          "datePrecision": "day",
+          "text": "O ECO noticia a intenção de Luís Neves de contestar o pedido de sanção."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Tribunal de Contas · distribuição de 29 de Junho de 2026, processo 8/2026-JRF",
+          "href": "https://www.tcontas.pt/pt-pt/Transparencia/distribuicao-de-processos/Pages/distribuicao.aspx"
+        },
+        {
+          "label": "ECO · pedido de sanção e posição de Luís Neves, 6 de Agosto de 2026",
+          "href": "https://eco.sapo.pt/2026/08/06/luis-neves-contesta-e-vai-a-julgamento-pelo-tribunal-de-contas/"
+        },
+        {
+          "label": "Diário da República · Decreto do Presidente da República n.º 64-B/2026, 23 de Fevereiro",
+          "href": "https://diariodarepublica.pt/dr/detalhe/decreto-presidente-republica/64-b-2026-1058500630"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
     }
   ],
   "pessoas": [
@@ -2373,6 +2779,26 @@
       "source": {
         "label": "Açoriano Oriental · notícia de 15 de Dezembro de 2025",
         "href": "https://www.acorianooriental.pt/noticia/arquivado-processo-contra-antigo-autarca-da-ajuda-da-bretanha-373570"
+      },
+      "portraitSource": null,
+      "portrait": null
+    },
+    {
+      "id": "luis-neves",
+      "name": "Luís Neves",
+      "fullNames": [
+        "Luís António Trindade Nunes das Neves"
+      ],
+      "recordIds": [
+        "luis-neves-atrelado-pacoba",
+        "luis-neves-viatura-apreendida",
+        "luis-neves-odemira-obras",
+        "luis-neves-odemira-urbanismo",
+        "luis-neves-pj-8-2026-jrf"
+      ],
+      "source": {
+        "label": "Diário da República · Decreto do Presidente da República n.º 64-B/2026, 23 de Fevereiro",
+        "href": "https://diariodarepublica.pt/dr/detalhe/decreto-presidente-republica/64-b-2026-1058500630"
       },
       "portraitSource": null,
       "portrait": null
