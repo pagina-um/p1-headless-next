@@ -36,5 +36,5 @@ test("recent technical refresh does not revive historical data", () => {
   };
   expect(discover([{ slug, state }], 14, now).stories).toHaveLength(0);
   state.history[0].sourceDate = "2026-12-12";
-  expect(discover([{ slug, state }], 14, now).stories).toHaveLength(1);
+  expect(discover([{ slug, state }], 14, now).stories).toHaveLength(0);
 });

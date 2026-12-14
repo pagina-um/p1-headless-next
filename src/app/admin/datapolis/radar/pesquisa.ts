@@ -1,3 +1,5 @@
+import { inspect } from "./fontes";
+import { analyse } from "./analise";
 import { createHash } from "node:crypto";
 import { PROJECTOS, projectoHref } from "@/projectos/registry";
 import { records as cases } from "@/app/projecto/casos-de-politica/_lib/data";
@@ -59,7 +61,7 @@ export function discover(
         related: [],
       });
     };
-    if (publicData[slug]) {
+    if (publicData[slug]?.length) {
       const entries = publicData[slug];
       if (slug === "deliberacoes-erc") {
         const decisions = entries as {
@@ -160,6 +162,65 @@ export function discover(
           );
         }
       }
+      if (
+        [
+          "atlas-do-futebol",
+          "atlas-associacoes-ambiente",
+          "cinema-portugues-em-contas",
+          "sad-em-contas",
+        ].includes(slug)
+      ) {
+        type News = {
+          date: string;
+          title: string;
+          url?: string;
+          detail?: string;
+          margin?: number;
+          goals?: number;
+        };
+        const events = (entries as News[])
+          .filter(
+            (x) =>
+              recent(x.date) &&
+              typeof x.title === "string" &&
+              x.title.length >= 4
+          )
+          .filter((x) =>
+            slug === "atlas-do-futebol"
+              ? (x.margin ?? 0) >= 3 || (x.goals ?? 0) >= 6
+              : slug === "atlas-associacoes-ambiente"
+                ? /polui|tribunal|denúncia|financi|alerta|licen|destrui|ameaça|queixa|incêndio|contamina|minera/i.test(
+                    x.title
+                  )
+                : true
+          )
+          .sort((a, b) => b.date.localeCompare(a.date));
+        for (const x of events.slice(0, 3)) {
+          const cinema = slug === "cinema-portugues-em-contas";
+          suggest(
+            x.title,
+            x.date,
+            "Outro",
+            (cinema ? "Estreia · " : "") + x.title,
+            "Registo de " +
+              x.date +
+              " · " +
+              x.title +
+              ". " +
+              (x.detail ??
+                "Fonte publicada no projecto " + project.title + "."),
+            cinema
+              ? "Que apoios públicos recebeu o filme e qual foi a sua distribuição?"
+              : slug === "atlas-do-futebol"
+                ? "Que lugar ocupa este resultado no histórico dos confrontos?"
+                : "Que informação nova contém este registo e o que mostram os antecedentes?",
+            "Confirmar os factos na fonte primária e distinguir denúncias de conclusões comprovadas.",
+            "Reunir os documentos originais, séries comparáveis e o contraditório dos intervenientes.",
+            [16, 14, 17, 13, 16],
+            x.url
+          );
+        }
+      }
       continue;
     }
     if (slug === "casos-de-politica") {
@@ -217,61 +278,7 @@ export function discover(
       }
       continue;
     }
-    const current = state.history.find(
-      (x) =>
-        x.proof &&
-        x.proof === state.check?.hash &&
-        ["published", "unchanged"].includes(x.outcome)
-    );
-    if (!current?.digest || state.check?.error || !current.sourceDate) {
-      gaps.push(slug);
-      continue;
-    }
-    const published = state.history.find(
-      (x) => x.outcome === "published" && x.digest === current.digest
-    );
-    if (
-      !published?.records ||
-      !recent(current.sourceDate) ||
-      !recent(published.at.slice(0, 10))
-    )
-      continue;
-    const previous = state.history
-      .slice(state.history.indexOf(published) + 1)
-      .find(
-        (x) =>
-          x.digest &&
-          x.digest !== current.digest &&
-          x.records &&
-          ["published", "unchanged"].includes(x.outcome)
-      );
-    if (!previous?.records) continue;
-    const delta = published.records - previous.records;
-    const pct = (Math.abs(delta) * 100) / previous.records;
-    if (Math.abs(delta) < 5 || (pct < 5 && Math.abs(delta) < 100)) continue;
-    const trend = delta > 0 ? "mais" : "menos";
-    suggest(
-      current.digest,
-      current.sourceDate,
-      delta < 0 ? "Supressão" : "Variação anormal",
-      project.title +
-        " · " +
-        trend +
-        " " +
-        Math.abs(delta).toLocaleString("pt-PT") +
-        " registos",
-      "A base passou de " +
-        previous.records.toLocaleString("pt-PT") +
-        " para " +
-        published.records.toLocaleString("pt-PT") +
-        " registos. A variação do inventário foi de " +
-        pct.toLocaleString("pt-PT", { maximumFractionDigits: 2 }) +
-        "% em valor absoluto.",
-      "Que registos entraram ou saíram? A variação corresponde a factos novos ou a uma revisão do arquivo?",
-      "Pista técnica. A contagem da base não mede a evolução do fenómeno. A data da fonte e a data de cada ocorrência precisam de confirmação.",
-      "Comparar as duas edições, datar as ocorrências e excluir alterações de cobertura e duplicados.",
-      [15, pct >= 20 ? 20 : 16, 15, 13, 16]
-    );
+    if (!state.history.length) gaps.push(slug);
   }
   return { stories, gaps };
 }
@@ -279,42 +286,66 @@ export async function scan(r: Radar, days: 7 | 14) {
   if (!r.settings.enabled || ![7, 14].includes(days)) throw Error("invalid");
   const slugs = Object.keys(catalog).filter((k) => r.settings.rules[k]?.alert);
   if (!slugs.length) throw Error("invalid");
-  const rows = await new Store(catalog).read(slugs);
+  const rows = await new Store(catalog)
+    .read(slugs)
+    .catch(() => slugs.map((slug) => ({ slug, state: { history: [] } })));
   const now = new Date();
-  const publicData: Record<string, unknown[]> = {};
-  const failed: string[] = [];
+  const queue = rows.slice();
+  const gaps: string[] = [];
+  const details: NonNullable<NonNullable<Radar["scan"]>["details"]> = {};
+  const stories: Story[] = [];
+  const deadline = AbortSignal.timeout(42000);
   await Promise.all(
-    ["caderno-parlamentar", "deliberacoes-erc", "pareceres-cada"]
-      .filter((k) => slugs.includes(k))
-      .map(async (slug) => {
-        const url = new URL(catalog[slug].probe);
-        if (slug === "caderno-parlamentar")
-          url.pathname = "/data/idp/actos-questions.json";
+    Array.from({ length: 6 }, async () => {
+      while (queue.length) {
+        const row = queue.shift()!;
+        const { slug, state } = row;
         try {
-          const response = await fetch(url, {
-            cache: "no-store",
-            redirect: "error",
-            signal: AbortSignal.timeout(7000),
-          });
-          if (!response.ok) throw Error("unavailable");
-          const list = await response.json();
-          if (!Array.isArray(list) || !list.length) throw Error("unavailable");
-          publicData[slug] = list;
+          const feed = await inspect(
+            slug,
+            now,
+            AbortSignal.any([deadline, AbortSignal.timeout(30000)])
+          );
+          const events = discover([row], days, now, {
+            [slug]: feed.events,
+          }).stories;
+          const result = analyse(r, slug, feed, state, days, now);
+          const found = [...events, ...result.stories];
+          stories.push(...found);
+          details[slug] = {
+            scope: feed.scope,
+            series: feed.series.length,
+            dated: result.dated,
+            signals: found.length,
+            added: 0,
+          };
+          if (feed.partial) gaps.push(slug);
         } catch {
-          failed.push(slug);
+          gaps.push(slug);
         }
-      })
+      }
+    })
   );
-  const { stories, gaps } = discover(rows, days, now, publicData);
-  for (const k of failed) if (!gaps.includes(k)) gaps.push(k);
   let added = 0;
+  stories.sort((a, b) => a.slug.localeCompare(b.slug));
   for (const story of stories) {
     try {
-      if (admit(r, story, types, now.toISOString()).length === 64) added++;
+      if (admit(r, story, types, now.toISOString()).length === 64) {
+        added++;
+        details[story.slug].added++;
+      }
     } catch (e) {
-      if (!(e instanceof Error) || e.message !== "invalid") throw e;
+      if (!(e instanceof Error) || !["invalid", "full"].includes(e.message))
+        throw e;
       if (!gaps.includes(story.slug)) gaps.push(story.slug);
     }
   }
-  r.scan = { at: now.toISOString(), days, checked: slugs.length, gaps, added };
+  r.scan = {
+    at: now.toISOString(),
+    days,
+    checked: slugs.length,
+    gaps,
+    added,
+    details,
+  };
 }

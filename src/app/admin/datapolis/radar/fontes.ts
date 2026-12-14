@@ -1,0 +1,584 @@
+import { gunzipSync } from "node:zlib";
+import { catalog } from "../catalogo";
+import { tradicional } from "@/projectos/ortografia/grafia";
+
+export type Point = [string, number];
+export type Signal = {
+  label: string;
+  points: Point[];
+  unit: string;
+  key: string;
+};
+export type Feed = {
+  series: Signal[];
+  events: unknown[];
+  scope: string;
+  partial: boolean;
+  release?: string;
+};
+
+async function download(url: URL, signal: AbortSignal) {
+  const res = await fetch(url.href, {
+    cache: "no-store",
+    redirect: "error",
+    signal,
+  });
+  if (!res.ok || !res.body) throw Error("unavailable");
+  const reader = res.body.getReader(),
+    chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > 16000000) {
+      await reader.cancel();
+      throw Error("size");
+    }
+    chunks.push(value);
+  }
+  const b = Buffer.concat(chunks);
+  return b[0] === 31 && b[1] === 139
+    ? gunzipSync(b, { maxOutputLength: 32000000 })
+    : b;
+}
+export async function inspect(
+  slug: string,
+  clock: Date,
+  signal: AbortSignal
+): Promise<Feed> {
+  const root = new URL(
+    slug === "atlas-imigracao"
+      ? "https://atlas-imigracao-pagina-um.pav-1969.chatgpt.site"
+      : catalog[slug].probe
+  );
+  const get = async <T>(path = root.pathname): Promise<T> => {
+    const url = new URL(path, root);
+    if (url.origin !== root.origin) throw Error("origin");
+    const text = (await download(url, signal)).toString().trim();
+    return JSON.parse(
+      path === "/data.js"
+        ? text.replace(/^window\.SAD_DATA\s*=\s*/, "").replace(/;$/, "")
+        : path === "/"
+          ? (text.match(
+              /<script id="data" type="application\/json">([\s\S]*?)<\/script>/
+            )?.[1] ?? "")
+          : text
+    );
+  };
+  const year = clock.getUTCFullYear();
+  const feed: Feed = { series: [], events: [], scope: "", partial: false };
+  const add = (label: string, values: Point[], unit = "", key = label) => {
+    const points = values
+      .filter(
+        ([t, n]) =>
+          /^\d{4}(-\d\d){0,2}$/.test(t) &&
+          Number(t.slice(0, 4)) <= year &&
+          Number.isFinite(n)
+      )
+      .sort(([a], [b]) => a.localeCompare(b));
+    if (points.length)
+      feed.series.push({ key, label: tradicional(label), unit, points });
+  };
+  const counts = (label: string, dates: string[], unit: string) => {
+    const totals = new Map<string, number>();
+    for (const date of dates) totals.set(date, (totals.get(date) ?? 0) + 1);
+    add(label, Array.from(totals.entries()), unit);
+  };
+  switch (slug) {
+    case "casos-de-politica":
+      feed.scope = "Actos processuais datados";
+      break;
+    case "natal-em-contas":
+      feed.scope = "Datas, preços e adjudicatários";
+      break;
+    case "deliberacoes-erc":
+    case "pareceres-cada":
+    case "caderno-parlamentar": {
+      const parliament = slug === "caderno-parlamentar";
+      feed.scope = parliament
+        ? "Perguntas parlamentares"
+        : slug === "deliberacoes-erc"
+          ? "Deliberações e decisões"
+          : "Pareceres e matérias de acesso";
+      feed.events = await get<unknown[]>(
+        parliament ? "/data/idp/actos-questions.json" : root.pathname
+      );
+      if (!Array.isArray(feed.events) || !feed.events.length)
+        throw Error("format");
+      break;
+    }
+    case "atlas-da-seguranca": {
+      feed.scope = "Criminalidade geral, violenta e por tipo";
+      for (const path of [
+        "/dados/rasi-portugal.json",
+        "/dados/rasi-tipos.json",
+      ]) {
+        const d = await get<{
+          labels: string[][];
+          s: [number[], [number, number][]][];
+        }>(path);
+        for (const [ids, rows] of d.s)
+          add(
+            d.labels[0][ids[0]],
+            rows.map(([t, n]) => [String(t), n]),
+            "participações",
+            path + ids.join("-")
+          );
+      }
+      break;
+    }
+    case "atlas-demografico": {
+      feed.scope = "População, nascimentos, óbitos e fecundidade";
+      const { versao } = await get<{ versao: string }>();
+      if (!/^[a-f0-9]{64}$/.test(versao)) throw Error("edition");
+      for (const [id, title] of Object.entries({
+        pop: "População residente",
+        births: "Nados-vivos",
+        deaths: "Óbitos",
+        totalFertility: "Índice sintético de fecundidade",
+      })) {
+        const d = await get<{ years: number[]; rows: { PT: number[] } }>(
+          "/edicoes/" + versao + "/dados/indicadores/" + id + ".json"
+        );
+        add(
+          title + " em Portugal",
+          d.years.map((t, i) => [String(t), d.rows.PT[i]])
+        );
+      }
+      break;
+    }
+    case "atlas-imigracao": {
+      feed.scope = "Segurança Social · contribuintes estrangeiros";
+      const { monthly: m } = await get<{
+        monthly: {
+          periods: string[];
+          version: string;
+          tables: { id: string; rows: { key: string[]; values: number[] }[] }[];
+        };
+      }>("/dados/seguranca-social.json");
+      feed.release = m.version;
+      for (const r of m.tables.find((x) => x.id === "Q1")!.rows)
+        add(
+          "Contribuintes estrangeiros · " + r.key[0],
+          m.periods.map((p, i) => [p, r.values[i]]),
+          "pessoas"
+        );
+      break;
+    }
+    case "atlas-da-mortalidade": {
+      feed.scope = "Óbitos diários · Portugal";
+      const { daily: d } = await get<{
+        daily: { dates: string[]; series: { id: string; values: number[] }[] };
+      }>();
+      const values = d.series.find((x) => x.id === "pt")!.values;
+      add(
+        "Óbitos diários em Portugal",
+        d.dates
+          .slice(-400)
+          .map((t, i, a) => [t, values[d.dates.length - a.length + i]]),
+        "óbitos"
+      );
+      break;
+    }
+    case "observatorio-das-urgencias": {
+      feed.scope = "Episódios, abandonos e permanências de seis ou mais horas";
+      const { version } = await get<{ version: string }>();
+      if (!/^[a-f0-9]{20}$/.test(version)) throw Error("edition");
+      const dir = "/data/v/" + version + "/";
+      const core = await get<{ columns: string[]; months: string[] }>(
+        dir + "core.json"
+      );
+      const rows: (number | string)[][] = [];
+      for (const m of core.months.slice(-2)) {
+        if (!/^\d{4}-\d{2}$/.test(m)) throw Error("period");
+        rows.push(
+          ...(await get<(number | string)[][]>(dir + "daily/" + m + ".json"))
+        );
+      }
+      for (const [k, name] of Object.entries({
+        episodios: "Episódios",
+        abandonos: "Abandonos",
+        permanencia_6h: "Permanências de seis ou mais horas",
+      })) {
+        const i = core.columns.indexOf(k),
+          totals = new Map<string, number>();
+        for (const r of rows)
+          if (typeof r[i] === "number")
+            totals.set(
+              String(r[0]),
+              (totals.get(String(r[0])) ?? 0) + Number(r[i])
+            );
+        add(name + " nos serviços com reporte", Array.from(totals.entries()));
+      }
+      break;
+    }
+    case "atlas-dos-internamentos": {
+      feed.scope = "Internamentos anuais · todas as unidades";
+      const d = await get<{
+        width: number;
+        years: number[];
+        units: unknown[];
+      }>();
+      const b = await download(new URL("/dados/b0.atlas", root), signal);
+      if (b.toString("ascii", 0, 4) !== "ATL1" || b.readUInt32LE(4) !== 0)
+        throw Error("format");
+      const n = b.readUInt32LE(8),
+        off = 12 + 4 * (d.width + 1),
+        values = off + 2 * (n + (n % 2));
+      const total = new Map<string, number>();
+      for (let i = b.readUInt32LE(12); i < b.readUInt32LE(16); i++) {
+        const key = b.readUInt16LE(off + 2 * i);
+        if (key >= d.years.length * d.units.length) continue;
+        const t = String(d.years[key % d.years.length]);
+        total.set(t, (total.get(t) ?? 0) + b.readUInt32LE(values + 4 * i));
+      }
+      add(
+        "Internamentos em todas as unidades",
+        Array.from(total.entries()),
+        "episódios"
+      );
+      break;
+    }
+    case "beneficios-fiscais-portugal": {
+      feed.scope = "Benefícios líquidos e beneficiários por ano";
+      const d = await get<{
+        stats: Record<string, { net: number; n: number }>;
+      }>();
+      add(
+        "Benefícios fiscais líquidos",
+        Object.entries(d.stats).map(([y, v]) => [y, v.net / 100]),
+        "€"
+      );
+      add(
+        "Beneficiários fiscais",
+        Object.entries(d.stats).map(([y, v]) => [y, v.n])
+      );
+      break;
+    }
+    case "atlas-dos-apoios-publicos": {
+      feed.scope = "Apoios públicos anuais · montantes e registos";
+      const d = await get<{ years: { y: number; n: number; v: number }[] }>();
+      add(
+        "Valor dos apoios públicos registados",
+        d.years.map((x) => [String(x.y), x.v / 100]),
+        "€"
+      );
+      add(
+        "Apoios públicos registados",
+        d.years.map((x) => [String(x.y), x.n])
+      );
+      break;
+    }
+    case "patrimonio-publico-doado": {
+      feed.scope = "Cedências e doações por ano";
+      const d = await get<{ records: { year: number }[] }>();
+      counts(
+        "Cedências e doações no arquivo",
+        d.records.map((r) => String(r.year)),
+        "registos"
+      );
+      break;
+    }
+    case "transparencia-dos-media": {
+      feed.scope = "Contas e formulários anuais de entidades dos media";
+      const d = await get<{
+        coberturaAnual: Record<string, { contas: number; formularios: number }>;
+      }>("/dados/panorama.json");
+      for (const k of ["contas", "formularios"] as const)
+        add(
+          k === "contas"
+            ? "Contas anuais no arquivo dos media"
+            : "Formulários dos media no arquivo",
+          Object.entries(d.coberturaAnual).map(([y, x]) => [y, x[k]])
+        );
+      break;
+    }
+    case "estado-em-contas": {
+      feed.scope = "Conta Geral do Estado · receita, despesa e saldo";
+      const { series } = await get<{ series: string }>("/data/manifest.json");
+      if (!/^series-[a-f0-9]+\.bin$/.test(series)) throw Error("edition");
+      const data = await get<
+        { ph: string; p: string; s: string; y: number; v: number }[]
+      >("/data/" + series);
+      for (const [id, title] of Object.entries({
+        "ac-receita": "Receita efectiva",
+        "ac-despesa": "Despesa efectiva",
+        "ac-saldo": "Saldo global",
+      }))
+        add(
+          title + " da Administração Central",
+          data
+            .filter((x) => x.ph === "conta" && x.p === "A" && x.s === id)
+            .map((x) => [String(x.y), x.v]),
+          "€"
+        );
+      break;
+    }
+    case "memoria-estatistica-portugal": {
+      feed.scope =
+        "Séries anuais com valores nos dois últimos anos civis ou no ano em curso";
+      const index = await get<
+        {
+          id: string;
+          k: string;
+          z: number;
+          b: string;
+          n: string;
+          q: string;
+          u?: string;
+        }[]
+      >("/dados/indice.json");
+      const groups = new Map<string, typeof index>();
+      for (const x of index)
+        if (
+          x.k === "S" &&
+          x.z >= year - 2 &&
+          x.q === "Anual" &&
+          /^\d{2}$/.test(x.b)
+        ) {
+          if (!groups.has(x.b)) groups.set(x.b, []);
+          groups.get(x.b)!.push(x);
+        }
+      const blocks = Array.from(groups.entries());
+      await Promise.all(
+        Array.from({ length: 4 }, async () => {
+          while (blocks.length) {
+            const [b, list] = blocks.shift()!;
+            try {
+              const dict = await get<Record<string, Point[]>>(
+                "/dados/v-" + b + ".json"
+              );
+              for (const x of list)
+                if (Array.isArray(dict[x.id]))
+                  add(
+                    x.n,
+                    dict[x.id].map(([p, v]) => [String(p), v]),
+                    x.u ?? "",
+                    x.id
+                  );
+            } catch {
+              feed.partial = true;
+            }
+          }
+        })
+      );
+      break;
+    }
+    case "mapa-das-emissoes-industriais": {
+      feed.scope = "Quantidades declaradas por poluente e meio";
+      const d = await get<{
+        pollutants: { name: string; id: number }[];
+        records: number[][];
+      }>();
+      const sums = new Map<string, Map<string, number>>();
+      for (const [, y, i, m, v] of d.records) {
+        const p = d.pollutants[i];
+        if (!p || !Number.isFinite(v)) continue;
+        const k = p.name + " · " + ["ar", "água", "solo", "águas residuais"][m];
+        if (!sums.has(k)) sums.set(k, new Map());
+        const byYear = sums.get(k)!;
+        byYear.set(String(y), (byYear.get(String(y)) ?? 0) + v);
+      }
+      sums.forEach((v, k) =>
+        add("Emissões declaradas de " + k, Array.from(v.entries()), "kg")
+      );
+      break;
+    }
+    case "atlas-associacoes-ambiente": {
+      feed.scope = "Contas das associações e imprensa";
+      const d = await get<{
+        orgs: {
+          name: string;
+          short: string;
+          metrics: {
+            metricLabel: string;
+            metric: string;
+            year: number;
+            value: number;
+          }[];
+        }[];
+        press: { date: string; title: string; url: string }[];
+      }>();
+      feed.events = d.press;
+      for (const x of d.orgs) {
+        const metrics = new Map<string, Point[]>();
+        for (const m of x.metrics ?? []) {
+          if (!metrics.has(m.metricLabel)) metrics.set(m.metricLabel, []);
+          metrics.get(m.metricLabel)!.push([String(m.year), m.value]);
+        }
+        metrics.forEach((pts, k) =>
+          add((x.short || x.name) + " · " + k, pts, "€", x.name + "-" + k)
+        );
+      }
+      break;
+    }
+    case "atlas-do-futebol": {
+      feed.scope = "Resultados da competição principal do Atlas";
+      const d = await get<{
+        default: [string, string];
+        comps: { id: string; n: string; y: [string, number][] }[];
+      }>("/data/catalogo.pack");
+      const [code, season] = d.default;
+      const comp = d.comps.find((c) => c.id === code)!;
+      const part = comp.y.find((v) => v[0] === season)![1];
+      if (!/^[a-f0-9]{14}$/.test(code) || !Number.isInteger(part))
+        throw Error("edition");
+      const matches = (
+        await get<Record<string, { t: string[]; m: number[][]; url: string }>>(
+          "/data/e/" + code + "-" + part + ".pack"
+        )
+      )[season];
+      feed.events = matches.m
+        .filter(
+          (r) =>
+            Number.isInteger(r[3]) &&
+            Number.isInteger(r[4]) &&
+            r[3] >= 0 &&
+            r[4] >= 0
+        )
+        .map(([t, h, a, x, y]) => ({
+          date: String(t).replace(/^(....)(..)(..)$/, "$1-$2-$3"),
+          title:
+            comp.n +
+            " · " +
+            matches.t[h] +
+            " " +
+            x +
+            "–" +
+            y +
+            " " +
+            matches.t[a],
+          detail:
+            "Resultado da época " +
+            season +
+            ". Diferença de " +
+            Math.abs(x - y) +
+            " golos.",
+          url: matches.url,
+          margin: Math.abs(x - y),
+          goals: x + y,
+        }));
+      break;
+    }
+    case "portugal-mineiro": {
+      feed.scope = "Processos mineiros e identificadores das camadas da DGEG";
+      const d = await get<{
+        processes: number;
+        layers: Record<string, number[]>;
+        absent: string[];
+      }>();
+      if (!Number.isInteger(d.processes) || !Object.keys(d.layers).length)
+        throw Error("format");
+      feed.scope += " · " + d.processes + " processos";
+      for (const [k, list] of Object.entries(d.layers))
+        add(
+          "Identificadores mineiros na camada " + k,
+          [[String(year), list.length]],
+          "identificadores"
+        );
+      break;
+    }
+    case "cinema-portugues-em-contas": {
+      feed.scope = "Estreias de filmes por ano";
+      const d = await get<{
+        films: (string | number | null)[][];
+        dictionary: string[];
+      }>();
+      counts(
+        "Filmes no arquivo por ano",
+        d.films.map((r) => String(r[1])),
+        "filmes"
+      );
+      feed.events = d.films
+        .filter((r) => r[5])
+        .map((r) => ({
+          date: r[5],
+          title: typeof r[0] === "number" ? d.dictionary[r[0]] : r[0],
+        }));
+      break;
+    }
+    case "escolas-em-contexto": {
+      feed.scope =
+        "Resultados observados por ciclo · escolas com pelo menos 30 alunos";
+      for (const k of ["1c", "2c", "3c", "prof", "ch"]) {
+        const d = await get<
+          Record<string, Record<string, { n: number; o: number | null }>>
+        >("/data/escolas-" + k + ".json");
+        const years = new Map<string, number[]>();
+        for (const school of Object.values(d))
+          for (const [y, v] of Object.entries(school)) {
+            if (v.n >= 30 && typeof v.o === "number") {
+              if (!years.has(y)) years.set(y, []);
+              years.get(y)!.push(v.o);
+            }
+          }
+        add(
+          "Média simples das taxas observadas por escola · " + k,
+          Array.from(years, ([y, a]) => [
+            y,
+            a.reduce((x, n) => x + n, 0) / a.length,
+          ]),
+          "%"
+        );
+      }
+      break;
+    }
+    case "atlas-dos-cursos-superiores": {
+      feed.scope =
+        "Oferta de cursos por tipo de ensino nas edições dos últimos três anos";
+      const areas = new Map<string, Point[]>();
+      for (const y of [year - 2, year - 1, year]) {
+        try {
+          const { rows } = await get<{ rows: string[][] }>(
+            "/dados/percurso/" + y + ".json"
+          );
+          const totals = new Map<string, number>();
+          for (const r of rows)
+            if (r[7]) totals.set(r[7], (totals.get(r[7]) ?? 0) + 1);
+          totals.forEach((v, k) => {
+            if (!areas.has(k)) areas.set(k, []);
+            areas.get(k)!.push([String(y), v]);
+          });
+        } catch {
+          feed.partial = true;
+        }
+      }
+      areas.forEach((v, k) => add("Registos de cursos no ensino " + k, v));
+      break;
+    }
+    case "sad-em-contas": {
+      feed.scope = "Incidências e documentos das sociedades desportivas";
+      const d = await get<{
+        events: {
+          date: string;
+          title: string;
+          club: string;
+          detail: string;
+          source: string;
+        }[];
+        societies: { documents: { year: string }[] }[];
+      }>();
+      feed.events = d.events.map((x) => ({
+        ...x,
+        title: x.club + " · " + x.title,
+        url: x.source,
+      }));
+      counts(
+        "Documentos no catálogo das sociedades desportivas",
+        d.societies.flatMap((x) => (x.documents ?? []).map((v) => v.year)),
+        "documentos"
+      );
+      break;
+    }
+    default:
+      throw Error("adapter");
+  }
+  if (
+    !feed.series.length &&
+    !feed.events.length &&
+    !["casos-de-politica", "natal-em-contas"].includes(slug)
+  )
+    throw Error("empty");
+  return feed;
+}

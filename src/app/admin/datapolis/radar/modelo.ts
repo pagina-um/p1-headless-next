@@ -52,6 +52,7 @@ export type Story = {
   links: string[];
   period: string;
   observed: string;
+  basis?: "edition" | "comparison";
   edition: string;
   scores: number[];
   short?: string;
@@ -74,7 +75,21 @@ export type Item = Story & {
   reviewed?: string;
 };
 export type Radar = {
+  snapshots?: Record<
+    string,
+    { day: string; packed: string; deferred?: Story[] }
+  >;
   scan?: {
+    details?: Record<
+      string,
+      {
+        scope: string;
+        series: number;
+        signals: number;
+        added: number;
+        dated: number;
+      }
+    >;
     days: 7 | 14;
     at: string;
     checked: number;
