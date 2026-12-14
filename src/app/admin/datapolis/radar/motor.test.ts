@@ -77,16 +77,16 @@ test("all sources, historical comparisons, Lisbon civil days", () => {
     Object.values(defaults(slugs).rules).every((x) => x.alert && x.draft)
   ).toBe(true);
   for (const observed of [
-    "2026-11-29",
+    "2026-11-30",
     "2026-12-15",
     "2026-11-31",
     "2026-12",
     "",
   ])
     expect(add({ observed })).toBe("expired");
-  expect(add({ observed: "2026-11-30", period: "2000–2026" })).toHaveLength(64);
+  expect(add({ observed: "2026-12-01", period: "2000–2026" })).toHaveLength(64);
   expect(fresh("2026-06-30", new Date("2026-07-14T23:01Z"))).toBe(false);
-  expect(fresh("2026-07-01", new Date("2026-07-14T23:01Z"))).toBe(true);
+  expect(fresh("2026-07-02", new Date("2026-07-14T23:01Z"))).toBe(true);
 });
 test("no unsolicited uploads or emails even at 100 points", () => {
   expect(() => add({ article: "injected" })).toThrow();
@@ -140,4 +140,35 @@ test("only selected topics, lock, recheck and receipt", () => {
   delivered(r, d.id, "123");
   expect(r.items[1].delivery).toBe("123");
   expect(reserve(r, new Date("2026-12-15T08:00Z"))).toBeNull();
+});
+test("strict editorial windows, custom copy and rechecking before delivery", () => {
+  expect(fresh("2026-12-08", t, 7)).toBe(true);
+  expect(fresh("2026-12-07", t, 7)).toBe(false);
+  expect(fresh("2026-12-01", t, 14)).toBe(true);
+  expect(fresh("2026-11-30", t, 14)).toBe(false);
+  const id = add({ observed: "2026-12-08" });
+  const exact = { days: 7 as const, min: 1300, max: 1300 };
+  expect(() => choose(r, id, true, t, { ...exact, min: 1400 })).toThrow();
+  choose(r, id, true, t, exact);
+  expect(() => writeDraft(r, id, t.toISOString(), copy, t)).toThrow();
+  writeDraft(r, id, t.toISOString(), { ...copy, article: "a".repeat(1300) }, t);
+  expect(reserve(r, new Date("2026-12-15T10:00Z"))).toBeNull();
+  expect(reserve(r, t)?.body).toContain("1300 caracteres");
+});
+test("changes to length require new copy and block stale jobs", () => {
+  const id = request();
+  writeDraft(r, id, t.toISOString(), copy, t);
+  choose(r, id, false, t);
+  const later = new Date(t.getTime() + 2000);
+  choose(r, id, true, later, { days: 14, min: 7500, max: 8500 });
+  expect(r.items[0].article).toBeUndefined();
+  expect(() => writeDraft(r, id, t.toISOString(), copy, later)).toThrow();
+  writeDraft(
+    r,
+    id,
+    later.toISOString(),
+    { ...copy, article: "b".repeat(8000) },
+    later
+  );
+  expect(reserve(r, later)?.body).toContain("8000 caracteres");
 });

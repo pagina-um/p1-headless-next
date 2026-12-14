@@ -7,7 +7,7 @@ import {
   type Settings,
   type Stage,
 } from "./modelo";
-type View = Radar & { recent: string[]; available: string[] };
+type View = Radar & { week: string[]; recent: string[]; available: string[] };
 const button =
   "rounded border border-stone-300 bg-white px-3 py-2 text-sm font-semibold hover:bg-stone-100 disabled:opacity-50";
 const primary =
@@ -35,6 +35,10 @@ export default function Panel({ names }: { names: Record<string, string> }) {
   const [edit, setEdit] = useState<Settings>();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const [days, setDays] = useState<7 | 14>(7);
+  const [lengths, setLengths] = useState<
+    Record<string, { min: number; max: number }>
+  >({});
   const [scope, setScope] = useState("recent");
   const [filter, setFilter] = useState("");
   const [search, setSearch] = useState("");
@@ -69,7 +73,15 @@ export default function Panel({ names }: { names: Record<string, string> }) {
         const r = (await res.json()) as View;
         setData(r);
         setEdit(r.settings);
-        if (payload) setMsg("Alterações guardadas.");
+        if (payload?.action === "scan") {
+          setScope("recent");
+          setSearch("");
+          setFilter("");
+          setMsg(
+            "Pesquisa concluída. As pistas estão ordenadas por relevância."
+          );
+        } else if (payload) setMsg("Alterações guardadas.");
+        else if (data?.version === undefined && r.scan) setDays(r.scan.days);
       } catch {
         setMsg("Falha na ligação. Volte a consultar o Radar.");
       } finally {
@@ -100,13 +112,21 @@ export default function Panel({ names }: { names: Record<string, string> }) {
     (x) =>
       (scope === "all" ||
         (data.recent.includes(x.id) &&
-          (scope === "recent" || (x.requested && !x.sent)))) &&
+          ((scope === "recent" &&
+            (days === 14 || data.week.includes(x.id)) &&
+            !["Arquivar", "Descartar", "Publicado"].includes(x.stage) &&
+            data.settings.rules[x.slug]?.alert) ||
+            (scope === "pending" && x.requested && !x.sent)))) &&
       (!filter || filter === x.stage) &&
       [x.headline, x.context, x.facts, names[x.slug]]
         .join(" ")
         .toLowerCase()
         .includes(search.toLowerCase().trim())
   );
+  if (scope === "recent")
+    visible.sort(
+      (a, b) => b.score - a.score || b.observed.localeCompare(a.observed)
+    );
   const change = (x: Partial<Settings>) => setEdit({ ...edit, ...x });
   function navigate(to: string) {
     if (dirty && !window.confirm("Sair sem guardar as alterações?")) return;
@@ -177,11 +197,72 @@ export default function Panel({ names }: { names: Record<string, string> }) {
       )}
       {tab === "Pistas" && (
         <>
+          <section className="mb-5 rounded border border-stone-300 bg-white p-4">
+            <h2 className="font-serif text-2xl font-bold">
+              Pesquisa de alertas
+            </h2>
+            <p className="my-2 text-sm">
+              Escolha a idade do último dado. As comparações podem recuar anos.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              {([7, 14] as const).map((n) => (
+                <label key={n} className="flex items-center gap-2">
+                  <input
+                    className="h-5 w-5 accent-red-800"
+                    type="radio"
+                    name="days"
+                    checked={days === n}
+                    disabled={busy}
+                    onChange={() => {
+                      setDays(n);
+                      setScope("recent");
+                    }}
+                  />
+                  Menos de {n} dias
+                </label>
+              ))}
+              <button
+                type="button"
+                className={primary}
+                disabled={busy || !data.settings.enabled || selected === 0}
+                onClick={() => load({ action: "scan", days })}
+              >
+                Pesquisar alertas agora
+              </button>
+            </div>
+            <p className="mt-3 text-sm">
+              A pesquisa consulta as pistas, as alterações registadas na
+              Central, os processos e os contratos. A rotina editorial aprofunda
+              os resultados na próxima ronda.
+            </p>
+            {data.scan && (
+              <div className="mt-3 border-t pt-2 text-sm">
+                Última pesquisa · {date(data.scan.at)} · menos de{" "}
+                {data.scan.days} dias · {data.scan.added} novas pistas ·{" "}
+                {data.scan.checked - data.scan.gaps.length} de{" "}
+                {data.scan.checked} bases com leitura confirmada.
+                {data.scan.gaps.length > 0 && (
+                  <details>
+                    <summary className="cursor-pointer">
+                      Bases sem confirmação
+                    </summary>
+                    {data.scan.gaps.map((k) => names[k]).join(" · ")}
+                  </details>
+                )}
+                <p>
+                  {data.scan.reviewed
+                    ? "Revisão da rotina concluída em " +
+                      date(data.scan.reviewed)
+                    : "Revisão da rotina pendente."}
+                </p>
+              </div>
+            )}
+          </section>
           <p className="mb-3 text-sm">
-            O último dado tem de ter menos de 15 dias. A comparação pode recuar
-            anos. Escolha os temas que quer receber em pavieira@paginaum.pt.
-            Cada minuta terá entre 4.000 e 6.000 caracteres, com fontes
-            cruzadas.
+            Escolha os alertas e a extensão de cada texto no estilo de Pedro
+            Almeida Vieira. Para pedir um número exacto de caracteres, indique o
+            mesmo valor nos dois campos. Só as minutas verificadas seguem para
+            pavieira@paginaum.pt.
           </p>
           <div className="flex flex-wrap gap-2">
             <select
@@ -190,7 +271,7 @@ export default function Panel({ names }: { names: Record<string, string> }) {
               value={scope}
               onChange={(e) => setScope(e.target.value)}
             >
-              <option value="recent">Últimos 15 dias</option>
+              <option value="recent">Pistas · menos de {days} dias</option>
               <option value="pending">Pedidos pendentes</option>
               <option value="all">Todo o arquivo</option>
             </select>
@@ -231,152 +312,217 @@ export default function Panel({ names }: { names: Record<string, string> }) {
               </button>
             </div>
           )}
-          {visible.map((x) => (
-            <article
-              key={x.id}
-              className="my-5 break-words rounded border border-stone-300 bg-white p-4 sm:p-6"
-            >
-              <div className="flex flex-wrap items-center gap-2 text-sm">
-                <strong className="bg-red-800 px-2 py-1 text-white">
-                  {x.score}/100
-                </strong>
-                <span>{x.kind}</span>
-                <span>{date(x.at)}</span>
-                <span>
-                  {x.sent
-                    ? "Enviado em " + date(x.sent)
-                    : !data.recent.includes(x.id)
-                      ? "Fora do prazo"
-                      : data.dispatch?.ids.includes(x.id)
-                        ? "Em envio"
-                        : x.requested
-                          ? !data.available.includes(x.id)
-                            ? "Pedido suspenso"
-                            : x.article
-                              ? "Minuta pronta"
-                              : "A aguardar redacção"
-                          : "Sem pedido"}
-                </span>
-              </div>
-              {x.observed && (
-                <p className="mt-2 text-sm">
-                  Último dado · {x.observed.split("-").reverse().join("/")}
-                </p>
-              )}
-              <p className="my-3 text-sm font-bold">
-                {[x.slug, ...x.related].map((k) => names[k]).join(" × ")} ·{" "}
-                {x.period}
-              </p>
-              <h2 className="font-serif text-2xl font-bold">{x.headline}</h2>
-              {[
-                ["O que mudou", x.facts],
-                ["Interesse jornalístico", x.context],
-                ["Cruzamento de fontes", x.corroboration],
-                ["Limites da prova", x.limits],
-                ["Diligências e contraditório", x.next],
-              ].map(
-                ([h, v]) =>
-                  v && (
-                    <div key={h}>
-                      <h3 className="mt-4 font-bold">{h}</h3>
-                      <p className="whitespace-pre-line">{v}</p>
-                    </div>
-                  )
-              )}
-              <div className="my-4 flex flex-wrap gap-3">
-                {x.links.map((link, i) => (
-                  <a
-                    key={i}
-                    href={link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="break-all text-sm text-red-800 underline"
-                  >
-                    {i + 1}. {new URL(link).hostname}
-                  </a>
-                ))}
-              </div>
-              {x.article && (
-                <details className="my-3 border-y py-3">
-                  <summary className="cursor-pointer font-bold">
-                    Ler minuta · revisão editorial obrigatória
-                  </summary>
-                  {[
-                    ["Lead curto", x.short],
-                    ["Lead longo", x.lead],
-                    ["Artigo", x.article],
-                    ["Proposta gráfica", x.graphics],
-                  ].map(([h, v]) => (
-                    <div key={h}>
-                      <h3 className="mt-4 font-semibold">{h}</h3>
-                      <p className="whitespace-pre-wrap font-serif text-lg leading-relaxed">
-                        {v}
-                      </p>
-                    </div>
-                  ))}
-                </details>
-              )}
-              <details className="mb-4 text-sm">
-                <summary className="cursor-pointer">Pontuação e edição</summary>
-                {criteria.map((c, i) => (
-                  <p key={c}>
-                    {c} · {x.scores[i]}/20
+          {visible.map((x) => {
+            const range = lengths[x.id] ?? {
+              min: x.brief?.min ?? 4000,
+              max: x.brief?.max ?? 6000,
+            };
+            const valid =
+              Number.isInteger(range.min) &&
+              Number.isInteger(range.max) &&
+              range.min > 0 &&
+              range.max <= 30000 &&
+              range.min <= range.max;
+            return (
+              <article
+                key={x.id}
+                className="my-5 break-words rounded border border-stone-300 bg-white p-4 sm:p-6"
+              >
+                <div className="flex flex-wrap items-center gap-2 text-sm">
+                  <strong className="bg-red-800 px-2 py-1 text-white">
+                    {x.score}/100
+                  </strong>
+                  <span>{x.kind}</span>
+                  <span>{date(x.at)}</span>
+                  <span>
+                    {x.sent
+                      ? "Enviado em " + date(x.sent)
+                      : !data.recent.includes(x.id)
+                        ? "Fora do prazo"
+                        : data.dispatch?.ids.includes(x.id)
+                          ? "Em envio"
+                          : x.requested
+                            ? !data.available.includes(x.id)
+                              ? "Pedido suspenso"
+                              : x.article
+                                ? "Minuta pronta"
+                                : "A aguardar redacção"
+                            : "Sem pedido"}
+                  </span>
+                </div>
+                {x.observed && (
+                  <p className="mt-2 text-sm">
+                    Último dado · {x.observed.split("-").reverse().join("/")}
                   </p>
-                ))}
-                <p>Ajuste editorial · {x.adjustment}</p>
-                <p className="break-all">Edição {x.edition}</p>
-              </details>
-              {!x.sent &&
-                data.recent.includes(x.id) &&
-                !data.dispatch?.ids.includes(x.id) && (
-                  <div className="mb-4">
-                    {x.requested || data.available.includes(x.id) ? (
-                      <button
-                        className={x.requested ? button : primary}
-                        disabled={busy}
-                        onClick={() =>
-                          load({
-                            action: "choose",
-                            id: x.id,
-                            selected: !x.requested,
-                          })
-                        }
-                      >
-                        {x.requested
-                          ? "Cancelar pedido"
-                          : x.article
-                            ? "Enviar minuta por e-mail"
-                            : "Pedir redacção e envio por e-mail"}
-                      </button>
-                    ) : (
-                      <p className="text-sm">
-                        Pedido indisponível. Verifique o estado editorial, as
-                        opções da base e as preferências de envio.
-                      </p>
-                    )}
-                  </div>
                 )}
-              <label className="text-sm font-bold">
-                Estado editorial{" "}
-                <select
-                  className="rounded border p-2"
-                  disabled={busy || data.dispatch?.ids.includes(x.id)}
-                  value={x.stage}
-                  onChange={(e) =>
-                    load({
-                      action: "stage",
-                      id: x.id,
-                      stage: e.target.value as Stage,
-                    })
-                  }
-                >
-                  {stages.map((t) => (
-                    <option key={t}>{t}</option>
+                <p className="my-3 text-sm font-bold">
+                  {[x.slug, ...x.related].map((k) => names[k]).join(" × ")} ·{" "}
+                  {x.period}
+                </p>
+                <h2 className="font-serif text-2xl font-bold">{x.headline}</h2>
+                {[
+                  ["O que mudou", x.facts],
+                  ["Interesse jornalístico", x.context],
+                  ["Cruzamento de fontes", x.corroboration],
+                  ["Limites da prova", x.limits],
+                  ["Diligências e contraditório", x.next],
+                ].map(
+                  ([h, v]) =>
+                    v && (
+                      <div key={h}>
+                        <h3 className="mt-4 font-bold">{h}</h3>
+                        <p className="whitespace-pre-line">{v}</p>
+                      </div>
+                    )
+                )}
+                <div className="my-4 flex flex-wrap gap-3">
+                  {x.links.map((link, i) => (
+                    <a
+                      key={i}
+                      href={link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="break-all text-sm text-red-800 underline"
+                    >
+                      {i + 1}. {new URL(link).hostname}
+                    </a>
                   ))}
-                </select>
-              </label>
-            </article>
-          ))}
+                </div>
+                {x.article && (
+                  <details className="my-3 border-y py-3">
+                    <summary className="cursor-pointer font-bold">
+                      Ler minuta · revisão editorial obrigatória
+                    </summary>
+                    {[
+                      ["Lead curto", x.short],
+                      ["Lead longo", x.lead],
+                      ["Artigo", x.article],
+                      ["Proposta gráfica", x.graphics],
+                    ].map(([h, v]) => (
+                      <div key={h}>
+                        <h3 className="mt-4 font-semibold">{h}</h3>
+                        <p className="whitespace-pre-wrap font-serif text-lg leading-relaxed">
+                          {v}
+                        </p>
+                      </div>
+                    ))}
+                  </details>
+                )}
+                <details className="mb-4 text-sm">
+                  <summary className="cursor-pointer">
+                    Pontuação e edição
+                  </summary>
+                  {criteria.map((c, i) => (
+                    <p key={c}>
+                      {c} · {x.scores[i]}/20
+                    </p>
+                  ))}
+                  <p>Ajuste editorial · {x.adjustment}</p>
+                  <p className="break-all">Edição {x.edition}</p>
+                </details>
+                {!x.sent &&
+                  data.recent.includes(x.id) &&
+                  !data.dispatch?.ids.includes(x.id) && (
+                    <div className="mb-4">
+                      {x.requested || data.available.includes(x.id) ? (
+                        <>
+                          {x.requested ? (
+                            <p className="mb-2 text-sm">
+                              Pedido · {x.brief?.min ?? 4000} a{" "}
+                              {x.brief?.max ?? 6000} caracteres · menos de{" "}
+                              {x.brief?.days ?? 14} dias
+                            </p>
+                          ) : (
+                            <fieldset className="mb-3">
+                              <legend className="mb-2 font-semibold">
+                                Caracteres com espaços · corpo do texto
+                              </legend>
+                              <div className="flex flex-wrap gap-3">
+                                {(["min", "max"] as const).map((k) => (
+                                  <label key={k} className="text-sm">
+                                    {k === "min" ? "Mínimo" : "Máximo"}
+                                    <input
+                                      type="number"
+                                      min={1}
+                                      max={30000}
+                                      inputMode="numeric"
+                                      className="mt-1 block w-28 rounded border p-2 text-base"
+                                      value={range[k] || ""}
+                                      onChange={(e) =>
+                                        setLengths({
+                                          ...lengths,
+                                          [x.id]: {
+                                            ...range,
+                                            [k]: Number(e.target.value),
+                                          },
+                                        })
+                                      }
+                                    />
+                                  </label>
+                                ))}
+                              </div>
+                              {!valid && (
+                                <p role="alert">
+                                  Indique um intervalo válido entre 1 e 30.000
+                                  caracteres.
+                                </p>
+                              )}
+                            </fieldset>
+                          )}
+                          <button
+                            className={x.requested ? button : primary}
+                            disabled={busy || (!x.requested && !valid)}
+                            onClick={() =>
+                              load({
+                                action: "choose",
+                                id: x.id,
+                                selected: !x.requested,
+                                brief: {
+                                  ...range,
+                                  days: scope === "recent" ? days : 14,
+                                },
+                              })
+                            }
+                          >
+                            {x.requested
+                              ? "Cancelar pedido"
+                              : x.article &&
+                                  Array.from(x.article).length >= range.min &&
+                                  Array.from(x.article).length <= range.max
+                                ? "Enviar minuta por e-mail"
+                                : "Pedir redacção e envio por e-mail"}
+                          </button>
+                        </>
+                      ) : (
+                        <p className="text-sm">
+                          Pedido indisponível. Verifique o estado editorial, as
+                          opções da base e as preferências de envio.
+                        </p>
+                      )}
+                    </div>
+                  )}
+                <label className="text-sm font-bold">
+                  Estado editorial{" "}
+                  <select
+                    className="rounded border p-2"
+                    disabled={busy || data.dispatch?.ids.includes(x.id)}
+                    value={x.stage}
+                    onChange={(e) =>
+                      load({
+                        action: "stage",
+                        id: x.id,
+                        stage: e.target.value as Stage,
+                      })
+                    }
+                  >
+                    {stages.map((t) => (
+                      <option key={t}>{t}</option>
+                    ))}
+                  </select>
+                </label>
+              </article>
+            );
+          })}
         </>
       )}
       {tab === "Preferências" && (
@@ -415,7 +561,8 @@ export default function Panel({ names }: { names: Record<string, string> }) {
           <p className="my-3 text-sm">
             O boletim reúne até dez minutas seleccionadas na primeira passagem
             disponível depois da hora escolhida. Os pedidos caducam quando o
-            último dado completa 15 dias. Pode cancelar até ao início do envio.
+            último dado atinge o limite escolhido. Pode cancelar até ao início
+            do envio.
           </p>
           <p className="text-sm">
             Cada um dos cinco critérios vale até 20 pontos. A classificação de
