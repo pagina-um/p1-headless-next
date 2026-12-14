@@ -36,6 +36,7 @@ jobs:
           node scripts/datapolis/audit.mjs --self-test
           node --check scripts/datapolis/base-v2.mjs
           node scripts/datapolis/base-v2.mjs --self-test
+          python3 scripts/datapolis/edition_receipt.py --self-test
       - name: Inspect public production
         if: github.event_name != 'pull_request'
         env:
