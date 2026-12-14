@@ -59,6 +59,7 @@ export type Story = {
   article?: string;
   graphics?: string;
 };
+export type Brief = { days: 7 | 14; min: number; max: number };
 export type Item = Story & {
   id: string;
   stage: Stage;
@@ -66,12 +67,21 @@ export type Item = Story & {
   score: number;
   adjustment: number;
   requested?: string;
+  brief?: Brief;
   corroboration?: string;
   sent?: string;
   delivery?: string;
   reviewed?: string;
 };
 export type Radar = {
+  scan?: {
+    days: 7 | 14;
+    at: string;
+    checked: number;
+    gaps: string[];
+    added: number;
+    reviewed?: string;
+  };
   selectionMode?: boolean;
   version: number;
   settings: Settings;

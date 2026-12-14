@@ -45,6 +45,7 @@ async function main() {
   if (cmd.action === "rules")
     return withRadar((r) => ({
       settings: r.settings,
+      scan: r.scan,
       dispatch: r.dispatch,
       topics: r.items.map((i) => [i.slug, i.key, i.period, i.stage]),
     }));
@@ -68,6 +69,13 @@ async function main() {
       };
     });
   }
+  if (cmd.action === "reviewed")
+    return withRadar((r) => {
+      if (!r.scan || r.scan.at !== cmd.at || r.scan.reviewed)
+        throw Error("conflict");
+      r.scan.reviewed = new Date().toISOString();
+      return "reviewed";
+    }, true);
   if (cmd.action === "pending")
     return withRadar((r) =>
       r.items.filter((x) => x.requested && !x.article && eligible(r, x))

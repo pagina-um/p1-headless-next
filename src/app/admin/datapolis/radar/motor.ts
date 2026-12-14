@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import type { Item, Radar, Rule, Settings, Story } from "./modelo";
+import type { Brief, Item, Radar, Rule, Settings, Story } from "./modelo";
 function requireValid(value: unknown): asserts value {
   if (!value) throw Error("invalid");
 }
@@ -79,7 +79,7 @@ function sources(values: string[]) {
   });
 }
 // Civil dates avoid a one-hour drift at Lisbon daylight-saving transitions.
-export function fresh(point: string, clock = new Date()) {
+export function fresh(point: string, clock = new Date(), days: 7 | 14 = 14) {
   if (typeof point !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(point))
     return false;
   const stamp = Date.parse(point);
@@ -92,13 +92,13 @@ export function fresh(point: string, clock = new Date()) {
     Date.parse(
       clock.toLocaleDateString("sv-SE", { timeZone: "Europe/Lisbon" })
     ) - stamp;
-  return age >= 0 && age < 15 * 86400000;
+  return age >= 0 && age < days * 86400000;
 }
 export function eligible(r: Radar, x: Item, clock = new Date()) {
   const s = r.settings;
   return (
     !x.sent &&
-    fresh(x.observed, clock) &&
+    fresh(x.observed, clock, x.requested ? x.brief?.days : 14) &&
     allowed(s, x) &&
     s.email &&
     s.draft &&
@@ -112,14 +112,36 @@ export function choose(
   r: Radar,
   id: string,
   selected: boolean,
-  clock = new Date()
+  clock = new Date(),
+  brief: Brief = { days: 14, min: 4000, max: 6000 }
 ) {
   const x = r.items.find((i) => i.id === id);
   requireValid(x && !x.sent && !r.dispatch?.ids.includes(id));
   if (flag(selected)) {
     requireValid(eligible(r, x, clock) && !x.requested);
+    requireValid(
+      brief &&
+        [7, 14].includes(brief.days) &&
+        fresh(x.observed, clock, brief.days) &&
+        validInt(brief.min, 30000) &&
+        validInt(brief.max, 30000) &&
+        brief.min > 0 &&
+        brief.max >= brief.min
+    );
+    if (x.article && !fits(x.article, brief)) {
+      delete x.article;
+      delete x.lead;
+      delete x.short;
+      delete x.graphics;
+      delete x.corroboration;
+    }
+    x.brief = { days: brief.days, min: brief.min, max: brief.max };
     x.requested = clock.toISOString();
   } else delete x.requested;
+}
+function fits(text: string, brief?: Brief) {
+  const size = Array.from(text.trim()).length;
+  return size >= (brief?.min ?? 4000) && size <= (brief?.max ?? 6000);
 }
 type Copy = Required<Pick<Story, "article" | "short" | "lead" | "graphics">> & {
   links: string[];
@@ -150,12 +172,11 @@ export function writeDraft(
     new Set(links.map((l) => new URL(l).hostname.replace(/^www\./, ""))).size >=
       2
   );
-  const article = clean(d.article, 6000, 4000);
+  const article = clean(d.article, 60000);
   const short = clean(d.short, 260, 200),
     lead = clean(d.lead, 520, 450);
   requireValid(
-    !/[;“”«»]/.test(article + short + lead) &&
-      Array.from(article).length >= 4000
+    !/[;“”«»]/.test(article + short + lead) && fits(article, x.brief)
   );
   const gain = d.proof - x.scores[3];
   Object.assign(x, {
@@ -175,8 +196,7 @@ function ready(r: Radar, x: Item, clock: Date) {
     !!x.requested &&
     !!x.corroboration &&
     !!x.article &&
-    x.article.length >= 4000 &&
-    x.article.length <= 6000 &&
+    fits(x.article, x.brief) &&
     x.scores[3] >= 16
   );
 }
@@ -339,6 +359,9 @@ export function reserve(r: Radar, clock = new Date()) {
         x.short!,
         x.lead!,
         x.article,
+        "Extensão do texto · " +
+          Array.from(x.article).length +
+          " caracteres com espaços",
         "Sugestão gráfica",
         x.graphics!
       );

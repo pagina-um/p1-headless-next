@@ -1,7 +1,7 @@
 import type { Radar, Settings } from "./modelo";
 export async function access<T>(
   initial: Settings,
-  change: (r: Radar) => T,
+  change: (r: Radar) => T | Promise<T>,
   write = false,
   url = process.env.KV_REST_API_URL,
   token = process.env.KV_REST_API_TOKEN
@@ -39,7 +39,7 @@ export async function access<T>(
     }
   }
   state.selectionMode = true;
-  const result = change(state);
+  const result = await change(state);
   if (write) {
     const next = JSON.stringify(state);
     if (

@@ -1,3 +1,4 @@
+import { scan } from "../pesquisa";
 import {
   editorialExportAuth,
   editorialExportDenied,
@@ -12,7 +13,15 @@ const slugs = Object.keys(catalog);
 const view = (r: Radar) => {
   const { version, settings, items, digest, dispatch } = r;
   return {
-    recent: items.filter((i) => fresh(i.observed)).map((i) => i.id),
+    scan: r.scan,
+    week: items
+      .filter((i) => fresh(i.observed, new Date(), 7))
+      .map((i) => i.id),
+    recent: items
+      .filter((i) =>
+        fresh(i.observed, new Date(), i.requested ? i.brief?.days : 14)
+      )
+      .map((i) => i.id),
     available: items.filter((i) => eligible(r, i)).map((i) => i.id),
     version,
     settings,
@@ -48,9 +57,11 @@ export async function POST(req: Request) {
     return reply(
       await access(
         defaults(slugs),
-        (r) => {
+        async (r) => {
           if (r.version !== data.version) throw Error("conflict");
-          if (data.action === "choose") choose(r, data.id, data.selected);
+          if (data.action === "scan") await scan(r, data.days);
+          else if (data.action === "choose")
+            choose(r, data.id, data.selected, new Date(), data.brief);
           else if (data.action === "settings")
             r.settings = settings(data.settings, slugs);
           else if (data.action === "stage" && stages.includes(data.stage)) {
