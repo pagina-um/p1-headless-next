@@ -35,6 +35,7 @@ const paths: Record<string, string[]> = {
   ],
   "atlas-demografico": ["/edicao/actual.json"],
   "sad-em-contas": ["/data.js"],
+  "memoria-economica-portugal": ["/dados/catalogo.json"],
   "estado-em-contas": ["/data/manifest.json"],
   "observatorio-das-urgencias": ["/data/current.json"],
   "caderno-parlamentar": ["/data/index.json", "/data/actas.json"],
@@ -44,6 +45,11 @@ const paths: Record<string, string[]> = {
 // These remain searchable during an upstream outage.
 export const labels: Record<string, string[]> = {
   ...headings,
+  "memoria-economica-portugal": [
+    "Salário mínimo a preços da época",
+    "Salário mínimo a preços de 2025",
+    "Dívida pública em percentagem do PIB",
+  ],
   "observatorio-das-urgencias": [
     "Serviço de Urgência Médico-Cirúrgica",
     "Acidente vascular cerebral",

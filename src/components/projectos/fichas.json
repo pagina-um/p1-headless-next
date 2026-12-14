@@ -48,6 +48,13 @@
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
     "reference": ""
   },
+  "memoria-economica-portugal": {
+    "source": "Banco de Portugal e INE · Séries Longas para a Economia Portuguesa",
+    "method": "Os gráficos distinguem valores a preços correntes, variações em volume e percentagens do PIB. Cada indicador identifica a unidade e a cobertura. O poder de compra do salário mínimo usa o índice de preços no consumidor.",
+    "url": "https://bpstat.bportugal.pt/conteudos/sabia-que/1778",
+    "period": "Séries anuais com cobertura própria. A edição das séries longas reúne dados de 1941 a 2025.",
+    "reference": "2026-12-09"
+  },
   "estado-em-contas": {
     "source": "Orçamento do Estado e sínteses da execução orçamental",
     "method": "Distinga as dotações previstas dos montantes executados no período escolhido.",
