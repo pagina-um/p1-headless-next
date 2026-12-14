@@ -73,10 +73,10 @@ for (const party of parties) {
     verifyDisplayDate(party.extinguished, `${party.id}.extinguished`);
 }
 
-assert.equal(cases.length, 530);
+assert.equal(cases.length, 535);
 assert.equal(cases.length, manifest.cases);
 assert.equal(documents.length, 1);
-assert.equal(people.length, 617);
+assert.equal(people.length, 618);
 assert.equal(people.length, manifest.people);
 assert.equal(parties.filter((p) => !p.historical).length, 24);
 assert.equal(parties.filter((p) => p.historical).length, 4);
@@ -151,6 +151,14 @@ for (const r of records) {
   )
     assert.notEqual(r.phase, "Perdas de mandato", r.id);
 }
+const neves = people.find((p) => p.id === "luis-neves");
+assert(neves && neves.recordIds.length === 5);
+const linked = cases.filter((r) => neves.recordIds.includes(r.id));
+assert.equal(linked.length, 5);
+assert.equal(linked.filter((r) => r.nature === "Criminal").length, 3);
+assert(linked.every((r) => !isInquest(r) && r.people.some((p) => p.id === neves.id)));
+assert.equal(linked.find((r) => r.caseNumber === "8/2026-JRF")?.date, "2026-06-29");
+assert.equal(linked.find((r) => r.nature === "Administrativo")?.location, "São Teotónio, Odemira");
 const flight = "pedro-pinto-joao-ribeiro-voo-tap-2026";
 const flightCase = cases.find((r) => r.id === flight);
 assert(flightCase && !isInquest(flightCase));
