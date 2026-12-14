@@ -1,12 +1,11 @@
 "use client";
 
 import { ProjectoAccessBar } from "@/components/projectos/ProjectoAccessBar";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { newspaperPath, readingUrl, SITE } from "./consulta";
 
 export function Consulta({ initialUrl }: { initialUrl: string }) {
   const frame = useRef<HTMLIFrameElement>(null);
-  const [currentUrl, setCurrentUrl] = useState(initialUrl);
 
   function requestLocation() {
     frame.current?.contentWindow?.postMessage({ type: "paginaum.transparencia.obter-localizacao" }, SITE);
@@ -20,7 +19,6 @@ export function Consulta({ initialUrl }: { initialUrl: string }) {
           typeof message.path !== "string" || typeof message.search !== "string") return;
       const url = readingUrl(message.path, message.search);
       if (!url) return;
-      setCurrentUrl(url.href);
       const path = newspaperPath(url);
       if (path !== window.location.pathname + window.location.search) {
         window.history.replaceState(window.history.state, "", path);
@@ -34,7 +32,7 @@ export function Consulta({ initialUrl }: { initialUrl: string }) {
 
   return (
     <>
-      <ProjectoAccessBar section="comunicacao" editionHref={currentUrl} />
+      <ProjectoAccessBar section="comunicacao" />
       <iframe ref={frame} src={initialUrl} title="Transparência dos Media"
         onLoad={requestLocation} allow="clipboard-write" referrerPolicy="origin"
         className="block h-[85dvh] min-h-96 w-full border-0" />

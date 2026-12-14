@@ -18,7 +18,7 @@ export function ProjectoEmbed({
     <>
       <main className="min-w-0 bg-white">
         <h1 className="sr-only">{project.title}</h1>
-        <ProjectoAccessBar section={project.seccao} editionHref={src} />
+        <ProjectoAccessBar section={project.seccao} />
         <iframe
           src={src}
           title={title ?? project.title}
