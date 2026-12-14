@@ -149,9 +149,22 @@ export function Cabecalho({ slug }: { slug: string }) {
   const p = getProjecto(slug);
   if (slug !== "casos-de-politica" && slug !== "natal-em-contas") {
     return (
-      <h1 id="dp-inicio" tabIndex={-1} className="sr-only">
-        {p.title}
-      </h1>
+      <header id="dp-inicio" tabIndex={-1} className={tema(slug)}>
+        <div className="bg-[var(--dp-bg)]">
+          <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-4 sm:gap-5 sm:py-5">
+            <ProjectoIcon
+              name={p.icon}
+              className="hidden shrink-0 text-[var(--dp-tone)] sm:block"
+              width={36}
+              height={36}
+              strokeWidth={1.6}
+            />
+            <h1 className="!m-0 !text-[clamp(1.65rem,3.3vw,2.7rem)] !leading-[1.13]">
+              <a href={projectoHref(p)}>{p.title}</a>
+            </h1>
+          </div>
+        </div>
+      </header>
     );
   }
   const resumo: Record<string, string> = {
