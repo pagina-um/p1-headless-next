@@ -1,4 +1,6 @@
 import {
+  assess,
+  completeReview,
   choose,
   confirm,
   writeDraft,
@@ -171,4 +173,30 @@ test("changes to length require new copy and block stale jobs", () => {
     later
   );
   expect(reserve(r, later)?.body).toContain("8000 caracteres");
+});
+test("an editorial decision needs evidence and the report covers every enabled database", () => {
+  const id = add();
+  const clock = new Date("2026-12-14T08:00:00Z");
+  const at = clock.toISOString();
+  r.scan = { at, days: 14, checked: 2, gaps: [], added: 1 };
+  const a = {
+    verdict: "Sem matéria" as const,
+    reason: "The source is reporting unchanged data again.",
+    check: "Checked the source table.",
+    links: ["https://example.org"],
+  };
+  expect(() =>
+    assess(r, id, at, { ...a, verdict: "Investigar" }, clock)
+  ).toThrow();
+  assess(r, id, at, a, clock);
+  expect(() => choose(r, id, true, clock)).toThrow();
+  expect(() => completeReview(r, at, { a: "Source checked" }, clock)).toThrow();
+  completeReview(
+    r,
+    at,
+    { a: "Source checked", b: "Source unavailable" },
+    clock
+  );
+  expect(r.scan.reviewed).toBe(at);
+  expect(() => assess(r, id, at, a, clock)).toThrow();
 });

@@ -1,3 +1,4 @@
+import { fresh } from "./motor";
 import { gunzipSync } from "node:zlib";
 import { catalog } from "../catalogo";
 import { tradicional } from "@/projectos/ortografia/grafia";
@@ -8,6 +9,9 @@ export type Signal = {
   points: Point[];
   unit: string;
   key: string;
+  updated?: string;
+  source?: string;
+  family?: string;
 };
 export type Feed = {
   series: Signal[];
@@ -68,17 +72,29 @@ export async function inspect(
   };
   const year = clock.getUTCFullYear();
   const feed: Feed = { series: [], events: [], scope: "", partial: false };
-  const add = (label: string, values: Point[], unit = "", key = label) => {
+  const add = (
+    label: string,
+    values: Point[],
+    unit = "",
+    key = label,
+    meta: Partial<Pick<Signal, "source" | "updated" | "family">> = {}
+  ) => {
     const points = values
       .filter(
         ([t, n]) =>
-          /^\d{4}(-\d\d){0,2}$/.test(t) &&
+          /^\d{4}(?:-Q[1-4]|(-\d\d){0,2})$/.test(t) &&
           Number(t.slice(0, 4)) <= year &&
           Number.isFinite(n)
       )
       .sort(([a], [b]) => a.localeCompare(b));
     if (points.length)
-      feed.series.push({ key, label: tradicional(label), unit, points });
+      feed.series.push({
+        ...meta,
+        key,
+        label: tradicional(label),
+        unit,
+        points,
+      });
   };
   const counts = (label: string, dates: string[], unit: string) => {
     const totals = new Map<string, number>();
@@ -90,7 +106,8 @@ export async function inspect(
       feed.scope = "Actos processuais datados";
       break;
     case "natal-em-contas":
-      feed.scope = "Datas, preços e adjudicatários";
+      feed.scope =
+        "Publicações no BASE · contratos de Natal, preços e adjudicatários";
       break;
     case "deliberacoes-erc":
     case "pareceres-cada":
@@ -179,6 +196,38 @@ export async function inspect(
           .map((t, i, a) => [t, values[d.dates.length - a.length + i]]),
         "óbitos"
       );
+      try {
+        const v = await get<{
+          dates: string[];
+          series: {
+            label: string;
+            group: string;
+            sourceUrl: string;
+            values: unknown[];
+          }[];
+          columns: string[];
+        }>("/api/vigilancia");
+        if (
+          !v.series.some((x) => x.group === "national") ||
+          v.columns[4] !== "excess" ||
+          v.columns[0] !== "observed" ||
+          v.columns[1] !== "baseline"
+        )
+          throw Error("format");
+        feed.events = v.series.map((x) => ({
+          label: x.label,
+          group: x.group,
+          url: x.sourceUrl,
+          rows: v.dates
+            .slice(-30)
+            .map((d, i, a) => [d, x.values[v.dates.length - a.length + i]]),
+        }));
+        feed.scope +=
+          " · vigilância por idade e região (" + v.series.length + " séries)";
+        if (!v.dates.some((d) => fresh(d, clock))) feed.partial = true;
+      } catch {
+        feed.partial = true;
+      }
       break;
     }
     case "observatorio-das-urgencias": {
@@ -299,7 +348,14 @@ export async function inspect(
       const { series } = await get<{ series: string }>("/data/manifest.json");
       if (!/^series-[a-f0-9]+\.bin$/.test(series)) throw Error("edition");
       const data = await get<
-        { ph: string; p: string; s: string; y: number; v: number }[]
+        {
+          ph: string;
+          basis?: string;
+          p: string;
+          s: string;
+          y: number;
+          v: number;
+        }[]
       >("/data/" + series);
       for (const [id, title] of Object.entries({
         "ac-receita": "Receita efectiva",
@@ -313,56 +369,132 @@ export async function inspect(
             .map((x) => [String(x.y), x.v]),
           "€"
         );
+      feed.scope += " · execução acumulada das Administrações Públicas";
+      for (const [id, title] of Object.entries({
+        "ap-despesa": "Despesa efectiva",
+        "ap-receita": "Receita efectiva",
+        "ap-saldo": "Saldo global",
+      })) {
+        const periods = new Map<string, number>();
+        for (const x of data)
+          if (
+            x.ph === "execucao" &&
+            x.s === id &&
+            /^M[01]\d$/.test(x.p) &&
+            x.basis === "acumulado"
+          )
+            periods.set(x.y + "-" + x.p.slice(1), x.v);
+        if (periods.size)
+          add(
+            title + " acumulada das Administrações Públicas",
+            Array.from(periods),
+            "€",
+            id
+          );
+        else feed.partial = true;
+      }
       break;
     }
     case "memoria-estatistica-portugal": {
       feed.scope =
-        "Séries anuais com valores nos dois últimos anos civis ou no ano em curso";
-      const index = await get<
-        {
-          id: string;
-          k: string;
-          z: number;
-          b: string;
-          n: string;
-          q: string;
-          u?: string;
-        }[]
-      >("/dados/indice.json");
-      const groups = new Map<string, typeof index>();
+        "Séries anuais, mensais e trimestrais · Eurostat e outras fontes · variantes do INE com actualização recente";
+      type Index = {
+        id: string;
+        b: string;
+        n: string;
+        u?: string;
+        k: string;
+        q: string;
+        g: string;
+      };
+      type Meta = { updated?: string; links?: string[][]; variants?: number };
+      type Values = [string, number, string?][];
+      const index = await get<Index[]>("/dados/indice.json");
+      const groups = new Map<string, Index[]>();
       for (const x of index)
         if (
           x.k === "S" &&
-          x.z >= year - 2 &&
-          x.q === "Anual" &&
+          ["Anual", "Mensal", "Trimestral"].includes(x.q) &&
           /^\d{2}$/.test(x.b)
         ) {
           if (!groups.has(x.b)) groups.set(x.b, []);
           groups.get(x.b)!.push(x);
         }
-      const blocks = Array.from(groups.entries());
-      await Promise.all(
-        Array.from({ length: 4 }, async () => {
-          while (blocks.length) {
-            const [b, list] = blocks.shift()!;
-            try {
-              const dict = await get<Record<string, Point[]>>(
-                "/dados/v-" + b + ".json"
-              );
-              for (const x of list)
-                if (Array.isArray(dict[x.id]))
-                  add(
-                    x.n,
-                    dict[x.id].map(([p, v]) => [String(p), v]),
-                    x.u ?? "",
-                    x.id
+      const jobs: (() => Promise<void>)[] = [];
+      for (const [b, list] of Array.from(groups))
+        jobs.push(async () => {
+          const [dict, refs] = await Promise.all([
+            get<Record<string, Values>>("/dados/v-" + b + ".json"),
+            get<Record<string, Meta>>("/dados/f-" + b + ".json"),
+          ]);
+          for (const x of list) {
+            const ref = refs[x.id];
+            if (!ref) {
+              feed.partial = true;
+              continue;
+            }
+            const updated = ref.updated?.replace(
+              /^(\d\d)-(\d\d)-(\d{4})$/,
+              "$3-$2-$1"
+            );
+            const source = ref.links?.find((l) =>
+              /^https:\/\/(?:www\.ine\.pt|ec\.europa\.eu)\//.test(l[1])
+            )?.[1];
+            const save = (rows: Values, key = x.id, suffix = "") => {
+              const points: Point[] = rows
+                .filter((r) => r[2] !== "n")
+                .map(([t, v]) => [String(t), v]);
+              add(x.n + suffix, points, x.u ?? "", key, {
+                updated,
+                source,
+                family: x.g || x.n,
+              });
+            };
+            if (Array.isArray(dict[x.id])) save(dict[x.id]);
+            else if (
+              /^ine-\d+$/.test(x.id) &&
+              updated &&
+              fresh(updated, clock)
+            ) {
+              jobs.push(async () => {
+                const variants = await get<
+                  { id: string; n: string; b: number }[]
+                >("/dados/var-" + x.id + ".json");
+                if (!variants.length) feed.partial = true;
+                for (const block of Array.from(
+                  new Set(variants.map((v) => v.b))
+                )) {
+                  if (!Number.isSafeInteger(block)) throw Error("block");
+                  const vals = await get<Record<string, { rows: Values }>>(
+                    "/dados/val-" + x.id + "-" + block + ".json"
                   );
+                  for (const v of variants.filter((v) => v.b === block)) {
+                    if (vals[v.id]?.rows)
+                      save(vals[v.id].rows, v.id, " · " + v.n);
+                    else feed.partial = true;
+                  }
+                }
+              });
+            } else if (
+              !x.id.startsWith("ine-") &&
+              updated &&
+              fresh(updated, clock)
+            )
+              feed.partial = true;
+          }
+        });
+      await Promise.all(
+        Array.from({ length: 7 }, async () => {
+          while (jobs.length && !signal.aborted) {
+            try {
+              await jobs.shift()!();
             } catch {
               feed.partial = true;
             }
           }
         })
       );
+      if (jobs.length || signal.aborted) feed.partial = true;
       break;
     }
     case "mapa-das-emissoes-industriais": {

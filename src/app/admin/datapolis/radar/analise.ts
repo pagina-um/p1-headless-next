@@ -9,7 +9,7 @@ import type { Feed, Point } from "./fontes";
 const hash = (v: unknown) =>
   createHash("sha256").update(JSON.stringify(v)).digest("hex").slice(0, 20);
 const format = (v: number) =>
-  v.toLocaleString("pt-PT", { maximumFractionDigits: 4 });
+  v.toLocaleString("pt-PT", { maximumFractionDigits: 2 });
 function edition(state: State) {
   const current = state.history.find(
     (x) =>
@@ -62,12 +62,20 @@ export function analyse(
     (x) => x && fresh(x, clock, 14)
   );
   const stories: Story[] = [];
+  const families = new Map<string, string>();
   const signatures = new Set<string>();
   let dated = 0;
   const knownRecent = previous && fresh(previous.day, clock, 14);
   for (const series of feed.series) {
     const { label, unit } = series;
-    const points = series.points.filter(([p]) => p <= today);
+    const points = series.points.filter(([p]) =>
+      p.includes("-Q")
+        ? p.slice(0, 4) +
+            "-" +
+            String(Number(p.at(-1)) * 3 - 2).padStart(2, "0") <=
+          today
+        : p <= today
+    );
     if (!points.length) continue;
     const key = hash([series.key, unit]);
     const before = baseline[key];
@@ -87,15 +95,31 @@ export function analyse(
     const direct = !revision && daily && fresh(period, clock, 14);
     // Use the older bound of the interval when the exact revision day is unknown.
     const verified = changed && knownRecent ? previous.day : undefined;
-    const updated = verified ?? (changed || !before ? release : undefined);
-    if (!direct && !updated) continue;
+    const stamp =
+      series.updated && fresh(series.updated, clock)
+        ? series.updated
+        : undefined;
+    const updated =
+      changed || !before
+        ? (stamp ??
+          verified ??
+          (slug === "memoria-estatistica-portugal" ? undefined : release))
+        : undefined;
+    if (!direct && !updated) {
+      if (stamp && fresh(stamp, clock, days)) dated++;
+      continue;
+    }
     if (
       direct
         ? fresh(period, clock, days)
         : updated && fresh(updated, clock, days)
     )
       dated++;
-    const basis = direct ? undefined : verified ? "comparison" : "edition";
+    const basis = direct
+      ? undefined
+      : !stamp && verified
+        ? "comparison"
+        : "edition";
     const observed = direct ? period : updated!;
     const previousPoint: Point | undefined = revision
       ? [period, priorValues!.get(period)!]
@@ -143,7 +167,8 @@ export function analyse(
       : revision
         ? "revisão do valor de " + period
         : trend + " face a " + prior;
-    const measure = (v: number) => format(v) + (unit ? " " + unit : "");
+    const ine = series.key.startsWith("ine-");
+    const measure = (v: number) => format(v) + (!ine && unit ? " " + unit : "");
     const facts = revision
       ? "Para " +
         period +
@@ -162,13 +187,28 @@ export function analyse(
         prior +
         ".";
     const delta =
-      pct !== undefined && old > 0 && value >= 0
-        ? " Variação de " + format(((value - old) / old) * 100) + "%."
-        : " Diferença de " + measure(value - old) + ".";
+      /percentagem|%|pontos percentuais/i.test(unit) &&
+      !/(índice|variação relativa em volume)/i.test(unit)
+        ? " Diferença de " + format(value - old) + " pontos percentuais."
+        : pct !== undefined && old > 0 && value >= 0
+          ? " Variação de " + format(((value - old) / old) * 100) + "%."
+          : " Diferença de " + measure(value - old) + ".";
     const magnitude = revision || record ? 19 : (pct ?? 0) >= 25 ? 17 : 14;
+    const storyKey = "serie-" + key + "-" + hash([period, value, prior, old]);
+    families.set(storyKey, series.family || series.key);
+    const question =
+      slug === "estado-em-contas"
+        ? "Que rubricas explicam a diferença e que parte decorre do calendário de pagamentos e reembolsos?"
+        : slug === "atlas-imigracao" || slug === "atlas-demografico"
+          ? "Que nacionalidades e concelhos explicam a mudança? Houve alteração dos critérios de registo?"
+          : slug === "atlas-da-seguranca"
+            ? "A taxa por habitante evoluiu no mesmo sentido? Mudaram as regras de participação ou de classificação?"
+            : slug === "memoria-estatistica-portugal"
+              ? "A evolução em Portugal acompanha a dos outros países da União Europeia? Que sectores pesaram mais na variação?"
+              : "Que factores explicam a variação e que grupos ou territórios mais contribuíram?";
     stories.push({
       slug,
-      key: "serie-" + key + "-" + hash([period, value, prior, old]),
+      key: storyKey,
       kind: revision
         ? "Revisão retroactiva"
         : record
@@ -180,7 +220,18 @@ export function analyse(
       period: revision ? period : prior + " a " + period,
       edition: signature,
       headline: label.slice(0, 115) + " · " + note,
-      facts: label + ". " + facts + delta,
+      facts:
+        label +
+        ". " +
+        facts +
+        delta +
+        (record
+          ? " Primeira observação em " +
+            points[0][0] +
+            " · " +
+            points.length +
+            " valores disponíveis."
+          : ""),
       context:
         (basis === "comparison"
           ? "Os valores mudaram entre as leituras de " +
@@ -189,20 +240,44 @@ export function analyse(
             today +
             ". "
           : basis === "edition"
-            ? "A edição foi actualizada em " +
+            ? (stamp
+                ? "A fonte indica uma actualização em "
+                : "A edição foi actualizada em ") +
               observed +
               ". A comparação é histórica. "
             : "") +
         (revision
           ? "Que correcção motivou a alteração e como afecta os resultados divulgados?"
-          : "Que factores explicam a variação e que grupos ou territórios mais contribuíram?"),
+          : question),
       limits:
+        (ine
+          ? "Valores brutos da tabela do INE. Confirmar a unidade e a escala na ficha original antes de interpretar os valores absolutos. "
+          : "") +
         "Pista para verificação. Conferir cobertura, períodos incompletos, alterações metodológicas e valores provisórios. A data da edição não é a data dos factos.",
       next: "Consultar a fonte primária, confrontar com os períodos homólogos e pedir a decomposição dos valores.",
-      links: [link],
-      scores: [16, magnitude, revision ? 18 : 16, 14, 16],
+      links: series.source ? [link, series.source] : [link],
+      scores: [
+        series.source ? 18 : 16,
+        magnitude,
+        revision ? 18 : 16,
+        14,
+        record && earlier.length >= 10 ? 18 : 16,
+      ],
     });
   }
+  const seen = new Set<string>();
+  const distinct = (story: Story) => {
+    const family = families.get(story.key) ?? story.key;
+    if (seen.has(family)) return false;
+    seen.add(family);
+    return true;
+  };
+  const score = (s: Story) => s.scores.reduce((a, b) => a + b, 0);
+  const rank = (a: Story, b: Story) =>
+    score(b) - score(a) ||
+    b.period.split(" a ").pop()!.localeCompare(a.period.split(" a ").pop()!) ||
+    b.observed.localeCompare(a.observed) ||
+    a.key.localeCompare(b.key);
   for (const item of previous?.deferred ?? []) {
     if (
       fresh(item.observed, clock, 14) &&
@@ -213,7 +288,7 @@ export function analyse(
   }
   if (!feed.partial && Object.keys(values).length) {
     r.snapshots ??= {};
-    const packed = gzipSync(JSON.stringify(values), { level: 3 }).toString(
+    const packed = gzipSync(JSON.stringify(values), { level: 6 }).toString(
       "base64"
     );
     r.snapshots[slug] = {
@@ -221,16 +296,21 @@ export function analyse(
       packed,
       deferred:
         days === 7
-          ? stories.filter((x) => !fresh(x.observed, clock, 7)).slice(0, 4)
+          ? stories
+              .filter((x) => !fresh(x.observed, clock, 7))
+              .sort(rank)
+              .filter(distinct)
+              .slice(0, 12)
           : undefined,
     };
   }
-  const score = (s: Story) => s.scores.reduce((a, b) => a + b, 0);
+  seen.clear();
   return {
     dated,
     stories: stories
       .filter((x) => fresh(x.observed, clock, days))
-      .sort((a, b) => score(b) - score(a) || b.period.localeCompare(a.period))
-      .slice(0, 4),
+      .sort(rank)
+      .filter(distinct)
+      .slice(0, slug === "memoria-estatistica-portugal" ? 12 : 5),
   };
 }

@@ -38,3 +38,37 @@ test("recent technical refresh does not revive historical data", () => {
   state.history[0].sourceDate = "2026-12-12";
   expect(discover([{ slug, state }], 14, now).stories).toHaveLength(0);
 });
+test("an official classification takes precedence over a raw count above baseline", () => {
+  const slug = "atlas-da-mortalidade";
+  const series = (label: string, group: string, flag: boolean) => ({
+    label,
+    group,
+    rows: [
+      ["2026-12-10", [130, 100, 140, 150, flag]],
+      ["2026-11-30", [200, 100, 140, 150, true]],
+    ],
+  });
+  const result = discover([{ slug, state: { history: [] } }], 14, now, {
+    [slug]: [
+      series("Portugal", "national", false),
+      series("Centro", "region", true),
+    ],
+  });
+  expect(result.stories).toHaveLength(1);
+  expect(result.stories[0].facts).toContain("Centro (1 em 1");
+  expect(result.stories[0].facts).toContain("0 em 1");
+});
+test("contract discoveries use the BASE publication date", () => {
+  const slug = "natal-em-contas";
+  const { stories } = discover([{ slug, state: { history: [] } }], 14, now);
+  expect(
+    stories.some(
+      (x) => x.facts.includes("16085018") && x.observed === "2026-12-09"
+    )
+  ).toBe(true);
+  expect(
+    stories.every(
+      (x) => x.observed > "2026-11-30" && x.observed <= "2026-12-14"
+    )
+  ).toBe(true);
+});
