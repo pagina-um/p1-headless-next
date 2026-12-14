@@ -7,6 +7,7 @@ import {
   type Settings,
   type Stage,
 } from "./modelo";
+type View = Radar & { recent: string[]; available: string[] };
 const button =
   "rounded border border-stone-300 bg-white px-3 py-2 text-sm font-semibold hover:bg-stone-100 disabled:opacity-50";
 const primary =
@@ -21,8 +22,8 @@ const endpoint = "/admin/datapolis/radar/dados";
 const switches = [
   ["enabled", "Activar o Radar"],
   ["email", "Enviar por correio electrónico"],
-  ["urgent", "Alertas prioritários a partir de 90 pontos"],
-  ["daily", "Boletim diário"],
+  ["urgent", "Antecipar o envio das minutas pedidas com 90 ou mais pontos"],
+  ["daily", "Envio diário das minutas pedidas"],
   ["cross", "Cruzar bases seleccionadas"],
   ["revisions", "Detectar correcções e supressões"],
   ["pitch", "Sugerir diligências e contraditório"],
@@ -30,10 +31,11 @@ const switches = [
   ["learn", "Ajustar a pontuação às minhas escolhas"],
 ] as const;
 export default function Panel({ names }: { names: Record<string, string> }) {
-  const [data, setData] = useState<Radar>();
+  const [data, setData] = useState<View>();
   const [edit, setEdit] = useState<Settings>();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const [scope, setScope] = useState("recent");
   const [filter, setFilter] = useState("");
   const [search, setSearch] = useState("");
   const [tab, setTab] = useState("Pistas");
@@ -64,7 +66,7 @@ export default function Panel({ names }: { names: Record<string, string> }) {
           );
           return;
         }
-        const r = (await res.json()) as Radar;
+        const r = (await res.json()) as View;
         setData(r);
         setEdit(r.settings);
         if (payload) setMsg("Alterações guardadas.");
@@ -96,6 +98,9 @@ export default function Panel({ names }: { names: Record<string, string> }) {
   ).length;
   const visible = data.items.filter(
     (x) =>
+      (scope === "all" ||
+        (data.recent.includes(x.id) &&
+          (scope === "recent" || (x.requested && !x.sent)))) &&
       (!filter || filter === x.stage) &&
       [x.headline, x.context, x.facts, names[x.slug]]
         .join(" ")
@@ -130,7 +135,12 @@ export default function Panel({ names }: { names: Record<string, string> }) {
             : "Envio desligado"}
         </span>
         <span>
-          {data.items.filter((x) => x.stage === "Nova").length} novas pistas
+          {
+            data.items.filter(
+              (x) => data.recent.includes(x.id) && x.stage === "Nova"
+            ).length
+          }{" "}
+          novas pistas
         </span>
       </div>
       <div className="mb-4 flex flex-wrap gap-2">
@@ -167,7 +177,23 @@ export default function Panel({ names }: { names: Record<string, string> }) {
       )}
       {tab === "Pistas" && (
         <>
+          <p className="mb-3 text-sm">
+            O último dado tem de ter menos de 15 dias. A comparação pode recuar
+            anos. Escolha os temas que quer receber em pavieira@paginaum.pt.
+            Cada minuta terá entre 4.000 e 6.000 caracteres, com fontes
+            cruzadas.
+          </p>
           <div className="flex flex-wrap gap-2">
+            <select
+              className="rounded border bg-white p-2"
+              aria-label="Mostrar pistas"
+              value={scope}
+              onChange={(e) => setScope(e.target.value)}
+            >
+              <option value="recent">Últimos 15 dias</option>
+              <option value="pending">Pedidos pendentes</option>
+              <option value="all">Todo o arquivo</option>
+            </select>
             <input
               type="search"
               className="min-w-0 flex-auto rounded border p-2"
@@ -196,9 +222,9 @@ export default function Panel({ names }: { names: Record<string, string> }) {
                   : "Ainda não há pistas registadas"}
               </h2>
               <p className="my-2 max-w-2xl">
-                O Radar analisa as novas edições confirmadas. Uma actualização
-                sem novidades não gera uma notícia. Escolha as bases e o limiar
-                de interesse.
+                O Radar compara os dados confirmados com as séries históricas.
+                Uma actualização sem novidades não gera uma notícia. Escolha as
+                bases e o limiar de interesse.
               </p>
               <button className={button} onClick={() => navigate("Bases")}>
                 Escolher bases
@@ -219,9 +245,24 @@ export default function Panel({ names }: { names: Record<string, string> }) {
                 <span>
                   {x.sent
                     ? "Enviado em " + date(x.sent)
-                    : "Sem envio confirmado"}
+                    : !data.recent.includes(x.id)
+                      ? "Fora do prazo"
+                      : data.dispatch?.ids.includes(x.id)
+                        ? "Em envio"
+                        : x.requested
+                          ? !data.available.includes(x.id)
+                            ? "Pedido suspenso"
+                            : x.article
+                              ? "Minuta pronta"
+                              : "A aguardar redacção"
+                          : "Sem pedido"}
                 </span>
               </div>
+              {x.observed && (
+                <p className="mt-2 text-sm">
+                  Último dado · {x.observed.split("-").reverse().join("/")}
+                </p>
+              )}
               <p className="my-3 text-sm font-bold">
                 {[x.slug, ...x.related].map((k) => names[k]).join(" × ")} ·{" "}
                 {x.period}
@@ -230,6 +271,7 @@ export default function Panel({ names }: { names: Record<string, string> }) {
               {[
                 ["O que mudou", x.facts],
                 ["Interesse jornalístico", x.context],
+                ["Cruzamento de fontes", x.corroboration],
                 ["Limites da prova", x.limits],
                 ["Diligências e contraditório", x.next],
               ].map(
@@ -284,11 +326,41 @@ export default function Panel({ names }: { names: Record<string, string> }) {
                 <p>Ajuste editorial · {x.adjustment}</p>
                 <p className="break-all">Edição {x.edition}</p>
               </details>
+              {!x.sent &&
+                data.recent.includes(x.id) &&
+                !data.dispatch?.ids.includes(x.id) && (
+                  <div className="mb-4">
+                    {x.requested || data.available.includes(x.id) ? (
+                      <button
+                        className={x.requested ? button : primary}
+                        disabled={busy}
+                        onClick={() =>
+                          load({
+                            action: "choose",
+                            id: x.id,
+                            selected: !x.requested,
+                          })
+                        }
+                      >
+                        {x.requested
+                          ? "Cancelar pedido"
+                          : x.article
+                            ? "Enviar minuta por e-mail"
+                            : "Pedir redacção e envio por e-mail"}
+                      </button>
+                    ) : (
+                      <p className="text-sm">
+                        Pedido indisponível. Verifique o estado editorial, as
+                        opções da base e as preferências de envio.
+                      </p>
+                    )}
+                  </div>
+                )}
               <label className="text-sm font-bold">
                 Estado editorial{" "}
                 <select
                   className="rounded border p-2"
-                  disabled={busy}
+                  disabled={busy || data.dispatch?.ids.includes(x.id)}
                   value={x.stage}
                   onChange={(e) =>
                     load({
@@ -341,10 +413,9 @@ export default function Panel({ names }: { names: Record<string, string> }) {
             de Lisboa
           </label>
           <p className="my-3 text-sm">
-            O boletim reúne até dez pistas na primeira passagem disponível
-            depois da hora escolhida. As prioritárias seguem na execução que as
-            detectar. Sem novidades não há envio. Ao reactivar o envio podem
-            seguir pistas pendentes.
+            O boletim reúne até dez minutas seleccionadas na primeira passagem
+            disponível depois da hora escolhida. Os pedidos caducam quando o
+            último dado completa 15 dias. Pode cancelar até ao início do envio.
           </p>
           <p className="text-sm">
             Cada um dos cinco critérios vale até 20 pontos. A classificação de
@@ -389,7 +460,7 @@ export default function Panel({ names }: { names: Record<string, string> }) {
               }
               onClick={() => mass({ minimum })}
             >
-              Aplicar às 25 bases
+              Aplicar a todas as bases
             </button>
           </div>
           {Object.entries(edit.rules).map(([k, r]) => {

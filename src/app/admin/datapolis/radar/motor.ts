@@ -63,6 +63,139 @@ function allowed(s: Settings, x: Story) {
     (s.revisions || !["Revisão retroactiva", "Supressão"].includes(x.kind))
   );
 }
+function sources(values: string[]) {
+  return values.map((v) => {
+    const url = new URL(clean(v, 1500));
+    requireValid(
+      url.protocol === "https:" &&
+        !url.username &&
+        !url.password &&
+        !url.port &&
+        !url.hostname.endsWith(".local") &&
+        url.hostname.includes(".") &&
+        !/^\d+\.\d+/.test(url.hostname)
+    );
+    return url.href;
+  });
+}
+// Civil dates avoid a one-hour drift at Lisbon daylight-saving transitions.
+export function fresh(point: string, clock = new Date()) {
+  if (typeof point !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(point))
+    return false;
+  const stamp = Date.parse(point);
+  if (
+    !Number.isFinite(stamp) ||
+    new Date(stamp).toISOString().slice(0, 10) !== point
+  )
+    return false;
+  const age =
+    Date.parse(
+      clock.toLocaleDateString("sv-SE", { timeZone: "Europe/Lisbon" })
+    ) - stamp;
+  return age >= 0 && age < 15 * 86400000;
+}
+export function eligible(r: Radar, x: Item, clock = new Date()) {
+  const s = r.settings;
+  return (
+    !x.sent &&
+    fresh(x.observed, clock) &&
+    allowed(s, x) &&
+    s.email &&
+    s.draft &&
+    s.rules[x.slug].draft &&
+    x.score >= s.rules[x.slug].minimum &&
+    (s.daily || (s.urgent && x.score >= 90)) &&
+    !["Publicado", "Arquivar", "Descartar"].includes(x.stage)
+  );
+}
+export function choose(
+  r: Radar,
+  id: string,
+  selected: boolean,
+  clock = new Date()
+) {
+  const x = r.items.find((i) => i.id === id);
+  requireValid(x && !x.sent && !r.dispatch?.ids.includes(id));
+  if (flag(selected)) {
+    requireValid(eligible(r, x, clock) && !x.requested);
+    x.requested = clock.toISOString();
+  } else delete x.requested;
+}
+type Copy = Required<Pick<Story, "article" | "short" | "lead" | "graphics">> & {
+  links: string[];
+  corroboration: string;
+  proof: number;
+};
+export function writeDraft(
+  r: Radar,
+  id: string,
+  requested: string,
+  d: Copy,
+  clock = new Date()
+) {
+  const x = r.items.find((i) => i.id === id);
+  requireValid(
+    x &&
+      requested &&
+      x.requested === requested &&
+      eligible(r, x, clock) &&
+      !x.article
+  );
+  requireValid(
+    validInt(d.proof, 20) && d.proof >= 16 && d.proof >= x.scores[3]
+  );
+  requireValid(Array.isArray(d.links) && d.links.length <= 8);
+  const links = Array.from(new Set([...x.links, ...sources(d.links)]));
+  requireValid(
+    new Set(links.map((l) => new URL(l).hostname.replace(/^www\./, ""))).size >=
+      2
+  );
+  const article = clean(d.article, 6000, 4000);
+  const short = clean(d.short, 260, 200),
+    lead = clean(d.lead, 520, 450);
+  requireValid(
+    !/[;“”«»]/.test(article + short + lead) &&
+      Array.from(article).length >= 4000
+  );
+  const gain = d.proof - x.scores[3];
+  Object.assign(x, {
+    article,
+    short,
+    lead,
+    links,
+    graphics: clean(d.graphics, 800, 10),
+    corroboration: clean(d.corroboration, 1500, 35),
+    score: Math.min(100, x.score + gain),
+  });
+  x.scores[3] = d.proof;
+}
+function ready(r: Radar, x: Item, clock: Date) {
+  return (
+    eligible(r, x, clock) &&
+    !!x.requested &&
+    !!x.corroboration &&
+    !!x.article &&
+    x.article.length >= 4000 &&
+    x.article.length <= 6000 &&
+    x.scores[3] >= 16
+  );
+}
+export function confirm(r: Radar, id: string, clock = new Date()) {
+  const d = r.dispatch;
+  return (
+    !!d &&
+    d.id === id &&
+    d.ids.length > 0 &&
+    d.ids.every((k) =>
+      r.items.some(
+        (x) =>
+          x.id === k &&
+          ready(r, x, clock) &&
+          (d.daily ? r.settings.daily : r.settings.urgent && x.score >= 90)
+      )
+    )
+  );
+}
 export function admit(
   r: Radar,
   x: Story,
@@ -87,24 +220,14 @@ export function admit(
   requireValid(
     Array.isArray(x.links) && x.links.length > 0 && x.links.length <= 8
   );
-  const links = x.links.map((v) => {
-    const url = new URL(clean(v, 1500));
-    requireValid(
-      url.protocol === "https:" &&
-        !url.username &&
-        !url.password &&
-        !url.port &&
-        !url.hostname.endsWith(".local") &&
-        url.hostname.includes(".") &&
-        !/^\d+\.\d+/.test(url.hostname)
-    );
-    return url.href;
-  });
+  const links = sources(x.links);
+  if (!fresh(x.observed, new Date(now))) return "expired";
+  requireValid(!x.article);
   const key = clean(x.key, 150);
   requireValid(/^[a-z0-9._-]+$/.test(key));
   const period = clean(x.period, 55);
   const id = createHash("sha256")
-    .update([x.slug, key, period].join("|"))
+    .update([x.slug, key, period, x.observed].join("|"))
     .digest("hex");
   if (r.seen.includes(id)) return "duplicate";
   const votes = r.items
@@ -146,6 +269,7 @@ export function admit(
     next: s.pitch && rule.pitch ? clean(x.next, 2000, 10) : "",
     links,
     period,
+    observed: x.observed,
     edition: clean(x.edition, 130),
     scores: x.scores,
     score,
@@ -154,16 +278,11 @@ export function admit(
     at: now,
   };
   requireValid(!item.headline.includes("\n"));
-  if (s.draft && rule.draft && x.article && x.scores[3] >= 16) {
-    item.article = clean(x.article, 7000, 4000);
-    item.short = clean(x.short!, 260, 200);
-    item.lead = clean(x.lead!, 520, 450);
-    item.graphics = clean(x.graphics!, 800, 10);
-  }
   if (r.items.length >= 120) {
     const i = r.items.findLastIndex(
       (i) =>
-        ["Arquivar", "Descartar", "Publicado"].includes(i.stage) &&
+        (!fresh(i.observed, new Date(now)) ||
+          ["Arquivar", "Descartar", "Publicado"].includes(i.stage)) &&
         !r.dispatch?.ids.includes(i.id)
     );
     if (i < 0) throw Error("full");
@@ -186,14 +305,7 @@ export function reserve(r: Radar, clock = new Date()) {
   );
   const daily = s.daily && hour >= s.hour && r.digest !== date;
   const items = r.items
-    .filter(
-      (x) =>
-        !x.sent &&
-        allowed(s, x) &&
-        x.score >= s.rules[x.slug].minimum &&
-        !["Publicado", "Arquivar", "Descartar"].includes(x.stage) &&
-        (daily || (s.urgent && x.score >= 90))
-    )
+    .filter((x) => ready(r, x, clock) && (daily || (s.urgent && x.score >= 90)))
     .sort((a, b) => b.score - a.score)
     .slice(0, 10);
   if (!items.length) return null;
@@ -209,7 +321,10 @@ export function reserve(r: Radar, clock = new Date()) {
     const lines = [
       x.headline,
       x.score + "/100 · " + x.kind + " · " + x.period,
+      "Último dado · " + x.observed,
       x.facts,
+      "Cruzamento de fontes",
+      x.corroboration!,
       "Interesse jornalístico",
       x.context,
       "Limites da prova",
@@ -233,7 +348,7 @@ export function reserve(r: Radar, clock = new Date()) {
     id: dispatch.id,
     subject:
       "DATAPOLIS | " +
-      (daily ? "Boletim de investigação" : "Alerta prioritário") +
+      (daily ? "Minutas seleccionadas" : "Texto prioritário") +
       " | " +
       items[0].headline,
     body:
