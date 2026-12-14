@@ -8,6 +8,7 @@ import { catalog } from "../../catalogo";
 import { access } from "../arquivo";
 import { choose, fresh, eligible, settings } from "../motor";
 import { defaults, stages, type Radar } from "../modelo";
+export const maxDuration = 60;
 export const dynamic = "force-dynamic";
 const slugs = Object.keys(catalog);
 const view = (r: Radar) => {

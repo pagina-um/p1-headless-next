@@ -1,7 +1,7 @@
 // Reviewed, immutable operator. No mail credentials, shell inputs or public write route.
 import { createInterface } from "node:readline";
 import { catalog } from "../../src/app/admin/datapolis/catalogo.ts";
-import { Store } from "../../src/app/admin/datapolis/estado.ts";
+import { Store, day } from "../../src/app/admin/datapolis/estado.ts";
 import { defaults, types } from "../../src/app/admin/datapolis/radar/modelo.ts";
 import { access } from "../../src/app/admin/datapolis/radar/arquivo.ts";
 import {
@@ -115,6 +115,27 @@ async function main() {
       receipt.digest !== cmd.digest
     )
       throw Error("evidence");
+    if (story.basis) {
+      const history = row.state.history;
+      const i = history.findIndex(
+        (x) => x.outcome === "published" && x.digest === receipt.digest
+      );
+      const older = history
+        .slice(i + 1)
+        .find(
+          (x) =>
+            x.digest &&
+            ["published", "unchanged", "restored"].includes(x.outcome)
+        );
+      if (
+        story.basis !== "edition" ||
+        i < 0 ||
+        !older ||
+        older.digest === receipt.digest ||
+        day(history[i].at) !== story.observed
+      )
+        throw Error("evidence");
+    }
     return withRadar((r) => admit(r, story, types), true);
   }
   throw Error("invalid");
