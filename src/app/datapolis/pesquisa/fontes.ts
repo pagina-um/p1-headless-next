@@ -1,0 +1,162 @@
+import headings from "./rubricas.json";
+import minerals from "./mineiro.json";
+import { gunzipSync } from "node:zlib";
+import { catalog } from "../../admin/datapolis/catalogo";
+import { records as cases } from "../../projecto/casos-de-politica/_lib/data";
+import { records as contracts } from "../../projectos/natal-em-contas/archive";
+
+const paths: Record<string, string[]> = {
+  "atlas-da-mortalidade": ["/dados/mapa.json"],
+  "pareceres-cada": ["/indice.json"],
+  "atlas-da-seguranca": [
+    "/dados/rasi-tipos.json",
+    "/dados/rasi-territorios.json",
+    "/dados/apav-apoios.json",
+  ],
+  "atlas-associacoes-ambiente": ["/data.json"],
+  "atlas-dos-internamentos": ["/dados/indice.json", "/dados/catalogo.atlas"],
+  "memoria-estatistica-portugal": ["/dados/indice.json"],
+  "mapa-das-emissoes-industriais": ["/data/atlas.json", "/data/limiares.json"],
+  "cinema-portugues-em-contas": ["/"],
+  "beneficios-fiscais-portugal": ["/data/measures.json", "/data/summary.json"],
+  "patrimonio-publico-doado": ["/data/arquivo.json"],
+  "atlas-imigracao": ["/dados/pesquisa.json", "/dados/emprego.json"],
+  "atlas-dos-cursos-superiores": [
+    "/dados/indice.json",
+    "/dados/percurso/2026.json",
+  ],
+  "escolas-em-contexto": ["/data/catalogo.json"],
+  "transparencia-dos-media": ["/dados/pesquisa-global.json"],
+  "deliberacoes-erc": ["/dados/indice.json"],
+  "atlas-do-futebol": ["/data/catalogo.pack", "/data/equipas.pack"],
+  "atlas-dos-apoios-publicos": [
+    "/data/actual/manifest.json",
+    "/data/actual/donors.json.gz",
+  ],
+  "atlas-demografico": ["/dados/catalogo.json"],
+  "sad-em-contas": ["/data.js"],
+  "estado-em-contas": ["/data/manifest.json"],
+  "observatorio-das-urgencias": ["/data/current.json"],
+  "caderno-parlamentar": ["/data/index.json", "/data/actas.json"],
+};
+
+// Public directory labels from the embedded mineral atlas and selected edition headings.
+// These remain searchable during an upstream outage.
+export const labels: Record<string, string[]> = {
+  ...headings,
+  "observatorio-das-urgencias": [
+    "Serviço de Urgência Médico-Cirúrgica",
+    "Acidente vascular cerebral",
+    "Centros de trauma",
+    "Triagem de Manchester",
+  ],
+  "portugal-mineiro": minerals,
+};
+
+export const slugs = Object.keys(catalog);
+async function read(slug: string, p: string, signal: AbortSignal) {
+  // No query text, request headers or arbitrary URLs are forwarded.
+  const origin =
+    slug === "atlas-imigracao"
+      ? "https://atlas-imigracao-pagina-um.pav-1969.chatgpt.site"
+      : new URL(catalog[slug].probe).origin;
+  const res = await fetch(origin + p, {
+    redirect: "error",
+    cache: "no-store",
+    signal,
+  });
+  if (!res.ok || !res.body) throw Error("Unavailable");
+  const reader = res.body.getReader(),
+    chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > 10000000) {
+      await reader.cancel();
+      throw Error("Oversized");
+    }
+    chunks.push(value);
+  }
+  const bytes = Buffer.concat(chunks);
+  const s = (
+    bytes[0] === 31 && bytes[1] === 139
+      ? gunzipSync(bytes, { maxOutputLength: 26000000 })
+      : bytes
+  )
+    .toString("utf8")
+    .trim();
+  if (p === "/")
+    return JSON.parse(
+      s.match(
+        /<script id="data" type="application\/json">([\s\S]*?)<\/script>/
+      )?.[1] ?? ""
+    );
+  if (p === "/data.js")
+    return JSON.parse(
+      s.replace(/^window\.SAD_DATA\s*=\s*/, "").replace(/;$/, "")
+    );
+  return JSON.parse(s);
+}
+
+function collect(value: unknown, rows: Set<string>, depth = 0) {
+  if (depth > 14) return;
+  if (typeof value === "string") {
+    if (
+      value.length >= 3 &&
+      value.length <= 1800 &&
+      /[A-Za-zÀ-ÿ]{3}/.test(value) &&
+      !/https?:|@|[<>]|\d{7}|\w{35}|\d{3} \d{3} \d{3}/i.test(value)
+    )
+      rows.add(value.replace(/\s+/g, " ").trim());
+  } else if (value && typeof value === "object") {
+    for (const v of Object.values(value))
+      if (typeof v !== "number") collect(v, rows, depth + 1);
+  }
+}
+export async function records(slug: string, signal: AbortSignal) {
+  const rows = new Set<string>(labels[slug] ?? []);
+  if (slug === "casos-de-politica")
+    collect(
+      cases.map((c) => [c.title, c.summary, c.detail]),
+      rows
+    );
+  if (slug === "natal-em-contas")
+    collect(
+      contracts.map((c) => [c.subject, c.buyer, c.supplier, c.places]),
+      rows
+    );
+  let partial = false;
+  for (const p of paths[slug] ?? []) {
+    try {
+      let value = await read(slug, p, signal);
+      if (slug === "estado-em-contas") {
+        if (!/^catalogo-[a-f0-9]+\.bin$/.test(value.catalog))
+          throw Error("Invalid edition");
+        value = (await read(slug, "/data/" + value.catalog, signal)).values;
+      }
+      if (slug === "observatorio-das-urgencias") {
+        if (!/^[a-f0-9]{20}$/.test(value.version))
+          throw Error("Invalid edition");
+        value = await read(
+          slug,
+          "/data/v/" + value.version + "/core.json",
+          signal
+        );
+      }
+      collect(
+        slug === "atlas-da-mortalidade"
+          ? value.features.map((f: { name: string }) => f.name)
+          : value,
+        rows
+      );
+    } catch {
+      partial = true;
+    }
+  }
+  return {
+    raw: Array.from(rows).join("\n").normalize("NFC"),
+    partial: partial || !rows.size,
+  };
+}
