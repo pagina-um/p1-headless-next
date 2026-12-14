@@ -1,0 +1,117 @@
+export const catalog: Record<string, { time: string; probe: string }> = {
+  "memoria-estatistica-portugal": {
+    time: "04h59",
+    probe:
+      "https://p1-memoria-estatistica-portugal.pav-1969.chatgpt.site/dados/resumo.json",
+  },
+  "pareceres-cada": {
+    time: "04h59",
+    probe: "https://pagina-um-pareceres-cada.pav-1969.chatgpt.site/indice.json",
+  },
+  "atlas-do-futebol": {
+    time: "10h00 e 22h00",
+    probe: "https://atlas-do-futebol.pav-1969.chatgpt.site/data/resumo.json",
+  },
+  "sad-em-contas": {
+    time: "09h59",
+    probe: "https://sad-em-contas.pav-1969.chatgpt.site/data.js",
+  },
+  "escolas-em-contexto": {
+    time: "04h59",
+    probe:
+      "https://escolas-em-contexto.pav-1969.chatgpt.site/data/escolas-1c.json",
+  },
+  "atlas-dos-cursos-superiores": {
+    time: "04h59",
+    probe:
+      "https://atlas-dos-cursos-superiores.pav-1969.chatgpt.site/dados/percurso/2026.json",
+  },
+  "estado-em-contas": {
+    time: "08h30",
+    probe: "https://estado-em-contas.pav-1969.chatgpt.site/api/edicao",
+  },
+  "beneficios-fiscais-portugal": {
+    time: "09h59",
+    probe:
+      "https://beneficios-fiscais-portugal.pav-1969.chatgpt.site/data/summary.json",
+  },
+  "atlas-dos-apoios-publicos": {
+    time: "09h59",
+    probe:
+      "https://pagina-um-apoios-publicos.pav-1969.chatgpt.site/data/actual/manifest.json",
+  },
+  "transparencia-dos-media": {
+    time: "18h59",
+    probe:
+      "https://transparencia-dos-media-pagina-um.pav-1969.chatgpt.site/dados/fontes.json",
+  },
+  "deliberacoes-erc": {
+    time: "18h59",
+    probe:
+      "https://arquivo-deliberacoes-erc.pav-1969.chatgpt.site/dados/indice.json",
+  },
+  "atlas-dos-internamentos": {
+    time: "18h59",
+    probe:
+      "https://atlas-dos-internamentos.pav-1969.chatgpt.site/dados/indice.json",
+  },
+  "observatorio-das-urgencias": {
+    time: "19h00",
+    probe:
+      "https://observatorio-das-urgencias.pav-1969.chatgpt.site/data/current.json",
+  },
+  "atlas-da-mortalidade": {
+    time: "08h00",
+    probe:
+      "https://observatorio-mortalidade-sico.pav-1969.chatgpt.site/api/edicao",
+  },
+  "atlas-demografico": {
+    time: "09h00",
+    probe:
+      "https://atlas-demografico-pagina-um.pav-1969.chatgpt.site/edicao/actual.json",
+  },
+  "atlas-imigracao": {
+    time: "10h30",
+    probe:
+      "https://raw.githubusercontent.com/pagina-um/p1-headless-next/dados-atlas-imigracao/edicao.json",
+  },
+  "caderno-parlamentar": {
+    time: "23h30",
+    probe: "https://caderno-parlamentar.pav-1969.chatgpt.site/data/index.json",
+  },
+  "patrimonio-publico-doado": {
+    time: "09h59",
+    probe:
+      "https://patrimonio-publico-doado.pav-1969.chatgpt.site/data/arquivo.json",
+  },
+  "natal-em-contas": {
+    time: "21h59",
+    probe: "https://paginaum.pt/projectos/natal-em-contas/edicao-publica",
+  },
+  "atlas-da-seguranca": {
+    time: "18h59",
+    probe:
+      "https://rasi-em-numeros-p1.pav-1969.chatgpt.site/dados/rasi-portugal.json",
+  },
+  "casos-de-politica": {
+    time: "08h00",
+    probe: "https://paginaum.pt/projecto/casos-de-politica/edicao-publica",
+  },
+  "mapa-das-emissoes-industriais": {
+    time: "21h59",
+    probe:
+      "https://mapa-emissoes-industriais.pav-1969.chatgpt.site/data/atlas.json",
+  },
+  "portugal-mineiro": {
+    time: "21h59",
+    probe: "https://portugal-mineiro.pav-1969.chatgpt.site/dgeg.json",
+  },
+  "atlas-associacoes-ambiente": {
+    time: "06h30",
+    probe: "https://atlas-associacoes-ambiente.pav-1969.chatgpt.site/data.json",
+  },
+  "cinema-portugues-em-contas": {
+    time: "21h59",
+    probe: "https://cinema-portugues-em-contas.pav-1969.chatgpt.site/",
+  },
+};
