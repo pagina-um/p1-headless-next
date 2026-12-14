@@ -23,6 +23,13 @@ function lisbonDay(instant){
 }
 
 function previousDay(day){return new Date(Date.parse(day+"T12:00:00Z")-86400000).toISOString().slice(0,10);}
+function closeDay(instant){
+ const localHour=Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",hourCycle:"h23"}).format(new Date(instant)));
+ const day=lisbonDay(instant);
+ if(localHour===23)return day;
+ if(localHour<5)return previousDay(day);
+ throw Error("Closing run outside the 23:00–04:59 attribution window; inspect manually.");
+}
 
 function validInstant(x){return typeof x==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?(?:Z|[+-]\d\d:\d\d)$/.test(x)&&Number.isFinite(Date.parse(x));}
 
@@ -64,6 +71,10 @@ function selfTest(projects,inventory){
  eq(validateManifest({...m,sourceResult:"unchanged",publishedAt:"2026-07-15T00:02:00Z"},"example",day,Date.parse("2026-07-15T01:00:00Z")).state,"publication-not-proven");
  eq(previousDay("2026-01-01"),"2025-12-31");
  eq(previousDay("2024-03-01"),"2024-02-29");
+ eq(closeDay("2026-07-14T22:59:00Z"),"2026-07-14");
+ eq(closeDay("2026-07-14T23:04:00Z"),"2026-07-14");
+ eq(closeDay("2026-12-15T00:02:00Z"),"2026-12-14");
+ eq(closeDay("2026-12-14T23:59:00Z"),"2026-12-14");
  eq(state({...m,sourceCheckedAt:"2026-07-14T09:00:00Z"}),"invalid-manifest");
  eq(new Set(projects.map(p=>p.slug)).size,projects.length);
  eq(projects.every(p=>inventory.projects[p.slug]),true);
@@ -96,8 +107,8 @@ async function probe(url,json=false){
   }catch{if(attempt===0){await new Promise(r=>setTimeout(r,1500));continue;}return {ok:false,reason:"network-or-json-error"};}
  }
 }
-async function inspect(project,config,day,now){
- const out={slug:project.slug,url:project.url,migration:config?.migration??"unconfigured"};
+async function inspect(project,config,day){
+ const out={slug:project.slug,url:project.url,migration:config?.migration??"unconfigured",source:config?.source??null};
  const route=await probe(project.url);out.route=route.ok?"reachable":route.reason;
  if(config?.editionUrl&&config.editionUrl!==project.url){const edition=await probe(config.editionUrl);out.edition=edition.ok?"reachable":edition.reason;}
  if(!config?.manifestUrl){
@@ -107,7 +118,7 @@ async function inspect(project,config,day,now){
  }
  const manifest=await probe(config.manifestUrl,true);
  if(!manifest.ok){out.state="manifest-unreachable";out.reason=manifest.reason;return out;}
- const result=validateManifest(manifest.value,project.slug,day,now);out.state=result.state;out.errors=result.errors;
+ const result=validateManifest(manifest.value,project.slug,day,Date.now());out.state=result.state;out.errors=result.errors;
  if(out.state.startsWith("manifest-reports-")){out.version=manifest.value.version;out.recordCount=manifest.value.recordCount;out.dataCutoff=manifest.value.dataCutoff;out.publishedAt=manifest.value.publishedAt;}
  if(!route.ok||out.edition&&out.edition!=="reachable"){out.reportedState=out.state;out.state="public-route-unverified";}
  return out;
@@ -118,9 +129,12 @@ async function main(){
  if(inventory.schemaVersion!==1||inventory.mode!=="read-only")throw Error("Invalid inventory");
  const projects=parseRegistry(registry);
  if(process.argv.includes("--self-test")){console.log("Passed "+selfTest(projects,inventory)+" checks; "+projects.length+" registry entries.");return;}
- const startedAt=Date.now(),day=process.argv.includes("--previous-day")?previousDay(lisbonDay(startedAt)):lisbonDay(startedAt),rows=[];
+ const startedAt=Date.now();
+ const args=process.argv.slice(2);
+ if(args.some(a=>!["--previous-day","--close"].includes(a))||args.length>1)throw Error("Invalid audit arguments");
+ const day=args.includes("--previous-day")?previousDay(lisbonDay(startedAt)):args.includes("--close")?closeDay(startedAt):lisbonDay(startedAt),rows=[];
  const now=startedAt;
- for(let i=0;i<projects.length;i+=4)rows.push(...await Promise.all(projects.slice(i,i+4).map(p=>inspect(p,inventory.projects[p.slug],day,now))));
+ for(let i=0;i<projects.length;i+=4)rows.push(...await Promise.all(projects.slice(i,i+4).map(p=>inspect(p,inventory.projects[p.slug],day))));
  const counts={};for(const row of rows)counts[row.state]=(counts[row.state]??0)+1;
  console.log(JSON.stringify({schemaVersion:1,auditOnly:true,day,startedAt:new Date(now).toISOString(),completedAt:new Date().toISOString(),counts,rows,independentDataValidation:false},null,2));
  // A manifest is a declaration, not independent proof of the served dataset.
