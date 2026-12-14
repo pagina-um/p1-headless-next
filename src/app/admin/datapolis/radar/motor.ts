@@ -242,7 +242,9 @@ export function admit(
   );
   const links = sources(x.links);
   if (!fresh(x.observed, new Date(now))) return "expired";
-  requireValid(!x.article);
+  requireValid(
+    !x.article && (!x.basis || ["comparison", "edition"].includes(x.basis))
+  );
   const key = clean(x.key, 150);
   requireValid(/^[a-z0-9._-]+$/.test(key));
   const period = clean(x.period, 55);
@@ -290,6 +292,7 @@ export function admit(
     links,
     period,
     observed: x.observed,
+    basis: x.basis,
     edition: clean(x.edition, 130),
     scores: x.scores,
     score,
@@ -341,7 +344,11 @@ export function reserve(r: Radar, clock = new Date()) {
     const lines = [
       x.headline,
       x.score + "/100 · " + x.kind + " · " + x.period,
-      "Último dado · " + x.observed,
+      (x.basis === "edition"
+        ? "Edição actualizada · "
+        : x.basis === "comparison"
+          ? "Alteração observada desde · "
+          : "Último dado · ") + x.observed,
       x.facts,
       "Cruzamento de fontes",
       x.corroboration!,

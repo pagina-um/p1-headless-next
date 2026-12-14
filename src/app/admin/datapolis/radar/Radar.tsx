@@ -35,7 +35,7 @@ export default function Panel({ names }: { names: Record<string, string> }) {
   const [edit, setEdit] = useState<Settings>();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
-  const [days, setDays] = useState<7 | 14>(7);
+  const [days, setDays] = useState<7 | 14>(14);
   const [lengths, setLengths] = useState<
     Record<string, { min: number; max: number }>
   >({});
@@ -202,7 +202,8 @@ export default function Panel({ names }: { names: Record<string, string> }) {
               Pesquisa de alertas
             </h2>
             <p className="my-2 text-sm">
-              Escolha a idade do último dado. As comparações podem recuar anos.
+              Escolha o prazo para factos novos ou alterações de séries
+              históricas. Os valores podem referir-se a anos anteriores.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               {([7, 14] as const).map((n) => (
@@ -231,9 +232,9 @@ export default function Panel({ names }: { names: Record<string, string> }) {
               </button>
             </div>
             <p className="mt-3 text-sm">
-              A pesquisa consulta as pistas, as alterações registadas na
-              Central, os processos e os contratos. A rotina editorial aprofunda
-              os resultados na próxima ronda.
+              A pesquisa compara os valores das séries e procura factos datados
+              nas bases activas. Uma simples consulta sem alterações não renova
+              o prazo.
             </p>
             {data.scan && (
               <div className="mt-3 border-t pt-2 text-sm">
@@ -244,9 +245,49 @@ export default function Panel({ names }: { names: Record<string, string> }) {
                 {data.scan.gaps.length > 0 && (
                   <details>
                     <summary className="cursor-pointer">
-                      Bases sem confirmação
+                      Bases com leitura incompleta
                     </summary>
                     {data.scan.gaps.map((k) => names[k]).join(" · ")}
+                  </details>
+                )}
+                {data.scan.details && (
+                  <details className="my-3">
+                    <summary className="cursor-pointer font-bold">
+                      O que foi pesquisado em cada base
+                    </summary>
+                    {Object.keys(names)
+                      .filter(
+                        (k) =>
+                          data.scan?.details?.[k] || data.scan?.gaps.includes(k)
+                      )
+                      .map((k) => {
+                        const info = data.scan?.details?.[k];
+                        return (
+                          <div key={k} className="border-t py-2">
+                            <strong>{names[k]}</strong>
+                            {data.scan?.gaps.includes(k) && (
+                              <span className="text-red-800">
+                                {" "}
+                                · leitura incompleta
+                              </span>
+                            )}
+                            {info && (
+                              <p>
+                                {info.scope}.{" "}
+                                {info.series > 0 && (
+                                  <>
+                                    {info.series} séries consultadas ·{" "}
+                                    {info.dated} com data recente ou alteração
+                                    comprovada.{" "}
+                                  </>
+                                )}
+                                {info.signals} pistas detectadas · {info.added}{" "}
+                                novas.
+                              </p>
+                            )}
+                          </div>
+                        );
+                      })}
                   </details>
                 )}
                 <p>
@@ -352,7 +393,12 @@ export default function Panel({ names }: { names: Record<string, string> }) {
                 </div>
                 {x.observed && (
                   <p className="mt-2 text-sm">
-                    Último dado · {x.observed.split("-").reverse().join("/")}
+                    {x.basis === "edition"
+                      ? "Edição actualizada"
+                      : x.basis === "comparison"
+                        ? "Alteração entre leituras desde"
+                        : "Último dado"}{" "}
+                    · {x.observed.split("-").reverse().join("/")}
                   </p>
                 )}
                 <p className="my-3 text-sm font-bold">
@@ -561,8 +607,8 @@ export default function Panel({ names }: { names: Record<string, string> }) {
           <p className="my-3 text-sm">
             O boletim reúne até dez minutas seleccionadas na primeira passagem
             disponível depois da hora escolhida. Os pedidos caducam quando o
-            último dado atinge o limite escolhido. Pode cancelar até ao início
-            do envio.
+            facto ou a actualização atinge o limite escolhido. Pode cancelar até
+            ao início do envio.
           </p>
           <p className="text-sm">
             Cada um dos cinco critérios vale até 20 pontos. A classificação de
