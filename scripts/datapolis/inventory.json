@@ -70,16 +70,18 @@
       "manifestUrl": null
     },
     "corpus": {
-      "migration": "restricted-source",
+      "migration": "independent-platform",
       "source": "ACSS",
       "editionUrl": "https://corpus.paginaum.pt/",
-      "manifestUrl": null
+      "manifestUrl": null,
+      "closingScope": "editorial-link-only"
     },
     "atlas-dos-internamentos": {
       "migration": "restricted-source",
       "source": "ACSS/CORPUS",
       "editionUrl": "https://atlas-dos-internamentos.pav-1969.chatgpt.site/",
-      "manifestUrl": null
+      "manifestUrl": null,
+      "closingScope": "public-derived-edition"
     },
     "observatorio-das-urgencias": {
       "migration": "existing-routine",
@@ -122,7 +124,8 @@
     "natal-em-contas": {
       "migration": "collector-needed",
       "source": "Portal BASE",
-      "manifestUrl": null
+      "manifestUrl": null,
+      "editionEvidenceUrl": "https://paginaum.pt/projectos/natal-em-contas/edicao-publica"
     },
     "atlas-da-seguranca": {
       "migration": "collector-needed",
@@ -133,7 +136,8 @@
     "casos-de-politica": {
       "migration": "editorial-routine",
       "source": "PGR, courts, public records, verified reporting",
-      "manifestUrl": null
+      "manifestUrl": null,
+      "editionEvidenceUrl": "https://paginaum.pt/projecto/casos-de-politica/edicao-publica"
     },
     "mapa-das-emissoes-industriais": {
       "migration": "collector-needed",

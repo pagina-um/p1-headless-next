@@ -53,6 +53,16 @@ function validateManifest(m,slug,day,now){
  return {state:m.sourceResult==="changed"?"manifest-reports-published":"manifest-reports-unchanged",errors:[]};
 }
 
+function validateEditionEvidence(value,slug,now){
+ const valid=value&&typeof value==="object"&&value.editionEvidenceVersion===1&&value.slug===slug&&
+  typeof value.sha256==="string"&&/^[a-f0-9]{64}$/.test(value.sha256)&&value.version===value.sha256&&
+  Number.isSafeInteger(value.recordCount)&&value.recordCount>=0&&
+  typeof value.editionDate==="string"&&/^\d{4}-\d\d-\d\d$/.test(value.editionDate)&&
+  Number.isFinite(Date.parse(value.editionDate))&&new Date(value.editionDate).toISOString().slice(0,10)===value.editionDate&&
+  value.editionDate<=lisbonDay(now)&&value.sourceReview==="not-certified-by-this-endpoint";
+ return valid?{state:"edition-evidence-observed",editionDate:value.editionDate,recordCount:value.recordCount,version:value.version}:{state:"invalid-edition-evidence"};
+}
+
 function selfTest(projects,inventory){
  let n=0;const eq=(a,b)=>{if(a!==b)throw Error("Self-test failed: "+a+" != "+b);n++;};
  const now=Date.parse("2026-07-14T22:59:00Z"),day="2026-07-14";
@@ -76,8 +86,23 @@ function selfTest(projects,inventory){
  eq(closeDay("2026-12-15T00:02:00Z"),"2026-12-14");
  eq(closeDay("2026-12-14T23:59:00Z"),"2026-12-14");
  eq(state({...m,sourceCheckedAt:"2026-07-14T09:00:00Z"}),"invalid-manifest");
+ const evidence={editionEvidenceVersion:1,slug:"example",sha256:"b".repeat(64),version:"b".repeat(64),editionDate:"2026-07-13",recordCount:10,sourceReview:"not-certified-by-this-endpoint"};
+ eq(validateEditionEvidence(evidence,"example",now).state,"edition-evidence-observed");
+ eq(validateEditionEvidence({...evidence,editionDate:"2026-07-32"},"example",now).state,"invalid-edition-evidence");
+ eq(validateEditionEvidence({...evidence,recordCount:-1},"example",now).state,"invalid-edition-evidence");
+ eq(validateEditionEvidence({...evidence,version:"wrong"},"example",now).state,"invalid-edition-evidence");
+ eq(validateEditionEvidence({...evidence,sourceReview:"verified"},"example",now).state,"invalid-edition-evidence");
+ eq(validateEditionEvidence({...evidence,editionDate:"2026-07-15"},"example",now).state,"invalid-edition-evidence");
+ eq(validateEditionEvidence(evidence,"wrong",now).state,"invalid-edition-evidence");
  eq(new Set(projects.map(p=>p.slug)).size,projects.length);
  eq(projects.every(p=>inventory.projects[p.slug]),true);
+ eq(editorialOnly({slug:"corpus"},inventory.projects.corpus),true);
+ eq(editorialOnly({slug:"atlas-dos-internamentos"},inventory.projects["atlas-dos-internamentos"]),false);
+ eq(editorialOnly({slug:"other"},{migration:"independent-platform",closingScope:"editorial-link-only"}),false);
+ eq(needsDailyProof({closingScope:"editorial-link-only",state:"independent-platform-link-unverified"}),false);
+ eq(needsDailyProof({state:"missing-standard-manifest"}),true);
+ eq(needsDailyProof({state:"manifest-reports-unchanged"}),false);
+ eq(needsDailyProof({state:"edition-observed-source-unverified"}),true);
  return n;
 }
 
@@ -107,13 +132,27 @@ async function probe(url,json=false){
   }catch{if(attempt===0){await new Promise(r=>setTimeout(r,1500));continue;}return {ok:false,reason:"network-or-json-error"};}
  }
 }
+function editorialOnly(project,config){
+ return project.slug==="corpus"&&config?.migration==="independent-platform"&&config?.closingScope==="editorial-link-only";
+}
+function needsDailyProof(row){
+ return row.closingScope!=="editorial-link-only"&&!row.state.startsWith("manifest-reports-");
+}
 async function inspect(project,config,day){
  const out={slug:project.slug,url:project.url,migration:config?.migration??"unconfigured",source:config?.source??null};
  const route=await probe(project.url);out.route=route.ok?"reachable":route.reason;
+ if(editorialOnly(project,config)){
+  return {...out,closingScope:"editorial-link-only",state:route.ok?"independent-platform":"independent-platform-link-unverified"};
+ }
  if(config?.editionUrl&&config.editionUrl!==project.url){const edition=await probe(config.editionUrl);out.edition=edition.ok?"reachable":edition.reason;}
  if(!config?.manifestUrl){
   out.state=config?"missing-standard-manifest":"new-project-unconfigured";
   if(config?.legacyManifest){const legacy=await probe(config.legacyManifest,true);out.legacyManifest=legacy.ok?"json-readable":legacy.reason;}
+  if(config?.editionEvidenceUrl){
+   const evidence=await probe(config.editionEvidenceUrl,true);
+   out.editionEvidence=evidence.ok?validateEditionEvidence(evidence.value,project.slug,Date.now()):{state:"edition-evidence-unreachable",reason:evidence.reason};
+   if(route.ok&&out.editionEvidence.state==="edition-evidence-observed")out.state="edition-observed-source-unverified";
+  }
   return out;
  }
  const manifest=await probe(config.manifestUrl,true);
@@ -136,8 +175,10 @@ async function main(){
  const now=startedAt;
  for(let i=0;i<projects.length;i+=4)rows.push(...await Promise.all(projects.slice(i,i+4).map(p=>inspect(p,inventory.projects[p.slug],day))));
  const counts={};for(const row of rows)counts[row.state]=(counts[row.state]??0)+1;
- console.log(JSON.stringify({schemaVersion:1,auditOnly:true,day,startedAt:new Date(now).toISOString(),completedAt:new Date().toISOString(),counts,rows,independentDataValidation:false},null,2));
+ const editorialOnlyCount=rows.filter(r=>r.closingScope==="editorial-link-only").length;
+ const dailyScopeCount=rows.length-editorialOnlyCount;
+ console.log(JSON.stringify({schemaVersion:1,auditOnly:true,day,startedAt:new Date(now).toISOString(),completedAt:new Date().toISOString(),dailyScopeCount,editorialOnlyCount,counts,rows,independentDataValidation:false},null,2));
  // A manifest is a declaration, not independent proof of the served dataset.
- if(rows.some(r=>!r.state.startsWith("manifest-reports-")))process.exitCode=2;
+ if(rows.some(needsDailyProof))process.exitCode=2;
 }
 main().catch(error=>{console.error(error.message);process.exitCode=1;});

@@ -34,6 +34,8 @@ jobs:
           node --version
           node --check scripts/datapolis/audit.mjs
           node scripts/datapolis/audit.mjs --self-test
+          node --check scripts/datapolis/base-v2.mjs
+          node scripts/datapolis/base-v2.mjs --self-test
       - name: Inspect public production
         if: github.event_name != 'pull_request'
         env:
@@ -58,7 +60,7 @@ jobs:
           node --input-type=module - "$result" <<'JS'
           import fs from "node:fs";
           const audit=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));
-          console.log("Civil date:", audit.day, "| projects:", audit.rows.length);
+          console.log("Civil date:", audit.day, "| catalogue:", audit.rows.length, "| daily scope:", audit.dailyScopeCount, "| independent:", audit.editorialOnlyCount);
           console.log("Read-only audit completed; independent dataset validation was not performed.");
           JS
           if [ "$rc" -ne 0 ]; then
