@@ -122,7 +122,8 @@
     "natal-em-contas": {
       "migration": "collector-needed",
       "source": "Portal BASE",
-      "manifestUrl": null
+      "manifestUrl": null,
+      "editionEvidenceUrl": "https://paginaum.pt/projectos/natal-em-contas/edicao-publica"
     },
     "atlas-da-seguranca": {
       "migration": "collector-needed",
@@ -133,7 +134,8 @@
     "casos-de-politica": {
       "migration": "editorial-routine",
       "source": "PGR, courts, public records, verified reporting",
-      "manifestUrl": null
+      "manifestUrl": null,
+      "editionEvidenceUrl": "https://paginaum.pt/projecto/casos-de-politica/edicao-publica"
     },
     "mapa-das-emissoes-industriais": {
       "migration": "collector-needed",
