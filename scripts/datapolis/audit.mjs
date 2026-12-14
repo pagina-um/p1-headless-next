@@ -22,6 +22,8 @@ function lisbonDay(instant){
  return `${get("year")}-${get("month")}-${get("day")}`;
 }
 
+function previousDay(day){return new Date(Date.parse(day+"T12:00:00Z")-86400000).toISOString().slice(0,10);}
+
 function validInstant(x){return typeof x==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?(?:Z|[+-]\d\d:\d\d)$/.test(x)&&Number.isFinite(Date.parse(x));}
 
 function validateManifest(m,slug,day,now){
@@ -39,7 +41,8 @@ function validateManifest(m,slug,day,now){
  if(m.sources.some(s=>s.status!=="ok"))return {state:"blocked-source",errors:[]};
  if(lisbonDay(m.sourceCheckedAt)!==day||m.sources.some(s=>lisbonDay(s.checkedAt)!==day))return {state:"stale-source-check",errors:[]};
  if(m.sources.some(s=>Date.parse(s.checkedAt)>Date.parse(m.sourceCheckedAt)))return {state:"invalid-manifest",errors:["source-order"]};
- if(m.sourceResult==="changed"&&(lisbonDay(m.publishedAt)!==day||Date.parse(m.publishedAt)<Date.parse(m.validatedAt)||Date.parse(m.validatedAt)<Date.parse(m.sourceCheckedAt)))return {state:"publication-not-proven",errors:[]};
+ if(lisbonDay(m.publishedAt)>day||Date.parse(m.publishedAt)<Date.parse(m.validatedAt))return {state:"publication-not-proven",errors:[]};
+ if(m.sourceResult==="changed"&&(lisbonDay(m.publishedAt)!==day||Date.parse(m.validatedAt)<Date.parse(m.sourceCheckedAt)))return {state:"publication-not-proven",errors:[]};
  return {state:m.sourceResult==="changed"?"manifest-reports-published":"manifest-reports-unchanged",errors:[]};
 }
 
@@ -51,13 +54,16 @@ function selfTest(projects,inventory){
  eq(lisbonDay("2026-07-14T23:00:00Z"),"2026-07-15");
  eq(lisbonDay("2026-12-14T23:00:00Z"),"2026-12-14");
  eq(state(m),"manifest-reports-published");
- eq(state({...m,sourceResult:"unchanged",publishedAt:"2026-07-13T10:00:00Z"}),"manifest-reports-unchanged");
+ eq(state({...m,sourceResult:"unchanged",publishedAt:"2026-07-13T10:00:00Z",validatedAt:"2026-07-13T09:00:00Z"}),"manifest-reports-unchanged");
  eq(state({...m,recordCount:-1}),"invalid-manifest");
  eq(state({...m,slug:"wrong"}),"invalid-manifest");
  eq(state({...m,validationPassed:false}),"invalid-manifest");
  eq(state({...m,sources:[{...m.sources[0],status:"unavailable"}]}),"blocked-source");
  eq(state({...m,publishedAt:"2026-07-13T10:00:00Z"}),"publication-not-proven");
  eq(state({...m,sourceCheckedAt:"2026-07-13T10:00:00Z"}),"stale-source-check");
+ eq(validateManifest({...m,sourceResult:"unchanged",publishedAt:"2026-07-15T00:02:00Z"},"example",day,Date.parse("2026-07-15T01:00:00Z")).state,"publication-not-proven");
+ eq(previousDay("2026-01-01"),"2025-12-31");
+ eq(previousDay("2024-03-01"),"2024-02-29");
  eq(state({...m,sourceCheckedAt:"2026-07-14T09:00:00Z"}),"invalid-manifest");
  eq(new Set(projects.map(p=>p.slug)).size,projects.length);
  eq(projects.every(p=>inventory.projects[p.slug]),true);
@@ -112,10 +118,12 @@ async function main(){
  if(inventory.schemaVersion!==1||inventory.mode!=="read-only")throw Error("Invalid inventory");
  const projects=parseRegistry(registry);
  if(process.argv.includes("--self-test")){console.log("Passed "+selfTest(projects,inventory)+" checks; "+projects.length+" registry entries.");return;}
- const now=Date.now(),day=lisbonDay(now),rows=[];
+ const startedAt=Date.now(),day=process.argv.includes("--previous-day")?previousDay(lisbonDay(startedAt)):lisbonDay(startedAt),rows=[];
+ const now=startedAt;
  for(let i=0;i<projects.length;i+=4)rows.push(...await Promise.all(projects.slice(i,i+4).map(p=>inspect(p,inventory.projects[p.slug],day,now))));
  const counts={};for(const row of rows)counts[row.state]=(counts[row.state]??0)+1;
- console.log(JSON.stringify({schemaVersion:1,auditOnly:true,day,observedAt:new Date(now).toISOString(),counts,rows,independentDataValidation:false},null,2));
+ console.log(JSON.stringify({schemaVersion:1,auditOnly:true,day,startedAt:new Date(now).toISOString(),completedAt:new Date().toISOString(),counts,rows,independentDataValidation:false},null,2));
+ // A manifest is a declaration, not independent proof of the served dataset.
  if(rows.some(r=>!r.state.startsWith("manifest-reports-")))process.exitCode=2;
 }
 main().catch(error=>{console.error(error.message);process.exitCode=1;});
