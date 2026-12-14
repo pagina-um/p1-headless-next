@@ -41,6 +41,7 @@ export default async function Central() {
           23h59. O CORPUS mantém a gestão autónoma.
         </p>
       </div>
+      <Link href="/admin/datapolis/radar" prefetch={false} className="mt-4 inline-block rounded bg-red-800 px-4 py-3 font-semibold text-white hover:bg-red-900">Radar de investigação · Pistas e alertas →</Link>
       <Panel projects={projects} reasons={reasons} />
     </main>
   );

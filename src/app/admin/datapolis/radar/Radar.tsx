@@ -1,0 +1,469 @@
+"use client";
+import { useEffect, useState, useCallback } from "react";
+import {
+  stages,
+  criteria,
+  type Radar,
+  type Settings,
+  type Stage,
+} from "./modelo";
+const button =
+  "rounded border border-stone-300 bg-white px-3 py-2 text-sm font-semibold hover:bg-stone-100 disabled:opacity-50";
+const primary =
+  "rounded bg-red-800 px-4 py-2 font-semibold text-white hover:bg-red-900 disabled:opacity-50";
+const date = (s: string) =>
+  new Date(s).toLocaleString("pt-PT", {
+    timeZone: "Europe/Lisbon",
+    dateStyle: "short",
+    timeStyle: "short",
+  });
+const endpoint = "/admin/datapolis/radar/dados";
+const switches = [
+  ["enabled", "Activar o Radar"],
+  ["email", "Enviar por correio electrónico"],
+  ["urgent", "Alertas prioritários a partir de 90 pontos"],
+  ["daily", "Boletim diário"],
+  ["cross", "Cruzar bases seleccionadas"],
+  ["revisions", "Detectar correcções e supressões"],
+  ["pitch", "Sugerir diligências e contraditório"],
+  ["draft", "Preparar minutas no estilo do PAV"],
+  ["learn", "Ajustar a pontuação às minhas escolhas"],
+] as const;
+export default function Panel({ names }: { names: Record<string, string> }) {
+  const [data, setData] = useState<Radar>();
+  const [edit, setEdit] = useState<Settings>();
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+  const [filter, setFilter] = useState("");
+  const [search, setSearch] = useState("");
+  const [tab, setTab] = useState("Pistas");
+  const [minimum, setMinimum] = useState(75);
+  const load = useCallback(
+    async (payload?: Record<string, unknown>) => {
+      setBusy(true);
+      setMsg("");
+      try {
+        const res = await fetch(
+          endpoint,
+          payload
+            ? {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "X-Datapolis": "admin",
+                },
+                body: JSON.stringify({ ...payload, version: data?.version }),
+              }
+            : { cache: "no-store" }
+        );
+        if (!res.ok) {
+          setMsg(
+            res.status === 409
+              ? "O registo mudou. Recarregue antes de editar."
+              : "Não foi possível concluir a operação. Volte a tentar."
+          );
+          return;
+        }
+        const r = (await res.json()) as Radar;
+        setData(r);
+        setEdit(r.settings);
+        if (payload) setMsg("Alterações guardadas.");
+      } catch {
+        setMsg("Falha na ligação. Volte a consultar o Radar.");
+      } finally {
+        setBusy(false);
+      }
+    },
+    [data?.version]
+  );
+  useEffect(() => {
+    if (!data) void load();
+  }, [data, load]);
+  if (!data || !edit)
+    return (
+      <div role="status">
+        {msg || "A consultar o Radar…"}
+        {msg && (
+          <button className={button} onClick={() => load()}>
+            Repetir
+          </button>
+        )}
+      </div>
+    );
+  const dirty = JSON.stringify(edit) !== JSON.stringify(data.settings);
+  const selected = Object.values(data.settings.rules).filter(
+    (x) => x.alert
+  ).length;
+  const visible = data.items.filter(
+    (x) =>
+      (!filter || filter === x.stage) &&
+      [x.headline, x.context, x.facts, names[x.slug]]
+        .join(" ")
+        .toLowerCase()
+        .includes(search.toLowerCase().trim())
+  );
+  const change = (x: Partial<Settings>) => setEdit({ ...edit, ...x });
+  function navigate(to: string) {
+    if (dirty && !window.confirm("Sair sem guardar as alterações?")) return;
+    setEdit(data!.settings);
+    setTab(to);
+    setMsg("");
+  }
+  const mass = (x: Partial<Settings["rules"][string]>) =>
+    change({
+      rules: Object.fromEntries(
+        Object.entries(edit.rules).map(([k, v]) => [k, { ...v, ...x }])
+      ),
+    });
+  return (
+    <>
+      <div className="my-4 flex flex-wrap items-center gap-3 bg-stone-900 px-4 py-3 text-sm text-white">
+        <span className="font-bold">
+          {data.settings.enabled ? "Radar activo" : "Radar suspenso"}
+        </span>
+        <span>
+          {selected} de {Object.keys(names).length} bases
+        </span>
+        <span>
+          {data.settings.email && data.settings.enabled
+            ? "Envio activo"
+            : "Envio desligado"}
+        </span>
+        <span>
+          {data.items.filter((x) => x.stage === "Nova").length} novas pistas
+        </span>
+      </div>
+      <div className="mb-4 flex flex-wrap gap-2">
+        {["Pistas", "Bases", "Preferências"].map((t) => (
+          <button
+            key={t}
+            className={t === tab ? primary : button}
+            aria-pressed={t === tab}
+            disabled={busy}
+            onClick={() => navigate(t)}
+          >
+            {t}
+          </button>
+        ))}
+        <button
+          className={button + " ml-auto"}
+          disabled={busy}
+          onClick={() => {
+            if (!dirty || window.confirm("Recarregar sem guardar?"))
+              void load();
+          }}
+        >
+          Recarregar
+        </button>
+      </div>
+      <p role="status" className="mb-3 text-sm font-bold">
+        {busy ? "A processar…" : msg}
+      </p>
+      {data.dispatch && (
+        <p className="mb-3 bg-amber-50 p-3 text-sm">
+          Envio iniciado em {date(data.dispatch.at)}. A confirmação de envio
+          está pendente. Referência {data.dispatch.id}.
+        </p>
+      )}
+      {tab === "Pistas" && (
+        <>
+          <div className="flex flex-wrap gap-2">
+            <input
+              type="search"
+              className="min-w-0 flex-auto rounded border p-2"
+              aria-label="Pesquisar pistas"
+              placeholder="Pesquisar título, assunto ou base"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            <select
+              aria-label="Filtrar por estado"
+              className="rounded border bg-white p-2"
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+            >
+              <option value="">Todos os estados</option>
+              {stages.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
+          </div>
+          {!visible.length && (
+            <div className="my-6 border-y border-stone-300 py-8">
+              <h2 className="font-serif text-2xl font-bold">
+                {data.items.length
+                  ? "Sem resultados para estes filtros"
+                  : "Ainda não há pistas registadas"}
+              </h2>
+              <p className="my-2 max-w-2xl">
+                O Radar analisa as novas edições confirmadas. Uma actualização
+                sem novidades não gera uma notícia. Escolha as bases e o limiar
+                de interesse.
+              </p>
+              <button className={button} onClick={() => navigate("Bases")}>
+                Escolher bases
+              </button>
+            </div>
+          )}
+          {visible.map((x) => (
+            <article
+              key={x.id}
+              className="my-5 break-words rounded border border-stone-300 bg-white p-4 sm:p-6"
+            >
+              <div className="flex flex-wrap items-center gap-2 text-sm">
+                <strong className="bg-red-800 px-2 py-1 text-white">
+                  {x.score}/100
+                </strong>
+                <span>{x.kind}</span>
+                <span>{date(x.at)}</span>
+                <span>
+                  {x.sent
+                    ? "Enviado em " + date(x.sent)
+                    : "Sem envio confirmado"}
+                </span>
+              </div>
+              <p className="my-3 text-sm font-bold">
+                {[x.slug, ...x.related].map((k) => names[k]).join(" × ")} ·{" "}
+                {x.period}
+              </p>
+              <h2 className="font-serif text-2xl font-bold">{x.headline}</h2>
+              {[
+                ["O que mudou", x.facts],
+                ["Interesse jornalístico", x.context],
+                ["Limites da prova", x.limits],
+                ["Diligências e contraditório", x.next],
+              ].map(
+                ([h, v]) =>
+                  v && (
+                    <div key={h}>
+                      <h3 className="mt-4 font-bold">{h}</h3>
+                      <p className="whitespace-pre-line">{v}</p>
+                    </div>
+                  )
+              )}
+              <div className="my-4 flex flex-wrap gap-3">
+                {x.links.map((link, i) => (
+                  <a
+                    key={i}
+                    href={link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="break-all text-sm text-red-800 underline"
+                  >
+                    {i + 1}. {new URL(link).hostname}
+                  </a>
+                ))}
+              </div>
+              {x.article && (
+                <details className="my-3 border-y py-3">
+                  <summary className="cursor-pointer font-bold">
+                    Ler minuta · revisão editorial obrigatória
+                  </summary>
+                  {[
+                    ["Lead curto", x.short],
+                    ["Lead longo", x.lead],
+                    ["Artigo", x.article],
+                    ["Proposta gráfica", x.graphics],
+                  ].map(([h, v]) => (
+                    <div key={h}>
+                      <h3 className="mt-4 font-semibold">{h}</h3>
+                      <p className="whitespace-pre-wrap font-serif text-lg leading-relaxed">
+                        {v}
+                      </p>
+                    </div>
+                  ))}
+                </details>
+              )}
+              <details className="mb-4 text-sm">
+                <summary className="cursor-pointer">Pontuação e edição</summary>
+                {criteria.map((c, i) => (
+                  <p key={c}>
+                    {c} · {x.scores[i]}/20
+                  </p>
+                ))}
+                <p>Ajuste editorial · {x.adjustment}</p>
+                <p className="break-all">Edição {x.edition}</p>
+              </details>
+              <label className="text-sm font-bold">
+                Estado editorial{" "}
+                <select
+                  className="rounded border p-2"
+                  disabled={busy}
+                  value={x.stage}
+                  onChange={(e) =>
+                    load({
+                      action: "stage",
+                      id: x.id,
+                      stage: e.target.value as Stage,
+                    })
+                  }
+                >
+                  {stages.map((t) => (
+                    <option key={t}>{t}</option>
+                  ))}
+                </select>
+              </label>
+            </article>
+          ))}
+        </>
+      )}
+      {tab === "Preferências" && (
+        <section className="rounded border bg-white p-4">
+          <h2 className="font-serif text-2xl font-bold">Alertas e redacção</h2>
+          <p className="my-3">
+            O correio segue apenas para o endereço privado da direcção do PÁGINA
+            UM.
+          </p>
+          {switches.map(([key, label]) => (
+            <label key={key} className="flex items-center gap-3 border-t py-3">
+              <input
+                type="checkbox"
+                className="h-5 w-5 accent-red-800"
+                checked={edit[key]}
+                onChange={(e) => change({ [key]: e.target.checked })}
+              />
+              {label}
+            </label>
+          ))}
+          <label>
+            Boletim a partir das{" "}
+            <select
+              value={edit.hour}
+              className="rounded border p-2"
+              onChange={(e) => change({ hour: Number(e.target.value) })}
+            >
+              {Array.from({ length: 24 }, (_, n) => (
+                <option key={n} value={n}>
+                  {String(n).padStart(2, "0")}h00
+                </option>
+              ))}
+            </select>{" "}
+            de Lisboa
+          </label>
+          <p className="my-3 text-sm">
+            O boletim reúne até dez pistas na primeira passagem disponível
+            depois da hora escolhida. As prioritárias seguem na execução que as
+            detectar. Sem novidades não há envio. Ao reactivar o envio podem
+            seguir pistas pendentes.
+          </p>
+          <p className="text-sm">
+            Cada um dos cinco critérios vale até 20 pontos. A classificação de
+            pistas anteriores do mesmo tema e base pode ajustar a nota em até
+            cinco pontos. A qualidade da prova tem de atingir 16 pontos para
+            admitir uma minuta.
+          </p>
+        </section>
+      )}
+      {tab === "Bases" && (
+        <section>
+          <h2 className="font-serif text-2xl font-bold">Bases acompanhadas</h2>
+          <p className="my-2 text-sm">
+            Desligar o alerta exclui a base do Radar e dos cruzamentos. A
+            actualização da base continua. As preferências gerais prevalecem
+            sobre as opções individuais. O CORPUS mantém-se autónomo.
+          </p>
+          <div className="my-3 flex flex-wrap gap-2">
+            <button className={button} onClick={() => mass({ alert: true })}>
+              Seleccionar todas
+            </button>
+            <button className={button} onClick={() => mass({ alert: false })}>
+              Desmarcar todas
+            </button>
+          </div>
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <label>
+              Limiar{" "}
+              <input
+                type="number"
+                min={0}
+                max={100}
+                className="w-20 rounded border p-2"
+                value={minimum}
+                onChange={(e) => setMinimum(Number(e.target.value))}
+              />
+            </label>
+            <button
+              className={button}
+              disabled={
+                !Number.isInteger(minimum) || minimum < 0 || minimum > 100
+              }
+              onClick={() => mass({ minimum })}
+            >
+              Aplicar às 25 bases
+            </button>
+          </div>
+          {Object.entries(edit.rules).map(([k, r]) => {
+            const patch = (x: Partial<typeof r>) =>
+              change({ rules: { ...edit.rules, [k]: { ...r, ...x } } });
+            return (
+              <fieldset
+                key={k}
+                className="mb-3 rounded border border-stone-300 bg-white px-3 pb-3 pt-1"
+              >
+                <legend className="max-w-full break-words px-1 font-bold">
+                  {names[k]}
+                </legend>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                  {(["alert", "pitch", "draft"] as const).map((field, i) => (
+                    <label
+                      className="flex items-center gap-2 text-sm"
+                      key={field}
+                    >
+                      <input
+                        type="checkbox"
+                        className="h-5 w-5 accent-red-800"
+                        checked={r[field]}
+                        disabled={
+                          field !== "alert" && (!r.alert || !edit[field])
+                        }
+                        onChange={(e) => patch({ [field]: e.target.checked })}
+                      />
+                      {["Alertas", "Pistas", "Minutas"][i]}
+                    </label>
+                  ))}
+                  <label className="text-sm sm:ml-auto">
+                    Mínimo{" "}
+                    <input
+                      type="number"
+                      min={0}
+                      max={100}
+                      className="w-20 rounded border p-2"
+                      value={r.minimum}
+                      onChange={(e) =>
+                        patch({ minimum: Number(e.target.value) })
+                      }
+                    />{" "}
+                    / 100
+                  </label>
+                </div>
+              </fieldset>
+            );
+          })}
+        </section>
+      )}
+      {tab !== "Pistas" && (
+        <div className="sticky bottom-0 flex flex-wrap items-center gap-3 border-t bg-white p-3 shadow">
+          <button
+            className={primary}
+            disabled={
+              busy ||
+              !dirty ||
+              Object.values(edit.rules).some(
+                (r) =>
+                  !Number.isInteger(r.minimum) ||
+                  r.minimum < 0 ||
+                  r.minimum > 100
+              )
+            }
+            onClick={() => load({ action: "settings", settings: edit })}
+          >
+            Guardar alterações
+          </button>
+          <span className="text-sm">
+            {msg || (dirty ? "Por guardar" : "Configuração actual")}
+          </span>
+        </div>
+      )}
+    </>
+  );
+}
