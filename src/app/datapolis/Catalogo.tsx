@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import {
   PROJECTOS,
@@ -30,6 +30,38 @@ function normalise(value: string) {
 export function Catalogo() {
   const [query, setQuery] = useState("");
   const [section, setSection] = useState("");
+  const term = query.trim();
+  const deep = /[a-z0-9]{3}/.test(normalise(term));
+  const [results, setResults] = useState<{
+    term: string;
+    hits: Record<string, string>;
+    unavailable: string[];
+    error?: boolean;
+  }>();
+  const current = deep && results?.term === term ? results : undefined;
+  const waiting = deep && !current;
+  useEffect(() => {
+    if (!deep) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(
+          "/datapolis/pesquisa?q=" + encodeURIComponent(term),
+          { signal: controller.signal }
+        );
+        if (!res.ok) throw Error();
+        const data = await res.json();
+        if (!controller.signal.aborted) setResults({ ...data, term });
+      } catch {
+        if (!controller.signal.aborted)
+          setResults({ term, hits: {}, unavailable: [], error: true });
+      }
+    }, 300);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [term, deep]);
   const words = normalise(query).split(/\s+/);
   const matches = groups.map((g) => ({
     ...g,
@@ -37,7 +69,10 @@ export function Catalogo() {
       const haystack = normalise(
         [g.title, p.title, p.kicker, p.description, p.slug].join(" ")
       );
-      return words.every((word) => haystack.includes(word));
+      return (
+        !!current?.hits[p.slug] ||
+        words.every((word) => haystack.includes(word))
+      );
     }),
   }));
   const visible = matches.filter(
@@ -73,8 +108,9 @@ export function Catalogo() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            aria-label="Pesquisar projectos"
-            placeholder="Pesquisar por título ou assunto"
+            aria-label="Pesquisar projectos e temas nas bases de dados"
+            placeholder="Pesquisar temas nas bases de dados"
+            maxLength={120}
             className="min-w-0 flex-1 bg-transparent py-2.5 text-base outline-none"
           />
         </label>
@@ -92,6 +128,30 @@ export function Catalogo() {
           ))}
         </select>
       </div>
+      {deep && (
+        <div role="status" className="mt-3 text-sm text-stone-700">
+          {waiting ? (
+            "A pesquisar nos conteúdos das bases de dados…"
+          ) : current?.error ? (
+            "Pesquisa interna indisponível. A mostrar apenas o catálogo."
+          ) : (
+            <>
+              Pesquisa nos títulos, descrições e registos públicos indexados.{" "}
+              {current?.unavailable.length ? (
+                <details className="mt-1">
+                  <summary className="cursor-pointer text-red-800">
+                    Cobertura parcial · {current.unavailable.length} bases com
+                    falhas de leitura
+                  </summary>
+                  {PROJECTOS.filter((p) => current.unavailable.includes(p.slug))
+                    .map((p) => p.title)
+                    .join(" · ")}
+                </details>
+              ) : null}
+            </>
+          )}
+        </div>
+      )}
       <div className="grid gap-8 pt-6 lg:grid-cols-[235px_1fr] lg:gap-12">
         <aside
           aria-label="Filtrar por secção"
@@ -117,10 +177,10 @@ export function Catalogo() {
           ))}
         </aside>
         <div className="min-w-0 space-y-10">
-          {!count && (
+          {!count && !waiting && (
             <p>
-              Nenhum projecto corresponde à pesquisa. Experimente outro termo ou
-              limpe os filtros.
+              Sem resultados nos conteúdos consultados. Experimente outro termo
+              ou limpe os filtros.
             </p>
           )}
           {visible.map((g) => (
@@ -168,6 +228,14 @@ export function Catalogo() {
                       <p className="mt-2 text-[15px] leading-relaxed text-stone-600">
                         {p.description}
                       </p>
+                      {current?.hits[p.slug] && (
+                        <div className="mt-3 border-l-2 border-[#ae0010] pl-3 text-sm [overflow-wrap:anywhere]">
+                          <strong className="block text-xs uppercase tracking-wide text-[#ae0010]">
+                            Encontrado na base
+                          </strong>
+                          {current.hits[p.slug]}
+                        </div>
+                      )}
                     </div>
                   </a>
                 ))}
