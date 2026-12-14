@@ -34,6 +34,8 @@ jobs:
           node --version
           node --check scripts/datapolis/audit.mjs
           node scripts/datapolis/audit.mjs --self-test
+          node --check scripts/datapolis/base-candidates.mjs
+          node scripts/datapolis/base-candidates.mjs --self-test
       - name: Inspect public production
         if: github.event_name != 'pull_request'
         env:
