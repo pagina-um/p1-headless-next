@@ -1,5 +1,9 @@
-import { PostFooter } from "@/components/post/PostFooter";
-import { getProjecto, projectoHref, projectoMetadata } from "@/projectos/registry";
+import { Cabecalho, Ficha } from "@/components/projectos/Identidade";
+import {
+  getProjecto,
+  projectoHref,
+  projectoMetadata,
+} from "@/projectos/registry";
 import { Atlas } from "./Atlas.client";
 
 const slug = "atlas-demografico";
@@ -15,11 +19,11 @@ export const metadata = {
 export default function AtlasDemograficoPage() {
   return (
     <>
+      <Cabecalho slug="atlas-demografico" />
       <main className="min-w-0 bg-white">
-        <h1 className="sr-only">Atlas Demográfico de Portugal</h1>
         <Atlas />
       </main>
-      <PostFooter />
+      <Ficha slug="atlas-demografico" />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PostFooter } from "@/components/post/PostFooter";
+import { Cabecalho, Ficha } from "@/components/projectos/Identidade";
 import { projectoMetadata } from "@/projectos/registry";
 import { Consulta } from "../Consulta.client";
 import { PROJECT_PATH, readingUrl } from "../consulta";
@@ -19,7 +19,10 @@ type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-export default async function TransparenciaPage({ params, searchParams }: Props) {
+export default async function TransparenciaPage({
+  params,
+  searchParams,
+}: Props) {
   const [{ consulta = [] }, query] = await Promise.all([params, searchParams]);
   const search = new URLSearchParams();
   for (const [name, value] of Object.entries(query)) {
@@ -31,11 +34,11 @@ export default async function TransparenciaPage({ params, searchParams }: Props)
 
   return (
     <>
+      <Cabecalho slug="transparencia-dos-media" />
       <main className="min-w-0 bg-white">
-        <h1 className="sr-only">Transparência dos Media</h1>
         <Consulta key={url.href} initialUrl={url.href} />
       </main>
-      <PostFooter />
+      <Ficha slug="transparencia-dos-media" />
     </>
   );
 }

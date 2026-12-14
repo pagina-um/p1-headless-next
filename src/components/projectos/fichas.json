@@ -1,0 +1,177 @@
+{
+  "memoria-estatistica-portugal": {
+    "source": "INE · Censos e séries estatísticas",
+    "method": "Compare os anos, a unidade de medida e os limites territoriais de cada série.",
+    "url": "https://www.ine.pt/",
+    "period": "Conforme a divulgação de cada série pelo INE.",
+    "reference": "2026-12-14"
+  },
+  "pareceres-cada": {
+    "source": "Comissão de Acesso aos Documentos Administrativos",
+    "method": "A síntese de cada parecer remete para o documento original e não substitui a sua leitura.",
+    "url": "https://www.cada.pt/",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": "2026-11-25"
+  },
+  "atlas-do-futebol": {
+    "source": "Federações e organizadores das competições",
+    "method": "Os resultados e as classificações referem-se à época e à competição seleccionadas.",
+    "url": "https://resultados.fpf.pt/",
+    "period": "Duas consultas diárias previstas.",
+    "reference": ""
+  },
+  "sad-em-contas": {
+    "source": "IPDJ, CMVM e relatórios das sociedades desportivas",
+    "method": "Verifique o exercício e o perímetro das contas antes de comparar sociedades.",
+    "url": "https://ipdj.gov.pt/sociedades-desportivas-enquadramento",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": ""
+  },
+  "escolas-em-contexto": {
+    "source": "DGEEC · InfoEscolas",
+    "method": "Compare escolas do mesmo ciclo e considere o contexto socioeconómico dos alunos.",
+    "url": "https://infoescolas.medu.pt/bds.asp",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": "2026"
+  },
+  "atlas-dos-cursos-superiores": {
+    "source": "DGES e DGEEC",
+    "method": "As vagas, os colocados e as notas de ingresso distinguem-se por curso, ano e fase.",
+    "url": "https://www.dges.gov.pt/pt/pagina/regime-geral-ensino-superior-publico-concurso-nacional-de-acesso",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": ""
+  },
+  "estado-em-contas": {
+    "source": "Orçamento do Estado e sínteses da execução orçamental",
+    "method": "Distinga as dotações previstas dos montantes executados no período escolhido.",
+    "url": "https://www.dgo.gov.pt/",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": "2026-10"
+  },
+  "beneficios-fiscais-portugal": {
+    "source": "Autoridade Tributária e Aduaneira",
+    "method": "As listagens anuais identificam o benefício divulgado para cada entidade e regime.",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/dgci/divulgacao/Area_Beneficios_Fiscais/Listas_de_contribuintes_com_beneficios_fiscais/",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": "2025"
+  },
+  "atlas-dos-apoios-publicos": {
+    "source": "Inspecção-Geral de Finanças",
+    "method": "Os apoios são agrupados por ano, entidade concedente e beneficiário.",
+    "url": "https://igf.gov.pt/subvencoes-publicas",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": "2025"
+  },
+  "transparencia-dos-media": {
+    "source": "ERC · Portal da Transparência",
+    "method": "A informação sobre propriedade e financiamento corresponde aos períodos declarados por cada entidade.",
+    "url": "https://portaltransparencia.erc.pt/",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": "2026-11-12"
+  },
+  "deliberacoes-erc": {
+    "source": "Entidade Reguladora para a Comunicação Social",
+    "method": "Consulte a deliberação original para conhecer a fundamentação e o sentido da decisão.",
+    "url": "https://www.erc.pt/pt/deliberacoes/deliberacoes-erc/",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": "2026-12-02"
+  },
+  "atlas-dos-internamentos": {
+    "source": "CORPUS · Dados hospitalares agregados",
+    "method": "Um doente pode ter vários internamentos. As contagens de episódios e de pessoas são distintas.",
+    "url": "https://corpus.paginaum.pt/",
+    "period": "Após cada exportação agregada autorizada.",
+    "reference": ""
+  },
+  "observatorio-das-urgencias": {
+    "source": "SNS · Caracterização das urgências",
+    "method": "Cada episódio corresponde a uma ida à urgência. Uma pessoa pode ter vários episódios no mesmo período.",
+    "url": "https://www.sns.gov.pt/monitorizacao-do-sns/servicos-de-urgencia/caracterizacao-urgencias/",
+    "period": "Diária, segundo a divulgação do SNS.",
+    "reference": "2026-12-12"
+  },
+  "atlas-da-mortalidade": {
+    "source": "SICO · Vigilância da mortalidade",
+    "method": "Os registos mais recentes podem ser revistos. Distinga os óbitos observados das estimativas.",
+    "url": "https://evm.min-saude.pt/",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": "2026-12-13"
+  },
+  "atlas-demografico": {
+    "source": "Instituto Nacional de Estatística",
+    "method": "As estimativas anuais e os recenseamentos referem-se a momentos e métodos diferentes.",
+    "url": "https://www.ine.pt/",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": ""
+  },
+  "atlas-imigracao": {
+    "source": "INE e AIMA",
+    "method": "Nacionalidade, naturalidade e residência são critérios distintos. Consulte a definição de cada indicador.",
+    "url": "https://aima.gov.pt/pt/estatisticas",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": "2021"
+  },
+  "caderno-parlamentar": {
+    "source": "Assembleia da República",
+    "method": "O índice relaciona a actividade parlamentar com o número de plenários. Consulte os critérios de ponderação.",
+    "url": "https://www.parlamento.pt/",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": ""
+  },
+  "patrimonio-publico-doado": {
+    "source": "Inspecção-Geral de Finanças",
+    "method": "Os valores correspondem às doações declaradas pelas entidades públicas em cada exercício.",
+    "url": "https://igf.gov.pt/subvencoes-publicas",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": "2025"
+  },
+  "natal-em-contas": {
+    "source": "Portal BASE e peças dos procedimentos",
+    "method": "Nos contratos plurianuais, a parcela atribuída a cada edição distingue-se do valor total contratado.",
+    "url": "/projectos/natal-em-contas/metodo",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": ""
+  },
+  "atlas-da-seguranca": {
+    "source": "RASI e Instituto Nacional de Estatística",
+    "method": "Os crimes registados dependem da participação às autoridades. As taxas permitem comparar territórios.",
+    "url": "https://www.ssi.gov.pt/publicacoes/rasi",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": "2025"
+  },
+  "casos-de-politica": {
+    "source": "Decisões judiciais, comunicados e documentos dos processos",
+    "method": "O arquivo distingue investigação, acusação e decisão judicial. A abertura de um inquérito não implica culpa.",
+    "url": "/projecto/casos-de-politica/metodo",
+    "period": "Por processo, após confirmação documental.",
+    "reference": ""
+  },
+  "mapa-das-emissoes-industriais": {
+    "source": "APA e Agência Europeia do Ambiente",
+    "method": "As quantidades declaradas distinguem instalações, poluentes e meios de emissão.",
+    "url": "https://apambiente.pt/avaliacao-e-gestao-ambiental/registo-de-emissoes-e-transferencia-de-poluentes-prtr",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": "2025"
+  },
+  "portugal-mineiro": {
+    "source": "DGEG e LNEG",
+    "method": "O cadastro distingue concessões históricas e direitos em vigor. Uma concessão não prova actividade extractiva.",
+    "url": "https://www.dgeg.gov.pt/",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": "2026-12-14"
+  },
+  "atlas-associacoes-ambiente": {
+    "source": "Agência Portuguesa do Ambiente e IGF",
+    "method": "A inscrição no registo e a atribuição de apoios são apuradas em fontes distintas.",
+    "url": "https://onga.apambiente.pt/?pesquisaExecutada=true",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": ""
+  },
+  "cinema-portugues-em-contas": {
+    "source": "Instituto do Cinema e do Audiovisual",
+    "method": "Os apoios atribuídos e as receitas de bilheteira têm períodos de referência distintos.",
+    "url": "https://ica-ip.pt/pt/downloads/exibicao-e-distribuicao/",
+    "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": "2026-09-10"
+  }
+}
