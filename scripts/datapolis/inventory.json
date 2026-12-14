@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "mode": "read-only",
+  "projects": {
+    "memoria-estatistica-portugal": {
+      "migration": "collector-needed",
+      "source": "INE",
+      "editionUrl": "https://p1-memoria-estatistica-portugal.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "pareceres-cada": {
+      "migration": "collector-needed",
+      "source": "CADA",
+      "editionUrl": "https://pagina-um-pareceres-cada.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "atlas-do-futebol": {
+      "migration": "existing-routine",
+      "source": "FPF, leagues and federation records",
+      "editionUrl": "https://atlas-do-futebol.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "sad-em-contas": {
+      "migration": "collector-needed",
+      "source": "CMVM",
+      "editionUrl": "https://sad-em-contas.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "escolas-em-contexto": {
+      "migration": "collector-needed",
+      "source": "DGEEC",
+      "editionUrl": "https://escolas-em-contexto.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "atlas-dos-cursos-superiores": {
+      "migration": "collector-needed",
+      "source": "DGEEC/DGES",
+      "editionUrl": "https://atlas-dos-cursos-superiores.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "estado-em-contas": {
+      "migration": "existing-routine",
+      "source": "Entidade Orçamental",
+      "editionUrl": "https://estado-em-contas.pav-1969.chatgpt.site/",
+      "legacyManifest": "https://estado-em-contas.pav-1969.chatgpt.site/api/edicao",
+      "manifestUrl": null
+    },
+    "beneficios-fiscais-portugal": {
+      "migration": "collector-needed",
+      "source": "AT",
+      "editionUrl": "https://beneficios-fiscais-portugal.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "atlas-dos-apoios-publicos": {
+      "migration": "collector-needed",
+      "source": "IGF",
+      "editionUrl": "https://pagina-um-apoios-publicos.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "transparencia-dos-media": {
+      "migration": "collector-needed",
+      "source": "ERC",
+      "editionUrl": "https://transparencia-dos-media-pagina-um.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "deliberacoes-erc": {
+      "migration": "collector-needed",
+      "source": "ERC",
+      "editionUrl": "https://arquivo-deliberacoes-erc.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "corpus": {
+      "migration": "restricted-source",
+      "source": "ACSS",
+      "editionUrl": "https://corpus.paginaum.pt/",
+      "manifestUrl": null
+    },
+    "atlas-dos-internamentos": {
+      "migration": "restricted-source",
+      "source": "ACSS/CORPUS",
+      "editionUrl": "https://atlas-dos-internamentos.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "observatorio-das-urgencias": {
+      "migration": "existing-routine",
+      "source": "SNS",
+      "editionUrl": "https://observatorio-das-urgencias.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "atlas-da-mortalidade": {
+      "migration": "existing-routine",
+      "source": "DGS/SICO, INE, EuroMOMO",
+      "editionUrl": "https://observatorio-mortalidade-sico.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "atlas-demografico": {
+      "migration": "existing-routine",
+      "source": "INE",
+      "editionUrl": "https://atlas-demografico-pagina-um.pav-1969.chatgpt.site/",
+      "legacyManifest": "https://atlas-demografico-pagina-um.pav-1969.chatgpt.site/edicao/actual.json",
+      "manifestUrl": null
+    },
+    "atlas-imigracao": {
+      "migration": "existing-routine",
+      "source": "INE, AIMA, Eurostat and Segurança Social",
+      "editionUrl": "https://atlas-imigracao-pagina-um.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "caderno-parlamentar": {
+      "migration": "existing-routine",
+      "source": "Assembleia da República",
+      "editionUrl": "https://caderno-parlamentar.pav-1969.chatgpt.site/",
+      "legacyManifest": "https://caderno-parlamentar.pav-1969.chatgpt.site/data/idp/relatorio.json",
+      "manifestUrl": null
+    },
+    "patrimonio-publico-doado": {
+      "migration": "collector-needed",
+      "source": "IGF",
+      "editionUrl": "https://patrimonio-publico-doado.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "natal-em-contas": {
+      "migration": "collector-needed",
+      "source": "Portal BASE",
+      "manifestUrl": null
+    },
+    "atlas-da-seguranca": {
+      "migration": "collector-needed",
+      "source": "SSI/RASI, INE",
+      "editionUrl": "https://rasi-em-numeros-p1.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "casos-de-politica": {
+      "migration": "editorial-routine",
+      "source": "PGR, courts, public records, verified reporting",
+      "manifestUrl": null
+    },
+    "mapa-das-emissoes-industriais": {
+      "migration": "collector-needed",
+      "source": "APA/PRTR",
+      "editionUrl": "https://mapa-emissoes-industriais.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "portugal-mineiro": {
+      "migration": "collector-needed",
+      "source": "DGEG",
+      "editionUrl": "https://portugal-mineiro.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "atlas-associacoes-ambiente": {
+      "migration": "existing-routine",
+      "source": "APA/RNOE and IGF",
+      "editionUrl": "https://atlas-associacoes-ambiente.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "cinema-portugues-em-contas": {
+      "migration": "collector-needed",
+      "source": "ICA",
+      "editionUrl": "https://cinema-portugues-em-contas.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    }
+  }
+}
