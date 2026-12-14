@@ -51,7 +51,7 @@ export const SECCOES_PROJECTOS = {
   },
   "economia-financas": {
     title: "Economia & Finanças",
-    description: "Acompanhe a execução do Orçamento do Estado e pesquise benefícios fiscais e subvenções por entidade. Descubra quem recebeu bens públicos e consulte os contratos das festas de Natal e de passagem de ano.",
+    description: "Explore a história da economia portuguesa, acompanhe a execução do Orçamento do Estado e pesquise benefícios fiscais e subvenções por entidade. Descubra quem recebeu bens públicos e consulte os contratos das festas de Natal e de passagem de ano.",
   },
   comunicacao: {
     title: "Comunicação",
@@ -175,6 +175,18 @@ export const PROJECTOS: Projecto[] = [
     color: "#61477E",
     colorDark: "#39294C",
     publishedAt: "2026-12-09",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "memoria-economica-portugal",
+    seccao: "economia-financas",
+    title: "Memória Económica de Portugal",
+    kicker: "As séries longas da economia portuguesa",
+    description: "Explore a produção, o investimento, os preços, a banca, as contas públicas e as relações com o exterior. Compare o PIB total e por habitante e acompanhe o poder de compra dos salários.",
+    icon: "bar-chart",
+    color: "#216083",
+    colorDark: "#173F56",
+    publishedAt: "2026-12-14",
     credits: "PÁGINA UM",
   },
   {

@@ -153,6 +153,8 @@ const introductions: Record<string, string> = {
     "Compare as notas e as taxas de conclusão de cada escola com as de alunos de perfil semelhante.",
   "atlas-dos-cursos-superiores":
     "Compare vagas, procura e notas de entrada. Saiba quantos alunos continuam no curso no ano seguinte.",
+  "memoria-economica-portugal":
+    "Percorra a evolução do PIB, do investimento e dos preços. Escolha um ano e compare os indicadores da economia portuguesa.",
   "estado-em-contas":
     "Compare o orçamento de cada organismo com os pagamentos efectuados e acompanhe a execução mensal.",
   "beneficios-fiscais-portugal":

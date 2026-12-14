@@ -26,6 +26,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     probe:
       "https://atlas-dos-cursos-superiores.pav-1969.chatgpt.site/dados/percurso/2026.json",
   },
+  "memoria-economica-portugal": {
+    time: "Por edição",
+    probe: "https://p1-memoria-economica-portugal.pav-1969.chatgpt.site/dados/retrato.json",
+  },
   "estado-em-contas": {
     time: "08h30",
     probe: "https://estado-em-contas.pav-1969.chatgpt.site/api/edicao",

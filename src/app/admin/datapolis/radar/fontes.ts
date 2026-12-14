@@ -395,6 +395,26 @@ export async function inspect(
       }
       break;
     }
+    case "memoria-economica-portugal": {
+      feed.scope = "Retrato anual da economia portuguesa e do emprego · seis indicadores";
+      const indicators = await get<{
+        id: string;
+        label: string;
+        unit: string;
+        scale: number;
+        years: Record<string, number>;
+      }[]>("/dados/retrato.json");
+      for (const indicator of indicators) {
+        add(
+          indicator.label,
+          Object.entries(indicator.years).map(([period, value]) => [period, value * indicator.scale]),
+          indicator.unit,
+          indicator.id,
+          { source: "https://bpstat.bportugal.pt/serie/" + indicator.id }
+        );
+      }
+      break;
+    }
     case "memoria-estatistica-portugal": {
       feed.scope =
         "Séries anuais, mensais e trimestrais · Eurostat e outras fontes · variantes do INE com actualização recente";

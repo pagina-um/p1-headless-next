@@ -38,6 +38,12 @@
       "editionUrl": "https://atlas-dos-cursos-superiores.pav-1969.chatgpt.site/",
       "manifestUrl": null
     },
+    "memoria-economica-portugal": {
+      "migration": "collector-needed",
+      "source": "Banco de Portugal, INE, DGERT e Eurostat",
+      "editionUrl": "https://p1-memoria-economica-portugal.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
     "estado-em-contas": {
       "migration": "existing-routine",
       "source": "Entidade Orçamental",
