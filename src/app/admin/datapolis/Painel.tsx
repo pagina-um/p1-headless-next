@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useCallback, useRef } from "react";
+import { diagnosis, scheduled, matches } from "./diagnostico";
 import type { State, Receipt } from "./estado";
 
 type Row = State & { slug: string; current: boolean };
@@ -41,12 +42,64 @@ export default function Panel({
   reasons: Record<string, string>;
 }) {
   const [rows, setRows] = useState<Row[]>([]);
+  const [group, setGroup] = useState("");
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("Todos");
   const [busy, setBusy] = useState("");
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [last, setLast] = useState("");
+  const [web, setWeb] = useState<
+    Record<string, { at: string; match: boolean; error?: string }>
+  >({});
+  const browserCheck = useCallback(async () => {
+    const targets = projects.filter((p) =>
+      ["casos-de-politica", "natal-em-contas"].includes(p.slug)
+    );
+    if (!targets.length || document.hidden) return;
+    const read = async (url: string, publicData = false) => {
+      const r = await fetch(url, {
+        cache: "no-store",
+        credentials: publicData ? "omit" : "same-origin",
+        redirect: "error",
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!r.ok) throw Error("HTTP " + r.status);
+      return r.json();
+    };
+    const expected = await read("/admin/datapolis/conferencia").catch(
+      () => null
+    );
+    await Promise.all(
+      targets.map(async (p) => {
+        let match = false,
+          error = "";
+        try {
+          const url = new URL(p.probe);
+          if (!expected || url.origin !== location.origin) throw Error();
+          match = matches(
+            expected[p.slug],
+            await read(url.pathname, true),
+            p.slug
+          );
+        } catch (e) {
+          error =
+            e instanceof Error && /^HTTP [0-9]{3}$/.test(e.message)
+              ? e.message
+              : "Leitura indisponível";
+        }
+        setWeb((prev) => ({
+          ...prev,
+          [p.slug]: { match, error, at: new Date().toISOString() },
+        }));
+      })
+    );
+  }, [projects]);
+  useEffect(() => {
+    void browserCheck();
+    const timer = setInterval(() => void browserCheck(), 300000);
+    return () => clearInterval(timer);
+  }, [browserCheck]);
   const seq = useRef(0);
   const [clock, setClock] = useState(0);
   const reload = useCallback(async () => {
@@ -104,8 +157,14 @@ export default function Panel({
   };
   const items = projects.map((p) => ({
     ...p,
+    browser: web[p.slug],
     ...rows.find((r) => r.slug === p.slug),
   }));
+  const problem = (p: (typeof items)[number]) =>
+    diagnosis(p.slug, { history: p.history || [], job: p.job, check: p.check });
+  const groups = Array.from(
+    new Set(items.map((p) => problem(p)?.group).filter((x): x is string => !!x))
+  );
   const state = (p: (typeof items)[number]) =>
     p.job
       ? p.job.started
@@ -113,12 +172,16 @@ export default function Panel({
         : "Na fila"
       : p.current
         ? "Confirmados"
-        : p.history?.[0] && !verified(p.history[0])
+        : problem(p)
           ? "Com falhas"
           : "Pendentes";
   const waiting = items.filter((p) => p.job && !p.job.started);
   const running = items.filter((p) => p.job?.started);
   const done = items.filter((p) => state(p) === "Confirmados");
+  const auto = done.filter((p) => scheduled(p.history?.[0])).length;
+  const publishedCount = done.filter(
+    (p) => p.history?.[0]?.outcome === "published"
+  ).length;
   const events = items
     .flatMap((p) => {
       const log: { at: string; title: string; text: string }[] = [];
@@ -157,6 +220,7 @@ export default function Panel({
   const visible = items.filter(
     (p) =>
       (filter === "Todos" || state(p) === filter) &&
+      (!group || problem(p)?.group === group) &&
       p.title
         .toLocaleLowerCase("pt")
         .includes(query.trim().toLocaleLowerCase("pt"))
@@ -180,6 +244,7 @@ export default function Panel({
     setBusy(slug || "all");
     setNotice("");
     try {
+      if (action === "check") void browserCheck();
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-Datapolis": "admin" },
@@ -220,6 +285,23 @@ export default function Panel({
           <p className="mt-3 text-lg font-bold" aria-live="polite">
             {done.length} de {items.length} confirmados ·{" "}
             {Math.round((100 * done.length) / items.length)}%
+          </p>
+          <div className="my-3 grid grid-cols-2 gap-3 text-sm">
+            <div className="rounded bg-stone-100 p-3">
+              <strong className="block text-xl">
+                {auto} de {items.length}
+              </strong>
+              Com prova agendada hoje
+            </div>
+            <div className="rounded bg-stone-100 p-3">
+              <strong className="block text-xl">{publishedCount}</strong>Com
+              nova publicação confirmada
+            </div>
+          </div>
+          <p className="text-xs text-stone-600">
+            Conta a última execução confirmada de cada projecto. Os pedidos
+            manuais ficam fora da prova agendada. Uma edição sem novidades pode
+            manter-se publicada.
           </p>
           <progress
             aria-label="Pedidos confirmados"
@@ -275,7 +357,10 @@ export default function Panel({
             key={f}
             type="button"
             aria-pressed={filter === f}
-            onClick={() => setFilter(f)}
+            onClick={() => {
+              setGroup("");
+              setFilter(f);
+            }}
             className={
               "rounded border p-3 text-left text-sm " +
               (filter === f
@@ -292,6 +377,37 @@ export default function Panel({
           </button>
         ))}
       </div>
+      {last && (groups.length > 0 || group) && (
+        <div className="my-4 rounded-lg border border-amber-300 bg-amber-50 p-3">
+          <h2 className="mb-2 font-semibold">Motivos por resolver</h2>
+          <div className="flex flex-wrap gap-2">
+            {groups.map((g) => (
+              <button
+                type="button"
+                className={group === g ? primary : actionStyle}
+                key={g}
+                aria-pressed={group === g}
+                onClick={() => {
+                  setFilter("Todos");
+                  setGroup(group === g ? "" : g);
+                  setQuery("");
+                }}
+              >
+                {g} · {items.filter((p) => problem(p)?.group === g).length}
+              </button>
+            ))}
+            {group && (
+              <button
+                type="button"
+                className={actionStyle}
+                onClick={() => setGroup("")}
+              >
+                Limpar filtro
+              </button>
+            )}
+          </div>
+        </div>
+      )}
       <p className="my-3 text-sm text-stone-600">
         A confirmação exige uma conferência da fonte hoje e uma leitura
         coincidente da edição pública. A verificação manual lê uma amostra e
@@ -331,21 +447,24 @@ export default function Panel({
             published = h.find(
               (r) => r.outcome === "published" || r.outcome === "restored"
             );
-          const status = p.job
-            ? p.job.started
-              ? "Em execução"
-              : "Na fila"
-            : p.current
-              ? label[latest.outcome]
-              : latest && !verified(latest)
+          const issue = problem(p);
+          const status =
+            issue?.group ||
+            (p.job
+              ? p.job.started
+                ? "Em execução"
+                : "Na fila"
+              : p.current
                 ? label[latest.outcome]
-                : p.check?.error
-                  ? "Leitura falhou"
-                  : served && p.check?.hash !== served.proof
-                    ? "Edição divergente"
-                    : served
-                      ? "A reconfirmar"
-                      : "Sem prova diária";
+                : latest && !verified(latest)
+                  ? label[latest.outcome]
+                  : p.check?.error
+                    ? "Leitura falhou"
+                    : served && p.check?.hash !== served.proof
+                      ? "Edição divergente"
+                      : served
+                        ? "A reconfirmar"
+                        : "Sem prova diária");
           return (
             <article key={p.slug} className="border-t border-stone-300 py-5">
               <div className="flex flex-wrap items-start justify-between gap-2">
@@ -410,7 +529,33 @@ export default function Panel({
                   </div>
                 )}
               </dl>
-              {latest?.reason && (
+              {issue && (
+                <p className="mb-3 rounded border-l-4 border-amber-600 bg-amber-50 p-3 text-sm">
+                  {issue.detail}
+                </p>
+              )}
+              {latest && (
+                <p className="mb-2 text-sm">
+                  <strong>Último resultado</strong> · {label[latest.outcome]} ·{" "}
+                  {date(latest.at)} ·{" "}
+                  {latest.run?.startsWith("manual-")
+                    ? "Intervenção manual"
+                    : latest.action === "scheduled"
+                      ? "Rotina agendada"
+                      : "Pedido do admin"}
+                </p>
+              )}
+              {p.browser && (
+                <p className="mb-2 text-sm">
+                  Leitura no navegador · {date(p.browser.at)} ·{" "}
+                  {p.browser.error ||
+                    (p.browser.match
+                      ? "Edição do jornal coincidente"
+                      : "Não coincide com a edição do jornal")}
+                  . A validação da fonte é independente.
+                </p>
+              )}
+              {latest?.reason && !issue && (
                 <p className="mb-2 text-sm font-semibold text-red-800">
                   {reasons[latest.reason]}
                 </p>
