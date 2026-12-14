@@ -96,6 +96,13 @@ function selfTest(projects,inventory){
  eq(validateEditionEvidence(evidence,"wrong",now).state,"invalid-edition-evidence");
  eq(new Set(projects.map(p=>p.slug)).size,projects.length);
  eq(projects.every(p=>inventory.projects[p.slug]),true);
+ eq(editorialOnly({slug:"corpus"},inventory.projects.corpus),true);
+ eq(editorialOnly({slug:"atlas-dos-internamentos"},inventory.projects["atlas-dos-internamentos"]),false);
+ eq(editorialOnly({slug:"other"},{migration:"independent-platform",closingScope:"editorial-link-only"}),false);
+ eq(needsDailyProof({closingScope:"editorial-link-only",state:"independent-platform-link-unverified"}),false);
+ eq(needsDailyProof({state:"missing-standard-manifest"}),true);
+ eq(needsDailyProof({state:"manifest-reports-unchanged"}),false);
+ eq(needsDailyProof({state:"edition-observed-source-unverified"}),true);
  return n;
 }
 
@@ -125,9 +132,18 @@ async function probe(url,json=false){
   }catch{if(attempt===0){await new Promise(r=>setTimeout(r,1500));continue;}return {ok:false,reason:"network-or-json-error"};}
  }
 }
+function editorialOnly(project,config){
+ return project.slug==="corpus"&&config?.migration==="independent-platform"&&config?.closingScope==="editorial-link-only";
+}
+function needsDailyProof(row){
+ return row.closingScope!=="editorial-link-only"&&!row.state.startsWith("manifest-reports-");
+}
 async function inspect(project,config,day){
  const out={slug:project.slug,url:project.url,migration:config?.migration??"unconfigured",source:config?.source??null};
  const route=await probe(project.url);out.route=route.ok?"reachable":route.reason;
+ if(editorialOnly(project,config)){
+  return {...out,closingScope:"editorial-link-only",state:route.ok?"independent-platform":"independent-platform-link-unverified"};
+ }
  if(config?.editionUrl&&config.editionUrl!==project.url){const edition=await probe(config.editionUrl);out.edition=edition.ok?"reachable":edition.reason;}
  if(!config?.manifestUrl){
   out.state=config?"missing-standard-manifest":"new-project-unconfigured";
@@ -159,8 +175,10 @@ async function main(){
  const now=startedAt;
  for(let i=0;i<projects.length;i+=4)rows.push(...await Promise.all(projects.slice(i,i+4).map(p=>inspect(p,inventory.projects[p.slug],day))));
  const counts={};for(const row of rows)counts[row.state]=(counts[row.state]??0)+1;
- console.log(JSON.stringify({schemaVersion:1,auditOnly:true,day,startedAt:new Date(now).toISOString(),completedAt:new Date().toISOString(),counts,rows,independentDataValidation:false},null,2));
+ const editorialOnlyCount=rows.filter(r=>r.closingScope==="editorial-link-only").length;
+ const dailyScopeCount=rows.length-editorialOnlyCount;
+ console.log(JSON.stringify({schemaVersion:1,auditOnly:true,day,startedAt:new Date(now).toISOString(),completedAt:new Date().toISOString(),dailyScopeCount,editorialOnlyCount,counts,rows,independentDataValidation:false},null,2));
  // A manifest is a declaration, not independent proof of the served dataset.
- if(rows.some(r=>!r.state.startsWith("manifest-reports-")))process.exitCode=2;
+ if(rows.some(needsDailyProof))process.exitCode=2;
 }
 main().catch(error=>{console.error(error.message);process.exitCode=1;});
