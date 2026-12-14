@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import type { State, Receipt } from "./estado";
 
 type Row = State & { slug: string; current: boolean };
@@ -19,7 +19,7 @@ const date = (s?: string) =>
     ? new Date(s).toLocaleString("pt-PT", {
         timeZone: "Europe/Lisbon",
         dateStyle: "short",
-        timeStyle: "short",
+        timeStyle: "medium",
       })
     : "Sem registo";
 const label = {
@@ -47,16 +47,25 @@ export default function Panel({
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [last, setLast] = useState("");
+  const seq = useRef(0);
+  const [clock, setClock] = useState(0);
   const reload = useCallback(async () => {
+    const request = ++seq.current;
     try {
-      const res = await fetch(endpoint, { cache: "no-store" });
+      const res = await fetch(endpoint, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(18000),
+      });
       if (!res.ok) throw Error();
       const data = await res.json();
       if (!Array.isArray(data)) throw Error();
+      if (request !== seq.current) return;
+      setClock(Date.now());
       setRows(data);
       setLast(new Date().toISOString());
       setError("");
     } catch {
+      if (request !== seq.current) return;
       setError(
         "Não foi possível ler a Central. Recarregue a página para confirmar o estado dos pedidos."
       );
@@ -64,18 +73,87 @@ export default function Panel({
   }, []);
   useEffect(() => {
     void reload();
-    const id = setInterval(() => {
+    const refresh = () => {
       if (!document.hidden) void reload();
-    }, 120000);
-    return () => clearInterval(id);
+    };
+    const id = setInterval(refresh, 30000);
+    const tick = setInterval(() => {
+      if (!document.hidden) setClock(Date.now());
+    }, 1000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearInterval(id);
+      clearInterval(tick);
+      document.removeEventListener("visibilitychange", refresh);
+    };
   }, [reload]);
+  useEffect(() => {
+    if (!notice) return;
+    const t = setTimeout(() => setNotice(""), 8000);
+    return () => clearTimeout(t);
+  }, [notice]);
+  const age = (at: string) => {
+    const t = Math.max(0, Math.floor((clock - Date.parse(at)) / 1000));
+    return (
+      (t >= 3600 ? Math.floor(t / 3600) + " h " : "") +
+      (Math.floor(t / 60) % 60) +
+      " min " +
+      String(t % 60).padStart(2, "0") +
+      " s"
+    );
+  };
   const items = projects.map((p) => ({
     ...p,
     ...rows.find((r) => r.slug === p.slug),
   }));
   const state = (p: (typeof items)[number]) =>
-    p.job ? "Em curso ou na fila" : p.current ? "Confirmados" : "Pendentes";
-  const pending = items.filter((p) => state(p) === "Pendentes").length;
+    p.job
+      ? p.job.started
+        ? "Em execução"
+        : "Na fila"
+      : p.current
+        ? "Confirmados"
+        : p.history?.[0] && !verified(p.history[0])
+          ? "Com falhas"
+          : "Pendentes";
+  const waiting = items.filter((p) => p.job && !p.job.started);
+  const running = items.filter((p) => p.job?.started);
+  const done = items.filter((p) => state(p) === "Confirmados");
+  const events = items
+    .flatMap((p) => {
+      const log: { at: string; title: string; text: string }[] = [];
+      for (const entry of [
+        ...(p.job ? [p.job] : []),
+        ...(p.history || []).slice(0, 5),
+      ]) {
+        log.push({
+          at: entry.requested,
+          title: p.title,
+          text: "Pedido registado",
+        });
+        if (entry.started)
+          log.push({
+            at: entry.started,
+            title: p.title,
+            text: "Início registado",
+          });
+        if ("outcome" in entry) {
+          const r = entry as Receipt;
+          log.push({
+            at: r.at,
+            title: p.title,
+            text:
+              label[r.outcome] + (r.reason ? " · " + reasons[r.reason] : ""),
+          });
+        }
+      }
+      return log;
+    })
+    .sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+  const recent = events.slice(0, 5);
+  const pending = items.filter((p) =>
+    ["Pendentes", "Com falhas"].includes(state(p))
+  ).length;
   const visible = items.filter(
     (p) =>
       (filter === "Todos" || state(p) === filter) &&
@@ -129,30 +207,90 @@ export default function Panel({
   const disabled = !!busy || !!error || !rows.length;
   return (
     <section className="mt-6">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {["Todos", "Confirmados", "Pendentes", "Em curso ou na fila"].map(
-          (f) => (
-            <button
-              key={f}
-              type="button"
-              aria-pressed={filter === f}
-              onClick={() => setFilter(f)}
-              className={
-                "rounded border p-3 text-left text-sm " +
-                (filter === f
-                  ? "border-stone-900 bg-stone-900 text-white"
-                  : "border-stone-300 bg-white")
-              }
-            >
-              <span className="block text-3xl font-bold tabular-nums">
-                {last
-                  ? items.filter((p) => f === "Todos" || state(p) === f).length
-                  : "—"}
-              </span>
-              {f}
-            </button>
-          )
-        )}
+      {last && (
+        <div className="mb-4 rounded-lg border border-stone-300 bg-white p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <strong>
+              {error
+                ? "Ligação interrompida · dados anteriores"
+                : "Acompanhamento automático"}
+            </strong>
+            <span>Consulta a cada 30 s</span>
+          </div>
+          <p className="mt-3 text-lg font-bold" aria-live="polite">
+            {done.length} de {items.length} confirmados ·{" "}
+            {Math.round((100 * done.length) / items.length)}%
+          </p>
+          <progress
+            aria-label="Pedidos confirmados"
+            className="block my-2 w-full h-3 accent-green-700"
+            value={done.length}
+            max={items.length}
+          />
+          <p className="text-sm">
+            {running.length
+              ? running.length + " com início registado e sem resultado final."
+              : "Nenhuma execução com início registado por concluir."}{" "}
+            {waiting.length > 0 && waiting.length + " a aguardar início."}
+          </p>
+          {waiting.length > 0 && !running.length && (
+            <p className="mt-2 text-sm font-bold text-amber-900">
+              Fila sem execução activa registada
+            </p>
+          )}
+          <p className="mt-2 text-xs text-stone-600">
+            Última leitura · {date(last)} · há {age(last)}
+          </p>
+          {recent.length > 0 && (
+            <div className="mt-4 border-t pt-3">
+              <h2 className="font-bold">Últimos movimentos</h2>
+              <ol>
+                {recent.map((e, i) => (
+                  <li className="py-1 text-sm" key={i}>
+                    <time className="tabular-nums text-stone-600">
+                      {date(e.at)}
+                    </time>{" "}
+                    · {e.title} · <strong>{e.text}</strong>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-2 text-xs text-stone-600">
+                Último movimento há {age(recent[0].at)}. O tempo decorrido não
+                mede trabalho realizado.
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {[
+          "Todos",
+          "Na fila",
+          "Em execução",
+          "Confirmados",
+          "Com falhas",
+          "Pendentes",
+        ].map((f) => (
+          <button
+            key={f}
+            type="button"
+            aria-pressed={filter === f}
+            onClick={() => setFilter(f)}
+            className={
+              "rounded border p-3 text-left text-sm " +
+              (filter === f
+                ? "border-stone-900 bg-stone-900 text-white"
+                : "border-stone-300 bg-white")
+            }
+          >
+            <span className="block text-3xl font-bold tabular-nums">
+              {last
+                ? items.filter((p) => f === "Todos" || state(p) === f).length
+                : "—"}
+            </span>
+            {f}
+          </button>
+        ))}
       </div>
       <p className="my-3 text-sm text-stone-600">
         A confirmação exige uma conferência da fonte hoje e uma leitura
@@ -176,11 +314,10 @@ export default function Panel({
           disabled={disabled || !pending}
           onClick={() => act("pending")}
         >
-          Actualizar todos os pendentes{last ? " (" + pending + ")" : ""}
+          Actualizar pendentes e falhas{last ? " (" + pending + ")" : ""}
         </button>
       </div>
       <div aria-live="polite" className="my-4 text-sm">
-        {last && <p>Consulta de {date(last)}</p>}
         {error && <p className="text-red-800">{error}</p>}
         <p className="font-bold">{busy ? "A processar o pedido…" : notice}</p>
       </div>
@@ -265,6 +402,10 @@ export default function Panel({
                         ? "Reposição"
                         : "Actualização"}{" "}
                       pedida em {date(p.job.requested)}
+                      <strong className="block mt-1 tabular-nums">
+                        {p.job.started ? "Desde o início · " : "Em espera · "}
+                        {age(p.job.started || p.job.requested)}
+                      </strong>
                     </dt>
                   </div>
                 )}
