@@ -61,7 +61,15 @@ export type Story = {
   graphics?: string;
 };
 export type Brief = { days: 7 | 14; min: number; max: number };
+export type Assessment = {
+  verdict: "Investigar" | "Confirmar" | "Sem matéria";
+  reason: string;
+  check: string;
+  links: string[];
+  at: string;
+};
 export type Item = Story & {
+  assessment?: Assessment;
   id: string;
   stage: Stage;
   at: string;
@@ -80,6 +88,7 @@ export type Radar = {
     { day: string; packed: string; deferred?: Story[] }
   >;
   scan?: {
+    report?: Record<string, string>;
     details?: Record<
       string,
       {

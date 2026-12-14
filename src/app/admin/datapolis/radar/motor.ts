@@ -97,6 +97,7 @@ export function fresh(point: string, clock = new Date(), days: 7 | 14 = 14) {
 export function eligible(r: Radar, x: Item, clock = new Date()) {
   const s = r.settings;
   return (
+    x.assessment?.verdict !== "Sem matéria" &&
     !x.sent &&
     fresh(x.observed, clock, x.requested ? x.brief?.days : 14) &&
     allowed(s, x) &&
@@ -400,4 +401,63 @@ export function delivered(r: Radar, id: string, message: string) {
       timeZone: "Europe/Lisbon",
     });
   delete r.dispatch;
+}
+
+export function assess(
+  r: Radar,
+  id: string,
+  at: string,
+  a: Omit<NonNullable<Item["assessment"]>, "at">,
+  clock = new Date()
+) {
+  const x = r.items.find((i) => i.id === id);
+  requireValid(
+    x &&
+      r.scan?.at === at &&
+      !r.scan.reviewed &&
+      r.settings.enabled &&
+      r.settings.rules[x.slug]?.alert &&
+      fresh(x.observed, clock, r.scan.days) &&
+      !x.sent &&
+      !r.dispatch?.ids.includes(id)
+  );
+  requireValid(
+    a &&
+      ["Investigar", "Confirmar", "Sem matéria"].includes(a.verdict) &&
+      Array.isArray(a.links) &&
+      a.links.length > 0 &&
+      a.links.length <= 5
+  );
+  const links = sources(a.links);
+  if (a.verdict === "Investigar")
+    requireValid(
+      new Set(links.map((l) => new URL(l).hostname.replace(/^www\./, "")))
+        .size >= 2
+    );
+  x.assessment = {
+    verdict: a.verdict,
+    reason: clean(a.reason, 1400, 30),
+    check: clean(a.check, 900, 15),
+    links,
+    at: clock.toISOString(),
+  };
+}
+export function completeReview(
+  r: Radar,
+  at: string,
+  report: Record<string, string>,
+  clock = new Date()
+) {
+  requireValid(
+    r.scan &&
+      r.scan.at === at &&
+      !r.scan.reviewed &&
+      report &&
+      r.settings.enabled
+  );
+  const coverage: Record<string, string> = {};
+  for (const [k, rule] of Object.entries(r.settings.rules))
+    if (rule.alert) coverage[k] = clean(report[k], 600, 12);
+  r.scan.report = coverage;
+  r.scan.reviewed = clock.toISOString();
 }

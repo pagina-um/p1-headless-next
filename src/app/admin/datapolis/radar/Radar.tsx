@@ -123,10 +123,25 @@ export default function Panel({ names }: { names: Record<string, string> }) {
         .toLowerCase()
         .includes(search.toLowerCase().trim())
   );
+  const priority = (verdict?: string) =>
+    verdict === "Investigar"
+      ? 3
+      : verdict === "Confirmar"
+        ? 2
+        : verdict === "Sem matéria"
+          ? 0
+          : 1;
   if (scope === "recent")
     visible.sort(
-      (a, b) => b.score - a.score || b.observed.localeCompare(a.observed)
+      (a, b) =>
+        priority(b.assessment?.verdict) - priority(a.assessment?.verdict) ||
+        b.score - a.score ||
+        b.observed.localeCompare(a.observed)
     );
+  const shortlist = visible
+    .filter((x) => x.assessment?.verdict !== "Sem matéria")
+    .filter((x, i, arr) => arr.findIndex((y) => y.slug === x.slug) === i)
+    .slice(0, 6);
   const change = (x: Partial<Settings>) => setEdit({ ...edit, ...x });
   function navigate(to: string) {
     if (dirty && !window.confirm("Sair sem guardar as alterações?")) return;
@@ -199,7 +214,7 @@ export default function Panel({ names }: { names: Record<string, string> }) {
         <>
           <section className="mb-5 rounded border border-stone-300 bg-white p-4">
             <h2 className="font-serif text-2xl font-bold">
-              Pesquisa de alertas
+              Pesquisa de investigação
             </h2>
             <p className="my-2 text-sm">
               Escolha o prazo para factos novos ou alterações de séries
@@ -228,7 +243,7 @@ export default function Panel({ names }: { names: Record<string, string> }) {
                 disabled={busy || !data.settings.enabled || selected === 0}
                 onClick={() => load({ action: "scan", days })}
               >
-                Pesquisar alertas agora
+                Pesquisar agora
               </button>
             </div>
             <p className="mt-3 text-sm">
@@ -241,7 +256,8 @@ export default function Panel({ names }: { names: Record<string, string> }) {
                 Última pesquisa · {date(data.scan.at)} · menos de{" "}
                 {data.scan.days} dias · {data.scan.added} novas pistas ·{" "}
                 {data.scan.checked - data.scan.gaps.length} de{" "}
-                {data.scan.checked} bases com leitura confirmada.
+                {data.scan.checked} bases com leitura dos indicadores indicados
+                abaixo.
                 {data.scan.gaps.length > 0 && (
                   <details>
                     <summary className="cursor-pointer">
@@ -265,6 +281,11 @@ export default function Panel({ names }: { names: Record<string, string> }) {
                         return (
                           <div key={k} className="border-t py-2">
                             <strong>{names[k]}</strong>
+                            {data.scan?.report?.[k] && (
+                              <p className="my-1 border-l-2 border-red-800 pl-2">
+                                {data.scan.report[k]}
+                              </p>
+                            )}
                             {data.scan?.gaps.includes(k) && (
                               <span className="text-red-800">
                                 {" "}
@@ -292,13 +313,44 @@ export default function Panel({ names }: { names: Record<string, string> }) {
                 )}
                 <p>
                   {data.scan.reviewed
-                    ? "Revisão da rotina concluída em " +
+                    ? "Revisão editorial concluída em " +
                       date(data.scan.reviewed)
-                    : "Revisão da rotina pendente."}
+                    : "Análise automática disponível. A revisão das fontes fica a cargo da próxima execução da Central."}
                 </p>
               </div>
             )}
           </section>
+          {scope === "recent" && shortlist.length > 0 && (
+            <section className="mb-6 border-y-2 border-stone-900 py-4">
+              <h2 className="font-serif text-2xl font-bold">
+                O que merece investigação?
+              </h2>
+              <p className="mb-3 text-sm">
+                Até seis temas de bases distintas, por prioridade. A pontuação
+                automática serve para ordenar as pistas.
+              </p>
+              {shortlist.map((x) => (
+                <div key={x.id} className="break-words border-t py-3">
+                  <p className="text-sm font-bold text-red-800">
+                    {names[x.slug]} · {x.assessment?.verdict ?? "Por verificar"}
+                  </p>
+                  <a
+                    className="font-serif text-xl font-bold underline"
+                    href={"#pista-" + x.id}
+                  >
+                    {x.headline}
+                  </a>
+                  <p className="mt-1 text-sm">
+                    {x.assessment?.reason ??
+                      x.facts.slice(0, 270) + (x.facts.length > 270 ? "…" : "")}
+                  </p>
+                  <p className="mt-1 text-sm italic">
+                    {x.assessment?.check ?? x.context}
+                  </p>
+                </div>
+              ))}
+            </section>
+          )}
           <p className="mb-3 text-sm">
             Escolha os alertas e a extensão de cada texto no estilo de Pedro
             Almeida Vieira. Para pedir um número exacto de caracteres, indique o
@@ -366,6 +418,7 @@ export default function Panel({ names }: { names: Record<string, string> }) {
               range.min <= range.max;
             return (
               <article
+                id={"pista-" + x.id}
                 key={x.id}
                 className="my-5 break-words rounded border border-stone-300 bg-white p-4 sm:p-6"
               >
@@ -407,6 +460,8 @@ export default function Panel({ names }: { names: Record<string, string> }) {
                 </p>
                 <h2 className="font-serif text-2xl font-bold">{x.headline}</h2>
                 {[
+                  [x.assessment?.verdict ?? "Avaliação", x.assessment?.reason],
+                  ["Verificação editorial", x.assessment?.check],
                   ["O que mudou", x.facts],
                   ["Interesse jornalístico", x.context],
                   ["Cruzamento de fontes", x.corroboration],
@@ -422,7 +477,9 @@ export default function Panel({ names }: { names: Record<string, string> }) {
                     )
                 )}
                 <div className="my-4 flex flex-wrap gap-3">
-                  {x.links.map((link, i) => (
+                  {Array.from(
+                    new Set([...x.links, ...(x.assessment?.links ?? [])])
+                  ).map((link, i) => (
                     <a
                       key={i}
                       href={link}

@@ -6,6 +6,9 @@ import { defaults, types } from "../../src/app/admin/datapolis/radar/modelo.ts";
 import { access } from "../../src/app/admin/datapolis/radar/arquivo.ts";
 import {
   admit,
+  assess,
+  completeReview,
+  fresh,
   eligible,
   confirm,
   writeDraft,
@@ -69,11 +72,57 @@ async function main() {
       };
     });
   }
+  if (cmd.action === "leads")
+    return withRadar((r) => {
+      if (!r.scan || r.scan.at !== cmd.at || !r.settings.enabled)
+        throw Error("conflict");
+      return r.items
+        .filter(
+          (x) =>
+            r.settings.rules[x.slug]?.alert &&
+            fresh(x.observed, new Date(), r.scan.days) &&
+            !x.sent &&
+            !["Publicado", "Arquivar", "Descartar"].includes(x.stage) &&
+            (!cmd.slug || x.slug === cmd.slug)
+        )
+        .map(
+          ({
+            id,
+            slug,
+            headline,
+            facts,
+            context,
+            links,
+            observed,
+            period,
+            basis,
+            assessment,
+            requested,
+          }) => ({
+            id,
+            slug,
+            headline,
+            facts,
+            context,
+            links,
+            observed,
+            period,
+            basis,
+            assessment,
+            requested,
+          })
+        );
+    });
+  if (cmd.action === "assess")
+    return withRadar((r) => {
+      assess(r, cmd.id, cmd.at, cmd.assessment);
+      return "assessed";
+    }, true);
   if (cmd.action === "reviewed")
     return withRadar((r) => {
       if (!r.scan || r.scan.at !== cmd.at || r.scan.reviewed)
         throw Error("conflict");
-      r.scan.reviewed = new Date().toISOString();
+      completeReview(r, cmd.at, cmd.report);
       return "reviewed";
     }, true);
   if (cmd.action === "pending")

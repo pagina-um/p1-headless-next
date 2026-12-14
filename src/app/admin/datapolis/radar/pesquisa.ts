@@ -1,3 +1,4 @@
+import { tradicional } from "@/projectos/ortografia/grafia";
 import { inspect } from "./fontes";
 import { analyse } from "./analise";
 import { createHash } from "node:crypto";
@@ -9,7 +10,7 @@ import { Store, type State } from "../estado";
 import { admit, fresh } from "./motor";
 import { types, type Story, type Radar } from "./modelo";
 
-const tidy = (s: string) => s.replace(/\s+/g, " ").trim();
+const tidy = (s: string) => tradicional(s).replace(/\s+/g, " ").trim();
 export function discover(
   rows: { slug: string; state: State }[],
   days: 7 | 14,
@@ -63,6 +64,87 @@ export function discover(
     };
     if (publicData[slug]?.length) {
       const entries = publicData[slug];
+      if (slug === "atlas-da-mortalidade") {
+        type Watch = {
+          group: string;
+          label: string;
+          url: string;
+          rows: [string, [number, number, number, number, boolean] | null][];
+        };
+        const checks = (entries as Watch[]).map((x) => {
+          const valid = x.rows.filter(
+            ([d, v]) =>
+              recent(d) &&
+              v &&
+              Number.isFinite(v[0]) &&
+              Number.isFinite(v[1]) &&
+              typeof v[4] === "boolean"
+          );
+          return {
+            ...x,
+            valid,
+            flags: valid.filter(([, v]) => v?.[4] === true),
+          };
+        });
+        const national = checks.find((x) => x.group === "national");
+        for (const group of ["national", "region", "age"]) {
+          const signals = checks
+            .filter((x) => x.group === group && x.flags.length)
+            .sort((a, b) => b.flags.length - a.flags.length);
+          if (!signals.length) continue;
+          const primary = signals[0];
+          const [date, values] = primary.flags.at(-1)!;
+          const summary = signals
+            .map(
+              (x) =>
+                x.label +
+                " (" +
+                x.flags.length +
+                " em " +
+                x.valid.length +
+                " dias)"
+            )
+            .join(", ");
+          const contrast =
+            national?.valid.length && group !== "national"
+              ? " No conjunto do país, a fonte assinalou " +
+                national.flags.length +
+                " em " +
+                national.valid.length +
+                " dias com dados."
+              : "";
+          suggest(
+            "evm-" + group + "-" + days + "-" + date + "-" + values![0],
+            date,
+            "Variação anormal",
+            group === "national"
+              ? "Mortalidade · sinal de excesso em " +
+                  primary.flags.length +
+                  " dia(s) em Portugal"
+              : "Mortalidade · verificar sinais por " +
+                  (group === "region" ? "região" : "idade") +
+                  " em " +
+                  primary.label,
+            "Dias com sinal de excesso na vigilância oficial · " +
+              summary +
+              ". Em " +
+              date +
+              ", " +
+              primary.label +
+              " registou " +
+              values![0] +
+              " óbitos, para uma estimativa de " +
+              values![1].toLocaleString("pt-PT") +
+              "." +
+              contrast,
+            "O sinal persiste depois de completados os registos? Que diferença existe face às mesmas semanas dos anos anteriores?",
+            "Dados provisórios. Conferir os limiares e a cobertura geográfica. Os grupos etários sobrepõem-se. O sinal não identifica uma causa.",
+            "Conferir a classificação e os valores esperados na tabela original, comparar com o SICO e pedir esclarecimentos à DGS.",
+            [20, group === "national" ? 20 : 16, 17, 12, 19],
+            primary.url
+          );
+        }
+      }
       if (slug === "deliberacoes-erc") {
         const decisions = entries as {
           id: string;
@@ -76,8 +158,8 @@ export function discover(
             (x) =>
               recent(x.data) &&
               Array.isArray(x.sentido) &&
-              /incumprimento|contra.ordena|coima|sanção|condena/i.test(
-                x.sentido.join(" ")
+              /incumprimento|contra.ordena|coima|sanção|condena|pluralismo|isenção|transparência|publicidade|independência/i.test(
+                x.sentido.join(" ") + " " + x.titulo
               )
           )
           .slice(0, 5)) {
@@ -112,10 +194,8 @@ export function discover(
           .filter(
             (x) =>
               recent(x[1]) &&
-              /favorável/i.test(x[8]) &&
-              !/desfavorável/i.test(x[8]) &&
-              /contrat|despesa|auditoria|subven|remunera|financi|concurso|saúde/i.test(
-                x[6]
+              /contrat|despesa|auditoria|subven|remunera|financi|concurso|saúde|polícia|inquérito|disciplinar|ambiente|imigra|segredo|ministério|autarqui|hospital|gabinete/i.test(
+                [x[5], x[6]].join(" ")
               )
           )
           .slice(0, 5)) {
@@ -126,7 +206,7 @@ export function discover(
             "Acesso a documentos · " + x[5],
             "Parecer " + x[2] + " · " + x[8] + ". " + x[6],
             "Que informação foi pedida e que documentos foram entregues depois do parecer?",
-            "Um parecer favorável não prova uma recusa posterior nem a existência de irregularidades.",
+            "O parecer não prova que os documentos tenham sido entregues ou que existam irregularidades.",
             "Conferir o parecer e apurar se a entidade facultou os documentos.",
             [17, 13, 16, 14, 18]
           );
@@ -227,7 +307,7 @@ export function discover(
       const events = cases
         .filter((x) => x.datePrecision === "day" && recent(x.date))
         .sort((a, b) => b.date!.localeCompare(a.date!));
-      for (const x of events.slice(0, 8)) {
+      for (const x of events.slice(0, 15)) {
         suggest(
           x.id,
           x.date!,
@@ -245,23 +325,99 @@ export function discover(
     }
     if (slug === "natal-em-contas") {
       const dated = contracts
-        .filter((c) => recent(c.signed) && Number(c.amount) > 0)
+        .filter((c) => recent(c.published) && Number(c.amount) > 0)
         .sort((a, b) => Number(b.amount) - Number(a.amount));
       const total = dated.reduce((n, x) => n + Number(x.amount), 0);
-      for (const c of dated.slice(0, 3)) {
-        const share = Math.round((Number(c.amount) * 100) / total);
-        if (Number(c.amount) < 5000000 && (dated.length < 3 || share < 20))
+      const suppliers = new Map<string, typeof dated>();
+      for (const c of dated)
+        if (c.supplier && /ajuste directo|ajuste direto/i.test(c.procedure)) {
+          const k = c.supplier
+            .toLocaleLowerCase("pt")
+            .replace(/[^a-z0-9À-ÿ]/g, "");
+          if (k.length < 4) continue;
+          if (!suppliers.has(k)) suppliers.set(k, []);
+          suppliers.get(k)!.push(c);
+        }
+      for (const group of Array.from(suppliers.values())) {
+        if (group.length < 2) continue;
+        group.sort((a, b) => b.published!.localeCompare(a.published!));
+        const c = group[0];
+        const sum = group.reduce((n, x) => n + Number(x.amount), 0);
+        if (sum < 1500000 && group.length < 3) continue;
+        suggest(
+          "ajustes-" +
+            group
+              .map((x) => x.id)
+              .sort()
+              .join("-"),
+          c.published!,
+          "Concentração",
+          c.supplier + " · " + group.length + " ajustes directos",
+          "Os ajustes publicados no período totalizam " +
+            (sum / 100).toLocaleString("pt-PT", {
+              style: "currency",
+              currency: "EUR",
+            }) +
+            ". " +
+            group
+              .map(
+                (x) =>
+                  x.buyer +
+                  " · BASE " +
+                  x.id +
+                  " · " +
+                  x.published +
+                  " · " +
+                  (Number(x.amount) / 100).toLocaleString("pt-PT") +
+                  " € · " +
+                  x.subject
+              )
+              .join(". "),
+          "Quem contratou o fornecedor, para que serviços e com que concorrência nos anos anteriores?",
+          "A repetição de um nome não demonstra fraccionamento. Confirmar o NIF, a autonomia das prestações e as datas.",
+          "Conferir cada ficha no BASE e pedir as consultas ao mercado, os cadernos de encargos e as facturas.",
+          [19, 17, 17, 15, 19],
+          c.baseUrl
+        );
+      }
+      let featured = 0;
+      for (const c of dated) {
+        const unusual =
+          /bolos?.rei|cabaz|publicidade|consultoria|comunicaç|prémio|brinde|oferta/i.test(
+            c.subject
+          ) && Number(c.amount) >= 1000000;
+        const lag = c.signed
+          ? (Date.parse(c.published!) - Date.parse(c.signed)) / 86400000
+          : 0;
+        if (
+          featured >= 9 ||
+          (!unusual && lag < 30 && featured >= 4) ||
+          (!unusual && lag >= 30 && Number(c.amount) < 1000000)
+        )
           continue;
+        const share = Math.round((Number(c.amount) * 100) / total);
+        if (
+          !unusual &&
+          lag < 30 &&
+          Number(c.amount) < 5000000 &&
+          (dated.length < 3 || share < 20)
+        )
+          continue;
+        featured++;
         const price = (Number(c.amount) / 100).toLocaleString("pt-PT", {
           style: "currency",
           currency: "EUR",
         });
         suggest(
           c.id,
-          c.signed!,
+          c.published!,
           "Despesa pública",
-          c.buyer + " · contrato de " + price,
-          c.subject +
+          c.buyer + " · " + price + " · " + c.subject,
+          "Publicação no BASE em " +
+            c.published +
+            (c.signed ? " · assinatura em " + c.signed : "") +
+            ". " +
+            c.subject +
             ". Entidade adjudicatária · " +
             c.supplier +
             ". Procedimento · " +
@@ -269,7 +425,13 @@ export function discover(
             ". Preço contratual · " +
             price +
             ".",
-          "Como se compara o preço com contratos semelhantes dos anos anteriores?",
+          lag >= 30
+            ? "Decorreram " +
+                lag +
+                " dias entre assinatura e publicação. Quando começou a execução e quando foi feito o primeiro pagamento?"
+            : unusual
+              ? "Quanto custou cada unidade e como se compara com compras semelhantes de outras autarquias?"
+              : "Como se compara o preço com contratos semelhantes dos anos anteriores?",
           "O preço global pode abranger várias iniciativas. Não equivale à despesa exclusiva de Natal nem ao montante pago.",
           "Conferir as peças, a execução e outras adjudicações ao mesmo fornecedor.",
           [17, Number(c.amount) >= 10000000 ? 19 : 15, 15, 14, 17],

@@ -106,3 +106,23 @@ test("a seven-day search does not hide a changed edition in a later fortnight se
   expect(analyse(r, slug, feed(), state, 7, clock).stories).toHaveLength(0);
   expect(analyse(r, slug, feed(), state, 14, clock).stories).toHaveLength(1);
 });
+test("a statistical release is separate from the quarter it covers and respects the strict cut-off", () => {
+  const f = feed();
+  const code = "memoria-estatistica-portugal";
+  f.series[0].points = [
+    ["2024-Q1", 1],
+    ["2024-Q2", 20],
+    ["2025-Q1", 200],
+    ["2025-Q2", 50],
+  ];
+  f.series[0].updated = "2026-12-01";
+  const report = analyse(base(), code, f, { history: [] }, 14, clock);
+  expect(report.stories[0]).toMatchObject({
+    period: "2024-Q2 a 2025-Q2",
+    observed: "2026-12-01",
+  });
+  f.series[0].updated = "2026-11-30";
+  expect(
+    analyse(base(), code, f, evidence("2026-12-10"), 14, clock).stories
+  ).toHaveLength(0);
+});
