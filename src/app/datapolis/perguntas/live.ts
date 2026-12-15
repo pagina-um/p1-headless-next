@@ -14,15 +14,18 @@ const mortality: Entry = {
 };
 
 export function withLiveEntries(c: Catalogue): Catalogue {
-  if (!c.projects.some((p) => p.slug === mortality.project)) return c;
   const previous = c.entries.find(
     (e) => e.project === mortality.project && e.title === mortality.title
   );
   return {
     ...c,
     entries: [
-      ...c.entries.filter((e) => e !== previous),
-      { ...mortality, id: previous?.id ?? mortality.id },
+      ...c.entries.filter((e) => e !== previous).map((e): Entry => {
+        if (e.project === "natal-em-contas" && e.id === "contratos") return { ...e, live: "natal" };
+        if (e.project === "casos-de-politica" && e.id === "processos") return { ...e, live: "casos" };
+        return e;
+      }),
+      ...(c.projects.some((p) => p.slug === mortality.project) ? [{ ...mortality, id: previous?.id ?? mortality.id }] : []),
     ],
   };
 }
@@ -56,6 +59,14 @@ export function decodeMortality(input: unknown): [string, number][] {
 }
 
 export async function readLiveDatum(entry: Entry): Promise<Datum> {
+  if (entry.live === "natal" && entry.project === "natal-em-contas" && entry.id === "contratos") {
+    const { records } = await import("../../projectos/natal-em-contas/archive");
+    return { ...entry, rows: records.map((r) => [r.subject, r.published || null, r.buyer, r.supplier, r.places.join(" · "), r.category, r.amount == null ? null : r.amount / 100, r.seasonAmount == null ? null : r.seasonAmount / 100, "https://paginaum.pt/projectos/natal-em-contas/contratos/" + encodeURIComponent(r.routeKey)]), source: "https://paginaum.pt/projectos/natal-em-contas", note: "Arquivo integral publicado de Natal em Contas, incluindo registos em apuramento. O preço contratual pode abranger várias épocas; a parcela da quadra só tem valor quando está documentada." };
+  }
+  if (entry.live === "casos" && entry.project === "casos-de-politica" && entry.id === "processos") {
+    const { records } = await import("../../projecto/casos-de-politica/_lib/data");
+    return { ...entry, rows: records.map((r) => [r.title, r.date || String(r.year || ""), r.court, r.phase, r.status, r.summary, "https://paginaum.pt/projecto/casos-de-politica/casos/" + encodeURIComponent(r.id)]), source: "https://paginaum.pt/projecto/casos-de-politica", note: "Registos editoriais da edição publicada. A situação processual corresponde à informação documentada no arquivo." };
+  }
   if (entry.live !== "mortalidade" || entry.project !== mortality.project)
     throw Error("Unknown live adapter");
   const response = await fetch(source, {
