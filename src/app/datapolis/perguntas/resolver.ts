@@ -246,6 +246,10 @@ function table(d: Datum, p: Plan): Result {
     insufficient(
       "Não encontrei registos deste indicador com os filtros pedidos. Tenta outro nome ou período."
     );
+  if (d.live === "associacoes" && !["listar", "contar"].includes(p.op) && new Set(rows.map((r) => r[2])).size !== 1)
+    insufficient("Indica um único indicador financeiro para comparar valores das associações.");
+  if (d.live === "associacoes" && p.op === "somar")
+    insufficient("A soma dos valores das associações pode misturar exercícios ou rubricas contabilísticas. Indica uma comparação ou um valor específico.");
   const col = p.column,
     metric = cols[col],
     label = metric?.[0] ?? d.title,
@@ -459,7 +463,7 @@ export async function resolvePlan(plan: Plan): Promise<Proof> {
     project: project.title,
     projectHref: project.href,
     edition: c.edition,
-    date: d.live === "mortalidade" ? new Date().toISOString().slice(0, 10) : c.date,
+    date: d.live ? new Date().toISOString().slice(0, 10) : c.date,
     href: "/datapolis/evidencia?v=" + c.edition + "&q=" + encodePlan(p),
   };
 }
