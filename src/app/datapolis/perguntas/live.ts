@@ -3,6 +3,22 @@
 import type { Catalogue, Datum, Entry, Plan } from "./modelo";
 
 const source = "https://observatorio-mortalidade-sico.pav-1969.chatgpt.site/api/edicao";
+// Extend this catalogue only with known, documented public source contracts.
+const publicTables: Record<string, { kind: NonNullable<Entry["live"]>; source: string }> = {
+  "pareceres-cada/pareceres": { kind: "cada", source: "https://pagina-um-pareceres-cada.pav-1969.chatgpt.site/indice.json" },
+  "deliberacoes-erc/decisoes": { kind: "erc", source: "https://arquivo-deliberacoes-erc.pav-1969.chatgpt.site/dados/indice.json" },
+  "patrimonio-publico-doado/cedencias": { kind: "patrimonio", source: "https://patrimonio-publico-doado.pav-1969.chatgpt.site/data/arquivo.json" },
+  "atlas-associacoes-ambiente/contas-integrais": { kind: "associacoes", source: "https://atlas-associacoes-ambiente.pav-1969.chatgpt.site/data.json" },
+};
+const associationAccounts: Entry = {
+  project: "atlas-associacoes-ambiente",
+  id: "contas-integrais",
+  kind: "table",
+  title: "Indicadores das contas das associações de ambiente",
+  columns: [["Associação", "text", ""], ["Ano", "date", ""], ["Indicador", "text", ""], ["Valor", "number", "€"]],
+  terms: "Forum Ambiente receitas gastos despesas pessoal contas subvenções resultados associações",
+  live: "associacoes",
+};
 const mortality: Entry = {
   project: "atlas-da-mortalidade",
   id: "obitos-diarios-portugal",
@@ -23,9 +39,11 @@ export function withLiveEntries(c: Catalogue): Catalogue {
       ...c.entries.filter((e) => e !== previous).map((e): Entry => {
         if (e.project === "natal-em-contas" && e.id === "contratos") return { ...e, live: "natal" };
         if (e.project === "casos-de-politica" && e.id === "processos") return { ...e, live: "casos" };
-        return e;
+        const direct = publicTables[e.project + "/" + e.id];
+        return direct ? { ...e, live: direct.kind } : e;
       }),
       ...(c.projects.some((p) => p.slug === mortality.project) ? [{ ...mortality, id: previous?.id ?? mortality.id }] : []),
+      ...(c.projects.some((p) => p.slug === associationAccounts.project) && !c.entries.some((e) => e.project === associationAccounts.project && e.id === associationAccounts.id) ? [associationAccounts] : []),
     ],
   };
 }
@@ -58,7 +76,79 @@ export function decodeMortality(input: unknown): [string, number][] {
   return result;
 }
 
+async function readPublic(url: string): Promise<unknown> {
+  const response = await fetch(url, { cache: "no-store", redirect: "error", signal: AbortSignal.timeout(12000) });
+  if (!response.ok || !response.body) throw Error("Public source unavailable");
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > 32000000) {
+      await reader.cancel();
+      throw Error("Public edition too large");
+    }
+    chunks.push(value);
+  }
+  return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+}
+function textCell(v: unknown) {
+  return typeof v === "string" ? v : null;
+}
+function joined(v: unknown) {
+  return Array.isArray(v) ? v.filter((x) => typeof x === "string").join(" · ") : textCell(v);
+}
+function finiteCell(v: unknown) {
+  return typeof v === "number" && Number.isFinite(v) ? v : null;
+}
+export function decodePublicRows(kind: Entry["live"], data: unknown): Datum["rows"] {
+  if (kind === "cada") {
+    if (!Array.isArray(data) || !data.length || !data.every((r) => Array.isArray(r) && r.length >= 9))
+      throw Error("Invalid CADA edition");
+    return data.map((r) => [textCell(r[0]), textCell(r[1]), textCell(r[2]), joined(r[5]), joined(r[6]), joined(r[8])]);
+  }
+  if (kind === "erc") {
+    if (!Array.isArray(data) || !data.length || !data.every((r) => typeof r?.titulo === "string" && typeof r.data === "string"))
+      throw Error("Invalid ERC edition");
+    return data.map((r) => [r.titulo, r.data, textCell(r.ref), joined(r.ocs), joined(r.topico), joined(r.sentido)]);
+  }
+  if (kind === "patrimonio") {
+    const records = (data as { records?: Record<string, unknown>[] })?.records;
+    if (!Array.isArray(records) || !records.length || !records.every((r) => r && /^\d{4}$/.test(String(r.year))))
+      throw Error("Invalid public property edition");
+    return records.map((r) => [textCell(r.recipient), String(r.year), textCell(r.donor), textCell(r.purpose), typeof r.cents === "number" && Number.isFinite(r.cents) ? r.cents / 100 : null]);
+  }
+  if (kind === "associacoes") {
+    const orgs = (data as { orgs?: { name: string; short?: string; metrics?: { metricLabel: string; year: number; value: number }[] }[] })?.orgs;
+    if (!Array.isArray(orgs) || !orgs.length || !orgs.every((o) => typeof o.name === "string"))
+      throw Error("Invalid association edition");
+    const rows: Datum["rows"] = [];
+    for (const o of orgs) {
+      for (const m of o.metrics ?? []) {
+        if (typeof m.metricLabel !== "string" || !/^\d{4}$/.test(String(m.year)))
+          throw Error("Invalid association indicator");
+        rows.push([o.name, String(m.year), m.metricLabel, finiteCell(m.value)]);
+      }
+    }
+    if (!rows.length) throw Error("Empty association accounts");
+    return rows;
+  }
+  throw Error("Unknown public table");
+}
 export async function readLiveDatum(entry: Entry): Promise<Datum> {
+  const direct = publicTables[entry.project + "/" + entry.id];
+  if (direct && direct.kind === entry.live) {
+    return {
+      ...entry,
+      rows: decodePublicRows(entry.live, await readPublic(direct.source)),
+      source: direct.source,
+      note: entry.live === "associacoes"
+        ? "Indicadores financeiros por associação, exercício e medida. Não somar indicadores diferentes nem tratar dados ausentes como zero."
+        : "Registos da edição pública consultada directamente. A tabela é consultada de novo quando aberta e pode reflectir correcções posteriores.",
+    };
+  }
   if (entry.live === "natal" && entry.project === "natal-em-contas" && entry.id === "contratos") {
     const { records } = await import("../../projectos/natal-em-contas/archive");
     return { ...entry, rows: records.map((r) => [r.subject, r.published || null, r.buyer, r.supplier, r.places.join(" · "), r.category, r.amount == null ? null : r.amount / 100, r.seasonAmount == null ? null : r.seasonAmount / 100, "https://paginaum.pt/projectos/natal-em-contas/contratos/" + encodeURIComponent(r.routeKey)]), source: "https://paginaum.pt/projectos/natal-em-contas", note: "Arquivo integral publicado de Natal em Contas, incluindo registos em apuramento. O preço contratual pode abranger várias épocas; a parcela da quadra só tem valor quando está documentada." };
@@ -69,26 +159,7 @@ export async function readLiveDatum(entry: Entry): Promise<Datum> {
   }
   if (entry.live !== "mortalidade" || entry.project !== mortality.project)
     throw Error("Unknown live adapter");
-  const response = await fetch(source, {
-    cache: "no-store",
-    redirect: "error",
-    signal: AbortSignal.timeout(12000),
-  });
-  if (!response.ok || !response.body) throw Error("Mortality source unavailable");
-  const reader = response.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.length;
-    if (size > 32000000) {
-      await reader.cancel();
-      throw Error("Mortality edition too large");
-    }
-    chunks.push(value);
-  }
-  const rows = decodeMortality(JSON.parse(Buffer.concat(chunks).toString("utf8")));
+  const rows = decodeMortality(await readPublic(source));
   return {
     id: entry.id,
     kind: "series",
@@ -96,7 +167,7 @@ export async function readLiveDatum(entry: Entry): Promise<Datum> {
     unit: entry.unit,
     rows,
     source,
-    note: "SICO · óbitos diários em Portugal, todas as causas e idades. Consulta directa da série integral da edição pública do Atlas da Mortalidade. Os dias sem valor publicado não são tratados como zero.",
+    note: "SICO · óbitos diários em Portugal, todas as causas e idades. Consulta directa da série integral da edição pública do Atlas da Mortalidade. Os dias sem valor publicado não são tratados como zero. A tabela é consultada de novo quando aberta e pode reflectir correcções posteriores.",
     live: "mortalidade",
   };
 }
