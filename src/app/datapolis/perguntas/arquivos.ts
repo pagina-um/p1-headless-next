@@ -1,3 +1,4 @@
+import { socialBook } from "./imigracao";
 import { fold, type Cell, type Column, type Entry, type Plan } from "./modelo";
 
 import { createHash } from "node:crypto";
@@ -447,12 +448,7 @@ export function archives({ json, bytes, origin }: Input) {
               rows: { key: string[]; values: (number | null)[] }[];
             }[];
           };
-          const d = (
-              await json<Record<string, Book>>(
-                slug,
-                "/dados/seguranca-social.json"
-              )
-            )[freq],
+          const d = (await socialBook<Record<string, Book>>(json))[freq],
             q = d.tables.find((t) => t.id === id)!;
           check(q && q.unit === (unit === "€" ? "EUR" : "pessoas"));
           const rows: Cell[][] = [];
