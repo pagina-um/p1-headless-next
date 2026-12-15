@@ -1,7 +1,7 @@
 // Read-only federation of registered public sources. No model-supplied URLs,
 // arbitrary SQL, private datasets or execution of downloaded JavaScript.
 import { gunzipSync } from "node:zlib";
-import { priorityCatalogue, economicEntry, readEconomic } from "./prioritarios";
+import { priorityCatalogue, economicEntry, readEconomic, discoverEconomic } from "./prioritarios";
 import { discoverStatistics, statisticalEntry, readStatistics, StatisticalScope } from "./estatistica";
 import { admissionEntries, admissionEntry, readAdmissions } from "./internamentos";
 import { catalog } from "../../admin/datapolis/catalogo";
@@ -275,8 +275,8 @@ async function manifests() {
   return discovery;
 }
 export async function withFederatedEntries(c:Catalogue):Promise<Catalogue>{
-  const [remote,statistical]=await Promise.all([manifests(),discoverStatistics(json)]);
-  const extra=[...adapters,...remote].map(a=>a.entry).concat(statistical,admissionEntries);
+  const [remote,statistical,economic]=await Promise.all([manifests(),discoverStatistics(json),discoverEconomic(c,json)]);
+  const extra=[...adapters,...remote].map(a=>a.entry).concat(statistical,admissionEntries,economic);
   const projects=PROJECTOS.map(p=>({slug:p.slug,title:p.title,href:projectoHref(p)}));
   const keys=new Set(extra.map(e=>e.project+"/"+e.id));
   const current=new Set(projects.map(p=>p.slug));
