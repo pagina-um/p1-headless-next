@@ -102,7 +102,7 @@ async function timeSeries(d: Datum, p: Plan, other?: Datum): Promise<Result> {
   const pts = observed(d, p);
   if (!pts.length)
     insufficient(
-      "A série não tem observações no período indicado. Escolhe outro período."
+      "Não encontrei observações no período pedido na série consultada. A fonte original poderá ter outros quadros ou períodos."
     );
   const first = pts[0],
     last = pts[pts.length - 1],
@@ -453,7 +453,7 @@ export async function resolvePlan(plan: Plan): Promise<Proof> {
     project: project.title,
     projectHref: project.href,
     edition: c.edition,
-    date: d.live ? new Date().toISOString().slice(0, 10) : c.date,
+    date: d.live === "mortalidade" ? new Date().toISOString().slice(0, 10) : c.date,
     href: "/datapolis/evidencia?v=" + c.edition + "&q=" + encodePlan(p),
   };
 }
