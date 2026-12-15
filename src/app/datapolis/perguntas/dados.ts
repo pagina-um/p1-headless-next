@@ -2,8 +2,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { gunzip } from "node:zlib";
 import { promisify } from "node:util";
-import type { Catalogue, Datum, Entry, Cell } from "./modelo";
+import type { Catalogue, Datum, Entry, Cell, Plan } from "./modelo";
 import { withLiveEntries, readLiveDatum } from "./live";
+import { withFederatedEntries, readFederated } from "./federados";
 
 const unpack = promisify(gunzip);
 async function read<T>(name: string): Promise<T> {
@@ -14,10 +15,11 @@ async function read<T>(name: string): Promise<T> {
 }
 let catalogue: Promise<Catalogue> | undefined;
 export function getCatalogue() {
-  return (catalogue ??= read<Catalogue>("catalogo").then(withLiveEntries).catch((error) => {
+  const base = (catalogue ??= read<Catalogue>("catalogo").then(withLiveEntries).catch((error) => {
     catalogue = undefined;
     throw error;
   }));
+  return base.then(withFederatedEntries);
 }
 const books = new Map<string, Promise<Map<string, Datum>>>();
 let places: Promise<Record<string, [string, string, string]>> | undefined;
@@ -70,10 +72,11 @@ async function population(def: Datum): Promise<Datum> {
   }
   return { ...def, rows };
 }
-export async function getDatum(entry: Entry) {
+export async function getDatum(entry: Entry, plan: Plan) {
   const c = await getCatalogue();
   if (!c.projects.some((p) => p.slug === entry.project))
     throw Error("Base desconhecida.");
+  if (entry.live === "federado") return readFederated(entry, plan);
   if (entry.live) return readLiveDatum(entry);
   let book = books.get(entry.project);
   if (!book) {
