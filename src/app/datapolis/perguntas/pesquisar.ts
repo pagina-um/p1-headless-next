@@ -42,7 +42,8 @@ let searchIndex:
   | { version: string; docs: Doc[]; freq: Map<string, number> }
   | undefined;
 function index(c: Catalogue) {
-  if (searchIndex?.version === c.edition) return searchIndex;
+  const version = c.edition + "/" + c.entries.map(e => e.project + "/" + e.id + "/" + e.title).join("|");
+  if (searchIndex?.version === version) return searchIndex;
   const titles = new Map(c.projects.map((p) => [p.slug, p.title]));
   const freq = new Map<string, number>();
   const docs = c.entries.map((e) => {
@@ -62,7 +63,7 @@ function index(c: Catalogue) {
       title: fold(e.title),
     };
   });
-  return (searchIndex = { version: c.edition, docs, freq });
+  return (searchIndex = { version, docs, freq });
 }
 export function candidates(c: Catalogue, q: string) {
   const { docs, freq } = index(c),
@@ -109,6 +110,7 @@ export function candidates(c: Catalogue, q: string) {
       )
         score -= 2;
       if (d.e.kind === "table" && d.e.columns) score += matches ? 0.4 : 0;
+      if (matches && d.e.live) score += 1.5;
       return { e: d.e, score: matches || exact ? score : 0 };
     })
     .filter((x) => x.score > 0)
