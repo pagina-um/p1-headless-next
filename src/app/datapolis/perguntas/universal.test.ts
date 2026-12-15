@@ -129,6 +129,43 @@ real("Public edition integration", () => {
     });
     expect(joined.rows[0].slice(1)).toEqual([308538.234, 308538.234]);
   }, 220000);
+  test("retains fiscal rounding, budget lines, film grants and missing values in the original editions", async () => {
+    const plan: Plan = {
+      project: "beneficios-fiscais-portugal",
+      id: "beneficiarios",
+      op: "somar",
+      column: 3,
+      from: "2010",
+      to: "2010",
+      filters: [],
+      other: "",
+      otherProject: "",
+    };
+    const at = await resolvePlan(plan);
+    expect(at.rows).toHaveLength(10834);
+    expect(at.sentence.replace(/\s/g, "")).toContain("1370396345,16");
+    expect(at.sentence).toContain("+7,19");
+    const ledger = await resolvePlan({
+      ...plan,
+      project: "estado-em-contas",
+      id: "rubricas-orcamentais",
+      op: "contar",
+      column: -1,
+      from: "1995",
+      to: "1995",
+    });
+    expect(ledger.rows).toHaveLength(497);
+    const cinema = await resolvePlan({
+      ...plan,
+      project: "cinema-portugues-em-contas",
+      id: "apoios-filmes",
+      op: "listar",
+      column: -1,
+      from: "",
+      to: "",
+    });
+    expect(cinema.rows.length).toBeGreaterThanOrEqual(534);
+  }, 140000);
   test("reads at least one original table for every supervised project without assuming that this covers all fields", async () => {
     const c = await getCatalogue(),
       seen = new Set<string>(),

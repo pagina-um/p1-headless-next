@@ -301,6 +301,22 @@ function table(d: Datum, p: Plan): Result {
     insufficient(
       "A soma dos valores das associações pode misturar exercícios ou rubricas contabilísticas. Indica uma comparação ou um valor específico."
     );
+  if (!["listar", "contar"].includes(p.op)) {
+    const groupColumns =
+      d.id === "series-orcamentais"
+        ? [2, 3, 4, 5, 6, 7]
+        : d.id === "contas-sociedades"
+          ? [3]
+          : [];
+    if (
+      groupColumns.length &&
+      new Set(rows.map((r) => JSON.stringify(groupColumns.map((i) => r[i]))))
+        .size > 1
+    )
+      insufficient(
+        "Selecciona uma única série e o mesmo perímetro contabilístico para comparar estes valores."
+      );
+  }
   const col = p.column,
     metric = cols[col],
     label = metric?.[0] ?? d.title,
@@ -404,6 +420,21 @@ function table(d: Datum, p: Plan): Result {
         );
       const sum = rows.reduce((n, r) => n + Number(r[col]), 0);
       sentence = `${label}${target}: ${value(sum, unit)}, somando ${num(rows.length)} registos com valor${rows.length !== total ? " de " + num(total) : ""}.`;
+      if (
+        d.id === "beneficiarios" &&
+        p.project === "beneficios-fiscais-portugal"
+      ) {
+        sentence =
+          "Soma das fichas" +
+          target +
+          " · " +
+          value(sum, unit) +
+          " em " +
+          num(rows.length) +
+          " registos.";
+        if (!p.filters.length)
+          sentence += " " + d.note.split("entidade. ").at(-1);
+      }
     } else if (p.op === "comparar" || p.op === "diferenca") {
       const pairs = Array.from(grouped).filter(
         ([, terms]) => terms.length === 2

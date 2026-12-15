@@ -1,5 +1,59 @@
 import { fold, type Cell, type Column, type Entry, type Plan } from "./modelo";
 
+import { createHash } from "node:crypto";
+import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+// Open a verified, bounded public partition with Node's own SQLite reader. No SQL or path comes from the question.
+function inspectLedger(
+  data: Buffer,
+  count: number,
+  visit: (r: Record<string, Cell>) => void
+) {
+  const node = process as unknown as {
+    getBuiltinModule: (id: string) => {
+      DatabaseSync: new (
+        path: string,
+        opts: { readOnly: boolean; allowExtension: boolean }
+      ) => {
+        exec: (sql: string) => void;
+        prepare: (sql: string) => { all: () => Record<string, Cell>[] };
+        close: () => void;
+      };
+    };
+  };
+  const { DatabaseSync } = node.getBuiltinModule("node:sqlite");
+  check(
+    data.subarray(0, 16).toString() === "SQLite format 3\0" &&
+      count > 0 &&
+      count <= 20000
+  );
+  const dir = mkdtempSync(join(tmpdir(), "datapolis-oe-"));
+  try {
+    const path = join(dir, "f.db");
+    writeFileSync(path, data, { flag: "wx", mode: 0o600 });
+    const db = new DatabaseSync(path, {
+      readOnly: true,
+      allowExtension: false,
+    });
+    try {
+      db.exec("PRAGMA trusted_schema=OFF; PRAGMA query_only=ON");
+      check(
+        db.prepare("SELECT type FROM sqlite_schema WHERE name='f'").all()[0]
+          ?.type === "table"
+      );
+      const rows = db.prepare("SELECT * FROM f LIMIT 20001").all();
+      check(rows.length === count);
+      rows.forEach(visit);
+    } finally {
+      db.close();
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 type Input = {
   json: <T>(slug: string, path: string) => Promise<T>;
   bytes: (slug: string, path: string) => Promise<Buffer>;
@@ -238,18 +292,45 @@ export function archives({ json, bytes, origin }: Input) {
           }
         }
       }
-      for (const y of years) {
+      const money = (cents: number) =>
+        (cents / 100).toLocaleString("pt-PT", {
+          style: "currency",
+          currency: "EUR",
+        });
+      const notes = years.map((y) => {
         const group = rows.filter((r) => r[1] === String(y));
+        const total = group.reduce(
+          (n, r) => n + Math.round(Number(r[3]) * 100),
+          0
+        );
+        const delta = total - m.stats[y].net;
+        // The original AT importer tolerates at most EUR 20 of accumulated rounding per year.
         check(
           group.length === m.stats[y].n &&
-            group.reduce((n, r) => n + Math.round(Number(r[3]) * 100), 0) ===
-              m.stats[y].net
+            new Set(group.map((r) => r[2])).size === group.length &&
+            Number.isSafeInteger(delta) &&
+            Math.abs(delta) <= 2000
         );
-      }
+        return (
+          y +
+          " · Total anual da AT " +
+          money(m.stats[y].net) +
+          (delta
+            ? ". Soma das fichas " +
+              money(total) +
+              ". Diferença " +
+              (delta > 0 ? "+" : "") +
+              money(delta)
+            : ". A soma das fichas coincide com o total anual") +
+          "."
+        );
+      });
       return {
         rows,
         source: origin(slug) + "/data/summary.json",
-        note: "Autoridade Tributária · um registo por beneficiário e ano. Valores líquidos reconciliados com a edição anual.",
+        note:
+          "Autoridade Tributária · um registo por beneficiário e ano. Totais antes de aplicar filtros de entidade. " +
+          notes.join(" "),
       };
     },
     [3]
@@ -435,6 +516,447 @@ export function archives({ json, bytes, origin }: Input) {
         rows,
         source: origin(slug) + "/api/edicao",
         note: "SICO · óbitos observados em cada série diária. As séries territoriais e etárias podem sobrepor-se.",
+      };
+    }
+  );
+  add(
+    "estado-em-contas",
+    "series-orcamentais",
+    "Séries orçamentais por fase, universo, entidade e período",
+    [
+      text("Indicador"),
+      ["Período", "date", ""],
+      text("Código da série"),
+      text("Fase"),
+      text("Base"),
+      text("Universo"),
+      text("Entidade"),
+      text("Comparabilidade"),
+      number("Valor", "€"),
+      text("Fonte"),
+      text("Localização"),
+      text("Nota"),
+      ["Documento", "link", ""],
+    ],
+    [...regular, "contar"],
+    async (_p, slug) => {
+      const m = await json<{
+        series: string;
+        sources: Record<string, { url: string }>;
+      }>(slug, "/data/manifest.json");
+      const path = "/data/" + m.series;
+      check(/^series-[a-f0-9]+\.bin$/.test(m.series));
+      const d = await json<
+        {
+          label: string;
+          y: number;
+          p: string;
+          s: string;
+          ph: string;
+          basis: string;
+          u: string;
+          ent: string;
+          cmp: string;
+          v: number | null;
+          src: string;
+          loc: string;
+          note: string;
+        }[]
+      >(slug, path);
+      const rows = d.map((r) => {
+        check(
+          Number.isInteger(r.y) &&
+            /^(A|M0[1-9]|M1[0-2])$/.test(r.p) &&
+            r.s &&
+            (r.v === null || Number.isFinite(r.v))
+        );
+        return [
+          r.label,
+          String(r.y) + (r.p === "A" ? "" : "-" + r.p.slice(1)),
+          r.s,
+          r.ph,
+          r.basis,
+          r.u,
+          r.ent,
+          r.cmp,
+          r.v,
+          r.src,
+          r.loc,
+          r.note,
+          m.sources[r.src]?.url ?? null,
+        ].map((v) => v ?? null);
+      });
+      return {
+        rows,
+        source: origin(slug) + path,
+        note: "Estado em Contas · a fase distingue propostas, orçamentos aprovados, execução e contas. Os valores acumulados não são aditivos.",
+      };
+    }
+  );
+  const metrics: Record<string, string> = {
+    assets: "Activo",
+    liabilities: "Passivo",
+    equity: "Capital próprio",
+    profit: "Resultado líquido",
+    priorProfit: "Resultado anterior",
+    currentAssets: "Activo corrente",
+    currentLiabilities: "Passivo corrente",
+    cash: "Caixa",
+    ocf: "Fluxo de caixa operacional",
+    priorOcf: "Fluxo operacional anterior",
+    staff: "Gastos com pessoal",
+    revenue: "Rendimentos",
+    turnover: "Volume de negócios",
+    netTransfers: "Transferências líquidas",
+    playerResultAfterAmortisation: "Resultado dos jogadores após amortizações",
+    operatingBeforePlayers: "Resultado operacional antes de jogadores",
+  };
+  add(
+    "sad-em-contas",
+    "contas-sociedades",
+    "Contas anuais das sociedades desportivas e indicadores financeiros",
+    [
+      text("Sociedade"),
+      ["Fecho", "date", ""],
+      text("NIPC"),
+      text("Perímetro"),
+      text("Clube"),
+      text("Forma jurídica"),
+      ...Object.values(metrics).map((name) => number(name, "M€")),
+      text("Relatório"),
+      text("Páginas"),
+      ["Documento", "link", ""],
+      text("Nota"),
+    ],
+    [...regular, "contar"],
+    async (_p, slug) => {
+      type Report = {
+        club: string;
+        end: string;
+        scope: string;
+        metrics: Record<string, number | null>;
+        origin: string;
+        pages: string;
+        source: string;
+        note: string;
+      };
+      const d = await json<{
+        societies: {
+          name: string;
+          nipc: string;
+          form: string;
+          record?: Report;
+          history?: Report[];
+        }[];
+      }>(slug, "/data.js");
+      const rows: Cell[][] = [];
+      const seen = new Set<string>();
+      for (const s of d.societies)
+        for (const r of [s.record, ...(s.history ?? [])]) {
+          if (!r) continue;
+          const key = JSON.stringify([s.name, r.end, r.scope]);
+          check(
+            !seen.has(key) &&
+              /^\d{4}(?:-\d{2}-\d{2})?$/.test(r.end) &&
+              Object.entries(r.metrics).every(
+                ([k, n]) =>
+                  Object.hasOwn(metrics, k) && (n == null || Number.isFinite(n))
+              )
+          );
+          seen.add(key);
+          rows.push(
+            [
+              s.name,
+              r.end,
+              s.nipc ? String(s.nipc) : null,
+              r.scope,
+              r.club,
+              s.form,
+              ...Object.keys(metrics).map((k) => r.metrics[k] ?? null),
+              r.origin,
+              r.pages,
+              r.source,
+              r.note,
+            ].map((v) => v ?? null)
+          );
+        }
+      return {
+        rows,
+        source: origin(slug) + "/data.js",
+        note: "Relatórios e contas · montantes em milhões de euros. Distinguir contas individuais e consolidadas. Os rácios e as rubricas em falta não são imputados.",
+      };
+    }
+  );
+  type Cinema = {
+    films: Cell[][];
+    grants: Cell[][];
+    sources: Record<string, { url: string }>;
+    dictionary: string[];
+    grantsMethod: string;
+  };
+  for (const film of [true, false]) {
+    add(
+      "cinema-portugues-em-contas",
+      film ? "bilheteira-filmes" : "apoios-filmes",
+      film
+        ? "Filmes, espectadores, sessões e receita bruta"
+        : "Apoios ao cinema por obra, empresa e realizador",
+      film
+        ? [
+            text("Filme"),
+            year,
+            text("Realizador"),
+            text("Produtor"),
+            text("Distribuidor"),
+            text("Estreia"),
+            text("Tipo"),
+            number("Espectadores", "espectadores"),
+            number("Receita bruta", "€"),
+            number("Sessões", "sessões"),
+            text("Data de referência"),
+            ["Fonte", "link", ""],
+            text("Informação adicional"),
+            ["Ficha técnica", "link", ""],
+            text("Nota"),
+            text("Duração"),
+          ]
+        : [
+            text("Obra"),
+            year,
+            text("Modalidade"),
+            text("Empresa"),
+            text("Realizador"),
+            number("Montante", "€"),
+            ["Fonte", "link", ""],
+            text("Filme associado"),
+            text("Informação adicional"),
+            text("Nota"),
+          ],
+      film ? [...regular, "contar"] : [...regular, "contar", "somar"],
+      async (_p, slug) => {
+        const d = await json<Cinema>(slug, "/");
+        const decode = (v: Cell) => {
+          if (typeof v !== "number") return v ?? null;
+          check(typeof d.dictionary[v] === "string");
+          return d.dictionary[v];
+        };
+        const link = (key: Cell) => d.sources[String(decode(key))]?.url ?? null;
+        const rows = (film ? d.films : d.grants).map((r) => {
+          check(
+            typeof r[film ? 1 : 2] === "number" &&
+              (film ? [7, 8, 9] : [5]).every(
+                (i) => r[i] == null || Number.isFinite(r[i])
+              )
+          );
+          const t = (i: number) => decode(r[i]);
+          if (film)
+            return [
+              t(0),
+              String(r[1]),
+              t(2),
+              t(3),
+              t(4),
+              t(5),
+              t(6),
+              r[7] ?? null,
+              r[8] ?? null,
+              r[9] ?? null,
+              t(10),
+              link(r[11]),
+              t(12),
+              link(r[13]),
+              t(14),
+              t(15),
+            ];
+          const f = r[7];
+          check(f == null || (typeof f === "number" && d.films[f]));
+          return [
+            t(0),
+            String(r[2]),
+            t(1),
+            t(3),
+            t(4),
+            r[5] ?? null,
+            link(r[6]),
+            typeof f === "number" ? decode(d.films[f][0]) : null,
+            t(8),
+            t(9),
+          ];
+        });
+        return {
+          rows,
+          source: origin(slug) + "/",
+          note: film
+            ? "Cinema Português em Contas · valores disponíveis por filme e data de referência. Os campos vazios não indicam zero."
+            : d.grantsMethod,
+        };
+      },
+      film ? undefined : [5]
+    );
+  }
+  const fields = [
+    "entity",
+    "item",
+    "ministry",
+    "phase",
+    "op",
+    "metric",
+    "period",
+    "basis",
+    "source",
+    "level",
+    "program",
+    "measure",
+    "functional",
+    "fund",
+    "organic",
+    "project",
+    "universe",
+    "consolidation",
+    "series",
+    "note",
+    "additive",
+    "status",
+    "original",
+    "path",
+  ];
+  const labels = [
+    "Entidade",
+    "Rubrica",
+    "Ministério",
+    "Fase",
+    "Operação",
+    "Medida financeira",
+    "Período",
+    "Base",
+    "Fonte",
+    "Nível",
+    "Programa",
+    "Medida",
+    "Classificação funcional",
+    "Fundo",
+    "Orgânica",
+    "Projecto",
+    "Universo",
+    "Consolidação",
+    "Série",
+    "Nota",
+    "Aditividade",
+    "Estado",
+    "Designação original",
+    "Hierarquia",
+  ];
+  add(
+    "estado-em-contas",
+    "rubricas-orcamentais",
+    "Rubricas orçamentais por entidade, ministério, fase, operação e classificação",
+    [
+      text(labels[0]),
+      year,
+      number("Montante", "€"),
+      ...labels.slice(1).map(text),
+      text("Código da entidade"),
+      text("Localização"),
+      ["Documento", "link", ""],
+      text("Detalhe"),
+    ],
+    archive,
+    async (p, slug) => {
+      type Shard = {
+        year: number;
+        n: number;
+        path: string;
+        dims: Record<string, number[]>;
+      };
+      type Registry = {
+        shards: Shard[];
+        fields: string[];
+        values: Record<string, string[]>;
+        entities: Record<string, { name: string; code: string }>;
+        sources: Record<string, { url: string }>;
+      };
+      const m = await json<{
+        years: number[];
+        records: number;
+        catalog: string;
+        partitions: number;
+      }>(slug, "/data/manifest.json");
+      const [y] = yearList(p, m.years, 1);
+      const read = async (name: string) => {
+        check(/^(catalogo|q-[a-z0-9-]+)-[a-f0-9]{14}\.bin$/.test(name));
+        const b = await bytes(slug, "/data/" + name);
+        check(
+          createHash("sha256").update(b).digest("hex").slice(0, 14) ===
+            name.slice(-18, -4)
+        );
+        return b;
+      };
+      const c: Registry = JSON.parse((await read(m.catalog)).toString("utf8"));
+      check(
+        JSON.stringify(c.fields) === JSON.stringify(fields) &&
+          c.shards.length === m.partitions &&
+          new Set(c.shards.map((s) => s.path)).size === m.partitions &&
+          c.shards.reduce((sum, s) => sum + s.n, 0) === m.records
+      );
+      const keys = (field: string, id: number) =>
+        field === "entity"
+          ? (c.entities[id]?.name ?? c.values[field][id])
+          : c.values[field][id];
+      const limits = new Map<string, Set<number>>();
+      for (let i = 0; i < fields.length; i++) {
+        const field = fields[i],
+          col = i === 0 ? 0 : i + 2;
+        if (p.filters.some((f) => f.column === col)) {
+          const ids = new Set<number>();
+          c.values[field].forEach((_, id) => {
+            if (matches(p, col, keys(field, id))) ids.add(id);
+          });
+          limits.set(field, ids);
+        }
+      }
+      const parts = c.shards.filter(
+        (s) =>
+          s.year === y &&
+          Array.from(limits).every(
+            ([f, ids]) => !s.dims[f] || s.dims[f].some((id) => ids.has(id))
+          )
+      );
+      if (parts.length > 14)
+        throw new ArchiveScope(
+          "Indica também uma entidade, rubrica, ministério ou fase para delimitar a consulta orçamental."
+        );
+      const rows: Cell[][] = [];
+      for (const s of parts) {
+        const data = await read(s.path);
+        inspectLedger(data, s.n, (raw) => {
+          check(
+            raw.yr === y &&
+              (raw.value === null || Number.isSafeInteger(raw.value))
+          );
+          for (const [field, ids] of Array.from(limits))
+            if (!ids.has(Number(raw[field]))) return;
+          if (rows.length >= 35000)
+            throw new ArchiveScope(
+              "Delimita a consulta com uma entidade, rubrica ou fase. O conjunto excede 35.000 registos."
+            );
+          const dims = fields.map((f) => keys(f, Number(raw[f])));
+          check(dims.every((v) => typeof v === "string"));
+          rows.push([
+            dims[0],
+            String(y),
+            raw.value == null ? null : Number(raw.value) / 100,
+            ...dims.slice(1),
+            c.entities[Number(raw.entity)]?.code ?? null,
+            raw.loc,
+            c.sources[dims[8]]?.url ?? null,
+            raw.extra || null,
+          ]);
+        });
+      }
+      return {
+        rows,
+        source: origin(slug) + "/data/" + m.catalog,
+        note: "Estado em Contas · linhas, subtotais e totais podem sobrepor-se. A contagem refere-se a registos orçamentais. Os valores omissos conservam o estado da fonte.",
       };
     }
   );

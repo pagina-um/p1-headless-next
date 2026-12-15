@@ -727,7 +727,7 @@ const adapters: Adapter[] = [
             str(r[5]),
           ]),
         source: origin(slug) + "/",
-        note: "Filmes com data de estreia publicada. Os campos financeiros requerem o contrato de dados do projecto.",
+        note: "Filmes com data de estreia publicada. Consulta também as tabelas de bilheteira e apoios ao cinema.",
       };
     }
   ),
