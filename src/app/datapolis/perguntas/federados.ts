@@ -1,3 +1,4 @@
+import { educationHealth } from "./educacao-saude";
 import { migration, socialBook } from "./imigracao";
 import { documents } from "./documentos";
 import { discoverSecurity, securityEntry, readSecurity } from "./seguranca";
@@ -173,6 +174,15 @@ const baseOps: Op[] = [
 ];
 const recordOps: Op[] = ["ultimo", "contar", "listar"];
 const sumOps: Op[] = [...baseOps, "somar"];
+const priorityNames = [
+  ["vermelho", "Vermelha"],
+  ["laranja", "Laranja"],
+  ["amarelo", "Amarela"],
+  ["verde", "Verde"],
+  ["azul", "Azul"],
+  ["branco", "Branca"],
+  ["sem_triagem", "Sem triagem"],
+];
 const adapters: Adapter[] = [
   ...archives({ json, bytes, origin }),
   ...documents(json, origin),
@@ -188,6 +198,17 @@ const adapters: Adapter[] = [
       col("Permanências de seis ou mais horas", "number", "episódios"),
       col("Pólo e serviço"),
       col("Tipologia"),
+      col("Serviço"),
+      col("Entidade"),
+      col("Espera até à triagem", "number", "min"),
+      col("Espera até à observação", "number", "min"),
+      col("Permanência", "number", "min"),
+      col("Internamentos", "number", "episódios"),
+      ...priorityNames.flatMap(([, name]) => [
+        col(name, "number", "episódios"),
+        col("Espera · " + name, "number", "min"),
+        col("Permanência · " + name, "number", "min"),
+      ]),
     ],
     "SNS hospitais urgência episódios abandonos permanências seis horas histórico diário",
     ["listar", "contar", "maximo", "minimo", "somar", "ultimo"],
@@ -238,12 +259,31 @@ const adapters: Adapter[] = [
             ...ids.map((j) => number(r[j])),
             key,
             core.services[key]?.[0] ?? null,
+            core.services[key]?.[1] ?? null,
+            core.services[key]?.[2] ?? null,
+            ...[
+              "admissao_triagem_min",
+              "espera_min",
+              "permanencia_min",
+              "internamentos",
+            ].map((k) => number(r[core.columns.indexOf(k)])),
+            ...priorityNames.flatMap(([k]) => {
+              const total = number(r[core.columns.indexOf(k)]);
+              return [
+                total,
+                ...["espera_", "permanencia_"].map((kind) =>
+                  total != null && total > 0
+                    ? number(r[core.columns.indexOf(kind + k + "_min")])
+                    : null
+                ),
+              ];
+            }),
           ];
         });
       return {
         rows,
         source: origin(slug) + dir + "core.json",
-        note: "Um registo por serviço e dia. Um hospital pode ter mais de um serviço.",
+        note: "Um registo por serviço e dia. Um hospital pode ter vários serviços. Os tempos por prioridade só aparecem com episódios dessa cor e observação publicada.",
       };
     },
     [2, 3, 4]
@@ -883,6 +923,7 @@ const adapters: Adapter[] = [
       };
     }
   ),
+  ...educationHealth(json, origin),
 ];
 
 // Portable public manifest. Future registry projects become discoverable without
