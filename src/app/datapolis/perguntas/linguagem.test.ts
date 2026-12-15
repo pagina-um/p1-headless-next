@@ -46,11 +46,28 @@ const enabled =
       "fix/datapolis-perguntas-fontes",
       "fix/datapolis-imigracao-arquivos",
       "fix/datapolis-educacao-saude",
+      "fix/datapolis-urgencias-fontes",
     ].includes(process.env.VERCEL_GIT_COMMIT_REF ?? ""));
 const real = enabled ? test : test.skip;
 type Case = [string, string, (string | number)?, number?];
 const security = "atlas-da-seguranca";
 const cases: Case[] = [
+  [
+    "observatorio-das-urgencias",
+    "Quantos episódios de urgência com prioridade laranja houve em Portugal em 10 de Outubro de 2026?",
+  ],
+  [
+    "observatorio-das-urgencias",
+    "Quantos registos mensais de urgências por entidade em 2025?",
+  ],
+  [
+    "observatorio-das-urgencias",
+    "Quantos registos de urgências no sector social em 2025?",
+  ],
+  [
+    "observatorio-das-urgencias",
+    "Quantos registos da Linha SNS Grávida em 2025?",
+  ],
   [
     "atlas-da-mortalidade",
     "Em que dia de 2021 morreram mais pessoas no distrito de Lisboa?",
@@ -483,7 +500,7 @@ real(
         ].includes(e.project) &&
         e.live === "federado"
     );
-    expect(entries.length).toBeGreaterThanOrEqual(16);
+    expect(entries.length).toBeGreaterThanOrEqual(19);
     for (const entry of entries) {
       const period = entry.id === "dias-reportados" ? "2026-10" : "";
       const d = await getDatum(entry, {
@@ -510,6 +527,18 @@ real(
       );
       expect(d.rows.length).toBeGreaterThan(0);
       expect(d.rows.every((r) => r.length === d.columns?.length)).toBe(true);
+      if (entry.id.startsWith("sns-") || entry.id === "dias-reportados") {
+        expect(counts?.every((n) => n !== 0)).toBe(true);
+        console.info(
+          "SNS DATES",
+          entry.id,
+          d.rows.map((r) => String(r[1])).sort()[0],
+          d.rows
+            .map((r) => String(r[1]))
+            .sort()
+            .at(-1)
+        );
+      }
       if (entry.id === "infocursos") {
         expect(d.rows).toHaveLength(38500);
         expect(counts?.[13]).toBe(31931);

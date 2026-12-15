@@ -204,10 +204,16 @@ const adapters: Adapter[] = [
       col("Espera até à observação", "number", "min"),
       col("Permanência", "number", "min"),
       col("Internamentos", "number", "episódios"),
-      ...priorityNames.flatMap(([, name]) => [
+      ...priorityNames.flatMap(([k, name]) => [
         col(name, "number", "episódios"),
-        col("Espera · " + name, "number", "min"),
+        ...(k === "sem_triagem"
+          ? []
+          : [col("Espera · " + name, "number", "min")]),
         col("Permanência · " + name, "number", "min"),
+      ]),
+      ...priorityNames.flatMap(([, name]) => [
+        col("Internamentos · " + name, "number", "episódios"),
+        col("Abandonos · " + name, "number", "episódios"),
       ]),
     ],
     "SNS hospitais urgência episódios abandonos permanências seis horas histórico diário",
@@ -271,13 +277,21 @@ const adapters: Adapter[] = [
               const total = number(r[core.columns.indexOf(k)]);
               return [
                 total,
-                ...["espera_", "permanencia_"].map((kind) =>
+                ...(k === "sem_triagem"
+                  ? ["permanencia_"]
+                  : ["espera_", "permanencia_"]
+                ).map((kind) =>
                   total != null && total > 0
                     ? number(r[core.columns.indexOf(kind + k + "_min")])
                     : null
                 ),
               ];
             }),
+            ...priorityNames.flatMap(([k]) =>
+              ["internamentos_", "abandonos_"].map((prefix) =>
+                number(r[core.columns.indexOf(prefix + k)])
+              )
+            ),
           ];
         });
       return {

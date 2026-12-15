@@ -21,6 +21,21 @@ function target(c: Catalogue, p: Plan) {
 }
 const recordBooks: [string, string, RegExp][] = [
   [
+    "observatorio-das-urgencias",
+    "sns-entidades",
+    /^registos mensais de urgencias por entidade$/,
+  ],
+  [
+    "observatorio-das-urgencias",
+    "sns-social",
+    /^registos (?:mensais )?de urgencias (?:do|no) sector social$/,
+  ],
+  [
+    "observatorio-das-urgencias",
+    "sns-gravida",
+    /^registos (?:mensais )?(?:da|na) linha sns gravida$/,
+  ],
+  [
     "atlas-dos-cursos-superiores",
     "infocursos",
     /^(?:ofertas|cursos|registos) (?:no |do )infocursos$/,
@@ -349,6 +364,29 @@ export function questionPlan(
         2
       )
     );
+  const priority = q.match(
+    /^quantos episodios de urgencia (?:com (?:a )?(?:prioridade |pulseira )?)?(vermelha|laranja|amarela|verde|azul|branca|sem triagem) (?:houve |foram registados )?(?:em portugal|a nivel nacional)$/
+  );
+  if (priority && d.from && d.from === d.to && d.from.length === 10) {
+    const col: Record<string, number> = {
+      vermelha: 3,
+      laranja: 4,
+      amarela: 5,
+      verde: 12,
+      azul: 13,
+      branca: 14,
+      "sem triagem": 15,
+    };
+    return safe(
+      plan(
+        "observatorio-das-urgencias",
+        "sns-nacional",
+        d,
+        "ultimo",
+        col[priority[1]]
+      )
+    );
+  }
   const security = securityQuestion(question, d);
   if (security) return safe(security);
   const m = q.match(

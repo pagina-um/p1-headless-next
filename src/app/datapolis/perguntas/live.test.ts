@@ -134,7 +134,7 @@ import { createHash } from "node:crypto";
 const requirePublicSources =
   process.env.DATAPOLIS_PUBLIC_SOURCE_SMOKE === "1" ||
   (process.env.VERCEL_ENV === "preview" &&
-   ["fix/datapolis-consulta-dados-brutos", "fix/datapolis-perguntas-fontes","fix/datapolis-imigracao-arquivos","fix/datapolis-educacao-saude"].includes(process.env.VERCEL_GIT_COMMIT_REF ?? ""));
+   ["fix/datapolis-consulta-dados-brutos", "fix/datapolis-perguntas-fontes","fix/datapolis-imigracao-arquivos","fix/datapolis-educacao-saude","fix/datapolis-urgencias-fontes"].includes(process.env.VERCEL_GIT_COMMIT_REF ?? ""));
 const publicSmoke = requirePublicSources ? describe : describe.skip;
 publicSmoke("public source checks for release review",()=>{
   const origins:Record<string,string> = {
