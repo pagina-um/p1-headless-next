@@ -11,10 +11,13 @@ export type Datum = {
   source: string;
   note: string;
   dynamic?: "demografia";
+  live?: "mortalidade" | "natal" | "casos" | "cada" | "erc" | "patrimonio" | "associacoes" | "federado";
+  allowed?: (typeof operations)[number][];
+  additive?: number[];
 };
 export type Entry = Pick<
   Datum,
-  "id" | "kind" | "title" | "unit" | "columns" | "terms"
+  "id" | "kind" | "title" | "unit" | "columns" | "terms" | "live" | "allowed" | "additive"
 > & {
   project: string;
   entities?: string;

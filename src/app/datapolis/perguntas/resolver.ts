@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { completeDailyPeriod } from "./live";
+import { SourceScope } from "./federados";
 import { getCatalogue, getDatum } from "./dados";
 import {
   fold,
@@ -101,7 +103,7 @@ async function timeSeries(d: Datum, p: Plan, other?: Datum): Promise<Result> {
   const pts = observed(d, p);
   if (!pts.length)
     insufficient(
-      "A série não tem observações no período indicado. Escolhe outro período."
+      "Não encontrei observações no período pedido na série consultada. A fonte original poderá ter outros quadros ou períodos."
     );
   const first = pts[0],
     last = pts[pts.length - 1],
@@ -146,6 +148,8 @@ async function timeSeries(d: Datum, p: Plan, other?: Datum): Promise<Result> {
     };
   }
   if (p.op === "minimo" || p.op === "maximo") {
+    if (d.live === "mortalidade" && !completeDailyPeriod(pts, p.from, p.to))
+      insufficient("A série consultada não tem valores para todos os dias do período pedido. Não é possível apurar o extremo de todo esse período com rigor.");
     let n = first[1];
     for (const row of pts)
       n = p.op === "minimo" ? Math.min(n, row[1]) : Math.max(n, row[1]);
@@ -175,6 +179,12 @@ async function timeSeries(d: Datum, p: Plan, other?: Datum): Promise<Result> {
       ...base,
       sentence: `A série «${label}» reúne ${num(pts.length)} observações entre ${showDate(first[0])} e ${showDate(last[0])}.`,
     };
+  if (p.op === "somar" && d.live === "mortalidade") {
+    if (!completeDailyPeriod(pts, p.from, p.to))
+      insufficient("Faltam valores diários no período pedido. Não é possível apurar o total com rigor.");
+    const total = pts.reduce((sum, [, n]) => sum + n, 0);
+    return { ...base, sentence: `${label}: ${value(total, unit)}, entre ${showDate(first[0])} e ${showDate(last[0])}.` };
+  }
   if (p.op === "somar")
     insufficient(
       "Esta série não estabelece que os valores dos vários períodos possam ser somados. Podes pedir a evolução ou os valores publicados."
@@ -237,6 +247,10 @@ function table(d: Datum, p: Plan): Result {
     insufficient(
       "Não encontrei registos deste indicador com os filtros pedidos. Tenta outro nome ou período."
     );
+  if (d.live === "associacoes" && !["listar", "contar"].includes(p.op) && new Set(rows.map((r) => r[2])).size !== 1)
+    insufficient("Indica um único indicador financeiro para comparar valores das associações.");
+  if (d.live === "associacoes" && p.op === "somar")
+    insufficient("A soma dos valores das associações pode misturar exercícios ou rubricas contabilísticas. Indica uma comparação ou um valor específico.");
   const col = p.column,
     metric = cols[col],
     label = metric?.[0] ?? d.title,
@@ -431,13 +445,19 @@ export async function resolvePlan(plan: Plan): Promise<Proof> {
     project = c.projects.find((x) => x.slug === p.project);
   if (!entry || !project)
     throw new Clarify("Este indicador não consta desta edição.");
-  const d = await getDatum(entry),
+  const read = async (e: typeof entry) => {
+    try { return await getDatum(e, p); } catch (error) {
+      if (error instanceof SourceScope) throw new Clarify(error.message);
+      throw error;
+    }
+  };
+  const d = await read(entry),
     other = p.other ? lookup(p.otherProject, p.other) : undefined;
   if (p.other && (!other || other.kind !== "series" || entry.kind !== "series"))
     insufficient("A comparação exige duas séries identificadas.");
   if (entry.kind === "series" && p.filters.length)
     insufficient("Esta série não contém a desagregação pedida.");
-  const otherDatum = other ? await getDatum(other) : undefined;
+  const otherDatum = other ? await read(other) : undefined;
   const r =
     d.kind === "series" ? await timeSeries(d, p, otherDatum) : table(d, p);
   return {
@@ -450,7 +470,7 @@ export async function resolvePlan(plan: Plan): Promise<Proof> {
     project: project.title,
     projectHref: project.href,
     edition: c.edition,
-    date: c.date,
+    date: d.live ? new Date().toISOString().slice(0, 10) : c.date,
     href: "/datapolis/evidencia?v=" + c.edition + "&q=" + encodePlan(p),
   };
 }

@@ -3,7 +3,7 @@ import { interpret } from "./interpretar";
 import { Clarify, resolvePlan } from "./resolver";
 import type { Answer } from "./modelo";
 export const dynamic = "force-dynamic";
-export const maxDuration = 40;
+export const maxDuration = 60;
 const result = (data: unknown, status = 200) =>
   Response.json(data, {
     status,
@@ -67,8 +67,11 @@ export async function POST(request: Request) {
         reply.columns = r.columns;
         reply.rows = r.rows.slice(0, 3);
       }
-      if (cache.size >= 200) cache.delete(cache.keys().next().value as string);
-      cache.set(key, reply);
+      const live = c.entries.some((e) => e.project === plan.project && e.id === plan.id && e.live);
+      if (!live) {
+        if (cache.size >= 200) cache.delete(cache.keys().next().value as string);
+        cache.set(key, reply);
+      }
       return reply;
     })();
   active.set(key, job);
