@@ -1,0 +1,615 @@
+import { fold, type Catalogue, type Entry, type Plan } from "./modelo";
+import { Clarify } from "./resolver";
+import { action, ft, plan, securityQuestion, withoutDates } from "./territorio";
+type Period = { from: string; to: string; years: string[] };
+type Filter = Plan["filters"][number];
+const tidy = (t: string) => t.replace(/\s+/g, " ").trim();
+const removeLead = (a: string) =>
+  a.replace(
+    /^(?:(?:a|as|o|os|qual|quais|foi|era|e|do|de|da|dos|das|total|numero|registos|valores?|mostra|me|indica|consulta|listar?|quantos|quantas|quanto|houve|existem|ha|constam|foram|que|no|na) )+/,
+    ""
+  );
+function target(c: Catalogue, p: Plan) {
+  const e = c.entries.find((t) => t.project === p.project && t.id === p.id);
+  if (!e)
+    throw new Clarify(
+      "Não consegui confirmar a edição desta tabela. Consulta a fonte de origem ou tenta novamente."
+    );
+  if (e.allowed && !e.allowed.includes(p.op))
+    throw new Clarify("Escolhe uma operação disponível neste quadro.");
+  return p;
+}
+const recordBooks: [string, string, RegExp][] = [
+  [
+    "corpus",
+    "estudos",
+    /^(?:estudos|relatorios)(?: publicos)? (?:do |no |pelo )?corpus$/,
+  ],
+  [
+    "pareceres-cada",
+    "pareceres",
+    /^(?:pareceres|registos|fichas) (?:da |na |pela )?(?:cada|comissao de acesso aos documentos administrativos)$/,
+  ],
+  [
+    "deliberacoes-erc",
+    "decisoes",
+    /^(?:deliberacoes|decisoes|registos) (?:da |na |pela )?(?:erc|entidade reguladora para a comunicacao social)$/,
+  ],
+  [
+    "tribunal-de-contas",
+    "publico-fichas",
+    /^(?:fichas|registos|documentos) (?:do |no )?tribunal de contas$/,
+  ],
+  [
+    "atlas-da-jurisprudencia",
+    "acordaos",
+    /^(?:acordaos|decisoes|registos) (?:judiciais |indexados )?(?:(?:no |do )?atlas (?:da )?jurisprudencia|dos tribunais)$/,
+  ],
+  [
+    "casos-de-politica",
+    "processos",
+    /^(?:casos de politica|casos politicos|(?:casos|processos|registos|fichas) (?:no |na |em |do )?(?:arquivo )?casos de politica)$/,
+  ],
+  [
+    "patrimonio-publico-doado",
+    "cedencias",
+    /^(?:cedencias|doacoes|registos)(?:(?: de| do| no) (?:patrimonio publico(?: doado)?|bens publicos))$/,
+  ],
+  [
+    "natal-em-contas",
+    "contratos",
+    /^contratos (?:de |do )?natal(?: (?:no |do )?(?:arquivo|levantamento|datapolis))?$/,
+  ],
+  [
+    "portugal-mineiro",
+    "publico-concessoes",
+    /^concessoes (?:mineiras )?historicas(?: (?:do |no )?(?:lneg|portugal mineiro))?$/,
+  ],
+  [
+    "portugal-mineiro",
+    "publico-direitos",
+    /^(?:processos|direitos) (?:mineiros|do portugal mineiro)(?: (?:da |na )?dgeg)?$/,
+  ],
+  [
+    "portugal-mineiro",
+    "publico-documentos",
+    /^documentos (?:de |dos )?(?:processos mineiros|portugal mineiro)$/,
+  ],
+  [
+    "portugal-mineiro",
+    "publico-sobreposicoes",
+    /^(?:interseccoes|sobreposicoes) (?:no |do )?portugal mineiro$/,
+  ],
+  [
+    "cinema-portugues-em-contas",
+    "bilheteira-filmes",
+    /^(?:filmes|longas metragens)(?: portugueses| de cinema portugues| do cinema portugues| no cinema portugues em contas)$/,
+  ],
+  [
+    "cinema-portugues-em-contas",
+    "apoios-filmes",
+    /^apoios (?:ao |do )?cinema(?: portugues)?$/,
+  ],
+  [
+    "sad-em-contas",
+    "contas-sociedades",
+    /^(?:contas|relatorios e contas|registos|balancos)(?: anuais)? (?:de |das |no )?(?:sociedades desportivas|sad)(?: em contas)?$/,
+  ],
+  [
+    "estado-em-contas",
+    "rubricas-orcamentais",
+    /^(?:registos|rubricas|linhas) orcamentais(?: (?:no |do )?estado em contas)?$/,
+  ],
+  [
+    "estado-em-contas",
+    "series-orcamentais",
+    /^observacoes (?:das |nas )?series orcamentais$/,
+  ],
+  [
+    "caderno-parlamentar",
+    "actividade-directa",
+    /^deputados(?: (?:do |no )?(?:caderno parlamentar|parlamento|activo|assembleia da republica))?$/,
+  ],
+  [
+    "caderno-parlamentar",
+    "perguntas-directas",
+    /^perguntas (?:parlamentares|dos deputados|no caderno parlamentar)$/,
+  ],
+  [
+    "transparencia-dos-media",
+    "contrapartes",
+    /^(?:registos de )?contrapartes (?:declaradas )?(?:nos |dos |na )?(?:media|transparencia dos media)$/,
+  ],
+  [
+    "atlas-dos-cursos-superiores",
+    "acesso-fases",
+    /^(?:linhas|registos|pares) (?:de |do |no )?acesso ao ensino superior$/,
+  ],
+  [
+    "mapa-das-emissoes-industriais",
+    "emissoes-registos",
+    /^(?:declaracoes|registos) (?:de |das )?emissoes industriais$/,
+  ],
+  [
+    "atlas-associacoes-ambiente",
+    "contas-integrais",
+    /^registos (?:das |de )?(?:contas das associacoes de ambiente|contas do forum ambiente)$/,
+  ],
+  [
+    "observatorio-das-urgencias",
+    "dias-reportados",
+    /^registos (?:diarios )?(?:de |das |do |no )?(?:observatorio das )?urgencias(?: hospitalares)?$/,
+  ],
+];
+const recordPrompt = (s: string) =>
+  tidy(
+    s.replace(
+      /\b(?:foram|estao|se|ha|existem|havia|contabilizados?|constam|surgem|emitidos?|emitidas?|foram emitidos|aprovadas|registad[oa]s|produzidos|catalogad[ao]s|indexad[ao]s|publicad[ao]s|disponiveis|identificad[oa]s|proferidos|tomadas|arquivados|contabilizadas|encontram)\b/g,
+      " "
+    )
+  )
+    .replace(
+      /^(?:quais (?:sao |as |os )*|quant[oa]s |numero de |lista (?:as |os |de )?|mostra (?:me )?(?:os |as )?|total de )/,
+      ""
+    )
+    .replace(
+      / (?:no arquivo|no datapolis|na base de dados|no total|nesse ano|por ano)$/,
+      ""
+    );
+const selectMode = (q: string): Plan["op"] =>
+  /\b(lista|quais|mostra|enumera)\b/.test(q) ? "listar" : "contar";
+function demographic(q: string, d: Period) {
+  const metrics: [RegExp, string][] = [
+    [
+      /\b(?:populacao residente|populacao|habitantes|residentes|pessoas (?:viviam|residiam|moravam|vivem))\b/,
+      "pop",
+    ],
+    [/\b(?:nascimentos|nados vivos|nasceram)\b/, "births"],
+    [/\b(?:mortes|obitos|morreram|faleceram)\b/, "deaths"],
+    [/\bsaldo migratorio\b/, "netmig"],
+    [/\bsaldo natural\b/, "natural"],
+    [/\b(?:homens residentes|homens viviam)\b/, "male"],
+    [/\b(?:mulheres residentes|mulheres viviam)\b/, "female"],
+  ];
+  if (
+    d.years.some((y) => y.length !== 4) ||
+    /\b(dia|dias|sico|idade|criancas|estrangeir\w*|causa|nacionalidade|pais de origem|internamento\w*|taxa|media)\b/.test(
+      q
+    )
+  )
+    return;
+  const hit = metrics.find(([k]) => k.test(q));
+  if (!hit) return;
+  const t = tidy(q.replace(hit[0], " "));
+  const place = t.match(
+    /(?:^| )(?:no |na |do |da |de |em |para )?(?:((?:concelho|municipio|distrito)) (?:de |do |da |dos |das )?(.+?)|(portugal))$/
+  );
+  if (!place && !/\b(em|no|na) [a-z]+/.test(t)) return;
+  const at = place ?? t.match(/(?:^| )(?:em |no |na )()([a-z][a-z ]*)$/);
+  if (!at) return;
+  const remain = t.slice(0, at.index).trim();
+  if (
+    !remain
+      .split(" ")
+      .every(
+        (w) =>
+          !w ||
+          /^(?:quantos|quantas|quanto|qual|que|quais|o|a|os|as|era|eram|e|sao|existem|havia|tinha|teve|tem|foi|foram|pessoas|bebes|ano|anos|total|numero|de|se|registaram|registados|registadas|registou|houve|ocorreram|vivia|viviam|residiam|evoluiu|variou|como|compara|comparar|portuguesa)$/.test(
+            w
+          )
+      )
+  )
+    return;
+  const label = at[3] || at[2];
+  if (
+    !label ||
+    /\b(populacao|habitantes|mortes|pessoas|por|com|idade|quanto|quantos|quantas|mais|menos)\b/.test(
+      label
+    )
+  )
+    return;
+  const filters = [
+    ft(0, label),
+    ft(1, at[3] ? "pais" : at[1] === "distrito" ? "distrito" : "concelho"),
+  ];
+  return plan(
+    "atlas-demografico",
+    "ine-" + hit[1],
+    d,
+    action(q, d),
+    4,
+    filters
+  );
+}
+export function questionPlan(
+  c: Catalogue,
+  question: string,
+  d: Period
+): Plan | undefined {
+  const q = withoutDates(question);
+  if (!q || d.years.length > 2) return;
+  const safe = (p: Plan) => target(c, p);
+  const security = securityQuestion(question, d);
+  if (security) return safe(security);
+  const demographicQuery = demographic(q, d);
+  if (demographicQuery) return safe(demographicQuery);
+  const clean = recordPrompt(q);
+  const records =
+    /\b(quantos|quantas|numero de|lista|mostra|quais|total de|enumera)\b/.test(
+      q
+    );
+  if (records) {
+    for (const [slug, id, re] of recordBooks) {
+      if (re.test(clean)) return safe(plan(slug, id, d, selectMode(q)));
+    }
+  }
+  const op = action(q, d);
+  // Interpret geographical disaggregation separately from published national totals.
+  if (/\b(beneficios fiscais|apoios publicos|subvencoes publicas)\b/.test(q)) {
+    const tax = q.includes("beneficios fiscais"),
+      slug = tax ? "beneficios-fiscais-portugal" : "atlas-dos-apoios-publicos";
+    const nif = q.match(/\b(?:nif|nipc) (\d{9})\b/);
+    if (nif && tax && !/taxa|tipo|categoria|imposto|irs|irc/.test(q))
+      return safe(plan(slug, "beneficiarios", d, op, 3, [ft(2, nif[1])]));
+    if (
+      q
+        .split(" ")
+        .every((t) =>
+          /^(?:a|o|as|os|ao|com|quanto|quantos|quantas|que|qual|quais|numero|montante|valor|soma|total|pagos|atribuidos|concedidos|beneficios|fiscais|liquidos|beneficiarios|entidades|receberam|apoios|publicos|subvencoes|publicas|dos|das|de|do|da|em|portugal|no|na|ano|registos|foram|foi|e|houve|ha|havia|existem|registados|constam|atingiram|somaram|teve|recebeu|recebeu|mais|menos|maior|menor|quem|comparar|compara|variou|evoluiu|entre|por|anual)$/.test(
+            t
+          )
+        )
+    ) {
+      if (
+        tax &&
+        /\b(quem|qual|mais|menos)\b/.test(q) &&
+        /beneficiario|recebeu|entidade/.test(q) &&
+        /mais|menos|maior|menor/.test(q)
+      )
+        return safe(plan(slug, "beneficiarios", d, op, 3));
+      if (!tax && /beneficiarios|entidades|quem|recebeu/.test(q))
+        throw new Clarify(
+          "Indica o beneficiário ou concedente. A contagem de apoios é distinta da contagem de entidades."
+        );
+      const count = tax
+        ? /beneficiarios|quantas entidades/.test(q)
+        : /quantos|quantas|numero|registos/.test(q);
+      if (tax && /quantos beneficios/.test(q) && !count)
+        throw new Clarify(
+          "Indica se pretendes o número de beneficiários ou o valor dos benefícios fiscais."
+        );
+      return safe(plan(slug, "totais-directos", d, op, count ? 3 : 2));
+    }
+  }
+  if (
+    /\b(estrangeiros|estrangeiras|imigrantes)\b/.test(q) &&
+    /\b(seguranca social|contribuintes)\b/.test(q)
+  ) {
+    const place = q.match(
+      /\b(?:no |do |para o )distrito (?:de |da |do )?(.+)$/
+    );
+    const scope = place ? q.slice(0, place.index).trim() : q;
+    if (
+      scope
+        .split(" ")
+        .every((w) =>
+          /^(?:a|o|as|os|de|da|do|ao|dos|das|na|no|em|para|com|por|seguranca|social|portugal|contribuintes|estrangeiros|estrangeiras|imigrantes|contribuiram|descontaram|pagaram|registados|inscritos|beneficiarios|prestacoes|pagas|novas|inscricoes|contribuicoes|total|numero|quantos|quantas|qual|foi|foram|eram|havia|ha|tinha|houve|montante|valor|quanto|entre|e|comparar|compara|variou|evoluiu|mensal|anual)$/.test(
+            w
+          )
+        )
+    ) {
+      const id = /inscricoes/.test(q)
+        ? 7
+        : /beneficiarios/.test(q)
+          ? 4
+          : /prestacoes/.test(q)
+            ? 6
+            : /contribuicoes/.test(q)
+              ? 3
+              : 1;
+      const monthly = d.from.length > 4 || !d.from || q.includes("mensal");
+      return safe(
+        plan(
+          "atlas-imigracao",
+          monthly && id === 1
+            ? "contribuintes-directos"
+            : "ss-" + (monthly ? "monthly" : "annual") + "-q" + id,
+          d,
+          op,
+          2,
+          [ft(0, place?.[1] ?? "Portugal")]
+        )
+      );
+    }
+  }
+  const parliamentary = q.match(
+    /^(?:quantos|quantas|numero de) (intervencoes|perguntas|iniciativas|deslocacoes) (?:fez |teve |apresentou |registou |d[oa] )?(?:o |a )?(?:deputad[oa] )?(.+)$/
+  );
+  if (
+    parliamentary &&
+    !d.from &&
+    !/\b(deputados|partido|parlamento|governo|ministerio|assembleia)\b/.test(
+      parliamentary[2]
+    )
+  )
+    return safe(
+      plan(
+        "caderno-parlamentar",
+        "actividade-directa",
+        d,
+        "ultimo",
+        3 +
+          ["intervencoes", "iniciativas", "perguntas", "deslocacoes"].indexOf(
+            parliamentary[1]
+          ),
+        [ft(0, parliamentary[2])]
+      )
+    );
+  const rankMP = q.match(
+    /^(?:que|qual o|qual a) deputad[oa] (?:fez|teve|apresentou|com) (?:mais|menos) (intervencoes|perguntas|iniciativas|deslocacoes)$/
+  );
+  if (rankMP)
+    return safe(
+      plan(
+        "caderno-parlamentar",
+        "actividade-directa",
+        d,
+        op,
+        3 +
+          ["intervencoes", "iniciativas", "perguntas", "deslocacoes"].indexOf(
+            rankMP[1]
+          )
+      )
+    );
+  const typed = clean.match(
+    /^(?:acordaos|decisoes) (?:do |da |no |na )?(sta|stj|tc|tcas|tcan|trl|trp|trc|tre|trg|supremo tribunal administrativo|supremo tribunal de justica|tribunal constitucional)$/
+  );
+  if (typed && records)
+    return safe(
+      plan("atlas-da-jurisprudencia", "acordaos", d, selectMode(q), -1, [
+        ft(typed[1].includes(" ") ? 2 : 10, typed[1]),
+      ])
+    );
+  const schools = clean.match(
+    /^escolas (?:do |com )?(1|2|3|primeiro|segundo|terceiro) (?:o )?ciclo(?: (?:do |no |de |em )?(?:concelho de |municipio de )?(.+))?$/
+  );
+  if (schools && records) {
+    const k =
+      ({ primeiro: 1, segundo: 2, terceiro: 3 } as Record<string, number>)[
+        schools[1]
+      ] ?? schools[1];
+    return safe(
+      plan("escolas-em-contexto", "resultados-escolas", d, selectMode(q), -1, [
+        ft(4, k + "c"),
+        ...(schools[2] ? [ft(2, schools[2])] : []),
+      ])
+    );
+  }
+  const match = clean.match(
+    /^(jogos|partidas|incidencias|golos|autogolos|cartoes amarelos|cartoes vermelhos|substituicoes) (?:da |na |do |no )?(liga dos campeoes(?: da uefa)?|primeira liga|segunda liga|campeonato nacional feminino)$/
+  );
+  if (match && records) {
+    const filters = [
+      ft(
+        2,
+        match[2].startsWith("liga dos campeoes")
+          ? "Liga dos Campeões da UEFA"
+          : match[2]
+      ),
+    ];
+    const category = (
+      {
+        autogolos: "Autogolo",
+        "cartoes amarelos": "Cartão amarelo",
+        "cartoes vermelhos": "Cartão vermelho",
+        substituicoes: "Substituição",
+      } as Record<string, string>
+    )[match[1]];
+    if (category) filters.push(ft(5, category));
+    const games = /jogos|partidas/.test(match[1]);
+    if (match[1] === "golos")
+      return safe(
+        plan("atlas-do-futebol", "jogos-historicos", d, "somar", 8, filters)
+      );
+    return safe(
+      plan(
+        "atlas-do-futebol",
+        games ? "jogos-historicos" : "incidencias",
+        d,
+        selectMode(q),
+        -1,
+        filters
+      )
+    );
+  }
+  const poll = q.match(
+    /^(?:qual (?:a |foi a )?(?:quantidade|massa) de |quantos (?:kg|quilogramas) de |quanto )(?:co2|dioxido de carbono) (?:foi |foram |se )?emitid[oa]s? (?:para o |no )(ar)(?: (?:em portugal|no concelho de (.+)))?$/
+  );
+  if (poll)
+    return safe(
+      plan(
+        "mapa-das-emissoes-industriais",
+        "emissoes-registos",
+        d,
+        "somar",
+        4,
+        [
+          ft(2, "Dióxido de carbono (CO2)"),
+          ft(3, "ar"),
+          ...(poll[2] ? [ft(5, poll[2])] : []),
+        ]
+      )
+    );
+  const emergency = q.match(
+    /^quantos (episodios|atendimentos|abandonos)(?: (?:de|nas|das|nos|de atendimento nas) urgencias?(?: hospitalares)?)? (?:houve|foram registados|se registaram|ocorreram)(?: (?:no|na|em|nas) (?:urgencias?(?: hospitalares)?(?: d[oa])? )?(.+))?$/
+  );
+  if (emergency && /urgencia/.test(q)) {
+    const unit = emergency[2];
+    return safe(
+      plan(
+        "observatorio-das-urgencias",
+        "dias-reportados",
+        d,
+        "somar",
+        emergency[1] === "abandonos" ? 3 : 2,
+        unit && !/^(?:portugal|urgencias|urgencias hospitalares)$/.test(unit)
+          ? [ft(0, unit)]
+          : []
+      )
+    );
+  }
+  const media = q.match(
+    /^(?:quem (?:e |era )?(?:o |a )?(proprietario|proprietaria|dono|dona|editor|responsavel) (?:do|da|de)|a quem pertence (?:a|o)) (?:jornal |revista )?(.+)$/
+  );
+  if (media)
+    return safe(
+      plan("transparencia-dos-media", "titulares", d, "listar", -1, [
+        ft(0, media[2]),
+      ])
+    );
+  const acct = q.match(
+    /^(?:qual (?:foi |e |era )?o |quanto foi o |o )?(resultado liquido|activo total|passivo total|capital proprio|gastos com o pessoal) (?:da |do |de )?(?:associacao )?(.+)$/
+  );
+  if (acct) {
+    const name = acct[2]
+      .replace(/^(?:sad (?:da|do|de) )/, "")
+      .replace(/ sad$/, "");
+    if (/\bsad\b/.test(q))
+      return safe(
+        plan(
+          "sad-em-contas",
+          "contas-sociedades",
+          d,
+          op,
+          (
+            {
+              "resultado liquido": 9,
+              "activo total": 6,
+              "passivo total": 7,
+              "capital proprio": 8,
+              "gastos com o pessoal": 16,
+            } as Record<string, number>
+          )[acct[1]],
+          [ft(4, name)]
+        )
+      );
+    return safe(
+      plan("atlas-associacoes-ambiente", "contas-integrais", d, op, 3, [
+        ft(/^[a-z]{2,9}$/.test(name) ? 4 : 0, name),
+        ft(2, acct[1]),
+      ])
+    );
+  }
+  const grades = q.match(
+    /^(?:qual (?:foi |e |era )?(?:a |o )?)?(nota (?:do ultimo colocado|de entrada)|vagas|colocados|candidatos)(?: (?:em|de) (.+?))? (?:na|da) (.+?) (?:na |da )?(1|2|3|primeira|segunda|terceira) (?:a )?fase$/
+  );
+  if (grades && grades[2])
+    return safe(
+      plan(
+        "atlas-dos-cursos-superiores",
+        "acesso-fases",
+        d,
+        op,
+        grades[1].includes("nota")
+          ? 14
+          : grades[1] === "vagas"
+            ? 12
+            : grades[1] === "colocados"
+              ? 13
+              : 16,
+        [
+          ft(0, grades[2]),
+          ft(3, grades[3]),
+          ft(
+            2,
+            (
+              { primeira: "1", segunda: "2", terceira: "3" } as Record<
+                string,
+                string
+              >
+            )[grades[4]] ?? grades[4]
+          ),
+        ]
+      )
+    );
+  return exactQuestion(c, question, q, d);
+}
+// Exact public catalogue identifiers and constrained, named fields work without model inference.
+function exactQuestion(
+  c: Catalogue,
+  raw: string,
+  q: string,
+  d: Period
+): Plan | undefined {
+  const filters: Filter[] = [];
+  const code = raw.match(
+    /(?:^|\s)(?:\[)?((?:stat-[a-z0-9_-]+|bp-[a-z0-9_-]+)|[a-z0-9-]+\/[a-z0-9_-]+)(?:\])?(?=\s|$|[?,;])/i
+  )?.[1];
+  const label = removeLead(q);
+  let entry: Entry | undefined;
+  if (code) {
+    const [project, id] = code.includes("/") ? code.split("/") : ["", code];
+    const entries = c.entries.filter(
+      (t) => (!project || t.project === project) && t.id === id
+    );
+    if (entries.length !== 1) return;
+    entry = entries[0];
+    const pairs = Array.from(
+      raw.matchAll(/([a-zA-ZÀ-ÖØ-öø-ÿ\d .ºª_-]+)\s*=\s*["«]([^"»]+)["»]/g)
+    );
+    for (const pair of pairs) {
+      const idx =
+        entry.columns?.findIndex(
+          (col) => col[1] === "text" && fold(col[0]) === fold(pair[1])
+        ) ?? -1;
+      if (idx < 0)
+        throw new Clarify(
+          "O filtro não existe nesse quadro. Escolhe um dos campos indicados na consulta por base."
+        );
+      filters.push(ft(idx, pair[2]));
+    }
+    const extra = withoutDates(
+      pairs.reduce((s, a) => s.replace(a[0], ""), raw.replace(code, ""))
+    );
+    if (
+      extra &&
+      !/^(?:(?:mostra|listar|lista|observacoes|registos|dados|de|do|em|numero|quantos|quantas|entre|e|qual|foi|valor|o|a|tabela|serie|indicador|consulta|compara|maximo|minimo) ?)+$/.test(
+        extra
+      )
+    )
+      return;
+  } else {
+    if (label.length < 5) return;
+    const hits = c.entries.filter(
+      (t) => fold(t.title) === label || fold(t.title) === q
+    );
+    if (hits.length !== 1) return;
+    entry = hits[0];
+  }
+  const metrics = (entry.columns ?? [])
+    .map((col, i) => (col[1] === "number" ? i : -1))
+    .filter((i) => i >= 0);
+  const op =
+    entry.kind === "series"
+      ? action(q, d)
+      : /\b(quantos|quantas|numero de) registos\b/.test(q)
+        ? "contar"
+        : metrics.length === 1 &&
+            d.from &&
+            d.from === d.to &&
+            filters.length &&
+            !/\blista\b/.test(q)
+          ? "ultimo"
+          : "listar";
+  return target(
+    c,
+    plan(
+      entry.project,
+      entry.id,
+      d,
+      op,
+      metrics.length === 1 ? metrics[0] : -1,
+      filters
+    )
+  );
+}

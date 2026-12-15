@@ -15,7 +15,7 @@ const associationAccounts: Entry = {
   id: "contas-integrais",
   kind: "table",
   title: "Indicadores das contas das associações de ambiente",
-  columns: [["Associação", "text", ""], ["Ano", "date", ""], ["Indicador", "text", ""], ["Valor", "number", "€"]],
+  columns: [["Associação", "text", ""], ["Ano", "date", ""], ["Indicador", "text", ""], ["Valor", "number", "€"], ["Sigla","text",""]],
   terms: "Forum Ambiente receitas gastos despesas pessoal contas subvenções resultados associações",
   live: "associacoes",
 };
@@ -129,7 +129,7 @@ export function decodePublicRows(kind: Entry["live"], data: unknown): Datum["row
       for (const m of o.metrics ?? []) {
         if (typeof m.metricLabel !== "string" || !/^\d{4}$/.test(String(m.year)))
           throw Error("Invalid association indicator");
-        rows.push([o.name, String(m.year), m.metricLabel, finiteCell(m.value)]);
+        rows.push([o.name, String(m.year), m.metricLabel, finiteCell(m.value),o.short||null]);
       }
     }
     if (!rows.length) throw Error("Empty association accounts");

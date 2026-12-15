@@ -85,7 +85,7 @@ export type Answer = {
   unit?: string;
   highlight?: string[];
   via?: "IA" | "directa";
-  suggestions?: string[];
+  suggestions?: Array<{project:string;id:string;title:string;projectTitle:string}>;
 };
 export const fold = (s: string) =>
   s

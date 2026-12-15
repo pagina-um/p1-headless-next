@@ -36,7 +36,10 @@ test("census, multi-year and non-ISO INE periods retain their scope", () => {
 const enabled =
   process.env.DATAPOLIS_PUBLIC_SOURCE_SMOKE === "1" ||
   (process.env.VERCEL_ENV === "preview" &&
-    process.env.VERCEL_GIT_COMMIT_REF === "fix/datapolis-consulta-universal");
+    [
+      "fix/datapolis-consulta-universal",
+      "fix/datapolis-perguntas-fontes",
+    ].includes(process.env.VERCEL_GIT_COMMIT_REF ?? ""));
 const real = enabled ? describe : describe.skip;
 real("Public edition integration", () => {
   test("reconciles answers with the original published observations and opens their evidence", async () => {

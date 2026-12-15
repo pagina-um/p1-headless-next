@@ -1,0 +1,1063 @@
+[
+  {
+    "fields": [
+      "Indicador",
+      "Território",
+      "Unidade"
+    ],
+    "ids": [
+      "rasi-portugal",
+      "rasi-territorios",
+      "apav-apoios",
+      "apav-distrital",
+      "apav-municipal",
+      "q24b9d24ea3be",
+      "q82ab389ddb85",
+      "qcd2c6fd17b5a",
+      "qdac6e8bcc575",
+      "qd8fe9c5ef846",
+      "qe93c3308cf0c",
+      "q13c0899646eb",
+      "qffc6042628be",
+      "q8968ae0aee4d",
+      "q2a97b550bdc5",
+      "cig-teleassistencia",
+      "cig-contactos",
+      "cpvc-adiantamentos",
+      "q99d98d4a6b7c",
+      "q6eef13ebad09",
+      "q76305210a47d",
+      "q400ee3e2659b",
+      "q442d2ff95b16",
+      "qe60592651091",
+      "q9142a5665287",
+      "q3f1c4c43a091",
+      "q5608190794f3",
+      "qcb6e95e66bf6",
+      "q7948e0a528e7",
+      "q1cb7be7623c1",
+      "qf051691b8768",
+      "rasi-grupal",
+      "q1fc2cf20b0d1",
+      "qd7164443635c",
+      "q21a9402dd8df",
+      "q319795b73677",
+      "q3472b56395b8",
+      "q71f6855be7fc",
+      "qda13a0af4be9",
+      "escola-segura",
+      "q3ba010462d38",
+      "qd4725a309ae7",
+      "q180605b448ee",
+      "q2c28f8b5039b",
+      "qfb55a27028de",
+      "qb41bfae73a04",
+      "q3473ea99a930",
+      "qc9d15694238b",
+      "q68a823f42ef1",
+      "q15c9bfdd87fc",
+      "q637b3a4c97ae",
+      "q5d8ce0b29c49",
+      "q92b21e163971",
+      "hlth_cd_anr",
+      "hlth_cd_aro",
+      "hlth_cd_acdr",
+      "hlth_cd_acdr2",
+      "hlth_cd_asdr",
+      "hlth_cd_asdr2",
+      "q817983663d41",
+      "q866c822da72e",
+      "q2c86a88ebc39",
+      "q068fd1ca4dce",
+      "q54b3cf5fe8f7",
+      "q97f7fab81e99",
+      "q4be1618260aa",
+      "q6820a3c2045c",
+      "q5e7544bb44c8",
+      "q3ef4b187b9fb",
+      "rasi-historico",
+      "qf94621448494",
+      "q8228fa8bd34b",
+      "q2eae07387407",
+      "q897b69aded36",
+      "qdc3072826e36",
+      "qf86a00f97464",
+      "q04b7bb4d8208",
+      "ansr-territorios",
+      "q407010c64e80",
+      "rasi-tipos",
+      "otsh-recente",
+      "q9f5f892bd93c",
+      "qef6bed486aa8",
+      "qe8ff05029593",
+      "q8b1e4d2cb931",
+      "q270a94b50da5",
+      "q0dc7f17753f0",
+      "qecb86ae67c60"
+    ]
+  },
+  {
+    "fields": [
+      "Território",
+      "Nível territorial",
+      "Categoria",
+      "Código geográfico",
+      "Unidade"
+    ],
+    "ids": [
+      "ine-0007989",
+      "ine-0008154",
+      "ine-0013371",
+      "ine-0008231",
+      "ine-0008073",
+      "ine-0013512",
+      "ine-0007347",
+      "ine-0007339"
+    ]
+  },
+  {
+    "fields": [
+      "Município",
+      "Categoria",
+      "Código do município",
+      "Código de categoria",
+      "Unidade"
+    ],
+    "ids": [
+      "ine-0012261-reutilizacao",
+      "ine-0012260-reutilizacao"
+    ]
+  },
+  {
+    "fields": [
+      "Área",
+      "Tipo de agente",
+      "Medida",
+      "Unidade"
+    ],
+    "ids": [
+      "dgpj-agentes-economicos-inspecionados-pela-asae"
+    ]
+  },
+  {
+    "fields": [
+      "Categoria",
+      "Subcategoria",
+      "Crime",
+      "Medida",
+      "Unidade"
+    ],
+    "ids": [
+      "dgpj-agentes-suspeitos-detidos-em-crimes-registados",
+      "dgpj-agentes-suspeitos-do-tipo-pessoa-coletiva-em-crimes-registados",
+      "dgpj-crimes-registados-pelas-autoridades-policiais",
+      "dgpj-lesados-ofendidos-do-tipo-pessoa-coletiva-em-crimes-registados",
+      "dgpj-movimento-de-processos-na-policia-judiciaria"
+    ]
+  },
+  {
+    "fields": [
+      "Categoria",
+      "Subcategoria",
+      "Crime",
+      "Grupo etário",
+      "Medida",
+      "Unidade"
+    ],
+    "ids": [
+      "dgpj-agentes-suspeitos-identificados-em-crimes-registados-segundo-o-escalao-etario",
+      "dgpj-lesados-ofendidos-em-crimes-registados-segundo-o-escalao-etario"
+    ]
+  },
+  {
+    "fields": [
+      "Categoria",
+      "Subcategoria",
+      "Crime",
+      "Sexo",
+      "Medida",
+      "Unidade"
+    ],
+    "ids": [
+      "dgpj-agentes-suspeitos-identificados-em-crimes-registados-segundo-o-sexo",
+      "dgpj-lesados-ofendidos-em-crimes-registados-segundo-o-sexo"
+    ]
+  },
+  {
+    "fields": [
+      "Arma",
+      "Medida",
+      "Unidade"
+    ],
+    "ids": [
+      "dgpj-alguns-crimes-registados-por-tipo-de-arma-utilizada"
+    ]
+  },
+  {
+    "fields": [
+      "Trimestre",
+      "Categoria",
+      "Subcategoria",
+      "Crime",
+      "Medida",
+      "Unidade"
+    ],
+    "ids": [
+      "dgpj-arguidos-em-processos-crime-nos-tribunais-judicias-de-1-a-instancia",
+      "dgpj-condenados-em-processos-crime-nos-tribunais-judiciais-de-1-a-instancia",
+      "dgpj-processos-crime-em-fase-de-julgamento-findos-nos-tribunais-judiciais-de-1-a-instancia",
+      "dgpj-processos-tutelares-educativos-findos-nos-tribunais-judiciais-de-1-a-instancia"
+    ]
+  },
+  {
+    "fields": [
+      "Idade",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_shw_snwage",
+      "gbv_shw_age",
+      "gbv_st_age",
+      "gbv_npv_age",
+      "gbv_ipv_age",
+      "gbv_ipv_ecage",
+      "gbv_any_age",
+      "gbv_dv_age",
+      "sdg_05_11",
+      "gbv_ch_age"
+    ]
+  },
+  {
+    "fields": [
+      "Person/support service",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_shw_rp",
+      "gbv_st_rp",
+      "gbv_npv_rp",
+      "gbv_ipv_rp",
+      "gbv_any_rp",
+      "gbv_ch_rp"
+    ]
+  },
+  {
+    "fields": [
+      "Occurence",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_shw_occ",
+      "gbv_st_occ",
+      "gbv_npv_occ",
+      "gbv_any_occ",
+      "gbv_any_injocc",
+      "gbv_dv_occ"
+    ]
+  },
+  {
+    "fields": [
+      "Frequency",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_shw_frq",
+      "gbv_npv_roft",
+      "gbv_ipv_roft",
+      "gbv_any_roft"
+    ]
+  },
+  {
+    "fields": [
+      "Level of commonness",
+      "Victim - Yes/No",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_shw_comm",
+      "gbv_ipv_comm"
+    ]
+  },
+  {
+    "fields": [
+      "Type of perpetrator",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_shw_perp",
+      "gbv_st_perp",
+      "gbv_npv_perp",
+      "gbv_ipv_rtog",
+      "gbv_any_perp",
+      "gbv_ch_perp",
+      "gbv_ch_phps",
+      "gbv_ch_ph",
+      "gbv_ch_ps"
+    ]
+  },
+  {
+    "fields": [
+      "Tipo de violência",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_shw_type",
+      "gbv_npv_type",
+      "gbv_ipv_type",
+      "gbv_any_type",
+      "gbv_dv_type"
+    ]
+  },
+  {
+    "fields": [
+      "Área",
+      "Tipo de acto",
+      "Acto",
+      "Medida",
+      "Unidade"
+    ],
+    "ids": [
+      "dgpj-atividade-do-inml-cf"
+    ]
+  },
+  {
+    "fields": [
+      "Sexo",
+      "Estatuto",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_smu_sex",
+      "crim_thb_sex"
+    ]
+  },
+  {
+    "fields": [
+      "Awareness - Yes/No",
+      "Victim - Yes/No",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_awr_leg",
+      "gbv_awr_serv"
+    ]
+  },
+  {
+    "fields": [
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_hist",
+      "crim_plce",
+      "crim_pris_pop",
+      "sdg_16_50"
+    ]
+  },
+  {
+    "fields": [
+      "Território",
+      "Nível territorial",
+      "Categoria",
+      "Código territorial",
+      "Unidade"
+    ],
+    "ids": [
+      "municipios-600-2013",
+      "municipios-600-2024",
+      "municipios-995-2013",
+      "municipios-995-2024",
+      "municipios-599-2013",
+      "municipios-599-2024"
+    ]
+  },
+  {
+    "fields": [
+      "Tipo de crime (ICCS)",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_off_cat",
+      "crim_thb_vexp"
+    ]
+  },
+  {
+    "fields": [
+      "Unidade",
+      "Tipo de crime (ICCS)",
+      "Território"
+    ],
+    "ids": [
+      "crim_gen",
+      "crim_gen_reg"
+    ]
+  },
+  {
+    "fields": [
+      "Unidade",
+      "Tipo de crime (ICCS)",
+      "Região metropolitana"
+    ],
+    "ids": [
+      "met_crim_gen"
+    ]
+  },
+  {
+    "fields": [
+      "Unidade",
+      "Tipologia territorial",
+      "Tipo de crime (ICCS)",
+      "Território"
+    ],
+    "ids": [
+      "urt_crim_gen"
+    ]
+  },
+  {
+    "fields": [
+      "Concelho",
+      "Código do município",
+      "Crime",
+      "Unidade"
+    ],
+    "ids": [
+      "municipios-densidade",
+      "municipios-taxa-calculada"
+    ]
+  },
+  {
+    "fields": [
+      "Área",
+      "Medida",
+      "Unidade"
+    ],
+    "ids": [
+      "dgpj-detencoes-estabelecimentos-encerrados-e-valor-de-mercadorias-apreendidas-pela-asae"
+    ]
+  },
+  {
+    "fields": [
+      "Idade",
+      "Sexo",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_vtp_shwa",
+      "crim_pris_age"
+    ]
+  },
+  {
+    "fields": [
+      "Tipo de violência",
+      "Sexo",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_vtp_shwt",
+      "gbv_vtp_type",
+      "gbv_vtp_npvt",
+      "gbv_vtp_ipvt"
+    ]
+  },
+  {
+    "fields": [
+      "Person/support service",
+      "Type of perpetrator",
+      "Sexo",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_vtp_rp"
+    ]
+  },
+  {
+    "fields": [
+      "Effects",
+      "Type of perpetrator",
+      "Sexo",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_vtp_cnq"
+    ]
+  },
+  {
+    "fields": [
+      "International Standard Classification of Education (ISCED 2011)",
+      "Type of perpetrator",
+      "Sexo",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_vtp_ed"
+    ]
+  },
+  {
+    "fields": [
+      "Degree of urbanisation",
+      "Type of perpetrator",
+      "Sexo",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_vtp_du"
+    ]
+  },
+  {
+    "fields": [
+      "Idade",
+      "Type of perpetrator",
+      "Sexo",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_vtp_age"
+    ]
+  },
+  {
+    "fields": [
+      "Level of activity limitation",
+      "Type of perpetrator",
+      "Sexo",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_vtp_lim"
+    ]
+  },
+  {
+    "fields": [
+      "Frequency",
+      "Type of perpetrator",
+      "Sexo",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_vtp_freq"
+    ]
+  },
+  {
+    "fields": [
+      "Type of perpetrator",
+      "Sexo",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_vtp_perp"
+    ]
+  },
+  {
+    "fields": [
+      "Tipo de crime (ICCS)",
+      "Estatuto",
+      "Sexo",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_hom_soff"
+    ]
+  },
+  {
+    "fields": [
+      "Unidade",
+      "Cidade"
+    ],
+    "ids": [
+      "crim_hom_ocit",
+      "crim_hom_city"
+    ]
+  },
+  {
+    "fields": [
+      "Actividade económica",
+      "Dimensão da empresa",
+      "Indicador",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "isoc_r_cisce_icn2"
+    ]
+  },
+  {
+    "fields": [
+      "Dimensão da empresa",
+      "Actividade económica",
+      "Indicador",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "isoc_cisce_icn2",
+      "isoc_cisce_ic"
+    ]
+  },
+  {
+    "fields": [
+      "Unidade",
+      "Individual type",
+      "Indicador",
+      "Território"
+    ],
+    "ids": [
+      "isoc_cisci_pb"
+    ]
+  },
+  {
+    "fields": [
+      "Indicators on crime and criminal justice",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_pris_cap"
+    ]
+  },
+  {
+    "fields": [
+      "Unidade",
+      "Sexo",
+      "Idade",
+      "Causa de morte",
+      "Território"
+    ],
+    "ids": [
+      "tps00146"
+    ]
+  },
+  {
+    "fields": [
+      "Sexo",
+      "Idade",
+      "Unidade",
+      "Category of persons",
+      "Território"
+    ],
+    "ids": [
+      "tran_sf_roadus"
+    ]
+  },
+  {
+    "fields": [
+      "Unidade",
+      "Vehicles",
+      "Território"
+    ],
+    "ids": [
+      "tran_sf_roadve"
+    ]
+  },
+  {
+    "fields": [
+      "Unidade",
+      "Transport infrastructure",
+      "Território"
+    ],
+    "ids": [
+      "tran_sf_roadro"
+    ]
+  },
+  {
+    "fields": [
+      "Trimestre",
+      "Espécie",
+      "Medida",
+      "Unidade"
+    ],
+    "ids": [
+      "dgpj-movimento-de-processos-crime-em-fase-de-instrucao",
+      "dgpj-movimento-de-processos-de-inquerito-nos-servicos-do-ministerio-publico"
+    ]
+  },
+  {
+    "fields": [
+      "Área",
+      "Categoria de processo",
+      "Tipo de processo",
+      "Medida",
+      "Unidade"
+    ],
+    "ids": [
+      "dgpj-movimento-de-processos-na-asae"
+    ]
+  },
+  {
+    "fields": [
+      "Level of perception",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "sdg_16_40"
+    ]
+  },
+  {
+    "fields": [
+      "Household composition",
+      "Risk of poverty threshold",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "sdg_16_20",
+      "ilc_mddw03"
+    ]
+  },
+  {
+    "fields": [
+      "Unidade",
+      "Degree of urbanisation",
+      "Risk of poverty threshold",
+      "Território"
+    ],
+    "ids": [
+      "ilc_mddw06"
+    ]
+  },
+  {
+    "fields": [
+      "Unidade",
+      "Level of activity limitation",
+      "Idade",
+      "Sexo",
+      "Território"
+    ],
+    "ids": [
+      "hlth_dhc130"
+    ]
+  },
+  {
+    "fields": [
+      "International Standard Classification of Occupations 2008 (ISCO-08)",
+      "Sexo",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_just_job"
+    ]
+  },
+  {
+    "fields": [
+      "Estatuto",
+      "Sexo",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_just_bri",
+      "crim_just_sex"
+    ]
+  },
+  {
+    "fields": [
+      "Estatuto",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_crt_per",
+      "crim_pris_tri"
+    ]
+  },
+  {
+    "fields": [
+      "Concelho",
+      "Código do município",
+      "Unidade"
+    ],
+    "ids": [
+      "populacao-media-municipal",
+      "superficie-municipal"
+    ]
+  },
+  {
+    "fields": [
+      "Legal case",
+      "Estatuto",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_crt_case",
+      "crim_crt_case22"
+    ]
+  },
+  {
+    "fields": [
+      "Nacionalidade",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_pris_ctz",
+      "crim_smu_sctz",
+      "crim_thb_vctz"
+    ]
+  },
+  {
+    "fields": [
+      "Tipo de crime (ICCS)",
+      "Sexo",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_pris_off"
+    ]
+  },
+  {
+    "fields": [
+      "Espécie",
+      "Medida",
+      "Unidade"
+    ],
+    "ids": [
+      "dgpj-recursos-penais-findos-nos-tribunais-judiciais-superiores"
+    ]
+  },
+  {
+    "fields": [
+      "Estatuto",
+      "Idade",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_just_age"
+    ]
+  },
+  {
+    "fields": [
+      "Estatuto",
+      "Nacionalidade",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_just_ctz"
+    ]
+  },
+  {
+    "fields": [
+      "Unidade",
+      "Causa de morte",
+      "Sexo",
+      "Idade",
+      "Território"
+    ],
+    "ids": [
+      "sdg_16_10"
+    ]
+  },
+  {
+    "fields": [
+      "Effects",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_npv_cnq",
+      "gbv_ipv_cnq",
+      "gbv_any_cnq"
+    ]
+  },
+  {
+    "fields": [
+      "Duration",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_npv_rdur",
+      "gbv_ipv_rdur",
+      "gbv_any_rdur"
+    ]
+  },
+  {
+    "fields": [
+      "International Standard Classification of Education (ISCED 2011)",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_npv_ed",
+      "gbv_ipv_ed",
+      "gbv_any_ed",
+      "gbv_dv_ed"
+    ]
+  },
+  {
+    "fields": [
+      "Frequency",
+      "Tipo de violência",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_npv_frq",
+      "gbv_ipv_frq",
+      "gbv_any_frq"
+    ]
+  },
+  {
+    "fields": [
+      "Degree of urbanisation",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_npv_du",
+      "gbv_ipv_du",
+      "gbv_any_du",
+      "gbv_dv_du"
+    ]
+  },
+  {
+    "fields": [
+      "Level of activity limitation",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_npv_lim",
+      "gbv_ipv_lim",
+      "gbv_any_lim",
+      "gbv_dv_lim"
+    ]
+  },
+  {
+    "fields": [
+      "Country/region of birth",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_npv_cob",
+      "gbv_ipv_cob",
+      "gbv_any_cob",
+      "gbv_dv_cob"
+    ]
+  },
+  {
+    "fields": [
+      "Tipo de violência",
+      "Occurence",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_ipv_occ"
+    ]
+  },
+  {
+    "fields": [
+      "Type of perpetrator",
+      "Effects",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_any_cnqv"
+    ]
+  },
+  {
+    "fields": [
+      "Unidade",
+      "Idade",
+      "Sexo",
+      "Território"
+    ],
+    "ids": [
+      "qoe_ewcs_7a3"
+    ]
+  },
+  {
+    "fields": [
+      "Tipo de violência",
+      "Type of perpetrator",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "gbv_ch_vbp"
+    ]
+  },
+  {
+    "fields": [
+      "Tipo de crime (ICCS)",
+      "Idade",
+      "Sexo",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_hom_vage"
+    ]
+  },
+  {
+    "fields": [
+      "Sexo",
+      "Unidade",
+      "Cidade"
+    ],
+    "ids": [
+      "crim_hom_vcit"
+    ]
+  },
+  {
+    "fields": [
+      "Tipo de crime (ICCS)",
+      "Sexo",
+      "Idade",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_thb_expsxa"
+    ]
+  },
+  {
+    "fields": [
+      "Sexo",
+      "Nacionalidade",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_thb_vctzsex"
+    ]
+  },
+  {
+    "fields": [
+      "Sexo",
+      "Idade",
+      "Unidade",
+      "Território"
+    ],
+    "ids": [
+      "crim_thb_vsage"
+    ]
+  }
+]

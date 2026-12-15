@@ -1,3 +1,4 @@
+import { discoverSecurity, securityEntry, readSecurity } from "./seguranca";
 import { demographicEntries, readDemographic } from "./demografia";
 import { archives, ArchiveScope } from "./arquivos";
 // Read-only federation of registered public sources. No model-supplied URLs,
@@ -186,7 +187,7 @@ const adapters: Adapter[] = [
       col("Tipologia"),
     ],
     "SNS hospitais urgência episódios abandonos permanências seis horas histórico diário",
-    ["listar", "contar", "maximo", "minimo"],
+    ["listar", "contar", "maximo", "minimo", "somar", "ultimo"],
     async (p) => {
       const slug = "observatorio-das-urgencias";
       needPeriod(p);
@@ -241,7 +242,8 @@ const adapters: Adapter[] = [
         source: origin(slug) + dir + "core.json",
         note: "Um registo por serviço e dia. Um hospital pode ter mais de um serviço.",
       };
-    }
+    },
+    [2, 3, 4]
   ),
   table(
     "atlas-do-futebol",
@@ -261,7 +263,7 @@ const adapters: Adapter[] = [
       col("Fonte", "link"),
     ],
     "futebol Benfica Sporting Porto clubes campeonato liga taça selecções resultados partidas golos época histórico",
-    baseOps,
+    sumOps,
     async (p) => {
       const slug = "atlas-do-futebol",
         c = await json<{
@@ -342,7 +344,8 @@ const adapters: Adapter[] = [
         source: origin(slug) + "/data/catalogo.pack",
         note: "Jogos com resultado publicado nas competições e épocas seleccionadas. Não inclui jogos sem resultado.",
       };
-    }
+    },
+    [8]
   ),
   table(
     "escolas-em-contexto",
@@ -1092,12 +1095,21 @@ async function manifests() {
   return discovery;
 }
 export async function withFederatedEntries(c: Catalogue): Promise<Catalogue> {
-  const [remote, statistical, economic, demographic] = await Promise.all([
-    manifests(),
-    discoverStatistics(json),
-    discoverEconomic(c, json),
-    demographicEntries(json),
-  ]);
+  const [remote, statistical, economic, demographic, security] =
+    await Promise.all([
+      manifests(),
+      discoverStatistics(json),
+      discoverEconomic(c, json),
+      demographicEntries(json),
+      discoverSecurity(
+        json,
+        new Set(
+          adapters
+            .filter((t) => t.entry.project === "atlas-da-seguranca")
+            .map((t) => t.entry.id)
+        )
+      ),
+    ]);
   const extra = [...adapters, ...remote]
     .map((a) => a.entry)
     .concat(
@@ -1105,7 +1117,8 @@ export async function withFederatedEntries(c: Catalogue): Promise<Catalogue> {
       admissionEntries,
       clinicalEntry,
       economic,
-      demographic
+      demographic,
+      security
     );
   const projects = PROJECTOS.map((p) => ({
     slug: p.slug,
@@ -1149,6 +1162,8 @@ export async function readFederated(entry: Entry, p: Plan): Promise<Datum> {
   }
   if (entry.project === "atlas-demografico" && entry.id.startsWith("ine-"))
     return readDemographic(entry, json);
+  if (securityEntry(entry))
+    return readSecurity(entry, p, json, origin(entry.project));
   if (economicEntry(entry)) return readEconomic(entry, json);
   if (statisticalEntry(entry)) {
     try {
