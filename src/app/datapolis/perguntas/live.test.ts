@@ -122,3 +122,92 @@ test("decodes hospital episode aggregates separately from patient keys",async()=
   await expect(readAdmissions(admissionEntries[0],{...priorityPlan,filters:[{column:0,value:"A"}]},async <T>()=>meta as T,async()=>b)).rejects.toThrow();
   expect(()=>decodeAdmissionEpisodes(meta,b.subarray(0,40))).toThrow();
 });
+
+
+// The release preview must prove that the *public* files can actually be read.
+// This does not certify complete coverage and never reads CORPUS.
+import { readFederated } from "./federados";
+import { readLiveDatum } from "./live";
+import { createHash } from "node:crypto";
+
+const requirePublicSources =
+  process.env.DATAPOLIS_PUBLIC_SOURCE_SMOKE === "1" ||
+  (process.env.VERCEL_ENV === "preview" &&
+   process.env.VERCEL_GIT_COMMIT_REF === "fix/datapolis-consulta-dados-brutos");
+const publicSmoke = requirePublicSources ? describe : describe.skip;
+publicSmoke("public source checks for release review",()=>{
+  const origins:Record<string,string> = {
+    "memoria-estatistica-portugal":"https://p1-memoria-estatistica-portugal.pav-1969.chatgpt.site",
+    "memoria-economica-portugal":"https://p1-memoria-economica-portugal.pav-1969.chatgpt.site",
+    "atlas-dos-internamentos":"https://atlas-dos-internamentos.pav-1969.chatgpt.site",
+  };
+  async function get<T>(slug:string,path:string):Promise<T>{
+    if(!Object.prototype.hasOwnProperty.call(origins,slug)||!/^\/dados\/[A-Za-z0-9._-]+\.json$/.test(path))throw Error("Invalid public source");
+    const res=await fetch(origins[slug]+path,{redirect:"error",cache:"no-store",signal:AbortSignal.timeout(15000)});
+    if(!res.ok||!res.body)throw Error(slug+" "+path+" HTTP "+res.status);
+    const reader=res.body.getReader(), chunks:Uint8Array[]=[];
+    let size=0;
+    for(;;){
+      const {value,done}=await reader.read();
+      if(done)break;
+      size+=value.length;
+      if(size>24000000){await reader.cancel();throw Error("Public source too large");}
+      chunks.push(value);
+    }
+    return JSON.parse(Buffer.concat(chunks).toString("utf8")) as T;
+  }
+  function report(label:string,rows:unknown[]){
+    const sha=createHash("sha256").update(JSON.stringify(rows)).digest("hex");
+    console.info("DATAPOLIS PUBLIC-SOURCE CHECK",label,JSON.stringify({rows:rows.length,sha256:sha}));
+  }
+  test("real mortality source covers all 365 days of 2021",async()=>{
+    const entry=withLiveEntries(catalogue).entries.find(e=>e.live==="mortalidade")!;
+    const data=await readLiveDatum(entry);
+    const rows=data.rows.filter(r=>typeof r[0]==="string"&&r[0].startsWith("2021")) as [string,number][];
+    expect(completeDailyPeriod(rows,"2021","2021")).toBe(true);
+    expect(rows.length).toBe(365);
+    const maximum=Math.max(...rows.map(r=>r[1]));
+    expect(maximum).toBeGreaterThan(0);
+    report("mortality 2021",rows);
+    console.info("DATAPOLIS PUBLIC-SOURCE MAXIMUM",maximum,rows.filter(r=>r[1]===maximum).map(r=>r[0]).join(","));
+  },30000);
+  test("real economic catalogue resolves a historical source series",async()=>{
+    const slug="memoria-economica-portugal";
+    const map=await get<Record<string,string>>(slug,"/dados/mapa-series.json");
+    const id=Object.keys(map).filter(k=>/^[0-9]+$/.test(k)).sort()[0];
+    expect(id).toBeTruthy();
+    const group=map[id];
+    expect(group).toMatch(/^[A-Za-z0-9_-]+$/);
+    const book=await get<Record<string,{n:string;u:string;y:[string|number,number|null,string?][]}>>(slug,"/dados/grupo-"+group+".json");
+    const series=book[id];
+    const e={project:slug,id:"bp-"+id,title:series.n,unit:series.u,kind:"series" as const,live:"federado" as const};
+    const data=await readFederated(e,{...priorityPlan,project:slug,id:e.id});
+    const expected=series.y.filter(r=>typeof r[1]==="number"&&r[2]!=="n").map(r=>[String(r[0]),r[1]]).sort((a,b)=>String(a[0]).localeCompare(String(b[0])));
+    expect(expected.length).toBeGreaterThan(0);
+    expect(data.rows).toEqual(expected);
+    report("economic "+id,data.rows);
+  },65000);
+  test("real statistical index resolves at least one original series",async()=>{
+    const slug="memoria-estatistica-portugal";
+    const entries=statisticalEntries(await get<unknown>(slug,"/dados/indice.json"));
+    expect(entries.length).toBeGreaterThan(0);
+    const candidate=entries.find(e=>/Anual/.test(e.title)&&!/stat-\d{2}-ine-/.test(e.id))??entries.find(e=>!/stat-\d{2}-ine-/.test(e.id));
+    if(!candidate)throw Error("No non-variant series available for this check");
+    const [,block,id]=candidate.id.match(/^stat-(\d{2})-(.+)$/)!;
+    const book=await get<Record<string,[string|number,number|null,string?][]>>(slug,"/dados/v-"+block+".json");
+    const expected=book[id].filter(r=>typeof r[1]==="number"&&r[2]!=="n").map(r=>["Série publicada",String(r[0]),r[1]]).sort((a,b)=>String(a[1]).localeCompare(String(b[1])));
+    const data=await readFederated(candidate,{...priorityPlan,project:slug,id:candidate.id,op:"listar",from:"",to:""});
+    expect(expected.length).toBeGreaterThan(0);
+    expect(data.rows).toEqual(expected);
+    report("statistical "+id,data.rows);
+  },65000);
+  test("real national admissions block returns all published years",async()=>{
+    const slug="atlas-dos-internamentos";
+    const meta=await get<{years:number[]}>(slug,"/dados/indice.json");
+    const e=admissionEntries[0];
+    const data=await readFederated(e,{...priorityPlan,project:slug,id:e.id,op:"listar",from:"",to:""});
+    expect(data.rows.map(r=>r[0])).toEqual(meta.years.map(String).sort());
+    expect(data.rows.every(r=>typeof r[1]==="number"&&r[1]>0)).toBe(true);
+    report("national hospital episodes",data.rows);
+  },50000);
+});
