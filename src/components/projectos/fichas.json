@@ -153,6 +153,13 @@
     "period": "De 1932 a 2026, com cobertura variável consoante o tribunal.",
     "reference": "2026-12-15"
   },
+  "tribunal-de-contas": {
+    "source": "Tribunal de Contas · Índices de decisões e relatórios",
+    "method": "Cada ficha corresponde a uma referência do arquivo oficial. Os recursos contam em separado e uma decisão pode ter vários desfechos. A identificação dos juízes e a classificação dos resultados incluem leitura automática. A participação no colectivo não indica o sentido do voto. Consulte as páginas indicadas no original e o painel de auditoria em Estatísticas.",
+    "url": "https://www.tcontas.pt/pt-pt/ProdutosTC/Pages/Produtos-do-Tribunal.aspx",
+    "period": "De 1999 a 2026, com cobertura variável por ano e tipologia.",
+    "reference": "2026-12-15"
+  },
   "atlas-da-seguranca": {
     "source": "RASI e Instituto Nacional de Estatística",
     "method": "Os crimes registados dependem da participação às autoridades. As taxas permitem comparar territórios.",

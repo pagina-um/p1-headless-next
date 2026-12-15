@@ -380,6 +380,18 @@ export const PROJECTOS: Projecto[] = [
     credits: "PÁGINA UM",
   },
   {
+    slug: "tribunal-de-contas",
+    seccao: "justica",
+    title: "Tribunal de Contas",
+    kicker: "Fiscalização do dinheiro público",
+    description: "Pesquise acórdãos, sentenças, decisões e relatórios por instituição, sector, juiz ou desfecho. Acompanhe as novidades e consulte os documentos originais.",
+    icon: "landmark",
+    color: "#415984",
+    colorDark: "#25395E",
+    publishedAt: "2026-12-15",
+    credits: "PÁGINA UM",
+  },
+  {
     slug: "atlas-da-seguranca",
     seccao: "justica",
     title: "Atlas da Segurança",
