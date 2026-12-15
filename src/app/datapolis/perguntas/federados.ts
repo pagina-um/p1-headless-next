@@ -13,7 +13,6 @@ export class SourceScope extends Error {}
 const assert = (ok: unknown, message = "Invalid source edition"): void => { if (!ok) throw Error(message); };
 const number = (v: unknown): number | null => typeof v === "number" && Number.isFinite(v) ? v : null;
 const str = (v: unknown): string | null => typeof v === "string" ? v : null;
-const joined = (v: unknown): string | null => Array.isArray(v) ? v.map(str).filter(Boolean).join(" · ") : str(v);
 function origin(slug: string): string {
   if (slug === "corpus" || !Object.hasOwn(catalog, slug)) throw Error("Source not registered");
   if (slug === "atlas-imigracao") return "https://atlas-imigracao-pagina-um.pav-1969.chatgpt.site";
@@ -45,7 +44,6 @@ async function json<T>(slug: string, path: string, timeout?: number): Promise<T>
 }
 const scope = (p: Plan, column: number) => p.filters.filter(f => f.column === column).map(f => fold(f.value));
 const matches = (label: string, terms: string[]) => !terms.length || terms.some(t => (" "+fold(label)+" ").includes(" "+t+" "));
-const years = (p: Plan, available: number[]) => available.filter(y => (!p.from || y >= Number(p.from.slice(0,4))) && (!p.to || y <= Number(p.to.slice(0,4))));
 const period = (p: Plan, date: string) => (!p.from || date >= p.from) && (!p.to || date <= p.to + "\uffff");
 function needPeriod(p: Plan) {
   if (!p.from || !p.to) throw new SourceScope("Indica o ano ou o intervalo a consultar nesta base histórica.");
@@ -71,7 +69,7 @@ const adapters: Adapter[] = [
       const core=await json<{columns:string[];months:string[]}>(slug,dir+"core.json");
       const ids=["episodios","abandonos","permanencia_6h"].map(k=>core.columns.indexOf(k));
       assert(ids.every(i=>i>=0) && core.months.every(m=>/^\d{4}-\d{2}$/.test(m)));
-      const months=core.months.filter(m=> (!p.from || m>=p.from.slice(0,7)) && (!p.to || m<=p.to.slice(0,7)));
+      const months=core.months.filter(m=> (!p.from || m>=p.from.slice(0,7)) && (!p.to || m<=p.to.slice(0,7)+"\uffff"));
       budget(months.length,12);
       if(!months.length) throw new SourceScope("A edição das urgências não lista meses nesse intervalo.");
       const chunks=await Promise.all(months.map(m=>json<Cell[][]>(slug,dir+"daily/"+m+".json")));
@@ -285,7 +283,8 @@ export async function readFederated(entry:Entry,p:Plan):Promise<Datum>{
   if(!a)throw Error("No public adapter");
   if(!a.entry.allowed?.includes(p.op))throw new SourceScope("A operação pedida não está documentada para esta tabela.");
   if(p.op==="somar"&&!a.entry.additive?.includes(p.column))throw new SourceScope("Esta medida não tem uma soma documentada.");
-  if(entry.id==="emissoes-registos" && p.op==="somar" && [2,3].some(i=>scope(p,i).length!==1))throw new SourceScope("Indica um poluente e um meio de emissão para somar quantidades comparáveis.");
+  if(entry.id==="resultados-escolas" && !["contar","listar"].includes(p.op) && scope(p,4).length!==1)throw new SourceScope("Indica um único ciclo de ensino para comparar resultados.");
+  if(entry.id==="emissoes-registos" && !["contar","listar"].includes(p.op) && [2,3].some(i=>scope(p,i).length!==1))throw new SourceScope("Indica um poluente e um meio de emissão para comparar quantidades da mesma natureza.");
   if(entry.id==="observacoes-directas" && !["contar","listar"].includes(p.op) && scope(p,0).length!==1)throw new SourceScope("Indica o indicador orçamental a comparar.");
   const data=await a.read(p);
   return {...a.entry,...data,note:data.note??"Registos publicados consultados directamente."};
