@@ -1,3 +1,4 @@
+import { Painel } from "./Painel";
 import { Apresentacao } from "./Apresentacao";
 import { Logo } from "@/components/ui/Logo";
 import { PROJECTOS, getProjecto, projectoHref } from "@/projectos/registry";
@@ -233,25 +234,38 @@ export function Ficha({ slug, revisto }: { slug: string; revisto?: string }) {
     )
     .slice(0, 2);
   return (
-    <div role="contentinfo" id="dp-ficha" tabIndex={-1} className={tema(slug)}>
-      <div className="dp-wrap">
-        <div className="dp-row">
-          <div>
-            <div className="dp-tag">Ficha técnica</div>
-            <h2>{p.title}</h2>
-          </div>
+    <div
+      role="contentinfo"
+      id="dp-ficha"
+      tabIndex={-1}
+      className={
+        tema(slug) +
+        " !border-t-2 [&_.dp-marca]:!text-[16px] [&_.dp-up]:!border-0"
+      }
+    >
+      <div className="mx-auto w-[94%] max-w-6xl pb-2">
+        <div className="flex items-center justify-between gap-2">
+          <Marca />
+          <span className="text-[11px] text-stone-600">
+            © PÁGINA UM{par ? " e CONTRAPROVA" : ""}
+          </span>
           <Salto topo />
         </div>
-
-        <div className="my-4 divide-y divide-stone-300 border-y border-stone-300">
-          <Painel title="Sobre o DATAPOLIS">
+        <nav
+          aria-label="Ficha técnica"
+          className="flex flex-wrap items-center gap-x-4 border-y border-stone-300 py-1 text-[13px] text-[var(--dp-ink)]"
+        >
+          <Painel label="DATAPOLIS" title="Sobre o DATAPOLIS">
             <Apresentacao />
           </Painel>
-          <Painel title={"Apresentação · " + p.title}>
+          <Painel label="Apresentação" title={"Apresentação · " + p.title}>
             <p className="font-semibold">{p.kicker}</p>
             <p>{p.description}</p>
           </Painel>
-          <Painel title={par ? "Parceria editorial" : "Edição e direcção"}>
+          <Painel
+            label="Ficha técnica"
+            title={par ? "Parceria editorial" : "Edição e direcção"}
+          >
             <Assinatura par={par} />
             <p>
               {par
@@ -262,7 +276,7 @@ export function Ficha({ slug, revisto }: { slug: string; revisto?: string }) {
               Direcção do PÁGINA UM · <strong>Pedro Almeida Vieira</strong>
             </p>
           </Painel>
-          <Painel title="Fontes e metodologia">
+          <Painel label="Fontes e método" title="Fontes e metodologia">
             <a href={f.url} target="_blank" rel="noopener noreferrer">
               {f.source} ↗
             </a>
@@ -279,7 +293,7 @@ export function Ficha({ slug, revisto }: { slug: string; revisto?: string }) {
                   : "Consulte as datas indicadas nos registos."}
             </strong>
           </Painel>
-          <Painel title="Correcções e sugestões">
+          <Painel label="Correcções" title="Correcções e sugestões">
             <p>
               Indique o registo em causa e, se possível, a fonte que permite
               verificar a informação.
@@ -293,7 +307,7 @@ export function Ficha({ slug, revisto }: { slug: string; revisto?: string }) {
               pavieira@paginaum.pt
             </a>
           </Painel>
-          <Painel title="Outros projectos DATAPOLIS">
+          <Painel label="Projectos" title="Outros projectos DATAPOLIS">
             {outros.map((o) => (
               <a className="block" key={o.slug} href={projectoHref(o)}>
                 {o.title} →
@@ -303,39 +317,13 @@ export function Ficha({ slug, revisto }: { slug: string; revisto?: string }) {
               Ver todos os projectos →
             </a>
           </Painel>
-        </div>
-        <div className="dp-final">
-          <Marca />
-          <div>
-            <a href="/ficha-tecnica">Ficha do jornal</a>
-            <a href="/contactos">Contactos</a>
-            <a href="/politica-de-privacidade">Privacidade</a>
-          </div>
-          <span>© PÁGINA UM{par ? " e CONTRAPROVA" : ""}</span>
+        </nav>
+        <div className="flex flex-wrap gap-x-4 pt-1 text-xs text-stone-600 [&_a]:py-2">
+          <a href="/ficha-tecnica">Ficha do jornal</a>
+          <a href="/contactos">Contactos</a>
+          <a href="/politica-de-privacidade">Privacidade</a>
         </div>
       </div>
     </div>
-  );
-}
-
-function Painel({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <details className="group">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-base font-semibold text-[var(--dp-ink)] hover:underline [&::-webkit-details-marker]:hidden">
-        {title}
-        <span aria-hidden className="text-xl font-normal group-open:rotate-45">
-          +
-        </span>
-      </summary>
-      <div className="grid max-w-3xl gap-3 pb-5 pr-3 text-[15px] leading-relaxed text-stone-700 [&_a]:!underline [&_a]:underline-offset-4 [&_.dp-p1_svg]:!w-32 [&_.dp-cp_span]:!w-20">
-        {children}
-      </div>
-    </details>
   );
 }
