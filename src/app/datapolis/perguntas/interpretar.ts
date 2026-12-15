@@ -190,7 +190,8 @@ export async function interpret(
       "Estas bases permitem consultar factos observados. Indica o valor, o período ou as entidades que queres comparar."
     );
   const requested = dates(question);
-  const live = requested.years.length <= 2 ? dailyMortalityPlan(c, q, requested.from, requested.to) : undefined;
+  const continuous = requested.years.length <= 1 || (requested.years.length === 2 && /\b(entre|de|desde)\b.*\b(a|ate|e)\b/.test(q));
+  const live = continuous ? dailyMortalityPlan(c, q, requested.from, requested.to) : undefined;
   if (live) return { plan: live, via: "directa" };
   const fallback = direct(c, question);
   if (
@@ -218,7 +219,7 @@ export async function interpret(
   }
   if (!found.length)
     throw new Clarify(
-      "Não identifiquei um indicador nas bases do DataPolis. Indica a entidade ou o tema e o período."
+      "Não identifiquei a informação nos indicadores e nas fontes directas ligados à pesquisa. A base original pode conter mais registos. Indica a entidade ou o tema e o período."
     );
   if (
     !process.env.VERCEL_OIDC_TOKEN &&
@@ -268,10 +269,7 @@ export async function interpret(
   }
   const e = found[pick.choice];
   if (!e)
-    throw new Clarify(
-      pick.clarification.slice(0, 240) ||
-        "Esta edição não contém dados que permitam responder com rigor. Indica outro indicador ou período."
-    );
+    throw new Clarify("Não consegui localizar os dados pedidos entre os indicadores e as fontes directas já ligados à pesquisa. Isso não significa que a base original não contenha essa informação. Consulta o projecto ou reformula a pergunta.");
   if (e.live === "mortalidade")
     throw new Clarify("A série nacional de óbitos diários reúne todas as idades e causas. Indica o dia ou período e a medida, sem desagregações que esta série não contém.");
   const other = pick.second >= 0 ? found[pick.second] : undefined;
