@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { allowed } from "../perguntas/acesso";
 import { getCatalogue } from "../perguntas/dados";
 import { planSchema, resolvePlan } from "../perguntas/resolver";
 import { Grafico, Quadro } from "../perguntas/Prova";
@@ -16,7 +15,6 @@ export default async function Evidencia({
 }: {
   searchParams: Promise<{ v?: string; q?: string; pagina?: string }>;
 }) {
-  if (!(await allowed())) notFound();
   const params = await searchParams,
     c = await getCatalogue();
   if (

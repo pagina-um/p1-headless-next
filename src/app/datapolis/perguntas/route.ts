@@ -1,4 +1,3 @@
-import { allowed } from "./acesso";
 import { getCatalogue } from "./dados";
 import { interpret } from "./interpretar";
 import { Clarify, resolvePlan } from "./resolver";
@@ -16,7 +15,6 @@ const result = (data: unknown, status = 200) =>
 const active = new Map<string, Promise<Answer>>();
 const cache = new Map<string, Answer>();
 export async function POST(request: Request) {
-  if (!(await allowed())) return result({}, 404);
   if (
     request.headers.get("origin") &&
     request.headers.get("origin") !== new URL(request.url).origin

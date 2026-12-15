@@ -1,5 +1,4 @@
 import { Pergunte } from "./Pergunte";
-import { allowed } from "./perguntas/acesso";
 import { Grafia } from "@/components/projectos/Grafia";
 import type { Metadata } from "next";
 import { PostFooter } from "@/components/post/PostFooter";
@@ -21,8 +20,7 @@ export const metadata: Metadata = {
     "Arquivos, observatórios e bases de dados do Página UM, abertos ao escrutínio dos leitores.",
 };
 
-export default async function DatapolisPage() {
-  const preview = await allowed();
+export default function DatapolisPage() {
   return (
     <>
       <Grafia />
@@ -69,7 +67,7 @@ export default async function DatapolisPage() {
             </details>
           </div>
         </div>
-        {preview && <Pergunte />}
+        <Pergunte />
         <Catalogo />
       </main>
       <PostFooter />

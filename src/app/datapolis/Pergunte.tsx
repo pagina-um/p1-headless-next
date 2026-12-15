@@ -62,17 +62,12 @@ export function Pergunte() {
       className="my-7 border-y border-stone-300 bg-[#f7f6f2] px-4 py-5 sm:px-7 md:my-8 md:py-7"
     >
       <div className="max-w-4xl">
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h2
-            id="pergunte-titulo"
-            className="font-serif text-3xl font-bold tracking-tight text-stone-950 sm:text-4xl"
-          >
-            Pergunte ao DataPolis
-          </h2>
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#9d0010]">
-            Ensaio privado
-          </span>
-        </div>
+        <h2
+          id="pergunte-titulo"
+          className="font-serif text-3xl font-bold tracking-tight text-stone-950 sm:text-4xl"
+        >
+          Pergunte ao DataPolis
+        </h2>
         <p className="mt-2 text-base text-stone-700">
           Consulte as bases do PÁGINA UM e veja os dados que sustentam a
           resposta.
