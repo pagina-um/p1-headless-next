@@ -1,4 +1,5 @@
 import { tradicional } from "@/projectos/ortografia/grafia";
+import december15 from "./data/actualizacao-15-dezembro.json";
 import december12 from "./data/actualizacao-12-dezembro.json";
 import sector from "./data/sector-local.json";
 import directoryData from "./data/entidades.json";
@@ -32,13 +33,14 @@ export const nav = [
   { label: "Metodologia e fontes", href: `${base}/metodo` },
 ];
 export const { edition } = source;
-export const date = december12.date;
+export const date = december15.date;
 
 const methodUpdates: Record<string, string> = {
   ...update.methodUpdates,
   ...latest.methodUpdates,
   ...current.methodUpdates,
   ...december12.methodUpdates,
+  ...december15.methodUpdates,
 };
 export const method = [
   ...source.method.map(([title, detail]) => [
@@ -50,6 +52,7 @@ export const method = [
   current.method,
   ...sector.method,
   december12.method,
+  december15.method,
   [
     "Repartição por edição",
     methodUpdates["Repartição por edição"] ?? review.method,
@@ -67,6 +70,7 @@ const allocations: Partial<Record<string, Allocation>> = {
   ...review.contracts,
   ...latest.allocations,
   ...current.allocations,
+  ...december15.allocations,
 };
 export const allocationLabels: Record<string, string> = {
   season: "Média estimada para a quadra",
@@ -138,14 +142,19 @@ const beforeReview = [
   ...sector.records,
 ];
 const replacedInReview = new Set<string>(december12.replacedKeys);
-const dataset = [
+const throughTwelfth = [
   ...beforeReview.filter((row) => !replacedInReview.has(row.key)),
   ...december12.records,
 ];
+const replacedByBase = new Set<string>(december15.replacedKeys);
+const dataset = [
+  ...throughTwelfth.filter((row) => !replacedByBase.has(row.key)),
+  ...december15.records,
+];
 export const directory = createDirectory({
-  entities: { ...directoryData.entities, ...december12.entities },
-  buyers: { ...directoryData.buyers, ...december12.buyers },
-  contracts: { ...directoryData.contracts, ...december12.contracts },
+  entities: { ...directoryData.entities, ...december12.entities, ...december15.entities },
+  buyers: { ...directoryData.buyers, ...december12.buyers, ...december15.buyers },
+  contracts: { ...directoryData.contracts, ...december12.contracts, ...december15.contracts },
 }, dataset);
 export const records = dataset.map((row) => {
   const parties = attachParties(directory, row.id);
