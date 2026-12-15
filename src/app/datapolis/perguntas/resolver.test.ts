@@ -1,7 +1,9 @@
 import { getCatalogue } from "./dados";
 import { candidates } from "./pesquisar";
 import { resolvePlan, Clarify } from "./resolver";
+import { interpret } from "./interpretar";
 import type { Plan } from "./modelo";
+jest.mock("ai", () => ({}));
 const plan = (p: Partial<Plan>): Plan => ({
   project: "memoria-economica-portugal",
   id: "bp-12518303",
@@ -99,6 +101,21 @@ test("the largest contract names the requested buyer or supplier and links to th
   expect(supplier.sentence).toContain(String(buyer.rows[0][3]));
   expect(buyer.rows[0][6]).toBe(2697947.28);
   expect(buyer.href).not.toBe(supplier.href);
+});
+test("the project name in a question about Christmas contracts does not act as a category filter", async () => {
+  const c = await getCatalogue();
+  for (const [q, subject] of [
+    ["Que entidade celebrou o contrato de Natal de maior valor?", 2],
+    ["Qual foi o fornecedor do contrato de Natal mais caro?", 3],
+  ] as const) {
+    const reading = await interpret(c, q);
+    expect(reading.via).toBe("directa");
+    expect(reading.plan.filters).toEqual([]);
+    expect(reading.plan.subjectColumn).toBe(subject);
+    const r = await resolvePlan(reading.plan);
+    expect(r.rows[0][6]).toBe(2697947.28);
+    expect(r.sentence).toContain(String(r.rows[0][subject]));
+  }
 });
 test("two named members can be compared in the same edition without dropping an unmatched member", async () => {
   const q = plan({

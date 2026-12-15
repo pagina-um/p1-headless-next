@@ -38,7 +38,7 @@ function dates(q: string) {
 }
 function operation(q: string): Plan["op"] {
   if (
-    /\b(menor|minim\w*|menos|pior queda|maior (contraccao|queda)|mais (baix\w+|caiu)|caiu mais|mais caiu)\b/.test(
+    /\b(menor|minim\w*|menos|pior queda|maior (contraccao|queda)|mais (baix\w+|barat\w+|caiu)|caiu mais|mais caiu)\b/.test(
       q
     )
   )
@@ -60,9 +60,11 @@ function operation(q: string): Plan["op"] {
 function direct(c: Catalogue, question: string): Plan | undefined {
   const q = fold(question),
     d = dates(question);
+  if (d.years.length > 2) return;
   let project = "",
     id = "",
     column = -1,
+    subjectColumn = -1,
     op = operation(q);
   const filters: Plan["filters"] = [];
   if (
@@ -114,6 +116,28 @@ function direct(c: Catalogue, question: string): Plan | undefined {
       filters.push({ column: 0, value: "Portugal" });
     else return;
   } else if (
+    /\bcontratos?\b/.test(q) &&
+    /\bnatal\b/.test(q) &&
+    (op === "minimo" || op === "maximo") &&
+    /\b(valor|preco|caro|barato|montante)\b/.test(q) &&
+    q
+      .split(" ")
+      .every((word) =>
+        /^(?:a|as|o|os|no|na|dos|das|de|da|do|e|em|ao|com|por|que|quem|qual|foi|mais|menos|maior|menor|barato|caro|valor|montante|preco|contratual|contrato|contratos|natal|contas|datapolis|arquivo|entidade|adjudicante|adjudicatario|adjudicou|fornecedor|celebrou|ganhou|empresa|contratada|assinou)$/.test(
+          word
+        )
+      )
+  ) {
+    project = "natal-em-contas";
+    id = "contratos";
+    column = 6;
+    subjectColumn =
+      /\b(adjudicatario|fornecedor|ganhou|empresa contratada)\b/.test(q)
+        ? 3
+        : /\b(entidade|adjudicante|adjudicou|quem)\b/.test(q)
+          ? 2
+          : 0;
+  } else if (
     /contrat\w*/.test(q) &&
     /natal/.test(q) &&
     /\b(quantos|lista|quais|preco total|valor total)\b/.test(q)
@@ -145,6 +169,7 @@ function direct(c: Catalogue, question: string): Plan | undefined {
     otherProject: "",
     op,
     column,
+    subjectColumn,
     from: d.from,
     to: d.to,
     filters,
@@ -163,8 +188,21 @@ export async function interpret(
     throw new Clarify(
       "Estas bases permitem consultar factos observados. Indica o valor, o período ou as entidades que queres comparar."
     );
-  const found = candidates(c, question).map((x) => x.e);
   const fallback = direct(c, question);
+  if (
+    fallback &&
+    (fallback.project === "memoria-economica-portugal" ||
+      (fallback.project === "natal-em-contas" &&
+        (fallback.subjectColumn ?? -1) >= 0) ||
+      /^quantas pessoas (?:viviam|residiam) no (?:concelho|distrito|municipio) (?:de|do|da) [a-z ]+ em \d{4}$/.test(
+        q
+      ) ||
+      /^em que urgencia houve (?:maior|menor) espera com pulseira (?:amarela|laranja) na ultima quinzena disponivel$/.test(
+        q
+      ))
+  )
+    return { plan: fallback, via: "directa" };
+  const found = candidates(c, question).map((x) => x.e);
   if (
     fallback &&
     !found.some((e) => e.project === fallback.project && e.id === fallback.id)
@@ -273,7 +311,16 @@ export async function interpret(
           : -1,
       from,
       to,
-      filters: pick.filters,
+      filters: pick.filters.filter(
+        (f) =>
+          !(
+            e.project === "natal-em-contas" &&
+            e.id === "contratos" &&
+            fold(f.value) === "natal" &&
+            /\b(contratos? de natal|natal em contas)\b/.test(q) &&
+            !/\b(apenas|exclusivamente|categoria|unicamente)\b/.test(q)
+          )
+      ),
     },
     via: "IA",
   };
