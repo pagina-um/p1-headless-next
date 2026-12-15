@@ -413,9 +413,9 @@ export function educationHealth(read: Read, origin: (slug: string) => string) {
   };
   const daily: [string, string, string][] = [
     ["episodios", "Episódios", "episódios"],
-    ["admissao_triagem_min", "Até à triagem", "min"],
-    ["espera_min", "Até à observação", "min"],
-    ["permanencia_min", "Permanência", "min"],
+    ["vermelho", "Vermelha", "episódios"],
+    ["laranja", "Laranja", "episódios"],
+    ["amarelo", "Amarela", "episódios"],
     ["internamentos", "Internamentos", "episódios"],
     ["abandonos", "Abandonos", "episódios"],
     ["permanencia_6h", "Permanência ≥ 6 h", "episódios"],
@@ -423,7 +423,7 @@ export function educationHealth(read: Read, origin: (slug: string) => string) {
   add(
     urgent,
     "sns-nacional",
-    "Urgências · actividade nacional diária, triagem e espera",
+    "Urgências · actividade nacional diária e prioridades de Manchester",
     [
       text("Território"),
       date("Dia"),
@@ -431,6 +431,11 @@ export function educationHealth(read: Read, origin: (slug: string) => string) {
       text("Cobertura"),
       num("Serviços com episódios", "serviços"),
       num("Serviços com linha", "serviços"),
+      num("Verde", "episódios"),
+      num("Azul", "episódios"),
+      num("Branca", "episódios"),
+      num("Sem triagem", "episódios"),
+      num("Pólos com episódios", "pólos"),
     ],
     measure,
     async (p) => {
@@ -441,6 +446,18 @@ export function educationHealth(read: Read, origin: (slug: string) => string) {
         }>(urgent, dir + "core.json");
       check(
         core.national.length === core.sdm.days &&
+          core.national.every((r) =>
+            [
+              ...daily.map(([k]) => k),
+              "verde",
+              "azul",
+              "branco",
+              "sem_triagem",
+              "polos_com_episodios",
+              "servicos_com_episodios",
+              "servicos_com_linha",
+            ].every((k) => Object.hasOwn(r, k))
+          ) &&
           new Set(core.national.map((r) => r.data)).size ===
             core.national.length
       );
@@ -453,11 +470,18 @@ export function educationHealth(read: Read, origin: (slug: string) => string) {
           r.parcial ? "Parcial" : "Sem indicação de parcialidade",
           yn(r.servicos_com_episodios),
           yn(r.servicos_com_linha),
+          ...[
+            "verde",
+            "azul",
+            "branco",
+            "sem_triagem",
+            "polos_com_episodios",
+          ].map((k) => yn(r[k])),
         ]);
       return {
         rows,
         source: origin(urgent) + dir + "core.json",
-        note: "SNS · totais nacionais e tempos publicados. Verifica a cobertura antes de comparar os dias. Não calcular uma média simples das médias de espera.",
+        note: "SNS · totais diários nacionais e registos por prioridade. Verifica a cobertura antes de comparar os dias. Os tempos de espera constam do quadro por serviço.",
       };
     }
   );
@@ -475,39 +499,129 @@ export function educationHealth(read: Read, origin: (slug: string) => string) {
     ["white", "Branca"],
     ["untriaged", "Sem triagem"],
   ];
-  add(
-    urgent,
+  // The national export only contains totals. Never infer a national breakdown
+  // from reporting institutions, or add totals to their component measures.
+  function monthly(
+    id: string,
+    title: string,
+    file: string,
+    entity: string | null,
+    layout: [string, Column][],
+    note: string
+  ) {
+    add(
+      urgent,
+      id,
+      title,
+      [
+        text(
+          entity === "provider"
+            ? "Prestador"
+            : entity
+              ? "Entidade"
+              : "Território"
+        ),
+        date("Mês"),
+        ...layout.map(([, c]) => c),
+      ],
+      measure,
+      async (p) => {
+        const path = (await current()) + file + ".json",
+          d = await read<{ columns: string[]; rows: Cell[][] }>(urgent, path);
+        const names = d.columns,
+          month = names.indexOf("month"),
+          owner = entity ? names.indexOf(entity) : -1,
+          indices = layout.map(([k]) => names.indexOf(k));
+        check(
+          month >= 0 &&
+            (!entity || owner >= 0) &&
+            indices.every((i) => i >= 0) &&
+            new Set(names).size === names.length
+        );
+        const seen = new Set<string>();
+        const rows: Cell[][] = [];
+        for (const row of d.rows) {
+          const date = row[month],
+            label = entity ? row[owner] : "Portugal";
+          if (
+            row.length !== names.length ||
+            typeof date !== "string" ||
+            !/^\d{4}-(0[1-9]|1[0-2])$/.test(date) ||
+            typeof label !== "string" ||
+            !label.trim()
+          )
+            throw Error("Invalid monthly emergency report");
+          const key = JSON.stringify([date, label]);
+          check(!seen.has(key));
+          seen.add(key);
+          if (!selected(p, date)) continue;
+          rows.push([
+            label,
+            date,
+            ...indices.map((i, j) =>
+              layout[j][1][1] === "number" ? yn(row[i]) : row[i]
+            ),
+          ]);
+        }
+        return { rows, source: origin(urgent) + path, note };
+      }
+    );
+  }
+  monthly(
     "sns-mensal",
-    "Urgências mensais em Portugal por tipologia e prioridade",
+    "Urgências em Portugal · total mensal e cobertura",
+    "mensal-nacional",
+    null,
     [
-      text("Território"),
-      date("Mês"),
-      ...fields.map(([, n]) => num(n, "episódios")),
+      ["total", num("Total", "episódios")],
+      ["yearToDate", num("Acumulado desde Janeiro", "episódios")],
+      ["observedEntities", num("Entidades com valor mensal", "entidades")],
+      ["sourceEntities", num("Entidades na fonte", "entidades")],
     ],
-    measure,
-    async (p) => {
-      const path = (await current()) + "mensal-nacional.json",
-        d = await read<{
-          columns?: string[];
-          fields?: string[];
-          rows: Cell[][];
-        }>(urgent, path);
-      const names = d.columns ?? d.fields ?? [],
-        idx = names.indexOf("month");
-      check(idx >= 0 && names.includes("total"));
-      const rows = d.rows
-        .filter((r) => selected(p, String(r[idx])))
-        .map((r) => [
-          "Portugal",
-          String(r[idx]),
-          ...fields.map(([name]) => yn(r[names.indexOf(name)])),
-        ]);
-      return {
-        rows,
-        source: origin(urgent) + path,
-        note: "DE-SNS · atendimentos mensais comunicados pelas entidades. As tipologias e as prioridades descrevem os mesmos episódios.",
-      };
-    }
+    "DE-SNS · só existe total mensal quando todas as entidades da fonte comunicam um valor. Não somar acumulados."
+  );
+  monthly(
+    "sns-entidades",
+    "Urgências por entidade, tipologia e prioridade de Manchester",
+    "mensal",
+    "entity",
+    [
+      ...fields.map(([k, label]): [string, Column] => [
+        k,
+        num(label, "episódios"),
+      ]),
+      ["region", text("Região")],
+    ],
+    "DE-SNS · cada linha representa uma entidade num mês. Tipologia e prioridade são distribuições distintas. Não se pode atribuir uma cor a uma tipologia. As células vazias não contam como zero."
+  );
+  monthly(
+    "sns-social",
+    "Sector social · urgências, SAP e CAC por prestador",
+    "social",
+    "provider",
+    [
+      ["episodes", num("Urgências, SAP e CAC", "atendimentos")],
+      ["region", text("Região")],
+    ],
+    "ACSS · prestadores com contrato de gestão ou acordo de cooperação para o SNS. A série inclui serviços de atendimento permanente e centros de atendimento clínico. Não somar às urgências hospitalares."
+  );
+  monthly(
+    "sns-gravida",
+    "Linha SNS Grávida · triagens e orientação por ULS",
+    "gravida",
+    "entity",
+    [
+      ["triaged", num("Triagens", "triagens")],
+      ["emergencyDept", num("Urgência", "orientações")],
+      ["selfcare", num("Autocuidados", "orientações")],
+      ["primaryCare", num("Cuidados primários", "orientações")],
+      [
+        "hospitalConsultation",
+        num("Consulta aberta hospitalar", "orientações"),
+      ],
+      ["inem", num("INEM", "orientações")],
+    ],
+    "SPMS e SNS 24 · chamadas triadas e respectiva orientação. O encaminhamento não comprova a comparência no serviço de urgência."
   );
   return out;
 }
