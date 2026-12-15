@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { z } from "zod";
 import { completeDailyPeriod } from "./live";
 import { SourceScope } from "./federados";
@@ -87,6 +88,22 @@ function givenEndpoints(p: Plan, first: string, last: string) {
     (!p.from || first.startsWith(p.from)) && (!p.to || last.startsWith(p.to))
   );
 }
+function compatibleSeries(
+  a: { id: string; project: string },
+  b: { id: string; project: string }
+) {
+  // Only an identical source series can cross projects without a reviewed crosswalk.
+  return (
+    (a.project === "memoria-economica-portugal" &&
+      b.project === "memoria-estatistica-portugal" &&
+      /^bp-\d+$/.test(a.id) &&
+      b.id.endsWith("-slep-" + a.id.slice(3))) ||
+    (b.project === "memoria-economica-portugal" &&
+      a.project === "memoria-estatistica-portugal" &&
+      /^bp-\d+$/.test(b.id) &&
+      a.id.endsWith("-slep-" + b.id.slice(3)))
+  );
+}
 function requireComparable(a: Datum, b: Datum) {
   const comparable = (u: string) =>
     /^(%|percentagem)$/i.test(u) ? "%" : u === "€" ? "€" : fold(u);
@@ -149,7 +166,9 @@ async function timeSeries(d: Datum, p: Plan, other?: Datum): Promise<Result> {
   }
   if (p.op === "minimo" || p.op === "maximo") {
     if (d.live === "mortalidade" && !completeDailyPeriod(pts, p.from, p.to))
-      insufficient("A série consultada não tem valores para todos os dias do período pedido. Não é possível apurar o extremo de todo esse período com rigor.");
+      insufficient(
+        "A série consultada não tem valores para todos os dias do período pedido. Não é possível apurar o extremo de todo esse período com rigor."
+      );
     let n = first[1];
     for (const row of pts)
       n = p.op === "minimo" ? Math.min(n, row[1]) : Math.max(n, row[1]);
@@ -158,7 +177,7 @@ async function timeSeries(d: Datum, p: Plan, other?: Datum): Promise<Result> {
     return {
       ...base,
       highlight: dates,
-      sentence: `${label} atingiu o ${what} de ${shown(n)} em ${nearestLabel(dates.map(showDate))}, no período de ${period}.`,
+      sentence: `${d.live === "mortalidade" ? "O número diário de óbitos em Portugal" : label} atingiu o ${what} de ${shown(n)} em ${nearestLabel(dates.map(showDate))}, no período de ${period}.`,
     };
   }
   if (p.op === "comparar" || p.op === "diferenca") {
@@ -179,11 +198,34 @@ async function timeSeries(d: Datum, p: Plan, other?: Datum): Promise<Result> {
       ...base,
       sentence: `A série «${label}» reúne ${num(pts.length)} observações entre ${showDate(first[0])} e ${showDate(last[0])}.`,
     };
+  if (p.op === "somar" && d.id === "episodios-anuais-directos") {
+    if (
+      !givenEndpoints(p, first[0], last[0]) ||
+      pts.length !== Number(last[0]) - Number(first[0]) + 1
+    )
+      insufficient("O intervalo não está coberto por todos os anos do Atlas.");
+    return {
+      ...base,
+      sentence:
+        "O Atlas registou " +
+        num(pts.reduce((n, r) => n + r[1], 0)) +
+        " episódios de internamento de " +
+        first[0] +
+        " a " +
+        last[0] +
+        ". A mesma pessoa pode ter mais de um episódio.",
+    };
+  }
   if (p.op === "somar" && d.live === "mortalidade") {
     if (!completeDailyPeriod(pts, p.from, p.to))
-      insufficient("Faltam valores diários no período pedido. Não é possível apurar o total com rigor.");
+      insufficient(
+        "Faltam valores diários no período pedido. Não é possível apurar o total com rigor."
+      );
     const total = pts.reduce((sum, [, n]) => sum + n, 0);
-    return { ...base, sentence: `${label}: ${value(total, unit)}, entre ${showDate(first[0])} e ${showDate(last[0])}.` };
+    return {
+      ...base,
+      sentence: `${label}: ${value(total, unit)}, entre ${showDate(first[0])} e ${showDate(last[0])}.`,
+    };
   }
   if (p.op === "somar")
     insufficient(
@@ -247,10 +289,49 @@ function table(d: Datum, p: Plan): Result {
     insufficient(
       "Não encontrei registos deste indicador com os filtros pedidos. Tenta outro nome ou período."
     );
-  if (d.live === "associacoes" && !["listar", "contar"].includes(p.op) && new Set(rows.map((r) => r[2])).size !== 1)
-    insufficient("Indica um único indicador financeiro para comparar valores das associações.");
+  if (
+    d.live === "associacoes" &&
+    !["listar", "contar"].includes(p.op) &&
+    new Set(rows.map((r) => r[2])).size !== 1
+  )
+    insufficient(
+      "Indica um único indicador financeiro para comparar valores das associações."
+    );
   if (d.live === "associacoes" && p.op === "somar")
-    insufficient("A soma dos valores das associações pode misturar exercícios ou rubricas contabilísticas. Indica uma comparação ou um valor específico.");
+    insufficient(
+      "A soma dos valores das associações pode misturar exercícios ou rubricas contabilísticas. Indica uma comparação ou um valor específico."
+    );
+  if (!["listar", "contar"].includes(p.op)) {
+    if (
+      p.project === "atlas-da-seguranca" &&
+      cols[2]?.[0] === "Categoria" &&
+      new Set(rows.map((r) => JSON.stringify([r[2], r[3]]))).size > 1
+    )
+      insufficient(
+        "Indica a mesma categoria e o mesmo nível territorial para comparar valores."
+      );
+    if (
+      d.id === "acesso-fases" &&
+      new Set(rows.map((r) => JSON.stringify([r[2], r[18], r[19]]))).size > 1
+    )
+      insufficient(
+        "Selecciona uma fase do concurso com o mesmo âmbito da nota e das vagas."
+      );
+    const groupColumns =
+      d.id === "series-orcamentais"
+        ? [2, 3, 4, 5, 6, 7]
+        : d.id === "contas-sociedades"
+          ? [3]
+          : [];
+    if (
+      groupColumns.length &&
+      new Set(rows.map((r) => JSON.stringify(groupColumns.map((i) => r[i]))))
+        .size > 1
+    )
+      insufficient(
+        "Selecciona uma única série e o mesmo perímetro contabilístico para comparar estes valores."
+      );
+  }
   const col = p.column,
     metric = cols[col],
     label = metric?.[0] ?? d.title,
@@ -354,6 +435,21 @@ function table(d: Datum, p: Plan): Result {
         );
       const sum = rows.reduce((n, r) => n + Number(r[col]), 0);
       sentence = `${label}${target}: ${value(sum, unit)}, somando ${num(rows.length)} registos com valor${rows.length !== total ? " de " + num(total) : ""}.`;
+      if (
+        d.id === "beneficiarios" &&
+        p.project === "beneficios-fiscais-portugal"
+      ) {
+        sentence =
+          "Soma das fichas" +
+          target +
+          " · " +
+          value(sum, unit) +
+          " em " +
+          num(rows.length) +
+          " registos.";
+        if (!p.filters.length)
+          sentence += " " + d.note.split("entidade. ").at(-1);
+      }
     } else if (p.op === "comparar" || p.op === "diferenca") {
       const pairs = Array.from(grouped).filter(
         ([, terms]) => terms.length === 2
@@ -446,20 +542,60 @@ export async function resolvePlan(plan: Plan): Promise<Proof> {
   if (!entry || !project)
     throw new Clarify("Este indicador não consta desta edição.");
   const read = async (e: typeof entry) => {
-    try { return await getDatum(e, p); } catch (error) {
+    try {
+      return await getDatum(e, p);
+    } catch (error) {
       if (error instanceof SourceScope) throw new Clarify(error.message);
       throw error;
     }
   };
+  if (entry.allowed && !entry.allowed.includes(p.op))
+    throw new Clarify("Esta operação não se aplica à série seleccionada.");
+  if (p.filters.some((f) => !fold(f.value)))
+    throw new Clarify("Usa um filtro com letras ou algarismos.");
+  if (
+    entry.id === "diagnosticos-unidades" &&
+    p.op === "ultimo" &&
+    p.from &&
+    p.to &&
+    p.from !== p.to
+  )
+    insufficient("Indica um ano ou escolhe a comparação entre dois períodos.");
   const d = await read(entry),
     other = p.other ? lookup(p.otherProject, p.other) : undefined;
-  if (p.other && (!other || other.kind !== "series" || entry.kind !== "series"))
+  if (other && p.otherProject !== p.project && !compatibleSeries(entry, other))
+    insufficient(
+      "As duas séries não têm uma correspondência verificada de população, unidade, período e base de cálculo."
+    );
+  const match = other && compatibleSeries(entry, other);
+  if (
+    p.other &&
+    (!other || (!match && (other.kind !== "series" || entry.kind !== "series")))
+  )
     insufficient("A comparação exige duas séries identificadas.");
   if (entry.kind === "series" && p.filters.length)
     insufficient("Esta série não contém a desagregação pedida.");
-  const otherDatum = other ? await read(other) : undefined;
+  const toSeries = (datum: Datum): Datum => {
+    if (!match || datum.kind === "series") return datum;
+    if (p.filters.length || datum.rows.some((r) => r[0] !== "Série publicada"))
+      throw new Clarify("Indica uma série sem variantes para este cruzamento.");
+    return {
+      ...datum,
+      kind: "series",
+      rows: datum.rows.map((r) => [r[1], r[2]]),
+    };
+  };
+  const main = toSeries(d);
+  const otherDatum = other ? toSeries(await read(other)) : undefined;
   const r =
-    d.kind === "series" ? await timeSeries(d, p, otherDatum) : table(d, p);
+    main.kind === "series"
+      ? await timeSeries(main, p, otherDatum)
+      : table(main, p);
+  const digest = createHash("sha256")
+    .update(JSON.stringify([r.columns, d.source, otherDatum?.source]))
+    .update("\n");
+  for (const row of r.rows) digest.update(JSON.stringify(row)).update("\n");
+  const stamp = digest.digest("hex");
   return {
     ...r,
     title: d.title,
@@ -471,6 +607,12 @@ export async function resolvePlan(plan: Plan): Promise<Proof> {
     projectHref: project.href,
     edition: c.edition,
     date: d.live ? new Date().toISOString().slice(0, 10) : c.date,
-    href: "/datapolis/evidencia?v=" + c.edition + "&q=" + encodePlan(p),
+    href:
+      "/datapolis/evidencia?v=" +
+      c.edition +
+      "&q=" +
+      encodePlan(p) +
+      "&prova=" +
+      stamp,
   };
 }

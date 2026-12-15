@@ -24,7 +24,7 @@ const choiceSchema = z.object({
 });
 function dates(q: string) {
   const y = Array.from(
-    q.matchAll(/\b(?:1[5-9]|20)\d\d(?:-\d\d(?:-\d\d)?)?\b/g),
+    q.matchAll(/\b(?:1[2-9]|20)\d\d(?:-\d\d(?:-\d\d)?)?\b/g),
     (m) => m[0]
   );
   const ascending = [...y].sort();
@@ -190,9 +190,16 @@ export async function interpret(
       "Estas bases permitem consultar factos observados. Indica o valor, o período ou as entidades que queres comparar."
     );
   const requested = dates(question);
-  const continuous = requested.years.length <= 1 || (requested.years.length === 2 && /\b(entre|de|desde)\b.*\b(a|ate|e)\b/.test(q));
-  const live = continuous ? dailyMortalityPlan(c, q, requested.from, requested.to) : undefined;
+  const continuous =
+    requested.years.length <= 1 ||
+    (requested.years.length === 2 &&
+      /\b(entre|de|desde)\b.*\b(a|ate|e)\b/.test(q));
+  const live = continuous
+    ? dailyMortalityPlan(c, q, requested.from, requested.to)
+    : undefined;
   if (live) return { plan: live, via: "directa" };
+  const verified = directSource(c, question);
+  if (verified) return { plan: verified, via: "directa" };
   const fallback = direct(c, question);
   if (
     fallback &&
@@ -237,10 +244,18 @@ export async function interpret(
     projects.get(e.project),
     e.title,
     e.kind,
-    e.live ? "Fonte directa; cobertura indicada pelos campos" : "Indicador pré-calculado",
+    e.live
+      ? "Fonte directa; cobertura indicada pelos campos"
+      : "Indicador pré-calculado",
     e.allowed ?? operations,
     e.kind === "series"
-      ? [e.unit, e.live === "mortalidade" ? "Cobertura a verificar na fonte integral" : e.first, e.last]
+      ? [
+          e.unit,
+          e.live === "mortalidade"
+            ? "Cobertura a verificar na fonte integral"
+            : e.first,
+          e.last,
+        ]
       : e.columns?.map(([name, type, unit], k) => [k, name, type, unit]),
   ]);
   let pick: z.infer<typeof choiceSchema>;
@@ -271,8 +286,13 @@ export async function interpret(
   }
   const e = found[pick.choice];
   if (!e)
-    throw new Clarify("Não consegui localizar os dados pedidos entre os indicadores e as fontes directas já ligados à pesquisa. Isso não significa que a base original não contenha essa informação. Consulta o projecto ou reformula a pergunta.");
-  if (e.allowed && !e.allowed.includes(pick.operation)) throw new Clarify("A operação pedida não está documentada para essa tabela. Indica uma medida ou comparação disponível.");
+    throw new Clarify(
+      "Não consegui localizar os dados pedidos entre os indicadores e as fontes directas já ligados à pesquisa. Isso não significa que a base original não contenha essa informação. Consulta o projecto ou reformula a pergunta."
+    );
+  if (e.allowed && !e.allowed.includes(pick.operation))
+    throw new Clarify(
+      "A operação pedida não está documentada para essa tabela. Indica uma medida ou comparação disponível."
+    );
   const other = pick.second >= 0 ? found[pick.second] : undefined;
   let subject = pick.subjectColumn;
   if (e.project === "natal-em-contas" && e.id === "contratos") {
@@ -329,4 +349,195 @@ export async function interpret(
     },
     via: "IA",
   };
+}
+
+function directSource(c: Catalogue, question: string): Plan | undefined {
+  const q = fold(question),
+    d = dates(question);
+  if (d.years.length > 2) return;
+  const chosen = (
+    project: string,
+    id: string,
+    column = -1,
+    filters: Plan["filters"] = [],
+    op: Plan["op"] = operation(q)
+  ): Plan => {
+    if (!c.entries.some((e) => e.project === project && e.id === id))
+      throw new Clarify(
+        "A edição necessária não está acessível neste momento. Volta a consultar a fonte dentro de instantes."
+      );
+    return {
+      project,
+      id,
+      column,
+      filters,
+      op: d.years.length === 2 && op === "ultimo" ? "comparar" : op,
+      from: d.from,
+      to: d.to,
+      other: "",
+      otherProject: "",
+    };
+  };
+  if (
+    /\btribunal de contas\b/.test(q) &&
+    /\b(quant[oa]s|lista|quais|numero de)\b/.test(q)
+  ) {
+    const types: Record<string, string> = {
+      acordaos: "Acórdão",
+      auditorias: "Auditoria",
+      sentencas: "Sentença",
+      decisoes: "Decisão",
+    };
+    const typesAsked = Object.keys(types).filter((t) =>
+      q.split(" ").includes(t)
+    );
+    const words =
+      /^(?:[0-9]{4}|quais|do|de|da|as|os|no|na|ha|o|a|tribunal|contas|documentos|fichas|registos|arquivo|constam|estao|existem|publicou|em|foram|publicados|publicadas|entre|e|quantos|quantas|lista|numero|acordaos|auditorias|sentencas|decisoes|registados|registadas)$/;
+    if (
+      typesAsked.length <= 1 &&
+      q.split(" ").every((w) => words.test(w)) &&
+      !/public/.test(q) &&
+      (!typesAsked.includes("decisoes") || q.includes("tipo"))
+    )
+      return chosen(
+        "tribunal-de-contas",
+        "publico-fichas",
+        -1,
+        typesAsked.map((t) => ({ column: 2, value: types[t] })),
+        /quant|numero/.test(q) ? "contar" : "listar"
+      );
+  }
+  if (
+    /\b(?:pib|produto interno bruto)\b/.test(q) &&
+    /precos (correntes|do ano anterior)/.test(q) &&
+    !/taxa|cresci|variacao|aument|caiu|peso|percent|regional|distrito|concelho|deflator|europa|divida|export|import|consumo|investimento/.test(
+      q
+    ) &&
+    q
+      .split(" ")
+      .every((w) =>
+        /^(?:\d{4}|qual|quanto|foi|era|e|o|a|do|de|da|dos|em|no|ano|anos|precos|correntes|anterior|pib|produto|interno|bruto|portugues|portugal|por|habitante|per|capita|valor|entre|compara|milhoes|euros|mercado|atingiu|ascendeu)$/.test(
+          w
+        )
+      )
+  ) {
+    const capita = /habitante|capita/.test(q);
+    return chosen(
+      "memoria-economica-portugal",
+      "bp-" +
+        (q.includes("anterior")
+          ? capita
+            ? "12710855"
+            : "12704752"
+          : capita
+            ? "12710853"
+            : "12518356")
+    );
+  }
+  const stat = question.match(/\b(?:INE[ -])?(\d{7})\b/i);
+  if (stat && /\bine\b/.test(q)) {
+    const e = c.entries.find(
+      (t) =>
+        t.project === "memoria-estatistica-portugal" &&
+        t.id.endsWith("-ine-" + stat[1])
+    );
+    if (!e)
+      throw new Clarify(
+        "O indicador do INE não tem uma série disponível nesta edição."
+      );
+    const label =
+      question.match(/["«]([^"»]+)["»]/)?.[1] ??
+      question.match(
+        /\b(?:em|para)\s+([^\d?,]+?)(?=\s+em\s+\d{4}|\s+no ano|[?]|$)/i
+      )?.[1];
+    if (!label && !/lista|quais/.test(q))
+      throw new Clarify(
+        "Indica o nome da variante entre aspas, incluindo o território e as categorias."
+      );
+    return chosen(
+      e.project,
+      e.id,
+      2,
+      label ? [{ column: 0, value: label }] : []
+    );
+  }
+  if (
+    !/\b(internamentos?|internados?|internadas?|hospitalizacoes)\b/.test(q) ||
+    /urgencia|espera|taxa|percentagem|media|sexo|idades?|nacionalidade|obito|duracao|morte|custo|dias/.test(
+      q
+    )
+  )
+    return;
+  const code = question.match(
+    /\b([A-Z]\d\d(?:\.\w{1,5})?|\d{3}(?:\.\d+)?)\b/i
+  )?.[1];
+  const unit = question.match(
+    /\b((?:ULS|IPO|Hospital de Cascais)\s+.*?)(?=\s+(?:em|entre|desde|no ano|com|por|de \d{4}|para|segundo)\b|[?,]|$)/i
+  )?.[1];
+  const people =
+    /\b(doentes|pessoas|internados|internadas|utentes)\b/.test(q) &&
+    !/sem identificador/.test(q);
+  const measure = people ? 7 : /sem identificador/.test(q) ? 8 : 6;
+  const rank =
+    /\b(que|qual|quais) (?:a |o |as |os )?(?:uls|unidades?|hospita(?:l|is))\b/.test(
+      q
+    ) && /mais|menos|maior|menor/.test(q);
+  const position = /d1 d10|dez primeiros|qualquer posicao/.test(q);
+  const valid = /com validade estatistica/.test(q);
+  const residual = fold(
+    question.replace(unit ?? "", "").replace(code ?? "", "")
+  );
+  if (
+    !residual
+      .split(" ")
+      .every((w) =>
+        /^(?:\d{4}|\d{1,2}|d1|d10|ano|anos|qual|quais|que|quando|quanto|quantos|quantas|a|as|os|o|em|com|da|de|do|das|dos|e|por|para|no|na|nas|nos|se|ha|houve|havia|teve|tiveram|foram|foram|registaram|registou|registados|registadas|mais|menos|maior|menor|numero|total|episodios|episode|internamento|internamentos|internados|internadas|doentes|pessoas|utentes|distintos|distintas|identificados|identificadas|sem|identificador|hospitalares|hospitalizacoes|hospital|hospitais|uls|unidades|unidade|portugal|nacional|todas|atlas|diagnostico|principal|codigo|categoria|icd|cm|validade|estatistica|qualquer|posicao|dez|primeiros|entre|desde|ate|variou|compara|evoluiu|lista|soma|somam|ao|longo)$/.test(
+          w
+        )
+      )
+  )
+    return;
+  if (
+    (/hospital|uls|unidade/.test(residual.replace("hospitalares", "")) &&
+      !unit &&
+      !rank &&
+      !q.includes("todas as unidades")) ||
+    (!code && /codigo|categoria|icd/.test(residual))
+  )
+    return;
+  if (rank && (!d.from || d.from !== d.to))
+    throw new Clarify("Indica um ano para ordenar as unidades.");
+  if (/\btotal\b|soma/.test(q) && d.from !== d.to && measure === 7)
+    throw new Clarify(
+      "Os internados são contados por ano. Não é possível somar pessoas distintas em vários anos."
+    );
+  let op = operation(q);
+  if (!code && !unit && !rank && !position && !valid && measure === 6) {
+    if (
+      (!d.years.length || d.from !== d.to) &&
+      /quantos|soma|total/.test(q) &&
+      op === "ultimo"
+    )
+      op = "somar";
+    return chosen(
+      "atlas-dos-internamentos",
+      "episodios-anuais-directos",
+      -1,
+      [],
+      op
+    );
+  }
+  const filters: Plan["filters"] = [];
+  if (unit && !rank) filters.push({ column: 0, value: unit.trim() });
+  if (!unit && !rank) filters.push({ column: 0, value: "Todas as unidades" });
+  if (code) filters.push({ column: 2, value: code });
+  if (position) filters.push({ column: 4, value: "D1–D10" });
+  if (valid) filters.push({ column: 5, value: "Com validade estatística" });
+  return chosen(
+    "atlas-dos-internamentos",
+    "diagnosticos-unidades",
+    measure,
+    filters,
+    op
+  );
 }

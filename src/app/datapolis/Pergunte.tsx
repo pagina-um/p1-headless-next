@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Consulta } from "./Consulta";
 import { Grafico, Quadro } from "./perguntas/Prova";
-import { showDate, type Answer } from "./perguntas/modelo";
+import { showDate, type Plan, type Answer } from "./perguntas/modelo";
 
 const samples = [
   ["Economia", "Em que ano caiu mais o PIB real português?"],
@@ -19,13 +20,13 @@ export function Pergunte() {
     [submitted, setSubmitted] = useState("");
   const ref = useRef<AbortController | null>(null);
   useEffect(() => () => ref.current?.abort(), []);
-  async function ask(raw: string) {
+  async function ask(raw: string, plan?: Plan) {
     const text = raw.trim();
-    if (text.length < 5 || text.length > 320) return;
+    if (!plan && (text.length < 5 || text.length > 320)) return;
     ref.current?.abort();
     const controller = new AbortController();
     ref.current = controller;
-    setQuery(text);
+    if (!plan) setQuery(text);
     setSubmitted(text);
     setBusy(true);
     setAnswer(null);
@@ -33,7 +34,7 @@ export function Pergunte() {
       const response = await fetch("/datapolis/perguntas", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: text }),
+        body: JSON.stringify(plan ? { plan } : { question: text }),
         signal: controller.signal,
       });
       const data = (await response.json()) as Answer;
@@ -114,6 +115,7 @@ export function Pergunte() {
             </button>
           ))}
         </div>
+        <Consulta busy={busy} ask={ask} />
         <div
           aria-live="polite"
           aria-atomic="true"

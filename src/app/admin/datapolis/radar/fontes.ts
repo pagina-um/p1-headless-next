@@ -1,3 +1,4 @@
+import { decodeAdmissionEpisodes } from "../../../datapolis/perguntas/internamentos";
 import { fresh } from "./motor";
 import { gunzipSync } from "node:zlib";
 import { catalog } from "../catalogo";
@@ -283,23 +284,7 @@ export async function inspect(
         units: unknown[];
       }>();
       const b = await download(new URL("/dados/b0.atlas", root), signal);
-      if (b.toString("ascii", 0, 4) !== "ATL1" || b.readUInt32LE(4) !== 0)
-        throw Error("format");
-      const n = b.readUInt32LE(8),
-        off = 12 + 4 * (d.width + 1),
-        values = off + 2 * (n + (n % 2));
-      const total = new Map<string, number>();
-      for (let i = b.readUInt32LE(12); i < b.readUInt32LE(16); i++) {
-        const key = b.readUInt16LE(off + 2 * i);
-        if (key >= d.years.length * d.units.length) continue;
-        const t = String(d.years[key % d.years.length]);
-        total.set(t, (total.get(t) ?? 0) + b.readUInt32LE(values + 4 * i));
-      }
-      add(
-        "Internamentos em todas as unidades",
-        Array.from(total.entries()),
-        "episódios"
-      );
+      add("Internamentos em todas as unidades", decodeAdmissionEpisodes(d, b), "episódios");
       break;
     }
     case "beneficios-fiscais-portugal": {

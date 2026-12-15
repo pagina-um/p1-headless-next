@@ -7,6 +7,7 @@ const domain = gqlUrl.hostname;
 const nextConfig = {
   outputFileTracingIncludes: {
     "/datapolis/perguntas": ["./data/datapolis-perguntas/*.json.gz"],
+    "/admin/datapolis/cobertura": ["./data/datapolis-perguntas/*.json.gz"],
     "/datapolis/evidencia": ["./data/datapolis-perguntas/*.json.gz"],
   },
   images: {
