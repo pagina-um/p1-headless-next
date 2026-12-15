@@ -6,6 +6,10 @@ import { Grafico, Quadro } from "./perguntas/Prova";
 import { showDate, type Plan, type Answer } from "./perguntas/modelo";
 
 const samples = [
+  [
+    "Segurança",
+    "Quantos crimes foram registados no concelho de Lisboa em 2024?",
+  ],
   ["Economia", "Em que ano caiu mais o PIB real português?"],
   [
     "Saúde",
@@ -17,6 +21,11 @@ export function Pergunte() {
   const [query, setQuery] = useState(""),
     [busy, setBusy] = useState(false),
     [answer, setAnswer] = useState<Answer | null>(null),
+    [preset, setPreset] = useState<{
+      project: string;
+      id: string;
+      year: string;
+    }>(),
     [submitted, setSubmitted] = useState("");
   const ref = useRef<AbortController | null>(null);
   useEffect(() => () => ref.current?.abort(), []);
@@ -115,7 +124,7 @@ export function Pergunte() {
             </button>
           ))}
         </div>
-        <Consulta busy={busy} ask={ask} />
+        <Consulta preset={preset} busy={busy} ask={ask} />
         <div
           aria-live="polite"
           aria-atomic="true"
@@ -136,6 +145,29 @@ export function Pergunte() {
             <p className="mt-1 break-words font-serif text-xl font-semibold leading-snug text-stone-950 md:text-2xl">
               {answer.text}
             </p>
+            {!!answer.suggestions?.length && (
+              <div className="mt-3 space-y-2 text-sm">
+                <p>Selecciona um quadro para afinar a consulta.</p>
+                {answer.suggestions.map((s) => (
+                  <button
+                    type="button"
+                    className="block text-left text-[#9d0010] underline"
+                    key={s.project + "/" + s.id}
+                    disabled={busy}
+                    onClick={() => {
+                      const years = submitted.match(/\b(?:19|20)\d{2}\b/g);
+                      setPreset({
+                        project: s.project,
+                        id: s.id,
+                        year: years?.length === 1 ? years[0] : "",
+                      });
+                    }}
+                  >
+                    {s.projectTitle} · {s.title}
+                  </button>
+                ))}
+              </div>
+            )}
             {answer.proof && (
               <>
                 <p className="mt-2 text-sm text-stone-600">

@@ -269,14 +269,23 @@ function table(d: Datum, p: Plan): Result {
   }
   for (const [column, terms] of Array.from(grouped)) {
     const labels = new Map(rows.map((r) => [r, fold(String(r[column] ?? ""))]));
+    const exactOnly =
+      (p.project === "atlas-da-seguranca" &&
+        d.id.startsWith("municipios-") &&
+        [0, 2, 3].includes(column)) ||
+      (d.dynamic === "demografia" && column === 0) ||
+      (p.project === "atlas-imigracao" &&
+        column === 0 &&
+        d.id === "contribuintes-directos");
     const selected = new Set<Cell[]>();
     for (const term of terms) {
       const exact = rows.filter((r) => labels.get(r) === term);
-      const found = exact.length
-        ? exact
-        : rows.filter((r) =>
-            (" " + labels.get(r) + " ").includes(" " + term + " ")
-          );
+      const found =
+        exact.length || exactOnly
+          ? exact
+          : rows.filter((r) =>
+              (" " + labels.get(r) + " ").includes(" " + term + " ")
+            );
       if (!found.length)
         insufficient(
           "Não encontrei registos para todas as entidades ou categorias pedidas."
@@ -332,10 +341,42 @@ function table(d: Datum, p: Plan): Result {
         "Selecciona uma única série e o mesmo perímetro contabilístico para comparar estes valores."
       );
   }
+  const geo =
+    p.project === "atlas-da-seguranca" && d.id.startsWith("municipios-");
+  const securitySeries =
+    p.project === "atlas-da-seguranca" && d.id.startsWith("atlas-");
+  const action = !["listar", "contar"].includes(p.op);
+  if (
+    securitySeries &&
+    action &&
+    new Set(rows.map((r) => JSON.stringify(r.slice(3, -2)))).size !== 1
+  )
+    insufficient(
+      "Selecciona uma só unidade de medida e as mesmas categorias antes de comparar os valores."
+    );
+  if (geo && action && new Set(rows.map((r) => r[2])).size > 1)
+    insufficient("Escolhe uma única categoria de crime.");
   const col = p.column,
     metric = cols[col],
-    label = metric?.[0] ?? d.title,
-    unit = metric?.[2] ?? "";
+    crimeLabel =
+      geo && rows[0][2] === "Total"
+        ? "Crimes registados"
+        : String(rows[0][2] ?? "");
+  const label =
+    geo && col === 5
+      ? d.id.includes("995") || d.id.includes("taxa")
+        ? "Taxa de criminalidade · " + crimeLabel
+        : d.id.includes("densidade")
+          ? "Densidade · " + crimeLabel
+          : crimeLabel
+      : securitySeries && col === 2
+        ? d.title
+        : (metric?.[0] ?? d.title);
+  const unit = securitySeries
+    ? String(rows[0][3] ?? "")
+    : geo && metric?.[2] === "n.º"
+      ? ""
+      : (metric?.[2] ?? "");
   const scope = p.filters.map((f) => f.value).join(", ");
   const period = selectedPeriod(p) || d.note;
   const target = scope ? " para " + scope : "";
@@ -391,6 +432,23 @@ function table(d: Datum, p: Plan): Result {
       new Set(rows.slice(0, 3).map((r) => String(r[0])))
     );
     sentence = `${num(rows.length)} ${rows.length === 1 ? "registo encontrado" : "registos encontrados"}${target}. ${names.join(" · ")}${rows.length > 3 ? " (…)" : ""}.`;
+    if (
+      d.id === "titulares" &&
+      new Set(rows.map((r) => r[0])).size === 1 &&
+      p.filters.some((f) => f.column === 0)
+    ) {
+      const listed = (i: number) =>
+        Array.from(new Set(rows.map((r) => r[i]).filter(Boolean))).join(", ") ||
+        "sem indicação";
+      sentence =
+        String(rows[0][0]) +
+        " · Proprietário(s) " +
+        listed(1) +
+        " · Editor " +
+        listed(2) +
+        " · Responsável " +
+        listed(3);
+    }
   } else {
     if (!metric || metric[1] !== "number")
       insufficient(
@@ -429,12 +487,46 @@ function table(d: Datum, p: Plan): Result {
       if (rows.length < total)
         sentence += ` Há valores publicados para ${num(rows.length)} de ${num(total)} registos.`;
     } else if (p.op === "somar") {
-      if (!["€", "kg"].includes(unit))
+      const service =
+        d.id === "dias-reportados" &&
+        p.project === "observatorio-das-urgencias";
+      const football =
+        d.id === "jogos-historicos" &&
+        p.project === "atlas-do-futebol" &&
+        col === 8;
+      if (service) {
+        const days = new Set(rows.map((r) => String(r[1])));
+        const ordered = Array.from(days)
+          .sort()
+          .map((t): [string, number] => [t, 1]);
+        if (
+          rows.length !== total ||
+          !completeDailyPeriod(ordered, p.from, p.to) ||
+          new Set(rows.map((r) => JSON.stringify([r[1], r[5]]))).size !== total
+        )
+          insufficient(
+            "A série não cobre todos os dias pedidos ou tem registos de serviço incompletos. Escolhe um intervalo com dados publicados."
+          );
+      }
+      if (!["€", "kg"].includes(unit) && !service && !football)
         insufficient(
           "Este quadro não documenta um total aditivo para a medida pedida."
         );
       const sum = rows.reduce((n, r) => n + Number(r[col]), 0);
       sentence = `${label}${target}: ${value(sum, unit)}, somando ${num(rows.length)} registos com valor${rows.length !== total ? " de " + num(total) : ""}.`;
+      if (service || football)
+        sentence =
+          label +
+          target +
+          " · " +
+          num(sum) +
+          " em " +
+          num(rows.length) +
+          (service
+            ? " registos diários de serviço comunicados ao SNS"
+            : " jogos com resultado publicado") +
+          (selectedPeriod(p) ? " (" + selectedPeriod(p) + ")" : "") +
+          ".";
       if (
         d.id === "beneficiarios" &&
         p.project === "beneficios-fiscais-portugal"
@@ -522,9 +614,19 @@ function table(d: Datum, p: Plan): Result {
           "Há vários registos que correspondem à pergunta. Indica a entidade e o período, ou pede o maior, o menor ou a lista."
         );
       const r = rows[0];
+      if (total !== 1)
+        insufficient(
+          "Existem outros registos sem valor. Indica o período e a entidade."
+        );
       sentence = `${r[0]}${ixDate >= 0 ? " (" + showDate(String(r[ixDate])) + ")" : ""} — ${label}: ${value(Number(r[col]), unit)}.`;
     }
   }
+  if (geo && action && rows.some((r) => r[6] === "Pro"))
+    sentence += " A fonte assinala dados provisórios.";
+  if (geo && action && rows.some((r) => String(r[6]).includes("┴")))
+    sentence += " A fonte assinala uma quebra de série.";
+  if (p.project === "escolas-em-contexto" && p.op === "contar")
+    sentence += " Só estão incluídas observações com pelo menos 30 alunos.";
   return { sentence, columns: cols, rows, points, unit, highlight, period };
 }
 export function encodePlan(p: Plan) {

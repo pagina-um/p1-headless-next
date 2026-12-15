@@ -1,5 +1,7 @@
 import { generateText, Output } from "ai";
 import { z } from "zod";
+import { questionPlan } from "./linguagem";
+import { normalDates } from "./territorio";
 import { candidates } from "./pesquisar";
 import {
   fold,
@@ -189,6 +191,7 @@ export async function interpret(
     throw new Clarify(
       "Estas bases permitem consultar factos observados. Indica o valor, o período ou as entidades que queres comparar."
     );
+  question = normalDates(question);
   const requested = dates(question);
   const continuous =
     requested.years.length <= 1 ||
@@ -200,6 +203,8 @@ export async function interpret(
   if (live) return { plan: live, via: "directa" };
   const verified = directSource(c, question);
   if (verified) return { plan: verified, via: "directa" };
+  const native = questionPlan(c, question, requested);
+  if (native) return { plan: native, via: "directa" };
   const fallback = direct(c, question);
   if (
     fallback &&
@@ -484,8 +489,22 @@ function directSource(c: Catalogue, question: string): Plan | undefined {
     ) && /mais|menos|maior|menor/.test(q);
   const position = /d1 d10|dez primeiros|qualquer posicao/.test(q);
   const valid = /com validade estatistica/.test(q);
+  const disease = !code
+    ? question
+        .match(
+          /(?:\bpor |com diagn[oó]stico (?:principal )?de |devido a )["«]?([^?"»,]+?)(?=\s+(?:em|na|no|nas|nos|entre|desde|no ano|com validade)\s+|["»?,]|$)/i
+        )?.[1]
+        ?.trim()
+    : undefined;
+  if (
+    disease &&
+    /\b(?:ano|anos|idade|sexo|mes|dia|distrito|concelho|doentes|hospital|unidades|regiao|mil|cento)\b/.test(
+      fold(disease)
+    )
+  )
+    return;
   const residual = fold(
-    question.replace(unit ?? "", "").replace(code ?? "", "")
+    question.replace(unit ?? "", "").replace(code ?? disease ?? "", "")
   );
   if (
     !residual
@@ -502,7 +521,7 @@ function directSource(c: Catalogue, question: string): Plan | undefined {
       !unit &&
       !rank &&
       !q.includes("todas as unidades")) ||
-    (!code && /codigo|categoria|icd/.test(residual))
+    (!code && !disease && /codigo|categoria|icd/.test(residual))
   )
     return;
   if (rank && (!d.from || d.from !== d.to))
@@ -512,7 +531,15 @@ function directSource(c: Catalogue, question: string): Plan | undefined {
       "Os internados são contados por ano. Não é possível somar pessoas distintas em vários anos."
     );
   let op = operation(q);
-  if (!code && !unit && !rank && !position && !valid && measure === 6) {
+  if (
+    !code &&
+    !disease &&
+    !unit &&
+    !rank &&
+    !position &&
+    !valid &&
+    measure === 6
+  ) {
     if (
       (!d.years.length || d.from !== d.to) &&
       /quantos|soma|total/.test(q) &&
@@ -530,7 +557,7 @@ function directSource(c: Catalogue, question: string): Plan | undefined {
   const filters: Plan["filters"] = [];
   if (unit && !rank) filters.push({ column: 0, value: unit.trim() });
   if (!unit && !rank) filters.push({ column: 0, value: "Todas as unidades" });
-  if (code) filters.push({ column: 2, value: code });
+  if (code || disease) filters.push({ column: 2, value: code || disease! });
   if (position) filters.push({ column: 4, value: "D1–D10" });
   if (valid) filters.push({ column: 5, value: "Com validade estatística" });
   return chosen(

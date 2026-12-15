@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import type { Entry, Plan, Project } from "./perguntas/modelo";
 
 const labels: Record<Plan["op"], string> = {
@@ -16,11 +16,13 @@ const field =
   "mt-1 block w-full min-w-0 rounded border border-stone-400 bg-white px-2 py-2 text-base";
 type Page = { projects: Project[]; entries: Entry[]; total: number };
 export function Consulta({
+  preset,
   ask,
   busy,
 }: {
   ask: (s: string, p: Plan) => Promise<void>;
   busy: boolean;
+  preset?: { project: string; id: string; year: string };
 }) {
   const [open, show] = useState(false),
     [project, select] = useState(""),
@@ -30,6 +32,20 @@ export function Consulta({
     [id, choose] = useState(""),
     [state, status] = useState(""),
     [op, operation] = useState<Plan["op"]>("listar");
+  const area = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (!preset) return;
+    show(true);
+    select(preset.project);
+    search(preset.id);
+    choose(preset.project + "/" + preset.id);
+    setPage(0);
+    operation("listar");
+    if (area.current) {
+      area.current.open = true;
+      area.current.scrollIntoView({ block: "start" });
+    }
+  }, [preset]);
   useEffect(() => {
     if (!open) return;
     const ctrl = new AbortController();
@@ -63,7 +79,7 @@ export function Consulta({
     };
   }, [open, page, project, query]);
   const entry = index?.entries.find(
-    (e) => e.id === id && project === e.project
+    (e) => e.project + "/" + e.id === id && (!project || project === e.project)
   );
   const columns = entry?.columns ?? [];
   const numeric = columns
@@ -80,6 +96,7 @@ export function Consulta({
   const count = index?.total ?? 0;
   return (
     <details
+      ref={area}
       onToggle={(e) => show(e.currentTarget.open)}
       className="mt-3 border-t border-stone-300 pt-3 text-sm text-stone-900"
     >
@@ -100,7 +117,7 @@ export function Consulta({
                   reset();
                 }}
               >
-                <option value="">Escolher projecto</option>
+                <option value="">Todos os projectos</option>
                 {index?.projects.map((p) => (
                   <option key={p.slug} value={p.slug}>
                     {p.title}
@@ -111,7 +128,6 @@ export function Consulta({
             <label className="min-w-0">
               Nome ou código do indicador
               <input
-                disabled={!project}
                 className={field}
                 value={query}
                 maxLength={100}
@@ -125,7 +141,7 @@ export function Consulta({
           </div>
           <div role="status">
             {state ||
-              (project
+              (project || query.trim()
                 ? count
                   ? page * 60 +
                     1 +
@@ -137,7 +153,7 @@ export function Consulta({
                   : "Sem correspondência no catálogo disponível."
                 : "")}
           </div>
-          {project && !!count && !state && (
+          {(project || query.trim()) && !!count && !state && (
             <>
               <label className="block">
                 Série ou quadro
@@ -151,7 +167,14 @@ export function Consulta({
                 >
                   <option value="">Escolher série ou quadro</option>
                   {index?.entries.map((e) => (
-                    <option value={e.id} key={e.id}>
+                    <option
+                      value={e.project + "/" + e.id}
+                      key={e.project + "/" + e.id}
+                    >
+                      {project
+                        ? ""
+                        : (index.projects.find((p) => p.slug === e.project)
+                            ?.title ?? e.project) + " · "}
                       {e.title} · {e.id}
                     </option>
                   ))}
@@ -195,8 +218,8 @@ export function Consulta({
                     const from = get("from"),
                       to = get("to") || from;
                     void ask(entry.title, {
-                      project,
-                      id,
+                      project: entry.project,
+                      id: entry.id,
                       op,
                       column: Number(get("metric") || -1),
                       from,
@@ -256,6 +279,11 @@ export function Consulta({
                           Período inicial
                           <input
                             name="from"
+                            defaultValue={
+                              preset && id === preset.project + "/" + preset.id
+                                ? preset.year
+                                : ""
+                            }
                             className={field}
                             maxLength={10}
                             placeholder="2024 ou 2024-01"

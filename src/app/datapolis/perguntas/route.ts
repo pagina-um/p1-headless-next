@@ -1,3 +1,4 @@
+import { candidates } from "./pesquisar";
 import { getCatalogue } from "./dados";
 import { interpret } from "./interpretar";
 import { Clarify, planSchema, resolvePlan } from "./resolver";
@@ -24,14 +25,29 @@ export async function GET(request: Request) {
   if (!Number.isSafeInteger(page) || page < 0 || page > 50000)
     return result({}, 400);
   const c = await getCatalogue();
+  const selected = (search.get("query") ?? "").trim().toLowerCase();
+  const projects = new Map(c.projects.map((p) => [p.slug, p.title]));
   const entries = c.entries
     .filter((e) => {
-      if (e.project !== slug) return false;
-      const label = fold(e.title + " " + e.id + " " + (e.terms ?? ""));
+      if (slug ? e.project !== slug : !terms.length) return false;
+      if (!terms.length) return true;
+      const label = fold(
+        [
+          e.title,
+          e.id,
+          e.project,
+          projects.get(e.project),
+          e.terms,
+          e.columns?.map((c) => c[0]).join(" "),
+        ].join(" ")
+      );
       return terms.every((t) => label.includes(t));
     })
     .sort(
       (a, b) =>
+        Number(b.id === selected) - Number(a.id === selected) ||
+        Number(fold(b.title) === terms.join(" ")) -
+          Number(fold(a.title) === terms.join(" ")) ||
         Number(!!b.live) - Number(!!a.live) ||
         a.title.localeCompare(b.title, "pt")
     );
@@ -139,7 +155,21 @@ export async function POST(request: Request) {
     return result(await job);
   } catch (error) {
     return error instanceof Clarify
-      ? result({ text: error.message })
+      ? result({
+          text: error.message,
+          suggestions: exact
+            ? undefined
+            : candidates(c, question)
+                .slice(0, 4)
+                .map(({ e }) => ({
+                  id: e.id,
+                  project: e.project,
+                  title: e.title,
+                  projectTitle:
+                    c.projects.find((p) => p.slug === e.project)?.title ??
+                    e.project,
+                })),
+        })
       : result(
           {
             text: "Não consegui abrir os dados de suporte desta consulta. Tenta novamente.",

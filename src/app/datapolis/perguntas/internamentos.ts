@@ -236,6 +236,7 @@ export async function readClinical(
     (system && !diagnosis)
   )
     throw new HospitalScope("Indica D1 ou D1–D10 e o universo a consultar.");
+  const root = blockReader(meta, await bytes(slug, "/dados/b0.atlas"), 0);
   let id = 0,
     revision = "Todas",
     name = "Todos os diagnósticos",
@@ -262,7 +263,21 @@ export async function readClinical(
     const category = found.filter(
       (i) => catalog[i][1] === "f" && fold(catalog[i][2]) === diagnosis
     );
-    const candidates = category.length ? category : found;
+    // A name can exist in several ICD revisions. Only narrow by actual
+    // national coverage in the requested period, never by an assumed cut-off.
+    let candidates = category.length ? category : found;
+    if (candidates.length > 1 && p.from && p.to && !system) {
+      candidates = candidates.filter((i) => {
+        const revisionId = meta.special[catalog[i][0]];
+        if (!Number.isInteger(revisionId)) throw Error("Missing revision");
+        return meta.years.some(
+          (y, k) =>
+            String(y) >= p.from &&
+            String(y) <= p.to &&
+            root(revisionId, k, anyPosition, false)[0] > 0
+        );
+      });
+    }
     if (candidates.length !== 1)
       throw new HospitalScope(
         "Indica um código ou uma categoria ICD inequívoca do Atlas. Não se somam diagnósticos sobrepostos."
@@ -274,8 +289,7 @@ export async function readClinical(
     revision = "ICD-" + code + "-CM";
     if (!Number.isInteger(meta.special[code])) throw Error("Missing revision");
   }
-  const which = Math.floor(id / meta.width),
-    root = blockReader(meta, await bytes(slug, "/dados/b0.atlas"), 0);
+  const which = Math.floor(id / meta.width);
   const get = which
     ? blockReader(meta, await bytes(slug, "/dados/b" + which + ".atlas"), which)
     : root;
