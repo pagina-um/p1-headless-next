@@ -202,6 +202,10 @@ export function dailyMortalityPlan(c: Catalogue, q: string, from: string, to: st
       !/\b(mais|maior|maximo|menos|menor|minimo)\b/.test(q)) return;
   const allowed = /^(?:\d{4}|\d{1,2}|a|as|o|os|ao|em|no|na|de|da|do|das|dos|por|para|com|entre|e|ate|desde|qual|quais|que|foi|foram|quando|se|registou|registaram|registados|registadas|ocorreram|ocorreu|houve|dia|dias|diaria|diario|diarias|diarios|mais|maior|maximo|menos|menor|minimo|numero|total|mortes|obitos|morreram|morreu|faleceram|falecimentos|mortalidade|portugal|portugues|portuguesa|pessoas|todas|todos|idades|causas|ano|anos|mes|meses|nacional)$/;
   if (!q.split(" ").every((word) => allowed.test(word))) return;
+  // Numeric ages and other quantities must not be interpreted as dates.
+  const dateWords = new Set([from, to].filter(Boolean).flatMap((t) => t.split("-")));
+  if (q.split(" ").some((word) => /^\d+$/.test(word) && !dateWords.has(word))) return;
+  if (/\b(?:com|de|aos) \d{1,3} anos\b/.test(q)) return;
   if (/\b(mais|maior|maximo)\b/.test(q) && /\b(menos|menor|minimo)\b/.test(q)) return;
   if (/\b(mes|meses)\b/.test(q) && !/\d{4}-\d{2}/.test(from)) return;
   const e = c.entries.find((x) => x.live === "mortalidade");
