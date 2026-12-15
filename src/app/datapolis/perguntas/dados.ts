@@ -3,6 +3,7 @@ import path from "node:path";
 import { gunzip } from "node:zlib";
 import { promisify } from "node:util";
 import type { Catalogue, Datum, Entry, Cell } from "./modelo";
+import { withLiveEntries, readLiveDatum } from "./live";
 
 const unpack = promisify(gunzip);
 async function read<T>(name: string): Promise<T> {
@@ -13,7 +14,7 @@ async function read<T>(name: string): Promise<T> {
 }
 let catalogue: Promise<Catalogue> | undefined;
 export function getCatalogue() {
-  return (catalogue ??= read<Catalogue>("catalogo").catch((error) => {
+  return (catalogue ??= read<Catalogue>("catalogo").then(withLiveEntries).catch((error) => {
     catalogue = undefined;
     throw error;
   }));
@@ -73,6 +74,7 @@ export async function getDatum(entry: Entry) {
   const c = await getCatalogue();
   if (!c.projects.some((p) => p.slug === entry.project))
     throw Error("Base desconhecida.");
+  if (entry.live) return readLiveDatum(entry);
   let book = books.get(entry.project);
   if (!book) {
     book = read<Datum[]>(entry.project)
