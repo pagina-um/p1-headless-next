@@ -129,8 +129,9 @@ export function dailyMortalityPlan(c: Catalogue, q: string, from: string, to: st
   if (!/\b(dia|dias|diaria|diario|diarias|diarios)\b/.test(q) ||
       !/\b(mortes|obitos|morreram|morreu|faleceram|falecimentos|mortalidade)\b/.test(q) ||
       !/\b(mais|maior|maximo|menos|menor|minimo)\b/.test(q)) return;
-  const allowed = /^(?:\d{4}|\d{1,2}|a|as|o|os|ao|em|no|na|de|da|do|das|dos|por|para|com|entre|e|ate|desde|qual|quais|que|foi|foram|quando|se|registou|registaram|registados|ocorreram|houve|dia|dias|diaria|diario|diarias|diarios|mais|maior|maximo|menos|menor|minimo|numero|total|mortes|obitos|morreram|morreu|faleceram|falecimentos|mortalidade|portugal|portugues|portuguesa|pessoas|todas|todos|idades|causas|ano|anos|mes|meses|nacional)$/;
+  const allowed = /^(?:\d{4}|\d{1,2}|a|as|o|os|ao|em|no|na|de|da|do|das|dos|por|para|com|entre|e|ate|desde|qual|quais|que|foi|foram|quando|se|registou|registaram|registados|registadas|ocorreram|ocorreu|houve|dia|dias|diaria|diario|diarias|diarios|mais|maior|maximo|menos|menor|minimo|numero|total|mortes|obitos|morreram|morreu|faleceram|falecimentos|mortalidade|portugal|portugues|portuguesa|pessoas|todas|todos|idades|causas|ano|anos|mes|meses|nacional)$/;
   if (!q.split(" ").every((word) => allowed.test(word))) return;
+  if (/\b(mes|meses)\b/.test(q) && !/\d{4}-\d{2}/.test(from)) return;
   const e = c.entries.find((x) => x.live === "mortalidade");
   if (!e) return;
   return {
