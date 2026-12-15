@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { completeDailyPeriod } from "./live";
 import { getCatalogue, getDatum } from "./dados";
 import {
   fold,
@@ -146,6 +147,8 @@ async function timeSeries(d: Datum, p: Plan, other?: Datum): Promise<Result> {
     };
   }
   if (p.op === "minimo" || p.op === "maximo") {
+    if (d.live === "mortalidade" && !completeDailyPeriod(pts, p.from, p.to))
+      insufficient("A série consultada não tem valores para todos os dias do período pedido. Não é possível apurar o extremo de todo esse período com rigor.");
     let n = first[1];
     for (const row of pts)
       n = p.op === "minimo" ? Math.min(n, row[1]) : Math.max(n, row[1]);
@@ -450,7 +453,7 @@ export async function resolvePlan(plan: Plan): Promise<Proof> {
     project: project.title,
     projectHref: project.href,
     edition: c.edition,
-    date: c.date,
+    date: d.live ? new Date().toISOString().slice(0, 10) : c.date,
     href: "/datapolis/evidencia?v=" + c.edition + "&q=" + encodePlan(p),
   };
 }
