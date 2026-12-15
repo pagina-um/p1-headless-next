@@ -1,3 +1,5 @@
+import { migration, socialBook } from "./imigracao";
+import { documents } from "./documentos";
 import { discoverSecurity, securityEntry, readSecurity } from "./seguranca";
 import { demographicEntries, readDemographic } from "./demografia";
 import { archives, ArchiveScope } from "./arquivos";
@@ -173,6 +175,7 @@ const recordOps: Op[] = ["ultimo", "contar", "listar"];
 const sumOps: Op[] = [...baseOps, "somar"];
 const adapters: Adapter[] = [
   ...archives({ json, bytes, origin }),
+  ...documents(json, origin),
   table(
     "observatorio-das-urgencias",
     "dias-reportados",
@@ -572,12 +575,12 @@ const adapters: Adapter[] = [
     baseOps,
     async () => {
       const slug = "atlas-imigracao";
-      const { monthly: m } = await json<{
+      const { monthly: m } = await socialBook<{
         monthly: {
           periods: string[];
           tables: { id: string; rows: { key: string[]; values: number[] }[] }[];
         };
-      }>(slug, "/dados/seguranca-social.json");
+      }>(json);
       const q = m.tables.find((x) => x.id === "Q1");
       assert(q && Array.isArray(m.periods));
       const rows: Cell[][] = [];
@@ -1095,7 +1098,7 @@ async function manifests() {
   return discovery;
 }
 export async function withFederatedEntries(c: Catalogue): Promise<Catalogue> {
-  const [remote, statistical, economic, demographic, security] =
+  const [remote, statistical, economic, demographic, security, immigration] =
     await Promise.all([
       manifests(),
       discoverStatistics(json),
@@ -1109,8 +1112,9 @@ export async function withFederatedEntries(c: Catalogue): Promise<Catalogue> {
             .map((t) => t.entry.id)
         )
       ),
+      migration(json).catch(() => []),
     ]);
-  const extra = [...adapters, ...remote]
+  const extra = [...adapters, ...remote, ...immigration]
     .map((a) => a.entry)
     .concat(
       statistical,
@@ -1174,7 +1178,11 @@ export async function readFederated(entry: Entry, p: Plan): Promise<Datum> {
       throw error;
     }
   }
-  const a = [...adapters, ...discovered].find(
+  const native =
+    entry.project === "atlas-imigracao" && entry.id.startsWith("atlas-")
+      ? await migration(json)
+      : [];
+  const a = [...adapters, ...discovered, ...native].find(
     (a) => a.entry.project === entry.project && a.entry.id === entry.id
   );
   if (!a) throw Error("No public adapter");

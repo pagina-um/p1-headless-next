@@ -39,6 +39,7 @@ const enabled =
     [
       "fix/datapolis-consulta-universal",
       "fix/datapolis-perguntas-fontes",
+      "fix/datapolis-imigracao-arquivos",
     ].includes(process.env.VERCEL_GIT_COMMIT_REF ?? ""));
 const real = enabled ? describe : describe.skip;
 real("Public edition integration", () => {

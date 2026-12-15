@@ -276,7 +276,10 @@ function table(d: Datum, p: Plan): Result {
       (d.dynamic === "demografia" && column === 0) ||
       (p.project === "atlas-imigracao" &&
         column === 0 &&
-        d.id === "contribuintes-directos");
+        (d.id === "contribuintes-directos" ||
+          d.id.startsWith("atlas-territorio-") ||
+          d.id.startsWith("atlas-pais-") ||
+          d.id === "atlas-nacionalidades-concelhos"));
     const selected = new Set<Cell[]>();
     for (const term of terms) {
       const exact = rows.filter((r) => labels.get(r) === term);
@@ -343,6 +346,25 @@ function table(d: Datum, p: Plan): Result {
   }
   const geo =
     p.project === "atlas-da-seguranca" && d.id.startsWith("municipios-");
+  if (
+    p.project === "atlas-imigracao" &&
+    d.id.startsWith("atlas-") &&
+    !["listar", "contar"].includes(p.op)
+  ) {
+    const category = d.id.startsWith("atlas-pais-")
+      ? 4
+      : d.id.startsWith("atlas-territorio-") ||
+          d.id.startsWith("atlas-remessas-") ||
+          d.id === "atlas-nacionalidades-concelhos"
+        ? 3
+        : d.id === "atlas-nacionalidades-ine"
+          ? 4
+          : -1;
+    if (category >= 0 && new Set(rows.map((r) => r[category])).size > 1)
+      insufficient(
+        "Selecciona um único nível de agregação ou uma só nacionalidade para comparar estes dados."
+      );
+  }
   const securitySeries =
     p.project === "atlas-da-seguranca" && d.id.startsWith("atlas-");
   const action = !["listar", "contar"].includes(p.op);

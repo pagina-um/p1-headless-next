@@ -21,6 +21,26 @@ function target(c: Catalogue, p: Plan) {
 }
 const recordBooks: [string, string, RegExp][] = [
   [
+    "atlas-imigracao",
+    "atlas-fami-operacoes",
+    /^(?:operacoes|projectos) (?:do |no )?fami(?: 2030)?$/,
+  ],
+  [
+    "atlas-associacoes-ambiente",
+    "subvencoes",
+    /^subvencoes (?:publicas )?(?:das |as |para as )?associacoes de ambiente$/,
+  ],
+  [
+    "atlas-associacoes-ambiente",
+    "associacoes",
+    /^associacoes de ambiente(?: no forum ambiente)?$/,
+  ],
+  [
+    "atlas-associacoes-ambiente",
+    "dirigentes",
+    /^cargos (?:nos |dos )?orgaos sociais das associacoes de ambiente$/,
+  ],
+  [
     "corpus",
     "estudos",
     /^(?:estudos|relatorios)(?: publicos)? (?:do |no |pelo )?corpus$/,
@@ -226,11 +246,82 @@ export function questionPlan(
   question: string,
   d: Period
 ): Plan | undefined {
+  if (/^quantas operacoes (?:do |no )fami 2030$/.test(fold(question)))
+    return target(
+      c,
+      plan(
+        "atlas-imigracao",
+        "atlas-fami-operacoes",
+        { from: "", to: "", years: [] },
+        "contar"
+      )
+    );
   const q = withoutDates(question);
   if (!q || d.years.length > 2) return;
   const safe = (p: Plan) => target(c, p);
   const security = securityQuestion(question, d);
   if (security) return safe(security);
+  const m = q.match(
+    /^(?:quantos|qual (?:era |foi |e )?o numero de) (?:residentes estrangeiros|estrangeiros residentes|estrangeiros) (?:havia |residiam |viviam |existiam |residem |vivem )?(?:em |no |na )?(?:(?:concelho|municipio) (?:de |do |da |dos |das )?)?([a-z ]+?)(?: (?:segundo a |de acordo com a |segundo |pela )aima)?$/
+  );
+  if (
+    m &&
+    d.from &&
+    d.from === d.to &&
+    !/distrito|regiao|freguesia|nacionalidade|ine/.test(m[1])
+  )
+    return safe(
+      plan("atlas-imigracao", "atlas-territorio-foreign", d, "ultimo", 2, [
+        ft(0, m[1]),
+        ft(3, m[1] === "portugal" ? "pais" : "concelho"),
+      ])
+    );
+  const origin = q.match(
+    /^quantos residentes (?:em portugal )?(?:de |com )?nacionalidade (?:de |do |da )?([a-z ]+?) (?:havia |existiam |residiam |viviam )?em portugal(?: segundo o ine)?$/
+  );
+  if (origin && d.from && d.from === d.to)
+    return safe(
+      plan("atlas-imigracao", "atlas-pais-residentes_ine", d, "ultimo", 2, [
+        ft(0, origin[1]),
+        ft(4, "nacionalidade"),
+      ])
+    );
+  const press = q.match(
+    /^(?:quantas|lista as|mostra as) (noticias|subvencoes|referencias na imprensa|cargos|documentos) (?:da |do |sobre a |sobre o )([a-z0-9]{2,18})(?: (?:no |do )forum ambiente)?$/
+  );
+  if (press && /forum ambiente/.test(q))
+    return safe(
+      plan(
+        "atlas-associacoes-ambiente",
+        press[1] === "subvencoes"
+          ? "subvencoes"
+          : press[1] === "cargos"
+            ? "dirigentes"
+            : press[1] === "documentos"
+              ? "apa-documentos"
+              : "imprensa",
+        d,
+        selectMode(q),
+        -1,
+        [ft(/noticias|imprensa/.test(press[1]) ? 4 : 1, press[2])]
+      )
+    );
+  const docs = q.match(
+    /^(?:quantos|quantas|lista os|lista as|mostra os|mostra as) (pareceres da cada|deliberacoes da erc) (?:sobre|com o tema|com a materia) (.+)$/
+  );
+  if (docs) {
+    const cada = docs[1].includes("cada");
+    return safe(
+      plan(
+        cada ? "pareceres-cada" : "deliberacoes-erc",
+        "fichas-texto",
+        d,
+        selectMode(q),
+        -1,
+        [ft(9, docs[2])]
+      )
+    );
+  }
   const demographicQuery = demographic(q, d);
   if (demographicQuery) return safe(demographicQuery);
   const clean = recordPrompt(q);

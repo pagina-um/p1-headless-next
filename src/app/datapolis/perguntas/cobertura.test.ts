@@ -8,7 +8,7 @@ import { getCatalogue } from "./dados";
 import { decodeMortality, completeDailyPeriod } from "./live";
 
 const enabled=process.env.DATAPOLIS_PUBLIC_SOURCE_SMOKE==="1" ||
-  (process.env.VERCEL_ENV==="preview" && ["fix/datapolis-auditoria-cobertura", "fix/datapolis-perguntas-fontes"].includes(process.env.VERCEL_GIT_COMMIT_REF ?? ""));
+  (process.env.VERCEL_ENV==="preview" && ["fix/datapolis-auditoria-cobertura", "fix/datapolis-perguntas-fontes","fix/datapolis-imigracao-arquivos"].includes(process.env.VERCEL_GIT_COMMIT_REF ?? ""));
 const audit=enabled?describe:describe.skip;
 const sha=(b:Buffer)=>createHash("sha256").update(b).digest("hex");
 async function fetchPublic(url:string,init?:RequestInit){

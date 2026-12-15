@@ -42,11 +42,41 @@ test("distinguishes civil periods, administrative levels, categories and units",
 const enabled =
   process.env.DATAPOLIS_PUBLIC_SOURCE_SMOKE === "1" ||
   (process.env.VERCEL_ENV === "preview" &&
-    process.env.VERCEL_GIT_COMMIT_REF === "fix/datapolis-perguntas-fontes");
+    [
+      "fix/datapolis-perguntas-fontes",
+      "fix/datapolis-imigracao-arquivos",
+    ].includes(process.env.VERCEL_GIT_COMMIT_REF ?? ""));
 const real = enabled ? test : test.skip;
 type Case = [string, string, (string | number)?, number?];
 const security = "atlas-da-seguranca";
 const cases: Case[] = [
+  [
+    "atlas-imigracao",
+    "Quantos residentes estrangeiros havia no concelho de Lisboa em 2025 segundo a AIMA?",
+    200073,
+    2,
+  ],
+  [
+    "atlas-imigracao",
+    "Quantos residentes de nacionalidade do Brasil havia em Portugal em 2025 segundo o INE?",
+    574195,
+    2,
+  ],
+  ["atlas-imigracao", "Quantas operações do FAMI 2030?"],
+  ["atlas-associacoes-ambiente", "Quantas associações de ambiente?"],
+  [
+    "atlas-associacoes-ambiente",
+    "Quantas subvenções da ADPM no Forum Ambiente?",
+  ],
+  [
+    "atlas-associacoes-ambiente",
+    "Quantas notícias sobre a ADPM no Forum Ambiente?",
+  ],
+  ["pareceres-cada", "Quantos pareceres da CADA sobre saúde em 2025?"],
+  [
+    "deliberacoes-erc",
+    "Quantas deliberações da ERC sobre rigor informativo em 2025?",
+  ],
   ["corpus", "Quantos relatórios públicos do CORPUS?"],
 
   [
@@ -327,4 +357,66 @@ real(
     expect(t.href).toMatch(/prova=[0-9a-f]{64}$/);
   },
   90000
+);
+real(
+  "municipal and national source books keep every available partition and distinguish an unpublished measure",
+  async () => {
+    const c = await getCatalogue();
+    const entries = c.entries.filter(
+      (e) => e.project === "atlas-imigracao" && e.id.startsWith("atlas-")
+    );
+    expect(entries.length).toBeGreaterThanOrEqual(160);
+    let observations = 0;
+    for (const entry of entries) {
+      const d = await getDatum(entry, {
+        project: entry.project,
+        id: entry.id,
+        op: "listar",
+        column: -1,
+        from: "",
+        to: "",
+        other: "",
+        otherProject: "",
+        filters: [],
+      });
+      expect(d.rows.length).toBeGreaterThan(0);
+      observations += d.rows.length;
+      expect(d.rows.every((r) => r.length === entry.columns?.length)).toBe(
+        true
+      );
+    }
+    console.info("Migration edition", entries.length, observations);
+    expect(observations).toBeGreaterThanOrEqual(1107535);
+    for (const project of [
+      "atlas-associacoes-ambiente",
+      "pareceres-cada",
+      "deliberacoes-erc",
+      "patrimonio-publico-doado",
+    ]) {
+      const tables = c.entries.filter(
+        (e) =>
+          e.project === project &&
+          e.live === "federado" &&
+          (project === "atlas-associacoes-ambiente" ||
+            ["fichas-texto", "documentos-doacao"].includes(e.id))
+      );
+      expect(tables.length).toBeGreaterThan(0);
+      for (const entry of tables) {
+        const d = await getDatum(entry, {
+          project,
+          id: entry.id,
+          op: "listar",
+          column: -1,
+          from: "",
+          to: "",
+          other: "",
+          otherProject: "",
+          filters: [],
+        });
+        console.info("Archive edition", project, entry.id, d.rows.length);
+        expect(d.rows.length).toBeGreaterThan(0);
+      }
+    }
+  },
+  180000
 );
