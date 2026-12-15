@@ -90,22 +90,92 @@ audit("DataPolis public coverage audit",()=>{
       }catch(e){console.info("DATAPOLIS PUBLIC SCHEMA",label,JSON.stringify({error:detail(e)}));}
     });
   },70000);
-  test("checks production catalogue and the previously failing public mortality question",async()=>{
-    const b=await fetchPublic("https://paginaum.pt/datapolis");
-    const html=b.toString("utf8");
-    const missing=PROJECTOS.filter(p=>!html.includes(projectoHref(p))).map(p=>p.slug);
-    console.info("DATAPOLIS PUBLIC PAGE",JSON.stringify({status:"read",missing}));
+
+  test("validates the real application route and evidence against the complete original mortality series",async()=>{
     const source=decodeMortality(json(await fetchPublic("https://observatorio-mortalidade-sico.pav-1969.chatgpt.site/api/edicao")));
     const rows=source.filter(r=>r[0].startsWith("2021"));
     expect(completeDailyPeriod(rows,"2021","2021")).toBe(true);
     const maximum=Math.max(...rows.map(r=>r[1]));
     const days=rows.filter(r=>r[1]===maximum).map(r=>r[0]);
     const question="Qual foi o dia com mais mortes em 2021?";
-    const reply=json(await fetchPublic("https://paginaum.pt/datapolis/perguntas",{method:"POST",headers:{"Content-Type":"application/json","Origin":"https://paginaum.pt"},body:JSON.stringify({question})}));
-    console.info("DATAPOLIS PRODUCTION QUESTION",JSON.stringify({question,maximum,days,answer:reply.text,project:reply.project,proof:reply.proof?"present":"missing",via:reply.via}));
+    const {POST}=await import("./route");
+    const {resolvePlan,planSchema}=await import("./resolver");
+    const response=await POST(new Request("https://paginaum.pt/datapolis/perguntas",{method:"POST",headers:{"Content-Type":"application/json","Origin":"https://paginaum.pt"},body:JSON.stringify({question})}));
+    expect(response.status).toBe(200);
+    const reply=await response.json();
     expect(reply.via).toBe("directa");
     expect(typeof reply.proof).toBe("string");
     expect(String(reply.text)).toContain(String(maximum));
     for(const d of days)expect(String(reply.text)).toContain(d.split("-").reverse().join("/"));
-  },65000);
+    expect(reply.points).toEqual(rows);
+    const proof=new URL(reply.proof,"https://paginaum.pt");
+    const plan=planSchema.parse(JSON.parse(Buffer.from(proof.searchParams.get("q")!,"base64url").toString("utf8")));
+    const data=await resolvePlan(plan);
+    expect(data.rows).toEqual(rows);
+    expect(data.highlight).toEqual(days);
+    console.info("DATAPOLIS APPLICATION ROUTE VERIFIED",JSON.stringify({maximum,days,rows:data.rows.length,proof:true}));
+  },90000);
+
+  // The externally hosted production URL is a separate observation. A network
+  // denial must not be reported as a successful public check or be bypassed.
+  test("records the external production page and query outcome separately",async()=>{
+    const question="Qual foi o dia com mais mortes em 2021?";
+    try{
+      const b=await fetchPublic("https://paginaum.pt/datapolis");
+      const missing=PROJECTOS.filter(p=>!b.toString("utf8").includes(projectoHref(p))).map(p=>p.slug);
+      console.info("DATAPOLIS PUBLIC PAGE",JSON.stringify({status:"read",missing}));
+      expect(missing).toEqual([]);
+    }catch(error){
+      if(detail(error)!=="HTTP 429"&&detail(error)!=="HTTP 403")throw error;
+      console.info("DATAPOLIS PUBLIC PAGE",JSON.stringify({status:"not verified",reason:detail(error)}));
+    }
+    try{
+      const source=decodeMortality(json(await fetchPublic("https://observatorio-mortalidade-sico.pav-1969.chatgpt.site/api/edicao")));
+      const rows=source.filter(r=>r[0].startsWith("2021"));
+      expect(completeDailyPeriod(rows,"2021","2021")).toBe(true);
+      const maximum=Math.max(...rows.map(r=>r[1]));
+      const days=rows.filter(r=>r[1]===maximum).map(r=>r[0]);
+      const reply=json(await fetchPublic("https://paginaum.pt/datapolis/perguntas",{method:"POST",headers:{"Content-Type":"application/json","Origin":"https://paginaum.pt"},body:JSON.stringify({question})}));
+      expect(reply.via).toBe("directa");
+      expect(typeof reply.proof).toBe("string");
+      expect(String(reply.text)).toContain(String(maximum));
+      for(const d of days)expect(String(reply.text)).toContain(d.split("-").reverse().join("/"));
+      console.info("DATAPOLIS PRODUCTION QUESTION",JSON.stringify({status:"verified",maximum,days,proof:true}));
+    }catch(error){
+      if(detail(error)!=="HTTP 429"&&detail(error)!=="HTTP 403")throw error;
+      console.info("DATAPOLIS PRODUCTION QUESTION",JSON.stringify({status:"not verified",reason:detail(error)}));
+    }
+  },80000);
+  test("examines the public admissions aggregate format before adding diagnosis and unit queries",async()=>{
+    const base="https://atlas-dos-internamentos.pav-1969.chatgpt.site";
+    const meta=json(await fetchPublic(base+"/dados/indice.json"));
+    const codes=json(await fetchPublic(base+"/dados/catalogo.atlas"));
+    const block=await fetchPublic(base+"/dados/b0.atlas");
+    expect(block.toString("ascii",0,4)).toBe("ATL1");
+    const n=block.readUInt32LE(8),off=12+4*(meta.width+1),values=off+2*(n+n%2);
+    const start=block.readUInt32LE(12),end=block.readUInt32LE(16);
+    expect(values+4*n).toBeLessThanOrEqual(block.length);
+    expect(end).toBeLessThanOrEqual(n);
+    const perRange:Record<string,{count:number;sum:number;firstKeys:number[]}>={};
+    const yearUnit=meta.years.length*meta.units.length;
+    const perUnit=Array.from({length:meta.units.length},()=>0);
+    for(let i=start;i<end;i++){
+      const key=block.readUInt16LE(off+2*i),v=block.readUInt32LE(values+4*i);
+      const range=String(Math.floor(key/yearUnit));
+      const b=perRange[range]??(perRange[range]={count:0,sum:0,firstKeys:[]});
+      b.count++;b.sum+=v;if(b.firstKeys.length<8)b.firstKeys.push(key);
+      if(key<yearUnit)perUnit[Math.floor(key/meta.years.length)]+=v;
+    }
+    console.info("DATAPOLIS ADMISSIONS CONTRACT",JSON.stringify({root:meta.root,width:meta.width,chunkCount:meta.chunkCount,nCodes:meta.nCodes,nCategories:meta.nCategories,special:meta.special,units:meta.units.slice(0,4),heads:meta.heads.slice(0,3),catalogueCount:codes.length,catalogueSample:codes.slice(0,9),perRange,unitZero:perUnit[0],sumOthers:perUnit.slice(1).reduce((a,b)=>a+b,0),nonemptyUnits:perUnit.filter(x=>x>0).length}).slice(0,5000));
+    // Inspect the public application's own reader as source text; never execute it.
+    const html=(await fetchPublic(base+"/")).toString("utf8");
+    const scripts=Array.from(html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi),m=>m[1]).map(p=>new URL(p,base)).filter(u=>u.origin===base&&/\.m?js$/.test(u.pathname)).slice(0,6);
+    const texts=[html];
+    for(const u of scripts)try{texts.push((await fetchPublic(u.href)).toString("utf8"));}catch{}
+    for(const source of texts){
+      for(const pattern of [/catalogo\.atlas/,/getUint16\(/,/getUint32\(/,/ATL1/,/chunkCount/,/\.width\b/]){
+        const m=pattern.exec(source);if(m)console.info("DATAPOLIS ADMISSIONS SOURCE FORMAT",source.slice(Math.max(0,m.index-150),m.index+600).replace(/\s+/g," ").slice(0,750));
+      }
+    }
+  },90000);
 });
