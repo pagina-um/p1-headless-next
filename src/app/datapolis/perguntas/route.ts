@@ -3,7 +3,7 @@ import { interpret } from "./interpretar";
 import { Clarify, resolvePlan } from "./resolver";
 import type { Answer } from "./modelo";
 export const dynamic = "force-dynamic";
-export const maxDuration = 40;
+export const maxDuration = 60;
 const result = (data: unknown, status = 200) =>
   Response.json(data, {
     status,
