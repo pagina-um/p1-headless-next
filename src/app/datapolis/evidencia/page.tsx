@@ -36,6 +36,10 @@ export default async function Evidencia({
   }
   const r = await resolvePlan(validated).catch(() => null);
   if (!r) notFound();
+  const citedRows =
+    r.columns[0]?.[1] === "date" && r.rows.length > 3
+      ? r.rows.filter((row) => r.highlight.includes(String(row[0])))
+      : [];
   const pages = Math.max(1, Math.ceil(r.rows.length / 50)),
     page = Math.min(
       pages,
@@ -91,6 +95,14 @@ export default async function Evidencia({
           points={r.points}
           highlight={r.highlight}
         />
+      )}
+      {citedRows.length > 0 && citedRows.length < r.rows.length && (
+        <section>
+          <h2 className="mb-2 mt-6 font-serif text-xl font-bold">
+            Valores citados na resposta
+          </h2>
+          <Quadro columns={r.columns} rows={citedRows} />
+        </section>
       )}
       <h2 className="mb-2 mt-7 font-serif text-xl font-bold">
         Tabela de suporte

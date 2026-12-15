@@ -61,7 +61,7 @@ export async function POST(request: Request) {
         date: r.date,
         via,
       };
-      if (r.points.length) {
+      if (r.points.length > 1) {
         reply.points = r.points;
         reply.unit = r.unit;
         reply.highlight = r.highlight;
