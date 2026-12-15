@@ -5,6 +5,10 @@ const { withWorkflow } = pkg;
 const gqlUrl = new URL(process.env.NEXT_PUBLIC_WP_URL);
 const domain = gqlUrl.hostname;
 const nextConfig = {
+  outputFileTracingIncludes: {
+    "/datapolis/perguntas": ["./data/datapolis-perguntas/*.json.gz"],
+    "/datapolis/evidencia": ["./data/datapolis-perguntas/*.json.gz"],
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
