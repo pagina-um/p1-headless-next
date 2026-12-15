@@ -8,6 +8,11 @@ import { records as contracts } from "../../projectos/natal-em-contas/archive";
 const paths: Record<string, string[]> = {
   "atlas-da-mortalidade": ["/dados/mapa.json"],
   "pareceres-cada": ["/indice.json"],
+  "atlas-da-jurisprudencia": [
+    "/meta.json",
+    "/catalogo.json",
+    "/descritores.bin",
+  ],
   "atlas-da-seguranca": [
     "/dados/rasi-tipos.json",
     "/dados/rasi-territorios.json",
