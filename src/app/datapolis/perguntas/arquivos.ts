@@ -960,5 +960,491 @@ export function archives({ json, bytes, origin }: Input) {
       };
     }
   );
+  add(
+    "atlas-dos-cursos-superiores",
+    "acesso-fases",
+    "Acesso ao ensino superior, vagas, colocados, notas e procura por fase",
+    [
+      text("Curso"),
+      year,
+      text("Fase"),
+      text("Instituição"),
+      text("Unidade orgânica"),
+      text("Código do curso"),
+      text("Código da unidade"),
+      text("Grau"),
+      text("Sector"),
+      text("Tipo"),
+      text("Local"),
+      text("Área"),
+      number("Vagas", "vagas"),
+      number("Colocados", "colocados"),
+      number("Nota do último colocado", "pontos"),
+      number("Vagas sobrantes", "vagas"),
+      number("Candidatos", "candidatos"),
+      number("Candidatos em primeira opção", "candidatos"),
+      text("Âmbito da nota"),
+      text("Definição de vagas"),
+      ["Colocações", "link", ""],
+      ["Procura", "link", ""],
+    ],
+    [...regular, "contar"],
+    async (p, slug) => {
+      type Meta = {
+        count: number;
+        rotuloNota: string;
+        rotuloVagas: string;
+        fonte: string;
+        candidatosFonte?: string;
+      };
+      const m = await json<{
+        acesso: Record<string, { fases: Record<string, Meta> }>;
+      }>(slug, "/dados/indice.json");
+      const years = yearList(p, Object.keys(m.acesso).map(Number), 5);
+      const rows: Cell[][] = [];
+      for (const y of years) {
+        const d = await json<{
+          pares: string[][];
+          fases: Record<string, [number, ...(number | null)[]][]>;
+        }>(slug, "/dados/acesso/" + y + ".json");
+        check(
+          Object.keys(d.fases).length === Object.keys(m.acesso[y].fases).length
+        );
+        for (const [phase, list] of Object.entries(d.fases)) {
+          const meta = m.acesso[y].fases[phase];
+          check(list.length === meta.count);
+          for (const [i, v, placed, score, free, candidates, first] of list) {
+            const [
+              code,
+              course,
+              unit,
+              name,
+              degree,
+              inst,
+              sector,
+              type,
+              location,
+              area,
+            ] = d.pares[i];
+            check(
+              name &&
+                unit &&
+                [v, placed, score, free, candidates, first].every(
+                  (n) => n === null || Number.isFinite(n)
+                )
+            );
+            rows.push(
+              [
+                name,
+                String(y),
+                phase,
+                inst,
+                unit,
+                course,
+                code,
+                degree,
+                sector,
+                type,
+                location,
+                area,
+                v,
+                placed,
+                score,
+                free,
+                candidates,
+                first,
+                meta.rotuloNota,
+                meta.rotuloVagas,
+                meta.fonte,
+                meta.candidatosFonte ?? null,
+              ].map((v) => v ?? null)
+            );
+          }
+        }
+      }
+      return {
+        rows,
+        source: origin(slug) + "/dados/indice.json",
+        note: "DGES · nota na escala de 0 a 200. Um candidato pode concorrer a vários pares instituição e curso. Consultar a fase e o âmbito da nota.",
+      };
+    }
+  );
+  const security = [
+    ...["2013", "2024"].flatMap((edition) =>
+      ["599", "600", "995"].map((code) => [
+        "municipios-" + code + "-" + edition,
+        (
+          {
+            "599": "Crimes por categoria",
+            "600": "Crimes por tipo",
+            "995": "Taxas de criminalidade por tipo",
+          } as Record<string, string>
+        )[code] +
+          " · NUTS " +
+          edition,
+        code === "995" ? "‰" : "n.º",
+      ])
+    ),
+    [
+      "municipios-taxa-calculada",
+      "Taxas de criminalidade calculadas por concelho",
+      "crimes por mil habitantes",
+    ],
+    [
+      "municipios-densidade",
+      "Densidade de crimes por concelho",
+      "crimes por km²",
+    ],
+    [
+      "rasi-territorios",
+      "Participações por território no RASI",
+      "participações",
+    ],
+    ["apav-municipal", "Pessoas apoiadas pela APAV por município", "pessoas"],
+  ];
+  for (const [id, title, unit] of security)
+    add(
+      "atlas-da-seguranca",
+      id,
+      title,
+      [
+        text("Território"),
+        year,
+        text("Categoria"),
+        text("Nível territorial"),
+        text("Código territorial"),
+        number("Valor", unit),
+        text("Nota"),
+        ["Fonte", "link", ""],
+      ],
+      [...regular, "contar"],
+      async (_p, slug) => {
+        const path = "/dados/" + id + ".json";
+        const d = await json<{
+          dims: string[];
+          labels: string[][];
+          s: [number[], [string, number | null, number, number][]][];
+          links: string[];
+          notes: string[];
+        }>(slug, path);
+        const len = d.dims.length;
+        check(
+          d.labels.length === len &&
+            [3, 4, 5].includes(len) &&
+            d.labels[len - 1].length === 1 &&
+            d.labels[len - 1][0] === unit
+        );
+        const rows: Cell[][] = [];
+        for (const [indices, pts] of d.s) {
+          const t = indices.map((j, i) => d.labels[i][j]);
+          check(t.length === len && t.every((v) => v != null));
+          for (const [date, value, j, k] of pts) {
+            check(
+              /^\d{4}$/.test(date) && (value === null || Number.isFinite(value))
+            );
+            rows.push([
+              len === 3 ? t[1] : t[0],
+              String(date),
+              len === 3 ? t[0] : t[2],
+              len === 3 ? null : len === 4 ? "Município" : t[1],
+              len === 3 ? null : len === 4 ? t[1] : t[3],
+              value,
+              d.notes[j] ?? null,
+              d.links[k]?.startsWith("https://") ? d.links[k] : null,
+            ]);
+          }
+        }
+        return {
+          rows,
+          source: origin(slug) + path,
+          note:
+            "Atlas da Segurança · " +
+            title +
+            ". A contagem refere-se a observações. Distinguir categorias e níveis geográficos. Os valores ausentes mantêm a nota de origem.",
+        };
+      }
+    );
+  add(
+    "transparencia-dos-media",
+    "titulares",
+    "Titulares, editores e responsáveis por órgão de comunicação",
+    [
+      text("Órgão"),
+      text("Proprietário"),
+      text("Editor"),
+      text("Responsável"),
+      text("Tipo"),
+      text("Distrito"),
+      text("Registo"),
+      text("Origem"),
+      text("Identificador do órgão"),
+      text("Identificador do proprietário"),
+      ["Órgão na ERC", "link", ""],
+      ["Proprietário na ERC", "link", ""],
+    ],
+    ["listar", "contar"],
+    async (_p, slug) => {
+      type Owner = { nome: string; id: string; url: string };
+      const data = await json<
+        (Record<
+          | "nome"
+          | "proprietario"
+          | "editor"
+          | "responsavel"
+          | "tipo"
+          | "distrito"
+          | "registo"
+          | "origemProprietario"
+          | "id"
+          | "url"
+          | "proprietarioId"
+          | "proprietarioUrl",
+          string
+        > & { proprietarios: Owner[] })[]
+      >(slug, "/dados/orgaos.json");
+      const rows = data.flatMap((r) =>
+        (r.proprietarios.length
+          ? r.proprietarios
+          : [
+              {
+                nome: r.proprietario,
+                id: r.proprietarioId,
+                url: r.proprietarioUrl,
+              },
+            ]
+        ).map((o) =>
+          [
+            r.nome,
+            o.nome,
+            r.editor,
+            r.responsavel,
+            r.tipo,
+            r.distrito,
+            r.registo,
+            r.origemProprietario,
+            r.id,
+            o.id,
+            r.url,
+            o.url,
+          ].map((t) => t || null)
+        )
+      );
+      return {
+        rows,
+        source: origin(slug) + "/dados/orgaos.json",
+        note: "ERC · uma linha por ligação de propriedade ou ficha sem titular identificado. Os órgãos com vários titulares surgem em várias linhas.",
+      };
+    }
+  );
+  add(
+    "transparencia-dos-media",
+    "contrapartes",
+    "Contrapartes declaradas pelos operadores dos media",
+    [
+      text("Contraparte"),
+      year,
+      text("Entidade declarante"),
+      text("Grupo"),
+      text("Percentagem declarada"),
+      text("Identificador da entidade"),
+      ["Declaração", "link", ""],
+    ],
+    archive,
+    async (_p, slug) => {
+      const [ent, rows] = await Promise.all([
+        json<{ id: string; nome: string }[]>(slug, "/dados/entidades.json"),
+        json<
+          {
+            nome: string;
+            ano: number;
+            entidade: string;
+            grupo: string;
+            percentagem: string;
+            url: string;
+          }[]
+        >(slug, "/dados/contrapartes.json"),
+      ]);
+      const names = new Map(ent.map((r) => [r.id, r.nome]));
+      return {
+        rows: rows.map((r) =>
+          [
+            r.nome,
+            String(r.ano),
+            names.get(r.entidade) ?? null,
+            r.grupo,
+            r.percentagem,
+            r.entidade,
+            r.url,
+          ].map((t) => t || null)
+        ),
+        source: origin(slug) + "/dados/contrapartes.json",
+        note: "ERC · relações declaradas em cada ano. A percentagem conserva a notação e o universo da declaração.",
+      };
+    }
+  );
+  add(
+    "atlas-do-futebol",
+    "incidencias",
+    "Incidências por jogo, clube e jogador, incluindo assistências e cartões",
+    [
+      text("Jogo"),
+      ["Data", "date", ""],
+      text("Competição"),
+      text("Época"),
+      text("Equipa"),
+      text("Incidência"),
+      text("Jogador"),
+      text("Minuto"),
+      text("Assistência"),
+      text("Jogador substituído"),
+      text("Período"),
+      text("Pormenor"),
+      text("Fonte"),
+      ["Ficha", "link", ""],
+      text("Chave do jogo"),
+      text("Outro interveniente"),
+    ],
+    archive,
+    async (p, slug) => {
+      type Sheet = {
+        score: number[];
+        sources: string[][];
+        groups: Record<string, [number, Cell[][]]>;
+      };
+      type Fixtures = { t: string[]; ids: string[]; m: Cell[][] };
+      const [cat, index] = await Promise.all([
+        json<{ comps: { id: string; n: string; y: [string, number][] }[] }>(
+          slug,
+          "/data/catalogo.pack"
+        ),
+        json<{ parts: Record<string, number[]> }>(
+          slug,
+          "/data/fichas/indice.pack"
+        ),
+      ]);
+      const types: Record<string, string> = {
+        goal: "Golo",
+        own_goal: "Autogolo",
+        penalty_goal: "Golo de penálti",
+        yellow: "Cartão amarelo",
+        red: "Cartão vermelho",
+        second_yellow: "Segundo amarelo",
+        sub: "Substituição",
+        shootout_goal: "Golo no desempate",
+        shootout_missed: "Falha no desempate",
+        penalty_missed: "Penálti falhado",
+        var: "VAR",
+      };
+      const parts = cat.comps
+        .filter((c) => matches(p, 2, c.n))
+        .flatMap((c) =>
+          Array.from(
+            new Set(
+              c.y
+                .filter(
+                  ([s]) =>
+                    matches(p, 3, s) &&
+                    (!p.from ||
+                      Number(s.slice(0, 4)) + 1 >= +p.from.slice(0, 4)) &&
+                    (!p.to || Number(s.slice(0, 4)) <= +p.to.slice(0, 4))
+                )
+                .map((t) => t[1])
+            )
+          )
+            .filter((part) => index.parts[c.id]?.includes(part))
+            .map((part) => ({ c, part }))
+        );
+      if (!parts.length || parts.length > 5)
+        throw new ArchiveScope(
+          "Indica uma competição e uma época com fichas de jogo publicadas."
+        );
+      const rows: Cell[][] = [];
+      for (const { c, part } of parts) {
+        check(/^[a-f0-9]{14}$/.test(c.id) && Number.isSafeInteger(part));
+        const key = c.id + "-" + part + ".pack";
+        const [games, sheets] = await Promise.all([
+          json<Record<string, Fixtures>>(slug, "/data/e/" + key),
+          json<Record<string, Record<string, Sheet>>>(
+            slug,
+            "/data/fichas/" + key
+          ),
+        ]);
+        for (const [season, block] of Object.entries(sheets)) {
+          if (!matches(p, 3, season)) continue;
+          const d = games[season];
+          check(d && Array.isArray(d.m));
+          const fixture = (r: Cell[]) =>
+            [r[0] || 0, d.ids[Number(r[1])], d.ids[Number(r[2])]].join(".");
+          const counts = new Map<string, number>();
+          for (const m of d.m)
+            counts.set(fixture(m), (counts.get(fixture(m)) ?? 0) + 1);
+          for (const m of d.m) {
+            const day = String(m[0]).replace(
+              /^(\d{4})(\d{2})(\d{2})$/,
+              "$1-$2-$3"
+            );
+            if (!selected(p, day)) continue;
+            const natural = fixture(m);
+            const id = [
+              ...(m[10] ? ["f" + m[10]] : []),
+              ...(counts.get(natural) === 1 ? [natural] : []),
+            ].find(
+              (k) => block[k]?.score[0] === m[3] && block[k]?.score[1] === m[4]
+            );
+            if (!id) continue;
+            const doc = block[id],
+              sides = [d.t[Number(m[1])], d.t[Number(m[2])]];
+            for (const [ref, events] of Object.values(doc.groups)) {
+              const [source, url] = doc.sources[ref] ?? [];
+              for (const event of events) {
+                const [
+                  kind,
+                  side,
+                  time,
+                  player,
+                  other,
+                  period,
+                  assist,
+                  detail,
+                ] = event.map((t) => (t == null ? null : String(t)));
+                check(
+                  kind && Object.hasOwn(types, kind) && sides[Number(side)]
+                );
+                if (rows.length >= 85000)
+                  throw new ArchiveScope(
+                    "Selecciona uma só época ou um intervalo de datas mais curto."
+                  );
+                rows.push([
+                  sides.join(" – "),
+                  day,
+                  c.n,
+                  season,
+                  sides[Number(side)],
+                  types[kind!],
+                  player ?? null,
+                  time ?? null,
+                  kind === "goal" || kind === "penalty_goal"
+                    ? assist || other || null
+                    : null,
+                  kind === "sub" ? (other ?? null) : null,
+                  period ?? null,
+                  detail ?? null,
+                  source ?? null,
+                  url?.startsWith("https://") ? url : null,
+                  id,
+                  other ?? null,
+                ]);
+              }
+            }
+          }
+        }
+      }
+      return {
+        rows,
+        source: origin(slug) + "/data/fichas/indice.pack",
+        note: "Atlas do Futebol · incidências documentadas em fichas que coincidem com o jogo e o resultado. A ausência de registo não prova que o lance não ocorreu. Os desempates têm categorias próprias.",
+      };
+    }
+  );
   return out;
 }

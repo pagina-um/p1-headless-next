@@ -166,6 +166,42 @@ real("Public edition integration", () => {
     });
     expect(cinema.rows.length).toBeGreaterThanOrEqual(534);
   }, 140000);
+  test("checks named source tables for property, access, crime, football events and mining", async () => {
+    const c = await getCatalogue();
+    const samples: [string, string, number][] = [
+      ["atlas-dos-cursos-superiores", "acesso-fases", 3396],
+      ["atlas-do-futebol", "incidencias", 4000],
+      ["atlas-da-seguranca", "municipios-599-2024", 50000],
+      ["transparencia-dos-media", "titulares", 1800],
+      ["transparencia-dos-media", "contrapartes", 3000],
+      ["portugal-mineiro", "publico-concessoes", 3645],
+      ["portugal-mineiro", "publico-direitos", 137],
+      ["portugal-mineiro", "publico-sobreposicoes", 491],
+      ["portugal-mineiro", "publico-documentos", 444],
+    ];
+    for (const [project, id, count] of samples) {
+      const e = c.entries.find((t) => t.project === project && t.id === id)!;
+      const t = await getDatum(e, {
+        project,
+        id,
+        op: "listar",
+        column: -1,
+        from: "2025",
+        to: "2025",
+        filters:
+          id === "incidencias"
+            ? [{ column: 2, value: "Liga dos Campeões da UEFA" }]
+            : [],
+        other: "",
+        otherProject: "",
+      });
+      console.info("EXTRA TABLE", project, id, t.rows.length);
+      expect(t.rows.length).toBeGreaterThanOrEqual(count);
+      expect(t.rows.every((row) => row.length === t.columns?.length)).toBe(
+        true
+      );
+    }
+  }, 150000);
   test("reads at least one original table for every supervised project without assuming that this covers all fields", async () => {
     const c = await getCatalogue(),
       seen = new Set<string>(),

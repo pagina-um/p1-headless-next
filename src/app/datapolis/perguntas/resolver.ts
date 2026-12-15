@@ -302,6 +302,21 @@ function table(d: Datum, p: Plan): Result {
       "A soma dos valores das associações pode misturar exercícios ou rubricas contabilísticas. Indica uma comparação ou um valor específico."
     );
   if (!["listar", "contar"].includes(p.op)) {
+    if (
+      p.project === "atlas-da-seguranca" &&
+      cols[2]?.[0] === "Categoria" &&
+      new Set(rows.map((r) => JSON.stringify([r[2], r[3]]))).size > 1
+    )
+      insufficient(
+        "Indica a mesma categoria e o mesmo nível territorial para comparar valores."
+      );
+    if (
+      d.id === "acesso-fases" &&
+      new Set(rows.map((r) => JSON.stringify([r[2], r[18], r[19]]))).size > 1
+    )
+      insufficient(
+        "Selecciona uma fase do concurso com o mesmo âmbito da nota e das vagas."
+      );
     const groupColumns =
       d.id === "series-orcamentais"
         ? [2, 3, 4, 5, 6, 7]
