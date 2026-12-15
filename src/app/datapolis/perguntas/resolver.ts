@@ -23,14 +23,14 @@ export const planSchema = z.object({
   otherProject: z.string().max(85),
   other: z.string().max(100),
   op: z.enum(operations),
-  column: z.number().int().min(-1).max(40),
-  subjectColumn: z.number().int().min(-1).max(40).optional(),
+  column: z.number().int().min(-1).max(63),
+  subjectColumn: z.number().int().min(-1).max(63).optional(),
   from: date,
   to: date,
   filters: z
     .array(
       z.object({
-        column: z.number().int().min(0).max(40),
+        column: z.number().int().min(0).max(63),
         value: z.string().trim().min(1).max(100),
       })
     )
@@ -765,6 +765,13 @@ export async function resolvePlan(plan: Plan): Promise<Proof> {
       throw error;
     }
   };
+  if (
+    entry.columns &&
+    [p.column, p.subjectColumn ?? -1, ...p.filters.map((f) => f.column)].some(
+      (i) => i >= entry.columns!.length
+    )
+  )
+    throw new Clarify("A coluna pedida não existe neste quadro.");
   if (entry.allowed && !entry.allowed.includes(p.op))
     throw new Clarify("Esta operação não se aplica à série seleccionada.");
   if (p.filters.some((f) => !fold(f.value)))

@@ -287,6 +287,21 @@ real(
   async () => {
     const c = await getCatalogue();
     const slugSet = new Set(cases.map(([slug]) => slug));
+    const outsideSchema = c.entries.filter(
+      (e) =>
+        !planSchema.safeParse({
+          project: e.project,
+          id: e.id,
+          op: "listar",
+          column: (e.columns?.length ?? 0) - 1,
+          filters: [],
+          other: "",
+          otherProject: "",
+          from: "",
+          to: "",
+        }).success
+    );
+    expect(outsideSchema.map((e) => e.project + "/" + e.id)).toEqual([]);
     const route = "https://paginaum.pt/datapolis/perguntas";
     const errors: string[] = [];
     console.info(
@@ -579,8 +594,32 @@ real(
         expect(d.rows).toHaveLength(38500);
         expect(counts?.[13]).toBe(31931);
       }
-      if (entry.id === "dias-reportados")
+      if (entry.id === "dias-reportados") {
         expect(d.rows.some((r) => typeof r[17] === "number")).toBe(true);
+        const column = d.columns!.length - 1;
+        const plan = {
+          project: entry.project,
+          id: entry.id,
+          op: "maximo" as const,
+          column,
+          from: period,
+          to: period,
+          filters: [],
+          other: "",
+          otherProject: "",
+        };
+        const r = await resolvePlan(plan);
+        const maximum = Math.max(
+          ...d.rows.map((row) =>
+            typeof row[column] === "number" ? Number(row[column]) : -Infinity
+          )
+        );
+        expect(r.rows.some((row) => row[column] === maximum)).toBe(true);
+        expect(r.columns[column][0]).toBe("Abandonos · Sem triagem");
+        await expect(
+          resolvePlan({ ...plan, column: column + 1 })
+        ).rejects.toThrow("A coluna pedida não existe");
+      }
     }
   },
   150000
