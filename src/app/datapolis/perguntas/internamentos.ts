@@ -1,4 +1,4 @@
-import type { Datum, Entry, Plan } from "./modelo";
+import { fold, type Datum, type Entry, type Plan } from "./modelo";
 
 const slug = "atlas-dos-internamentos";
 const base = "https://atlas-dos-internamentos.pav-1969.chatgpt.site";
@@ -15,7 +15,7 @@ export const admissionEntries: Entry[] = [{
 }];
 
 export function admissionEntry(e:Entry){
-  return e.project===slug&&admissionEntries.some(a=>a.id===e.id);
+  return e.project===slug&&(admissionEntries.some(a=>a.id===e.id)||(e.kind==="series"&&fold(e.title)==="internamentos em todas as unidades"));
 }
 
 // The first aggregate in ATL1 block zero is documented in radar/fontes.ts.
@@ -33,18 +33,22 @@ export function decodeAdmissionEpisodes(meta:Meta,block:Buffer):[string,number][
   if(!Number.isSafeInteger(values)||values+4*n>block.length)throw Error("Incomplete admissions block");
   const start=block.readUInt32LE(12),end=block.readUInt32LE(16);
   if(start>end||end>n)throw Error("Invalid admissions offsets");
+  const national=meta.units.findIndex(u=>Array.isArray(u)&&typeof u[0]==="string"&&fold(u[0])==="todas as unidades");
+  if(national<0||meta.units.filter(u=>Array.isArray(u)&&typeof u[0]==="string"&&fold(u[0])==="todas as unidades").length!==1)throw Error("National aggregate not identified");
   const total=new Map<number,number>(),seen=new Set<number>();
   for(let i=start;i<end;i++){
     const key=block.readUInt16LE(offset+2*i);
     if(key>=meta.years.length*meta.units.length)continue;
     if(seen.has(key))throw Error("Duplicate admissions cell");
     seen.add(key);
+    // The source publishes the national aggregate AND individual units. Never sum both.
+    if(Math.floor(key/meta.years.length)!==national)continue;
     const y=meta.years[key%meta.years.length];
-    const v=(total.get(y)??0)+block.readUInt32LE(values+4*i);
+    const v=block.readUInt32LE(values+4*i);
     if(!Number.isSafeInteger(v))throw Error("Invalid admissions total");
     total.set(y,v);
   }
-  if(!total.size)throw Error("Empty public admissions aggregate");
+  if(total.size!==meta.years.length)throw Error("Incomplete national admissions aggregate");
   return Array.from(total,([y,n]):[string,number]=>[String(y),n]).sort((a,b)=>a[0].localeCompare(b[0]));
 }
 export async function readAdmissions(e:Entry,p:Plan,read:ReadJSON,bytes:ReadBytes):Promise<Datum>{
@@ -52,5 +56,5 @@ export async function readAdmissions(e:Entry,p:Plan,read:ReadJSON,bytes:ReadByte
   const meta=await read<Meta>(slug,"/dados/indice.json");
   const rows=decodeAdmissionEpisodes(meta,await bytes(slug,"/dados/b0.atlas"));
   return {...e,rows,source:base+"/dados/b0.atlas",
-    note:"Agregado anual público do Atlas dos Internamentos: episódios nas unidades publicadas, não doentes distintos. Este leitor não selecciona diagnósticos ou hospitais. Os microdados reservados do CORPUS não são consultados."};
+    note:"Agregado anual público do Atlas dos Internamentos: episódios nas unidades publicadas, sem duplicar o total com as unidades individuais; não doentes distintos. Este leitor não selecciona diagnósticos ou hospitais. Os microdados reservados do CORPUS não são consultados."};
 }

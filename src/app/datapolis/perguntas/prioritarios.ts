@@ -44,3 +44,49 @@ export async function readEconomic(e:Entry,read:Reader):Promise<Datum>{
     source:"https://p1-memoria-economica-portugal.pav-1969.chatgpt.site/serie.html?id="+encodeURIComponent(id),
     note:"Série da edição pública consultada directamente. Valores ausentes não são zero."};
 }
+
+let discoveryCache:{key:string;until:number;entries:Entry[]}|undefined;
+let discoveryJob:Promise<Entry[]>|undefined;
+export async function discoverEconomic(c:Catalogue,read:Reader):Promise<Entry[]>{
+  const known=new Set(c.entries.filter(economicEntry).map(e=>e.id.slice(3)));
+  const key=c.edition+"|"+known.size;
+  if(discoveryCache?.key===key&&Date.now()<discoveryCache.until)return discoveryCache.entries;
+  if(discoveryJob)return discoveryJob;
+  discoveryJob=(async()=>{
+    try{
+      const map=await read<Record<string,string>>(slug,"/dados/mapa-series.json",5000);
+      if(!map||Array.isArray(map)||typeof map!=="object")throw Error("Invalid economic map");
+      const missing=Object.entries(map).filter(([id])=>!known.has(id));
+      if(missing.some(([id,g])=>!safe(id)||typeof g!=="string"||!safe(g)))throw Error("Invalid economic map entry");
+      const groups=Array.from(new Set(missing.map(([,g])=>g)));
+      if(groups.length>32)throw Error("Economic discovery requires source manifest");
+      const out:Entry[]=[];
+      let cursor=0;
+      const errors:string[]=[];
+      await Promise.all(Array.from({length:Math.min(4,groups.length)},async()=>{
+        for(;;){
+          const group=groups[cursor++];
+          if(group===undefined)return;
+          try{
+            const data=await read<Record<string,{n:string;u:string;y:unknown}>>(slug,"/dados/grupo-"+group+".json",5000);
+            for(const [id,g] of missing){
+              if(g!==group)continue;
+              const item=Object.prototype.hasOwnProperty.call(data,id)?data[id]:undefined;
+              if(!item||typeof item.n!=="string"||!item.n||typeof item.u!=="string"||!Array.isArray(item.y)){errors.push(id);continue;}
+              out.push({project:slug,id:"bp-"+id,title:item.n,unit:item.u,kind:"series",live:"federado",allowed:["ultimo","minimo","maximo","comparar","diferenca","contar","listar"],terms:"Banco de Portugal INE séries económicas"});
+            }
+          }catch{errors.push(group);}
+        }
+      }));
+      const previous=new Map((discoveryCache?.key===key?discoveryCache.entries:[]).filter(e=>!known.has(e.id.slice(3))&&Object.prototype.hasOwnProperty.call(map,e.id.slice(3))).map(e=>[e.id,e]));
+      for(const e of out)previous.set(e.id,e);
+      const entries=Array.from(previous.values()).sort((a,b)=>a.id.localeCompare(b.id));
+      discoveryCache={key,until:Date.now()+(errors.length?60000:900000),entries};
+      return entries;
+    }catch{
+      const entries=discoveryCache?.key===key?discoveryCache.entries:[];
+      discoveryCache={key,until:Date.now()+60000,entries};return entries;
+    }
+  })().finally(()=>{discoveryJob=undefined;});
+  return discoveryJob;
+}
