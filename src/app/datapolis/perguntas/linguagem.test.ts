@@ -45,11 +45,58 @@ const enabled =
     [
       "fix/datapolis-perguntas-fontes",
       "fix/datapolis-imigracao-arquivos",
+      "fix/datapolis-educacao-saude",
     ].includes(process.env.VERCEL_GIT_COMMIT_REF ?? ""));
 const real = enabled ? test : test.skip;
 type Case = [string, string, (string | number)?, number?];
 const security = "atlas-da-seguranca";
 const cases: Case[] = [
+  [
+    "atlas-da-mortalidade",
+    "Em que dia de 2021 morreram mais pessoas no distrito de Lisboa?",
+    201,
+    2,
+  ],
+  [
+    "atlas-da-mortalidade",
+    "Em que dia de 2021 morreram mais pessoas com 85 ou mais anos em Portugal?",
+    370,
+    2,
+  ],
+  [
+    "atlas-da-mortalidade",
+    "Em que semana de 2021 morreram mais pessoas no concelho de Lisboa?",
+  ],
+  [
+    "atlas-da-mortalidade",
+    "Quantos óbitos de residentes houve no concelho de Lisboa em 2025 segundo o SICO?",
+    6577,
+    2,
+  ],
+  [
+    "atlas-dos-cursos-superiores",
+    "Quantas ofertas no InfoCursos em 2026?",
+    6289,
+  ],
+  [
+    "atlas-dos-cursos-superiores",
+    "Qual foi a taxa de permanência no curso 9078 do estabelecimento 0502 em 2026?",
+    87.7,
+    13,
+  ],
+  [
+    "escolas-em-contexto",
+    "Quantos registos de retenção ou desistência nas escolas em 2024?",
+    21233,
+  ],
+  [
+    "observatorio-das-urgencias",
+    "Quantos episódios de urgência houve em Portugal em 10 de Outubro de 2026?",
+  ],
+  [
+    "observatorio-das-urgencias",
+    "Quantos episódios de urgência houve em Portugal em Outubro de 2025?",
+  ],
   [
     "atlas-imigracao",
     "Quantos residentes estrangeiros havia no concelho de Lisboa em 2025 segundo a AIMA?",
@@ -419,4 +466,57 @@ real(
     }
   },
   180000
+);
+
+real(
+  "source counts, cohorts, triage and mortality geographies are independently visible",
+  async () => {
+    const c = await getCatalogue();
+    const entries = c.entries.filter(
+      (e) =>
+        /^(infocursos$|dgeec-|sico-|sns-|dias-reportados$)/.test(e.id) &&
+        [
+          "atlas-da-mortalidade",
+          "atlas-dos-cursos-superiores",
+          "escolas-em-contexto",
+          "observatorio-das-urgencias",
+        ].includes(e.project) &&
+        e.live === "federado"
+    );
+    expect(entries.length).toBeGreaterThanOrEqual(16);
+    for (const entry of entries) {
+      const period = entry.id === "dias-reportados" ? "2026-10" : "";
+      const d = await getDatum(entry, {
+        project: entry.project,
+        id: entry.id,
+        op: "listar",
+        column: -1,
+        from: period,
+        to: period,
+        other: "",
+        otherProject: "",
+        filters: [],
+      });
+      const counts = d.columns?.map((t, i) =>
+        t[1] === "number"
+          ? d.rows.filter((r) => typeof r[i] === "number").length
+          : -1
+      );
+      console.info(
+        "Education and health",
+        entry.id,
+        d.rows.length,
+        JSON.stringify(counts)
+      );
+      expect(d.rows.length).toBeGreaterThan(0);
+      expect(d.rows.every((r) => r.length === d.columns?.length)).toBe(true);
+      if (entry.id === "infocursos") {
+        expect(d.rows).toHaveLength(38500);
+        expect(counts?.[13]).toBe(31931);
+      }
+      if (entry.id === "dias-reportados")
+        expect(d.rows.some((r) => typeof r[17] === "number")).toBe(true);
+    }
+  },
+  150000
 );

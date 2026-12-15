@@ -270,6 +270,9 @@ function table(d: Datum, p: Plan): Result {
   for (const [column, terms] of Array.from(grouped)) {
     const labels = new Map(rows.map((r) => [r, fold(String(r[column] ?? ""))]));
     const exactOnly =
+      (p.project === "atlas-da-mortalidade" &&
+        d.id.startsWith("sico-") &&
+        column === 0) ||
       (p.project === "atlas-da-seguranca" &&
         d.id.startsWith("municipios-") &&
         [0, 2, 3].includes(column)) ||
@@ -365,6 +368,24 @@ function table(d: Datum, p: Plan): Result {
         "Selecciona um único nível de agregação ou uma só nacionalidade para comparar estes dados."
       );
   }
+  if (
+    d.id === "sico-anual-territories" &&
+    rows.some((r) => r[3] === "PT") &&
+    rows.length > 1 &&
+    !["listar", "contar"].includes(p.op) &&
+    new Set(rows.map((r) => r[3])).size > 1
+  )
+    insufficient(
+      "Escolhe o total nacional ou um concelho para consultar os óbitos por residência."
+    );
+  if (
+    d.id === "infocursos" &&
+    ["comparar", "diferenca"].includes(p.op) &&
+    new Set(rows.map((r) => r[4] + "/" + r[5])).size > 1
+  )
+    insufficient(
+      "Indica o código do curso e do estabelecimento para comparar as edições."
+    );
   const securitySeries =
     p.project === "atlas-da-seguranca" && d.id.startsWith("atlas-");
   const action = !["listar", "contar"].includes(p.op);
@@ -506,6 +527,26 @@ function table(d: Datum, p: Plan): Result {
         )
       );
       sentence = `${nearestLabel(names)} — ${value(n, unit)} (${label.toLocaleLowerCase("pt")}, ${desc ? "máximo" : "mínimo"}${target}).`;
+      if (d.id.startsWith("sico-")) {
+        const when =
+          d.id === "sico-municipality" ? "na semana iniciada a" : "em";
+        const selectedDates = Array.from(
+          new Set(
+            winners.map(
+              (r) =>
+                String(r[0]) + " " + when + " " + showDate(String(r[ixDate]))
+            )
+          )
+        );
+        sentence =
+          "O " +
+          (desc ? "máximo" : "mínimo") +
+          " registado foi de " +
+          value(n, "óbitos") +
+          " · " +
+          nearestLabel(selectedDates) +
+          ".";
+      }
       if (rows.length < total)
         sentence += ` Há valores publicados para ${num(rows.length)} de ${num(total)} registos.`;
     } else if (p.op === "somar") {
@@ -643,11 +684,28 @@ function table(d: Datum, p: Plan): Result {
       sentence = `${r[0]}${ixDate >= 0 ? " (" + showDate(String(r[ixDate])) + ")" : ""} — ${label}: ${value(Number(r[col]), unit)}.`;
     }
   }
+  if (d.id.startsWith("sico-anual-") && p.op === "ultimo" && rows.length === 1)
+    sentence =
+      String(rows[0][0]) +
+      " (" +
+      String(rows[0][1]) +
+      ") · " +
+      value(Number(rows[0][2]), "óbitos") +
+      ".";
+  if (d.id === "sns-nacional" && rows.some((r) => r[9] === "Parcial"))
+    sentence += " A selecção inclui dias com cobertura parcial.";
+  if (d.id === "infocursos" && p.op === "contar")
+    sentence +=
+      " Contam-se as ofertas, incluindo as que não têm taxa de permanência.";
   if (geo && action && rows.some((r) => r[6] === "Pro"))
     sentence += " A fonte assinala dados provisórios.";
   if (geo && action && rows.some((r) => String(r[6]).includes("┴")))
     sentence += " A fonte assinala uma quebra de série.";
-  if (p.project === "escolas-em-contexto" && p.op === "contar")
+  if (
+    p.project === "escolas-em-contexto" &&
+    d.id === "resultados-escolas" &&
+    p.op === "contar"
+  )
     sentence += " Só estão incluídas observações com pelo menos 30 alunos.";
   return { sentence, columns: cols, rows, points, unit, highlight, period };
 }

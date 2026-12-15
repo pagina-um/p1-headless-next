@@ -21,6 +21,21 @@ function target(c: Catalogue, p: Plan) {
 }
 const recordBooks: [string, string, RegExp][] = [
   [
+    "atlas-dos-cursos-superiores",
+    "infocursos",
+    /^(?:ofertas|cursos|registos) (?:no |do )infocursos$/,
+  ],
+  [
+    "escolas-em-contexto",
+    "dgeec-retencao",
+    /^registos de retencao(?: ou desistencia)? (?:nas |das )?escolas$/,
+  ],
+  [
+    "escolas-em-contexto",
+    "dgeec-escolas",
+    /^registos (?:de |das )?escolas (?:da |na )dgeec$/,
+  ],
+  [
     "atlas-imigracao",
     "atlas-fami-operacoes",
     /^(?:operacoes|projectos) (?:do |no )?fami(?: 2030)?$/,
@@ -259,6 +274,81 @@ export function questionPlan(
   const q = withoutDates(question);
   if (!q || d.years.length > 2) return;
   const safe = (p: Plan) => target(c, p);
+  const mortality = q.match(
+    /^(?:em que|qual (?:foi )?o|qual (?:foi )?a) (dia|semana) (?:em que |com )?(?:se registaram |morreram |houve )?(mais|menos) (?:mortes|obitos|pessoas) (?:no |na |do |da )(distrito|concelho|municipio|regiao de saude) (?:de |do |da |dos |das )?(.+)$/
+  );
+  if (mortality) {
+    const type =
+      mortality[3] === "distrito"
+        ? "district"
+        : mortality[3] === "regiao de saude"
+          ? "region"
+          : "municipality";
+    if ((mortality[1] === "semana") !== (type === "municipality"))
+      throw new Clarify(
+        "Os dados municipais do SICO são semanais. Para a pesquisa diária indica o distrito ou a região de saúde."
+      );
+    return safe(
+      plan(
+        "atlas-da-mortalidade",
+        "sico-" + type,
+        d,
+        mortality[2] === "mais" ? "maximo" : "minimo",
+        2,
+        [ft(0, mortality[4])]
+      )
+    );
+  }
+  const age = q.match(
+    /^em que dia morreram (mais|menos) pessoas (?:com |de )((?:[0-9]+ (?:a )?[0-9]+|85 ou mais|menos de 1) anos?)(?: em portugal)?$/
+  );
+  if (age)
+    return safe(
+      plan(
+        "atlas-da-mortalidade",
+        "sico-age",
+        d,
+        age[1] === "mais" ? "maximo" : "minimo",
+        2,
+        [ft(0, age[2].replace(/ (?:a) /, " "))]
+      )
+    );
+  const resident = q.match(
+    /^quantos obitos (?:de residentes |por residencia )(?:houve )?no concelho (?:de |do |da )?(.+?)(?: segundo o sico)?$/
+  );
+  if (resident && d.from && d.from === d.to)
+    return safe(
+      plan("atlas-da-mortalidade", "sico-anual-territories", d, "ultimo", 2, [
+        ft(0, resident[1]),
+      ])
+    );
+  const retention = q.match(
+    /^(?:qual (?:foi |e )?a )?taxa de permanencia (?:no |do )curso ([a-z0-9]+) (?:do |no )estabelecimento ([a-z0-9]+)(?: no infocursos)?$/
+  );
+  if (retention && d.from && d.from === d.to)
+    return safe(
+      plan("atlas-dos-cursos-superiores", "infocursos", d, "ultimo", 13, [
+        ft(4, retention[2]),
+        ft(5, retention[1]),
+      ])
+    );
+  if (
+    /^quantos episodios de urgencia (?:houve |foram registados )?(?:em portugal|a nivel nacional)$/.test(
+      q
+    ) &&
+    d.from &&
+    d.from === d.to &&
+    [7, 10].includes(d.from.length)
+  )
+    return safe(
+      plan(
+        "observatorio-das-urgencias",
+        d.from.length === 7 ? "sns-mensal" : "sns-nacional",
+        d,
+        "ultimo",
+        2
+      )
+    );
   const security = securityQuestion(question, d);
   if (security) return safe(security);
   const m = q.match(
