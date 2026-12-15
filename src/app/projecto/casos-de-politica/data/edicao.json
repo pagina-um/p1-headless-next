@@ -2541,6 +2541,301 @@
       ],
       "mandate": null,
       "entityCases": []
+    },
+    {
+      "id": "vrsa-cabrita-apoios-sociais",
+      "parties": [
+        "PSD"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Acusações e julgamentos",
+      "status": "Acusação por peculato de titular de cargo político",
+      "date": "2026-05-14",
+      "dateLabel": "2026-05-14",
+      "datePrecision": "day",
+      "dateKind": "Divulgação da acusação pelo DIAP Regional de Évora",
+      "year": 2026,
+      "title": "Vila Real de Santo António: Conceição Cabrita acusada de peculato no caso dos apoios sociais",
+      "summary": "O Ministério Público acusa a antiga presidente da Câmara e a presidente de uma associação de solidariedade social de usarem verbas municipais para beneficiar munícipes escolhidos pela autarca. A acusação estima o prejuízo em 548.211,24 euros.",
+      "detail": "Segundo o Ministério Público, entre 2016 e 2020, verbas de protocolos com outros fins terão servido para entregar dinheiro a particulares e pagar contas de água, electricidade, gás e saúde. A associação teria apresentado os pagamentos como apoios sociais. O Ministério Público pediu a perda das vantagens a favor do Estado e, em caso de condenação, a perda de mandato. Este processo é distinto da Operação Triângulo e do julgamento financeiro sobre contratos-programa com a empresa municipal.",
+      "affiliation": "Conceição Cabrita foi eleita pelo PSD para a presidência da Câmara em 2017, depois de exercer funções de vereadora e vice-presidente. A referência ao partido identifica a candidatura.",
+      "finality": "A 14 de Maio, o DIAP informou que decorria o prazo para requerer a instrução. Não se apurou a data do despacho de acusação nem se localizou decisão instrutória ou sentença até 15 de Dezembro de 2026.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "",
+      "court": "",
+      "location": "Vila Real de Santo António, Faro",
+      "topic": "",
+      "procedureType": "",
+      "reference": "DIAP Regional de Évora · divulgação da acusação, 14 de Maio de 2026",
+      "sourceName": "Ministério Público",
+      "source": {
+        "label": "DIAP Regional de Évora · divulgação da acusação, 14 de Maio de 2026",
+        "href": "https://diap-evora.ministeriopublico.pt/destaque/peculato-de-titular-de-cargo-politico-acusacao-mp-diap-regional-de-evora"
+      },
+      "checkedAt": "2026-12-15",
+      "researchBatch": "",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "conceicao-cabrita",
+          "name": "Conceição Cabrita",
+          "fullName": "",
+          "role": "Antiga presidente da Câmara de Vila Real de Santo António. O Ministério Público atribui-lhe a escolha dos beneficiários.",
+          "proceduralStatus": {
+            "code": "acusado",
+            "label": "Acusada",
+            "asOf": "2026-05-14",
+            "source": {
+              "label": "Observador / Lusa · identificação da antiga autarca e eleição, 14 de Maio de 2026",
+              "href": "https://observador.pt/2026/05/14/ex-presidente-da-camara-de-vila-real-de-santo-antonio-acusada-de-peculato-por-desvio-de-mais-de-548-mil-euros/"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-05-14",
+          "dateLabel": "2026-05-14",
+          "datePrecision": "day",
+          "text": "O DIAP Regional de Évora divulga a acusação respeitante a factos de 2016 a 2020. A Lusa identifica Conceição Cabrita."
+        }
+      ],
+      "sources": [
+        {
+          "label": "DIAP Regional de Évora · divulgação da acusação, 14 de Maio de 2026",
+          "href": "https://diap-evora.ministeriopublico.pt/destaque/peculato-de-titular-de-cargo-politico-acusacao-mp-diap-regional-de-evora",
+          "kind": "Ministério Público"
+        },
+        {
+          "label": "Observador / Lusa · identificação da antiga autarca e eleição, 14 de Maio de 2026",
+          "href": "https://observador.pt/2026/05/14/ex-presidente-da-camara-de-vila-real-de-santo-antonio-acusada-de-peculato-por-desvio-de-mais-de-548-mil-euros/",
+          "kind": "Imprensa · Lusa"
+        },
+        {
+          "label": "Jornal do Algarve · 15 de Maio de 2026",
+          "href": "https://jornaldoalgarve.pt/conceicao-cabrita-e-acusada-de-desviar-mais-de-500-mil-euros-atraves-de-associacao-social/",
+          "kind": "Imprensa regional"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "bico-manuel-brandao-barbosa-mandato-1999",
+      "parties": [],
+      "category": "Casos",
+      "nature": "Administrativo",
+      "phase": "Perdas de mandato",
+      "status": "Perda de mandato confirmada em recurso",
+      "date": "1999-10-26",
+      "dateLabel": "1999-10-26",
+      "datePrecision": "day",
+      "dateKind": "Acórdão do Supremo Tribunal Administrativo",
+      "year": 1999,
+      "title": "Paredes de Coura: Supremo confirma perda de mandato de Manuel Brandão Barbosa em Bico",
+      "summary": "O Supremo Tribunal Administrativo confirmou a perda de mandato por três faltas consecutivas sem justificação às sessões da Assembleia de Freguesia de Bico, em 1998.",
+      "detail": "Manuel Brandão Barbosa alegou que nunca fora membro da assembleia. O tribunal considerou que o acto que o chamou a preencher uma vaga permanecia em vigor e que o autarca tinha o dever de comparecer. O acórdão regista que comunicou a renúncia em Maio de 1999, antes da sentença de primeira instância.",
+      "affiliation": "Membro da Assembleia de Freguesia de Bico, em substituição de outro eleito. O acórdão não identifica o partido.",
+      "finality": "O Supremo Tribunal Administrativo confirmou a perda de mandato em recurso. Sem data de trânsito em julgado apurada.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "45 415",
+      "court": "Supremo Tribunal Administrativo",
+      "location": "Bico, Paredes de Coura",
+      "topic": "",
+      "procedureType": "",
+      "reference": "Supremo Tribunal Administrativo · recurso 45 415, acórdão de 26 de Outubro de 1999, publicado em 23 de Setembro de 2002",
+      "sourceName": "Diário da República",
+      "source": {
+        "label": "Supremo Tribunal Administrativo · recurso 45 415, acórdão de 26 de Outubro de 1999, publicado em 23 de Setembro de 2002",
+        "href": "https://diariodarepublica.pt/dr/detalhe/acordao-sta/32141-2002-3986168"
+      },
+      "checkedAt": "2026-12-15",
+      "researchBatch": "",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "manuel-brandao-barbosa",
+          "name": "Manuel Brandão Barbosa",
+          "fullName": "",
+          "role": "Membro da Assembleia de Freguesia de Bico. Réu na acção proposta pelo Ministério Público e recorrente no Supremo.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1998-10-10",
+          "dateLabel": "1998-10-10",
+          "datePrecision": "day",
+          "text": "Chamado a preencher uma vaga na Assembleia de Freguesia de Bico."
+        },
+        {
+          "date": "1998-10-31",
+          "dateLabel": "1998-10-31",
+          "datePrecision": "day",
+          "text": "Primeira falta injustificada."
+        },
+        {
+          "date": "1998-12-14",
+          "dateLabel": "1998-12-14",
+          "datePrecision": "day",
+          "text": "Segunda falta injustificada."
+        },
+        {
+          "date": "1998-12-31",
+          "dateLabel": "1998-12-31",
+          "datePrecision": "day",
+          "text": "Terceira falta injustificada consecutiva."
+        },
+        {
+          "date": "1999-05-05",
+          "dateLabel": "1999-05-05",
+          "datePrecision": "day",
+          "text": "Comunica a renúncia ao presidente da assembleia."
+        },
+        {
+          "date": "1999-08-11",
+          "dateLabel": "1999-08-11",
+          "datePrecision": "day",
+          "text": "O Tribunal Administrativo de Círculo do Porto declara a perda de mandato."
+        },
+        {
+          "date": "1999-10-26",
+          "dateLabel": "1999-10-26",
+          "datePrecision": "day",
+          "text": "O Supremo nega provimento ao recurso e confirma a sentença."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Supremo Tribunal Administrativo · recurso 45 415, acórdão de 26 de Outubro de 1999, publicado em 23 de Setembro de 2002",
+          "href": "https://diariodarepublica.pt/dr/detalhe/acordao-sta/32141-2002-3986168",
+          "kind": "Acórdão"
+        }
+      ],
+      "mandate": {
+        "jurisdiction": "administrative",
+        "outcome": "decreed",
+        "decisionDate": "1999-10-26",
+        "decisionDateLabel": "1999-10-26",
+        "finality": "O Supremo Tribunal Administrativo confirmou a perda de mandato em recurso. Sem data de trânsito em julgado apurada.",
+        "court": "Supremo Tribunal Administrativo",
+        "proceedings": "45 415",
+        "reason": "Três faltas injustificadas consecutivas.",
+        "scope": "Assembleia de Freguesia de Bico, mandato de 1997 a 2001.",
+        "decisionSource": "https://diariodarepublica.pt/dr/detalhe/acordao-sta/32141-2002-3986168"
+      },
+      "entityCases": []
+    },
+    {
+      "id": "cabrita-gameiro-triangulo",
+      "parties": [
+        "PSD",
+        "PS"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Acusações e julgamentos",
+      "status": "Julgamento iniciado · sem condenação localizada",
+      "date": "2026-10-29",
+      "dateLabel": "2026-10-29",
+      "datePrecision": "day",
+      "dateKind": "Notícia de acompanhamento do julgamento",
+      "year": 2026,
+      "title": "Operação Triângulo: Conceição Cabrita e António Gameiro em julgamento",
+      "summary": "O Tribunal de Faro começou a julgar o processo em 26 de Outubro de 2026. Estão em causa a venda de um terreno municipal e alegados favorecimentos em adjudicações.",
+      "detail": "Cabrita é acusada de corrupção passiva, abuso de poderes, prevaricação e falsificação. Admitiu receber dinheiro de um empresário, alegando que se destinava a ajudar famílias carenciadas e negando favorecimentos. Gameiro integra o conjunto de 12 arguidos. Não se equipara a admissão de recebimentos à confissão dos crimes imputados.",
+      "affiliation": "PSD · Conceição Cabrita, eleita presidente de Vila Real de Santo António em 2017. PS · António Gameiro, antigo deputado socialista. As referências partidárias correspondem a pessoas diferentes.",
+      "finality": "Julgamento documentado em Outubro de 2026. Não foi localizada sentença posterior nesta pesquisa.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "",
+      "court": "",
+      "location": "",
+      "topic": "",
+      "procedureType": "",
+      "reference": "Correio da Manhã · acompanhamento de 29 de Outubro",
+      "sourceName": "Imprensa nacional · reportagem",
+      "source": {
+        "label": "Correio da Manhã · acompanhamento de 29 de Outubro",
+        "href": "https://www.cmjornal.pt/portugal/detalhe/problema-tecnico-na-audicao-de-escuta-telefonica-atrasa-julgamento-de-caso-de-corrupcao-em-vila-real-de-santo-antonio"
+      },
+      "checkedAt": "2026-12-15",
+      "researchBatch": "imprensa-nacional-regional-2026-11-20",
+      "related": [
+        "gameiro-apartamento-civel",
+        "vrsa-cabrita-contratos-programa-financeiro"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "conceicao-cabrita",
+          "name": "Conceição Cabrita",
+          "fullName": "",
+          "role": "Antiga presidente da Câmara de Vila Real de Santo António pelo PSD. Arguida em julgamento.",
+          "proceduralStatus": null
+        },
+        {
+          "id": "antonio-gameiro",
+          "name": "António Gameiro",
+          "fullName": "",
+          "role": "Antigo deputado do PS. Arguido no mesmo processo, distinto da acção cível sobre um apartamento.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-10-26",
+          "dateLabel": "2026-10-26",
+          "datePrecision": "day",
+          "text": "Início do julgamento no Tribunal de Faro."
+        },
+        {
+          "date": "2026-10-27",
+          "dateLabel": "2026-10-27",
+          "datePrecision": "day",
+          "text": "Na segunda sessão, o Tribunal de Faro ouviu quatro arguidos. O antigo funcionário municipal João Faustino negou ter participado num acordo em benefício próprio ou em prejuízo do município."
+        },
+        {
+          "date": "2026-10-29",
+          "dateLabel": "2026-10-29",
+          "datePrecision": "day",
+          "text": "CM acompanha nova sessão, sem decisão final."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Correio da Manhã · acompanhamento de 29 de Outubro",
+          "href": "https://www.cmjornal.pt/portugal/detalhe/problema-tecnico-na-audicao-de-escuta-telefonica-atrasa-julgamento-de-caso-de-corrupcao-em-vila-real-de-santo-antonio",
+          "kind": "Imprensa nacional · reportagem"
+        },
+        {
+          "label": "Postal · segunda sessão e arguidos",
+          "href": "https://postal.pt/algarve/conceicao-cabrita-volta-ao-tribunal-de-faro-em-julgamento-por-suspeitas-de-corrupcao/",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Jornal do Algarve · declarações da antiga autarca",
+          "href": "https://jornaldoalgarve.pt/ex-autarca-declara-que-dinheiro-era-para-apoiar-familias-carenciadas/",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Notícias ao Minuto / Lusa · acusações e identificação partidária",
+          "href": "https://www.noticiasaominuto.com/pais/3073882/quatro-arguidos-ouvidos-no-julgamento-da-ex-autarca-de-vila-real-de-santo-antonio",
+          "kind": "Imprensa · Lusa"
+        },
+        {
+          "label": "Barlavento / Lusa · segunda sessão, 27 de Outubro de 2026",
+          "href": "https://www.barlavento.pt/quatro-arguidos-julgamento-conceicao-cabrita-vila-real-santo-antonio/",
+          "kind": "Imprensa regional · Lusa"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
     }
   ],
   "pessoas": [
@@ -2799,6 +3094,43 @@
       "source": {
         "label": "Diário da República · Decreto do Presidente da República n.º 64-B/2026, 23 de Fevereiro",
         "href": "https://diariodarepublica.pt/dr/detalhe/decreto-presidente-republica/64-b-2026-1058500630"
+      },
+      "portraitSource": null,
+      "portrait": null
+    },
+    {
+      "id": "conceicao-cabrita",
+      "name": "Conceição Cabrita",
+      "fullNames": [
+        "Maria da Conceição Cipriano Cabrita"
+      ],
+      "recordIds": [
+        "cabrita-gameiro-triangulo",
+        "vrsa-cabrita-apoios-sociais",
+        "vrsa-cabrita-contratos-programa-financeiro"
+      ],
+      "source": {
+        "label": "Correio da Manhã · acompanhamento de 29 de Outubro",
+        "href": "https://www.cmjornal.pt/portugal/detalhe/problema-tecnico-na-audicao-de-escuta-telefonica-atrasa-julgamento-de-caso-de-corrupcao-em-vila-real-de-santo-antonio"
+      },
+      "portraitSource": {
+        "label": "Fonte · Postal do Algarve",
+        "href": "https://postal.pt/politica/vrsa-conceicao-cabrita-apresenta-demissao-e-partidos-ja-reagiram/",
+        "imageUrl": "https://images.impresa.pt/postal/2021-04-13-Conceicao-Cabrita.jpeg-ee0c8397",
+        "archiveImageUrl": "https://arquivo.pt/noFrame/replay/20211110040344id_/https://images.impresa.pt/postal/2021-04-13-Conceicao-Cabrita.jpeg-ee0c8397"
+      },
+      "portrait": null
+    },
+    {
+      "id": "manuel-brandao-barbosa",
+      "name": "Manuel Brandão Barbosa",
+      "fullNames": [],
+      "recordIds": [
+        "bico-manuel-brandao-barbosa-mandato-1999"
+      ],
+      "source": {
+        "label": "Supremo Tribunal Administrativo · recurso 45 415, acórdão de 26 de Outubro de 1999, publicado em 23 de Setembro de 2002",
+        "href": "https://diariodarepublica.pt/dr/detalhe/acordao-sta/32141-2002-3986168"
       },
       "portraitSource": null,
       "portrait": null
