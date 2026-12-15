@@ -68,7 +68,7 @@ test("rejects foreign paths, traversal, unknown operations, and nonnumeric sums"
 });
 
 
-import { numericRows, readEconomic, priorityCatalogue } from "./prioritarios";
+import { numericRows, readEconomic, priorityCatalogue, discoverEconomic } from "./prioritarios";
 import { statisticalEntries, readStatistics } from "./estatistica";
 import { admissionEntries, decodeAdmissionEpisodes, readAdmissions } from "./internamentos";
 import type { Plan } from "./modelo";
@@ -110,17 +110,18 @@ test("reads an old INE variant and rejects ambiguous aggregates",async()=>{
   await expect(readStatistics(entry,priorityPlan,read)).rejects.toThrow();
 });
 test("decodes hospital episode aggregates separately from patient keys",async()=>{
-  const meta={width:1,years:[2020,2021],units:["A","B"]};
+  const meta={width:1,years:[2020,2021],units:[["Todas as unidades","Todas as unidades"],["A","A"]]};
   const b=Buffer.alloc(52);
   b.write("ATL1",0,"ascii");b.writeUInt32LE(0,4);b.writeUInt32LE(5,8);
   b.writeUInt32LE(0,12);b.writeUInt32LE(5,16);
   [0,1,2,3,4].forEach((key,i)=>b.writeUInt16LE(key,20+2*i));
   [10,20,30,40,999].forEach((n,i)=>b.writeUInt32LE(n,32+4*i));
-  expect(decodeAdmissionEpisodes(meta,b)).toEqual([["2020",40],["2021",60]]);
+  expect(decodeAdmissionEpisodes(meta,b)).toEqual([["2020",10],["2021",20]]);
   const r=await readAdmissions(admissionEntries[0],priorityPlan,async <T>()=>meta as T,async()=>b);
-  expect(r.rows).toEqual([["2020",40],["2021",60]]);
+  expect(r.rows).toEqual([["2020",10],["2021",20]]);
   await expect(readAdmissions(admissionEntries[0],{...priorityPlan,filters:[{column:0,value:"A"}]},async <T>()=>meta as T,async()=>b)).rejects.toThrow();
   expect(()=>decodeAdmissionEpisodes(meta,b.subarray(0,40))).toThrow();
+  expect(()=>decodeAdmissionEpisodes({...meta,units:[["X","X"],["A","A"]]},b)).toThrow();
 });
 
 
@@ -210,4 +211,14 @@ publicSmoke("public source checks for release review",()=>{
     expect(data.rows.every(r=>typeof r[1]==="number"&&r[1]>0)).toBe(true);
     report("national hospital episodes",data.rows);
   },50000);
+});
+
+test("discovers new economic indicators absent from the bundled edition",async()=>{
+  const c:Catalogue={edition:"economic-new-fixture",date:"2026-12-15",projects:[],entries:[{project:"memoria-economica-portugal",id:"bp-100",title:"Existing",kind:"series"}]};
+  const rows=await discoverEconomic(c,async <T>(_slug:string,p:string)=>{
+    if(p==="/dados/mapa-series.json")return {"100":"old","200":"new"} as T;
+    if(p==="/dados/grupo-new.json")return {"200":{n:"New indicator",u:"€",y:[[2025,12]]}} as T;
+    throw Error("Unexpected request");
+  });
+  expect(rows).toEqual([expect.objectContaining({id:"bp-200",title:"New indicator",unit:"€",live:"federado"})]);
 });
