@@ -21,6 +21,7 @@ export const planSchema = z.object({
   other: z.string().max(100),
   op: z.enum(operations),
   column: z.number().int().min(-1).max(40),
+  subjectColumn: z.number().int().min(-1).max(40).optional(),
   from: date,
   to: date,
   filters: z
@@ -33,7 +34,11 @@ export const planSchema = z.object({
     .max(5),
 });
 export class Clarify extends Error {
-  constructor(message: string) { super(message); this.name="Clarify"; Object.setPrototypeOf(this,new.target.prototype); }
+  constructor(message: string) {
+    super(message);
+    this.name = "Clarify";
+    Object.setPrototypeOf(this, new.target.prototype);
+  }
 }
 const insufficient = (s: string): never => {
   throw new Clarify(s);
@@ -202,18 +207,31 @@ function table(d: Datum, p: Plan): Result {
       (!p.from && !p.to) ||
       (r[ixDate] != null && ranged(String(r[ixDate]), p))
   );
+  const grouped = new Map<number, string[]>();
   for (const f of p.filters) {
-    if (!cols[f.column] || cols[f.column][1] !== "text")
+    if (cols[f.column]?.[1] !== "text")
       insufficient("O filtro pedido não existe neste quadro.");
-    const term = fold(f.value);
-    const exact = rows.filter((r) => fold(String(r[f.column] ?? "")) === term);
-    rows = exact.length
-      ? exact
-      : rows.filter((r) =>
-          (" " + fold(String(r[f.column] ?? "")) + " ").includes(
-            " " + term + " "
-          )
+    const terms = grouped.get(f.column) ?? [];
+    terms.push(fold(f.value));
+    grouped.set(f.column, terms);
+  }
+  for (const [column, terms] of Array.from(grouped)) {
+    const labels = new Map(rows.map((r) => [r, fold(String(r[column] ?? ""))]));
+    const selected = new Set<Cell[]>();
+    for (const term of terms) {
+      const exact = rows.filter((r) => labels.get(r) === term);
+      const found = exact.length
+        ? exact
+        : rows.filter((r) =>
+            (" " + labels.get(r) + " ").includes(" " + term + " ")
+          );
+      if (!found.length)
+        insufficient(
+          "Não encontrei registos para todas as entidades ou categorias pedidas."
         );
+      found.forEach((row) => selected.add(row));
+    }
+    rows = rows.filter((row) => selected.has(row));
   }
   if (!rows.length)
     insufficient(
@@ -294,16 +312,25 @@ function table(d: Datum, p: Plan): Result {
       );
       const n = Number(rows[0][col]);
       const winners = rows.filter((r) => r[col] === n);
+      const subject =
+        p.subjectColumn != null && p.subjectColumn >= 0 ? p.subjectColumn : 0;
+      if (
+        (subject !== 0 && cols[subject]?.[1] !== "text") ||
+        winners.some((r) => r[subject] == null || r[subject] === "")
+      )
+        insufficient(
+          "O quadro não identifica a entidade pedida nos registos com esse valor."
+        );
       const names = Array.from(
         new Set(
           winners.map(
             (r) =>
-              String(r[0]) +
+              String(r[subject]) +
               (ixDate >= 0 ? " (" + showDate(String(r[ixDate])) + ")" : "")
           )
         )
       );
-      sentence = `${nearestLabel(names)} — ${desc ? "maior" : "menor"} valor de ${label.toLocaleLowerCase("pt")}: ${value(n, unit)}${target}.`;
+      sentence = `${nearestLabel(names)} — ${value(n, unit)} (${label.toLocaleLowerCase("pt")}, ${desc ? "máximo" : "mínimo"}${target}).`;
       if (rows.length < total)
         sentence += ` Há valores publicados para ${num(rows.length)} de ${num(total)} registos.`;
     } else if (p.op === "somar") {
@@ -313,7 +340,55 @@ function table(d: Datum, p: Plan): Result {
         );
       const sum = rows.reduce((n, r) => n + Number(r[col]), 0);
       sentence = `${label}${target}: ${value(sum, unit)}, somando ${num(rows.length)} registos com valor${rows.length !== total ? " de " + num(total) : ""}.`;
-    } else if ((p.op === "comparar" || p.op === "diferenca") && ixDate >= 0) {
+    } else if (p.op === "comparar" || p.op === "diferenca") {
+      const pairs = Array.from(grouped).filter(
+        ([, terms]) => terms.length === 2
+      );
+      if (pairs.length === 1 && (!p.from || p.from === p.to)) {
+        const [place, terms] = pairs[0];
+        const both = terms.map((term) =>
+          rows.filter((r) => fold(String(r[place])) === term)
+        );
+        if (both.some((matches) => matches.length === 0))
+          insufficient(
+            "Para esta comparação, indica o nome exacto das duas entidades."
+          );
+        const common =
+          ixDate < 0
+            ? ""
+            : both[0]
+                .map((r) => String(r[ixDate]))
+                .filter((t) => both[1].some((r) => String(r[ixDate]) === t))
+                .sort()
+                .at(-1);
+        if (ixDate >= 0 && !common)
+          insufficient("As entidades não têm valores no mesmo período.");
+        const selected = both.map((matches) =>
+          matches.filter((r) => ixDate < 0 || r[ixDate] === common)
+        );
+        if (selected.some((matches) => matches.length !== 1))
+          insufficient(
+            "Há vários registos para cada entidade. Indica também a categoria ou o período."
+          );
+        const [a, b] = selected.map((matches) => matches[0]);
+        const delta = Number(b[col]) - Number(a[col]);
+        const diffUnit = /^(%|percentag)/i.test(unit)
+          ? "pontos percentuais"
+          : unit;
+        const when = common ? " em " + showDate(common) : "";
+        sentence = `${label}${when} — ${a[place]}: ${value(Number(a[col]), unit)}. ${b[place]}: ${value(Number(b[col]), unit)}. A diferença é de ${value(Math.abs(delta), diffUnit)}.`;
+        return {
+          sentence,
+          columns: cols,
+          rows: [a, b],
+          points,
+          unit,
+          highlight,
+          period: common ? showDate(common) : period,
+        };
+      }
+      if (ixDate < 0)
+        insufficient("Indica duas entidades do quadro para comparar.");
       if (new Set(rows.map((r) => r[0])).size !== 1)
         insufficient(
           "Indica uma só entidade ou um território para comparar os dois períodos."

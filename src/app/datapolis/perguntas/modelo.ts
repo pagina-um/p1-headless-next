@@ -45,6 +45,7 @@ export type Plan = {
   otherProject: string;
   op: (typeof operations)[number];
   column: number;
+  subjectColumn?: number;
   from: string;
   to: string;
   filters: { column: number; value: string }[];

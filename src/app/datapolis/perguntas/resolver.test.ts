@@ -84,3 +84,43 @@ test("different filters produce different counts and invalid fields cannot turn 
     resolvePlan({ ...base, filters: [{ column: 6, value: "Santarém" }] })
   ).rejects.toBeInstanceOf(Clarify);
 });
+test("the largest contract names the requested buyer or supplier and links to the same observation", async () => {
+  const query = plan({
+    project: "natal-em-contas",
+    id: "contratos",
+    column: 6,
+    op: "maximo",
+    subjectColumn: 2,
+  });
+  const buyer = await resolvePlan(query);
+  const supplier = await resolvePlan({ ...query, subjectColumn: 3 });
+  expect(buyer.sentence).toContain(String(buyer.rows[0][2]));
+  expect(buyer.sentence).toContain("Madeira");
+  expect(supplier.sentence).toContain(String(buyer.rows[0][3]));
+  expect(buyer.rows[0][6]).toBe(2697947.28);
+  expect(buyer.href).not.toBe(supplier.href);
+});
+test("two named members can be compared in the same edition without dropping an unmatched member", async () => {
+  const q = plan({
+    project: "caderno-parlamentar",
+    id: "actividade",
+    op: "comparar",
+    column: 3,
+    filters: [
+      { column: 0, value: "Paula Santos" },
+      { column: 0, value: "Inês de Sousa Real" },
+    ],
+  });
+  const result = await resolvePlan(q);
+  expect(result.rows.map((row) => row[0])).toEqual([
+    "Paula Santos",
+    "Inês de Sousa Real",
+  ]);
+  expect(result.sentence).toMatch(/diferença é de 25/);
+  await expect(
+    resolvePlan({
+      ...q,
+      filters: [q.filters[0], { column: 0, value: "Fictício" }],
+    })
+  ).rejects.toBeInstanceOf(Clarify);
+});
