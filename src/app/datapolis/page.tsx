@@ -1,3 +1,4 @@
+import { Pergunte } from "./Pergunte";
 import { Grafia } from "@/components/projectos/Grafia";
 import type { Metadata } from "next";
 import { PostFooter } from "@/components/post/PostFooter";
@@ -66,6 +67,7 @@ export default function DatapolisPage() {
             </details>
           </div>
         </div>
+        <Pergunte />
         <Catalogo />
       </main>
       <PostFooter />
