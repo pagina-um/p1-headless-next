@@ -21,6 +21,11 @@ function target(c: Catalogue, p: Plan) {
 }
 const recordBooks: [string, string, RegExp][] = [
   [
+    "corpus",
+    "estudos",
+    /^(?:estudos|relatorios)(?: publicos)? (?:do |no |pelo )?corpus$/,
+  ],
+  [
     "pareceres-cada",
     "pareceres",
     /^(?:pareceres|registos|fichas) (?:da |na |pela )?(?:cada|comissao de acesso aos documentos administrativos)$/,

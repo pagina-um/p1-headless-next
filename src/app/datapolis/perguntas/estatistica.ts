@@ -160,25 +160,26 @@ export async function readStatistics(
       p
     );
     const blocks = Array.from(new Set(variants.map((v) => v.b)));
-    if (blocks.length > 12)
-      throw new StatisticalScope(
-        "Indica uma variante mais precisa. A consulta não usa amostras ou blocos incompletos."
+    // Fetch bounded batches in source order. Never return only a prefix of
+    // the requested variants, even if a later file is missing or invalid.
+    const batchSize = 6;
+    for (let offset = 0; offset < blocks.length; offset += batchSize) {
+      const files = await Promise.all(
+        blocks.slice(offset, offset + batchSize).map(async (block) => ({
+          block,
+          data: await read<Record<string, { rows: unknown }>>(
+            slug,
+            "/dados/val-" + id + "-" + block + ".json"
+          ),
+        }))
       );
-    const files = await Promise.all(
-      blocks.map(async (block) => ({
-        block,
-        data: await read<Record<string, { rows: unknown }>>(
-          slug,
-          "/dados/val-" + id + "-" + block + ".json"
-        ),
-      }))
-    );
-    for (const { block, data } of files)
-      for (const v of variants.filter((v) => v.b === block)) {
-        if (!Object.prototype.hasOwnProperty.call(data, v.id))
-          throw Error("Missing published variant");
-        append(v.n, data[v.id].rows);
-      }
+      for (const { block, data } of files)
+        for (const v of variants.filter((v) => v.b === block)) {
+          if (!Object.prototype.hasOwnProperty.call(data, v.id))
+            throw Error("Missing published variant");
+          append(v.n, data[v.id].rows);
+        }
+    }
     path =
       blocks.length === 1
         ? "/dados/val-" + id + "-" + blocks[0] + ".json"

@@ -47,6 +47,8 @@ const real = enabled ? test : test.skip;
 type Case = [string, string, (string | number)?, number?];
 const security = "atlas-da-seguranca";
 const cases: Case[] = [
+  ["corpus", "Quantos relatórios públicos do CORPUS?"],
+
   [
     security,
     "Quantos crimes foram registados no concelho de Lisboa em 2024?",
@@ -251,9 +253,7 @@ real(
     expect(errors).toEqual([]);
     expect(count).toBeGreaterThanOrEqual(254);
     expect(
-      c.projects
-        .filter((p) => p.slug !== "corpus" && !slugSet.has(p.slug))
-        .map((p) => p.slug)
+      c.projects.filter((p) => !slugSet.has(p.slug)).map((p) => p.slug)
     ).toEqual([]);
     const global = await (
       await GET(new Request(route + "?query=municipios-599-2024"))
@@ -306,4 +306,25 @@ real(
     }
   },
   40000
+);
+real(
+  "all 39 files in a large INE indicator are available as one reproducible table",
+  async () => {
+    const p = {
+      project: "memoria-estatistica-portugal",
+      id: "stat-48-ine-0006239",
+      op: "listar" as const,
+      column: 2,
+      from: "",
+      to: "",
+      other: "",
+      otherProject: "",
+      filters: [],
+    };
+    const t = await resolvePlan(p);
+    console.info("Complete INE table", t.rows.length);
+    expect(t.rows.length).toBe(64499);
+    expect(t.href).toMatch(/prova=[0-9a-f]{64}$/);
+  },
+  90000
 );
