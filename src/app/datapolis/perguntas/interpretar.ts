@@ -9,6 +9,7 @@ import {
   type Plan,
 } from "./modelo";
 import { Clarify } from "./resolver";
+import { dailyMortalityPlan } from "./live";
 
 const choiceSchema = z.object({
   choice: z.number().int(),
@@ -188,6 +189,9 @@ export async function interpret(
     throw new Clarify(
       "Estas bases permitem consultar factos observados. Indica o valor, o período ou as entidades que queres comparar."
     );
+  const requested = dates(question);
+  const live = requested.years.length <= 2 ? dailyMortalityPlan(c, q, requested.from, requested.to) : undefined;
+  if (live) return { plan: live, via: "directa" };
   const fallback = direct(c, question);
   if (
     fallback &&
@@ -268,6 +272,8 @@ export async function interpret(
       pick.clarification.slice(0, 240) ||
         "Esta edição não contém dados que permitam responder com rigor. Indica outro indicador ou período."
     );
+  if (e.live === "mortalidade")
+    throw new Clarify("A série nacional de óbitos diários reúne todas as idades e causas. Indica o dia ou período e a medida, sem desagregações que esta série não contém.");
   const other = pick.second >= 0 ? found[pick.second] : undefined;
   let subject = pick.subjectColumn;
   if (e.project === "natal-em-contas" && e.id === "contratos") {
