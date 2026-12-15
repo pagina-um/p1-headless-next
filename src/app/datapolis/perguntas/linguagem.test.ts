@@ -47,11 +47,16 @@ const enabled =
       "fix/datapolis-imigracao-arquivos",
       "fix/datapolis-educacao-saude",
       "fix/datapolis-urgencias-fontes",
+      "fix/datapolis-classes-arquivo",
     ].includes(process.env.VERCEL_GIT_COMMIT_REF ?? ""));
 const real = enabled ? test : test.skip;
 type Case = [string, string, (string | number)?, number?];
 const security = "atlas-da-seguranca";
 const cases: Case[] = [
+  ["casos-de-politica", "Quantas fichas documentais no Casos de Política?"],
+  ["casos-de-politica", "Quantos registos no Casos de Política?"],
+  ["natal-em-contas", "Quantas pistas em apuramento no Natal em Contas?"],
+  ["natal-em-contas", "Quantos registos no Natal em Contas?"],
   [
     "observatorio-das-urgencias",
     "Quantos episódios de urgência com prioridade laranja houve em Portugal em 10 de Outubro de 2026?",
@@ -322,6 +327,37 @@ real(
           r.sentence.slice(0, 170)
         );
         expect(p.project).toBe(slug);
+        if (slug === "casos-de-politica" || slug === "natal-em-contas") {
+          const political = slug === "casos-de-politica";
+          const source = political
+            ? await import("../../projecto/casos-de-politica/_lib/data")
+            : await import("../../projectos/natal-em-contas/archive");
+          const all = question.startsWith("Quantos registos");
+          const secondary = question.startsWith("Quantas ");
+          const primary =
+            "cases" in source ? source.cases.length : source.indexed.length;
+          expect(r.rows).toHaveLength(
+            all
+              ? source.records.length
+              : secondary
+                ? source.records.length - primary
+                : primary
+          );
+          if (!all)
+            expect(
+              new Set(r.rows.map((row) => row[political ? 7 : 9]))
+            ).toEqual(
+              new Set([
+                political
+                  ? secondary
+                    ? "Ficha documental"
+                    : "Caso"
+                  : secondary
+                    ? "Pista em apuramento"
+                    : "Contrato indexado",
+              ])
+            );
+        }
         expect(r.sentence).toBe(a.text);
         expect(r.rows.length).toBeGreaterThan(0);
         if (n !== undefined) {

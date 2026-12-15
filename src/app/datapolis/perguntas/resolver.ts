@@ -684,6 +684,40 @@ function table(d: Datum, p: Plan): Result {
       sentence = `${r[0]}${ixDate >= 0 ? " (" + showDate(String(r[ixDate])) + ")" : ""} — ${label}: ${value(Number(r[col]), unit)}.`;
     }
   }
+  if (p.op === "contar" && (d.live === "casos" || d.live === "natal")) {
+    const political = d.live === "casos",
+      ix = political ? 7 : 9;
+    const types = political
+      ? [
+          ["Caso", "caso", "casos"],
+          ["Ficha documental", "ficha documental", "fichas documentais"],
+        ]
+      : [
+          ["Contrato indexado", "contrato indexado", "contratos indexados"],
+          [
+            "Pista em apuramento",
+            "pista em apuramento",
+            "pistas em apuramento",
+          ],
+        ];
+    const parts: string[] = [];
+    for (const [type, one, many] of types) {
+      const count = rows.filter((r) => r[ix] === type).length;
+      if (count) parts.push(num(count) + " " + (count === 1 ? one : many));
+    }
+    const label = political ? "Casos de Política" : "Natal em Contas";
+    const constraints = p.filters
+      .filter((f) => f.column !== ix)
+      .map((f) => f.value);
+    const limits = [...constraints, selectedPeriod(p)].filter(Boolean);
+    if (rows.every((r) => types.some(([type]) => r[ix] === type)))
+      sentence =
+        label +
+        (limits.length ? " (" + limits.join(" · ") + ")" : "") +
+        " — " +
+        parts.join(" e ") +
+        ".";
+  }
   if (d.id.startsWith("sico-anual-") && p.op === "ultimo" && rows.length === 1)
     sentence =
       String(rows[0][0]) +
