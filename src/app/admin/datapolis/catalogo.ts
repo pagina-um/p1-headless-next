@@ -96,6 +96,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     time: "Por edição",
     probe: "https://atlas-jurisprudencia-pagina-um.pav-1969.chatgpt.site/meta.json",
   },
+  "tribunal-de-contas": {
+    time: "Por edição",
+    probe: "https://datapolis-tribunal-de-contas-p1.pav-1969.chatgpt.site/meta.json",
+  },
   "atlas-da-seguranca": {
     time: "18h59",
     probe:

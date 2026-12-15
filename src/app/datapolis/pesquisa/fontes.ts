@@ -13,6 +13,7 @@ const paths: Record<string, string[]> = {
     "/catalogo.json",
     "/descritores.bin",
   ],
+  "tribunal-de-contas": ["/pesquisa.json"],
   "atlas-da-seguranca": [
     "/dados/rasi-tipos.json",
     "/dados/rasi-territorios.json",
