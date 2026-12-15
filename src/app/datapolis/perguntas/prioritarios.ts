@@ -80,7 +80,7 @@ export async function discoverEconomic(c:Catalogue,read:Reader):Promise<Entry[]>
       }));
       const previous=new Map((discoveryCache?.key===key?discoveryCache.entries:[]).filter(e=>!known.has(e.id.slice(3))&&Object.prototype.hasOwnProperty.call(map,e.id.slice(3))).map(e=>[e.id,e]));
       for(const e of out)previous.set(e.id,e);
-      const entries=[...previous.values()].sort((a,b)=>a.id.localeCompare(b.id));
+      const entries=Array.from(previous.values()).sort((a,b)=>a.id.localeCompare(b.id));
       discoveryCache={key,until:Date.now()+(errors.length?60000:900000),entries};
       return entries;
     }catch{
