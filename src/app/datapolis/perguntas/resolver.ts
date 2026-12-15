@@ -87,6 +87,22 @@ function givenEndpoints(p: Plan, first: string, last: string) {
     (!p.from || first.startsWith(p.from)) && (!p.to || last.startsWith(p.to))
   );
 }
+function compatibleSeries(
+  a: { id: string; project: string },
+  b: { id: string; project: string }
+) {
+  // Only an identical source series can cross projects without a reviewed crosswalk.
+  return (
+    (a.project === "memoria-economica-portugal" &&
+      b.project === "memoria-estatistica-portugal" &&
+      /^bp-\d+$/.test(a.id) &&
+      b.id.endsWith("-slep-" + a.id.slice(3))) ||
+    (b.project === "memoria-economica-portugal" &&
+      a.project === "memoria-estatistica-portugal" &&
+      /^bp-\d+$/.test(b.id) &&
+      a.id.endsWith("-slep-" + b.id.slice(3)))
+  );
+}
 function requireComparable(a: Datum, b: Datum) {
   const comparable = (u: string) =>
     /^(%|percentagem)$/i.test(u) ? "%" : u === "€" ? "€" : fold(u);
@@ -149,7 +165,9 @@ async function timeSeries(d: Datum, p: Plan, other?: Datum): Promise<Result> {
   }
   if (p.op === "minimo" || p.op === "maximo") {
     if (d.live === "mortalidade" && !completeDailyPeriod(pts, p.from, p.to))
-      insufficient("A série consultada não tem valores para todos os dias do período pedido. Não é possível apurar o extremo de todo esse período com rigor.");
+      insufficient(
+        "A série consultada não tem valores para todos os dias do período pedido. Não é possível apurar o extremo de todo esse período com rigor."
+      );
     let n = first[1];
     for (const row of pts)
       n = p.op === "minimo" ? Math.min(n, row[1]) : Math.max(n, row[1]);
@@ -179,11 +197,34 @@ async function timeSeries(d: Datum, p: Plan, other?: Datum): Promise<Result> {
       ...base,
       sentence: `A série «${label}» reúne ${num(pts.length)} observações entre ${showDate(first[0])} e ${showDate(last[0])}.`,
     };
+  if (p.op === "somar" && d.id === "episodios-anuais-directos") {
+    if (
+      !givenEndpoints(p, first[0], last[0]) ||
+      pts.length !== Number(last[0]) - Number(first[0]) + 1
+    )
+      insufficient("O intervalo não está coberto por todos os anos do Atlas.");
+    return {
+      ...base,
+      sentence:
+        "O Atlas registou " +
+        num(pts.reduce((n, r) => n + r[1], 0)) +
+        " episódios de internamento de " +
+        first[0] +
+        " a " +
+        last[0] +
+        ". A mesma pessoa pode ter mais de um episódio.",
+    };
+  }
   if (p.op === "somar" && d.live === "mortalidade") {
     if (!completeDailyPeriod(pts, p.from, p.to))
-      insufficient("Faltam valores diários no período pedido. Não é possível apurar o total com rigor.");
+      insufficient(
+        "Faltam valores diários no período pedido. Não é possível apurar o total com rigor."
+      );
     const total = pts.reduce((sum, [, n]) => sum + n, 0);
-    return { ...base, sentence: `${label}: ${value(total, unit)}, entre ${showDate(first[0])} e ${showDate(last[0])}.` };
+    return {
+      ...base,
+      sentence: `${label}: ${value(total, unit)}, entre ${showDate(first[0])} e ${showDate(last[0])}.`,
+    };
   }
   if (p.op === "somar")
     insufficient(
@@ -247,10 +288,18 @@ function table(d: Datum, p: Plan): Result {
     insufficient(
       "Não encontrei registos deste indicador com os filtros pedidos. Tenta outro nome ou período."
     );
-  if (d.live === "associacoes" && !["listar", "contar"].includes(p.op) && new Set(rows.map((r) => r[2])).size !== 1)
-    insufficient("Indica um único indicador financeiro para comparar valores das associações.");
+  if (
+    d.live === "associacoes" &&
+    !["listar", "contar"].includes(p.op) &&
+    new Set(rows.map((r) => r[2])).size !== 1
+  )
+    insufficient(
+      "Indica um único indicador financeiro para comparar valores das associações."
+    );
   if (d.live === "associacoes" && p.op === "somar")
-    insufficient("A soma dos valores das associações pode misturar exercícios ou rubricas contabilísticas. Indica uma comparação ou um valor específico.");
+    insufficient(
+      "A soma dos valores das associações pode misturar exercícios ou rubricas contabilísticas. Indica uma comparação ou um valor específico."
+    );
   const col = p.column,
     metric = cols[col],
     label = metric?.[0] ?? d.title,
@@ -446,20 +495,43 @@ export async function resolvePlan(plan: Plan): Promise<Proof> {
   if (!entry || !project)
     throw new Clarify("Este indicador não consta desta edição.");
   const read = async (e: typeof entry) => {
-    try { return await getDatum(e, p); } catch (error) {
+    try {
+      return await getDatum(e, p);
+    } catch (error) {
       if (error instanceof SourceScope) throw new Clarify(error.message);
       throw error;
     }
   };
   const d = await read(entry),
     other = p.other ? lookup(p.otherProject, p.other) : undefined;
-  if (p.other && (!other || other.kind !== "series" || entry.kind !== "series"))
+  if (other && p.otherProject !== p.project && !compatibleSeries(entry, other))
+    insufficient(
+      "As duas séries não têm uma correspondência verificada de população, unidade, período e base de cálculo."
+    );
+  const match = other && compatibleSeries(entry, other);
+  if (
+    p.other &&
+    (!other || (!match && (other.kind !== "series" || entry.kind !== "series")))
+  )
     insufficient("A comparação exige duas séries identificadas.");
   if (entry.kind === "series" && p.filters.length)
     insufficient("Esta série não contém a desagregação pedida.");
-  const otherDatum = other ? await read(other) : undefined;
+  const toSeries = (datum: Datum): Datum => {
+    if (!match || datum.kind === "series") return datum;
+    if (p.filters.length || datum.rows.some((r) => r[0] !== "Série publicada"))
+      throw new Clarify("Indica uma série sem variantes para este cruzamento.");
+    return {
+      ...datum,
+      kind: "series",
+      rows: datum.rows.map((r) => [r[1], r[2]]),
+    };
+  };
+  const main = toSeries(d);
+  const otherDatum = other ? toSeries(await read(other)) : undefined;
   const r =
-    d.kind === "series" ? await timeSeries(d, p, otherDatum) : table(d, p);
+    main.kind === "series"
+      ? await timeSeries(main, p, otherDatum)
+      : table(main, p);
   return {
     ...r,
     title: d.title,
