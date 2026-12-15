@@ -73,10 +73,10 @@ for (const party of parties) {
     verifyDisplayDate(party.extinguished, `${party.id}.extinguished`);
 }
 
-assert.equal(cases.length, 535);
+assert.equal(cases.length, 537);
 assert.equal(cases.length, manifest.cases);
 assert.equal(documents.length, 1);
-assert.equal(people.length, 618);
+assert.equal(people.length, 619);
 assert.equal(people.length, manifest.people);
 assert.equal(parties.filter((p) => !p.historical).length, 24);
 assert.equal(parties.filter((p) => p.historical).length, 4);
@@ -151,6 +151,12 @@ for (const r of records) {
   )
     assert.notEqual(r.phase, "Perdas de mandato", r.id);
 }
+const cabrita = people.find((p) => p.id === "conceicao-cabrita");
+assert(cabrita?.recordIds.includes("vrsa-cabrita-apoios-sociais"));
+assert.equal(cases.find((c) => c.id === "vrsa-cabrita-apoios-sociais")?.amount, null);
+const bico = cases.find((c) => c.id === "bico-manuel-brandao-barbosa-mandato-1999");
+assert.equal(bico?.mandate?.decisionDate, "1999-10-26");
+assert.deepEqual(bico.parties, []);
 const neves = people.find((p) => p.id === "luis-neves");
 assert(neves && neves.recordIds.length === 5);
 const linked = cases.filter((r) => neves.recordIds.includes(r.id));
