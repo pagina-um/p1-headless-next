@@ -84,8 +84,8 @@ audit("DataPolis public coverage audit",()=>{
           {width:value.width,years:value.years,units:Array.isArray(value.units)?value.units.slice(0,2):undefined}:
           label==="admissionsCatalogue"?(Array.isArray(value)?value.slice(0,3):Object.fromEntries(Object.entries(value).slice(0,12).map(([k,v])=>[k,Array.isArray(v)?v.slice(0,2):typeof v==="object"?shape(v,2):v]))):
           label==="economicCatalogue"?(Array.isArray(value)?value.slice(0,2):Object.fromEntries(Object.entries(value).slice(0,3).map(([k,v])=>[k,Array.isArray(v)?v.slice(0,1):shape(v,2)]))):
-          label==="statisticsIndex"&&Array.isArray(value)?{groups:[...new Set(value.map(x=>String(x.k)))],frequencies:[...new Set(value.map(x=>String(x.q)))],first:value.slice(0,2)}:
-          label==="economicMap"?{groups:[...new Set(Object.values(value))].slice(0,30)}:undefined;
+          label==="statisticsIndex"&&Array.isArray(value)?{groups:Array.from(new Set(value.map(x=>String(x.k)))),frequencies:Array.from(new Set(value.map(x=>String(x.q)))),first:value.slice(0,2)}:
+          label==="economicMap"?{groups:Array.from(new Set(Object.values(value))).slice(0,30)}:undefined;
         console.info("DATAPOLIS PUBLIC SCHEMA",label,JSON.stringify({bytes:b.length,sha256:sha(b),shape:shape(value),sample}).slice(0,5500));
       }catch(e){console.info("DATAPOLIS PUBLIC SCHEMA",label,JSON.stringify({error:detail(e)}));}
     });
