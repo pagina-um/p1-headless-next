@@ -178,6 +178,12 @@ async function timeSeries(d: Datum, p: Plan, other?: Datum): Promise<Result> {
       ...base,
       sentence: `A série «${label}» reúne ${num(pts.length)} observações entre ${showDate(first[0])} e ${showDate(last[0])}.`,
     };
+  if (p.op === "somar" && d.live === "mortalidade") {
+    if (!completeDailyPeriod(pts, p.from, p.to))
+      insufficient("Faltam valores diários no período pedido. Não é possível apurar o total com rigor.");
+    const total = pts.reduce((sum, [, n]) => sum + n, 0);
+    return { ...base, sentence: `${label}: ${value(total, unit)}, entre ${showDate(first[0])} e ${showDate(last[0])}.` };
+  }
   if (p.op === "somar")
     insufficient(
       "Esta série não estabelece que os valores dos vários períodos possam ser somados. Podes pedir a evolução ou os valores publicados."
