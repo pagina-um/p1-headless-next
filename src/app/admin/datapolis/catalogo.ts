@@ -92,6 +92,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     time: "21h59",
     probe: "https://paginaum.pt/projectos/natal-em-contas/edicao-publica",
   },
+  "atlas-da-jurisprudencia": {
+    time: "Por edição",
+    probe: "https://atlas-jurisprudencia-pagina-um.pav-1969.chatgpt.site/meta.json",
+  },
   "atlas-da-seguranca": {
     time: "18h59",
     probe:

@@ -146,6 +146,13 @@
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
     "reference": ""
   },
+  "atlas-da-jurisprudencia": {
+    "source": "DGSI, Tribunal Constitucional e Tribunal de Contas",
+    "method": "A classificação automática admite vários temas por decisão. A pesquisa livre inclui registos sem tema atribuído. Os perfis agrupam nomes tal como constam do índice e podem incluir homónimos. A participação num colectivo não permite atribuir a cada juiz todos os fundamentos da decisão. Uma acusação não prova a culpa.",
+    "url": "https://www.dgsi.pt/",
+    "period": "De 1932 a 2026, com cobertura variável consoante o tribunal.",
+    "reference": "2026-12-15"
+  },
   "atlas-da-seguranca": {
     "source": "RASI e Instituto Nacional de Estatística",
     "method": "Os crimes registados dependem da participação às autoridades. As taxas permitem comparar territórios.",

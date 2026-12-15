@@ -125,6 +125,19 @@ export async function inspect(
         throw Error("format");
       break;
     }
+    case "atlas-da-jurisprudencia": {
+      const data = await get<{
+        courts: Record<string, string>;
+        preview: [number, string, string][];
+      }>();
+      feed.scope = "Decisões recentes em destaque no índice de jurisprudência";
+      feed.events = data.preview.map(([date, court, number]) => ({
+        title: data.courts[court] + " · Processo " + number,
+        date: String(date).replace(/^(....)(..)(..)$/, "$1-$2-$3"),
+        url: "https://paginaum.pt/projectos/justica/atlas-da-jurisprudencia",
+      }));
+      break;
+    }
     case "atlas-da-seguranca": {
       feed.scope = "Criminalidade geral, violenta e por tipo";
       for (const path of [

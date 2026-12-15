@@ -368,6 +368,18 @@ export const PROJECTOS: Projecto[] = [
     credits: "PÁGINA UM",
   },
   {
+    slug: "atlas-da-jurisprudencia",
+    seccao: "justica",
+    title: "Atlas da Jurisprudência",
+    kicker: "Acórdãos e magistrados dos tribunais portugueses",
+    description: "Pesquise decisões de 12 tribunais por tema, processo ou magistrado. Distinga as relatorias das outras participações e consulte os documentos originais. Uma acusação não prova a culpa.",
+    icon: "gavel",
+    color: "#17677A",
+    colorDark: "#123E50",
+    publishedAt: "2026-12-15",
+    credits: "PÁGINA UM",
+  },
+  {
     slug: "atlas-da-seguranca",
     seccao: "justica",
     title: "Atlas da Segurança",

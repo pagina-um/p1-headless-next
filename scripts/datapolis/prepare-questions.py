@@ -3,6 +3,7 @@ First run node scripts/datapolis/collect-question-sources.cjs <scratch-dir>,
 then python scripts/datapolis/prepare-questions.py <scratch-dir>.
 """
 import gzip
+from collections import Counter
 import hashlib
 import json
 import re
@@ -32,6 +33,8 @@ def fetch(url, fmt="json"):
             b = response.read(50000001)
             if len(b)>50000000: raise ValueError(url)
         file.write_bytes(b)
+    if fmt == "gzip":
+        return json.loads(gzip.decompress(file.read_bytes()))
     text = file.read_text()
     return json.loads(text) if fmt == "json" else text
 def api(p, path):
@@ -148,10 +151,57 @@ def datasets(p):
     if p=="atlas-dos-cursos-superiores":
         yr=datetime.now(timezone.utc).year;url=base+f"/dados/percurso/{yr}.json";v=fetch(url)
         out.append(table("cursos","Oferta de cursos superiores",[col("Curso"),col("Instituição"),col("Unidade orgânica"),col("Regime"),col("Ensino"),col("Local"),col("Área")],[[r[3],r[5],r[2],r[6],r[7],r[8],r[16] if len(r)>16 else None] for r in v["rows"]],url,f"Oferta publicada na edição de {yr}.","licenciatura universidade politécnico ensino superior"))
+    if p=="atlas-da-jurisprudencia":
+        out.extend(case_law(p))
     if p=="observatorio-das-urgencias":
         out.append(emergency(p))
     if not out: raise ValueError("Missing evidence for "+p)
     return out
+def case_law(p):
+    meta = api(p, "/meta.json")
+    topics = api(p, "/catalogo.json")
+    link = "https://paginaum.pt" + projects[p]["href"]
+    scope = "Decisões indexadas. A cobertura varia entre tribunais e anos."
+    count = col("Decisões indexadas", "number", "decisões")
+    years = {code: Counter() for code in meta["courts"]}
+    reports, other = Counter(), Counter()
+    for i, size in enumerate(meta["batches"]):
+        rows = fetch(origin(p) + f"/dados/i{i}.bin", "gzip")
+        if len(rows) != size:
+            raise ValueError(f"Incomplete case law batch {i}")
+        for row in rows:
+            years[row[1]][str(row[0])[:4]] += 1
+            if row[3]:
+                reports[row[3]] += 1
+            other.update(set(row[8] or []) - {row[3], 0})
+    total = sum(years.values(), Counter())
+    if sum(total.values()) != meta["total"]:
+        raise ValueError("Incomplete case law coverage")
+    yield series("decisoes", "Decisões indexadas por ano nos tribunais portugueses",
+                 "decisões", sorted(total.items()), link, scope, "jurisprudência acórdãos")
+    courts = []
+    for code, name in meta["courts"].items():
+        n, first, last, result, panel, excerpt = meta["stats"][code]
+        if sum(years[code].values()) != n:
+            raise ValueError("Incomplete court " + code)
+        courts.append([name, code, n, result, panel])
+        yield series("tribunal-" + code.lower(), "Decisões indexadas no " + name,
+                     "decisões", sorted(years[code].items()), link, scope, "acórdãos " + code)
+    yield table("tribunais", "Decisões por tribunal", [
+        col("Tribunal"), col("Sigla"), count, col("Com desfecho", "number"),
+        col("Com outros subscritores", "number")], courts, link, scope, "jurisprudência acórdãos")
+    yield table("temas", "Decisões por tema de jurisprudência", [col("Tema"), col("Área"), count],
+        [[t[0], topics["groups"][t[1]], t[2]] for t in topics["items"]], link,
+        "Classificação automática por descritor ou excerto. Uma decisão pode ter vários temas.",
+        "acórdãos temas assuntos")
+    yield table("magistrados", "Participações de magistrados em decisões judiciais",
+        [col("Magistrado"), col("Participações", "number"), col("Relatorias", "number"),
+         col("Outras subscrições", "number")],
+        [[name, reports[i]+other[i], reports[i], other[i]]
+         for i, name in enumerate(meta["names"]) if i and name], link,
+        "Contagens por nome, sujeitas a homónimos e a omissões nas fontes. A decisão do colectivo não exprime por si só o voto de cada juiz.",
+        "juízes relatores relator acórdãos subscritores")
+
 def emergency(p):
     # Reuse the Observatório's audited, published IRU v4 calculation, including missing-day rules.
     import subprocess
