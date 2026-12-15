@@ -66,10 +66,15 @@ export function numericRows(data: unknown): [string, number][] {
 export async function readEconomic(e: Entry, read: Reader): Promise<Datum> {
   if (!economicEntry(e)) throw Error("Invalid indicator");
   const id = e.id.slice(3);
-  const index = await read<Record<string, string>>(
+  let index = await read<Record<string, string>>(
     slug,
     "/dados/mapa-series.json"
   );
+  if (!Object.hasOwn(index, id))
+    index = await read<Record<string, string>>(
+      slug,
+      "/dados/datapolis/grupos.json"
+    ).catch(() => index);
   const g = Object.prototype.hasOwnProperty.call(index, id)
     ? index[id]
     : undefined;
@@ -123,8 +128,10 @@ export async function discoverEconomic(
     try {
       const map = await read<Record<string, string>>(
         slug,
-        "/dados/mapa-series.json",
+        "/dados/datapolis/grupos.json",
         5000
+      ).catch(() =>
+        read<Record<string, string>>(slug, "/dados/mapa-series.json", 5000)
       );
       if (!map || Array.isArray(map) || typeof map !== "object")
         throw Error("Invalid economic map");

@@ -120,7 +120,7 @@ export async function readAdmissions(
     ...e,
     rows,
     source: base + "/dados/b0.atlas",
-    note: "Agregado anual público do Atlas dos Internamentos: episódios nas unidades publicadas, sem duplicar o total com as unidades individuais; não doentes distintos. Este leitor não selecciona diagnósticos ou hospitais. Os microdados reservados do CORPUS não são consultados.",
+    note: "Episódios anuais de todas as unidades do Atlas dos Internamentos. Cada episódio entra uma vez no total. Para consultar pessoas, diagnósticos ou hospitais, escolha o quadro por diagnóstico e unidade.",
   };
 }
 

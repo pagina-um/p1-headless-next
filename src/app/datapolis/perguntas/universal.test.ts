@@ -5,7 +5,7 @@ import { interpret } from "./interpretar";
 import { resolvePlan, planSchema } from "./resolver";
 import { normalizePeriod } from "./prioritarios";
 import { statisticalEntries } from "./estatistica";
-import { POST } from "./route";
+import { GET, POST } from "./route";
 import { PROJECTOS } from "@/projectos/registry";
 import type { Plan } from "./modelo";
 
@@ -94,6 +94,33 @@ real("Public edition integration", () => {
       c,
       "Quanto foi o PIB a preços correntes em 2025?"
     );
+    const browse = await GET(
+      new Request(
+        "https://paginaum.pt/datapolis/perguntas?project=tribunal-de-contas"
+      )
+    );
+    const index = await browse.json();
+    expect(
+      index.entries.some((e: { id: string }) => e.id === "publico-fichas")
+    ).toBe(true);
+    const exact = await POST(
+      new Request("https://paginaum.pt/datapolis/perguntas", {
+        method: "POST",
+        body: JSON.stringify({
+          plan: {
+            ...plan,
+            project: "tribunal-de-contas",
+            id: "publico-fichas",
+            op: "contar",
+            from: "",
+            to: "",
+          },
+        }),
+      })
+    );
+    const exactAnswer = await exact.json();
+    expect(exactAnswer.text.replace(/\s/g, "")).toContain("4609");
+    expect(exactAnswer.proof).toMatch(/prova=[0-9a-f]{64}$/);
     const joined = await resolvePlan({
       ...plan,
       other: "stat-39-slep-12518356",

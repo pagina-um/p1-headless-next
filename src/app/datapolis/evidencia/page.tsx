@@ -13,7 +13,12 @@ export const metadata = {
 export default async function Evidencia({
   searchParams,
 }: {
-  searchParams: Promise<{ v?: string; q?: string; pagina?: string }>;
+  searchParams: Promise<{
+    v?: string;
+    q?: string;
+    pagina?: string;
+    prova?: string;
+  }>;
 }) {
   const params = await searchParams,
     c = await getCatalogue();
@@ -33,7 +38,31 @@ export default async function Evidencia({
     notFound();
   }
   const r = await resolvePlan(validated).catch(() => null);
-  if (!r) notFound();
+  if (!r)
+    return (
+      <main className="mx-auto max-w-3xl px-4 py-10">
+        <p>Não foi possível reproduzir esta consulta na edição disponível.</p>
+        <Link className="underline" href="/datapolis#pergunte-titulo">
+          Voltar à pesquisa
+        </Link>
+      </main>
+    );
+  const stamp = r.href.split("&prova=")[1];
+  if (params.prova && params.prova !== stamp)
+    return (
+      <main className="mx-auto max-w-3xl px-4 py-10">
+        <h1 className="font-serif text-2xl font-bold">
+          Os dados de suporte mudaram
+        </h1>
+        <p className="my-4">
+          A fonte actual já não reproduz o conjunto de valores da resposta
+          inicial.
+        </p>
+        <a className="underline" href={r.href}>
+          Consultar a nova edição
+        </a>
+      </main>
+    );
   const citedRows =
     r.columns[0]?.[1] === "date" && r.rows.length > 3
       ? r.rows.filter((row) => r.highlight.includes(String(row[0])))
@@ -85,6 +114,7 @@ export default async function Evidencia({
           Abrir o projecto ↗
         </a>
         <span>Consulta de {showDate(r.date)}</span>
+        <span title={stamp}>Referência dos dados · {stamp.slice(0, 12)}</span>
       </div>
       {r.points.length > 1 && (
         <Grafico

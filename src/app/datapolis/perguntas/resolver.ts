@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { z } from "zod";
 import { completeDailyPeriod } from "./live";
 import { SourceScope } from "./federados";
@@ -176,7 +177,7 @@ async function timeSeries(d: Datum, p: Plan, other?: Datum): Promise<Result> {
     return {
       ...base,
       highlight: dates,
-      sentence: `${label} atingiu o ${what} de ${shown(n)} em ${nearestLabel(dates.map(showDate))}, no período de ${period}.`,
+      sentence: `${d.live === "mortalidade" ? "O número diário de óbitos em Portugal" : label} atingiu o ${what} de ${shown(n)} em ${nearestLabel(dates.map(showDate))}, no período de ${period}.`,
     };
   }
   if (p.op === "comparar" || p.op === "diferenca") {
@@ -502,6 +503,18 @@ export async function resolvePlan(plan: Plan): Promise<Proof> {
       throw error;
     }
   };
+  if (entry.allowed && !entry.allowed.includes(p.op))
+    throw new Clarify("Esta operação não se aplica à série seleccionada.");
+  if (p.filters.some((f) => !fold(f.value)))
+    throw new Clarify("Usa um filtro com letras ou algarismos.");
+  if (
+    entry.id === "diagnosticos-unidades" &&
+    p.op === "ultimo" &&
+    p.from &&
+    p.to &&
+    p.from !== p.to
+  )
+    insufficient("Indica um ano ou escolhe a comparação entre dois períodos.");
   const d = await read(entry),
     other = p.other ? lookup(p.otherProject, p.other) : undefined;
   if (other && p.otherProject !== p.project && !compatibleSeries(entry, other))
@@ -532,6 +545,11 @@ export async function resolvePlan(plan: Plan): Promise<Proof> {
     main.kind === "series"
       ? await timeSeries(main, p, otherDatum)
       : table(main, p);
+  const digest = createHash("sha256")
+    .update(JSON.stringify([r.columns, d.source, otherDatum?.source]))
+    .update("\n");
+  for (const row of r.rows) digest.update(JSON.stringify(row)).update("\n");
+  const stamp = digest.digest("hex");
   return {
     ...r,
     title: d.title,
@@ -543,6 +561,12 @@ export async function resolvePlan(plan: Plan): Promise<Proof> {
     projectHref: project.href,
     edition: c.edition,
     date: d.live ? new Date().toISOString().slice(0, 10) : c.date,
-    href: "/datapolis/evidencia?v=" + c.edition + "&q=" + encodePlan(p),
+    href:
+      "/datapolis/evidencia?v=" +
+      c.edition +
+      "&q=" +
+      encodePlan(p) +
+      "&prova=" +
+      stamp,
   };
 }

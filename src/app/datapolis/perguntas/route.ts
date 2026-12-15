@@ -1,7 +1,7 @@
 import { getCatalogue } from "./dados";
 import { interpret } from "./interpretar";
-import { Clarify, resolvePlan } from "./resolver";
-import type { Answer } from "./modelo";
+import { Clarify, planSchema, resolvePlan } from "./resolver";
+import { fold, type Answer, type Plan } from "./modelo";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 const result = (data: unknown, status = 200) =>
@@ -14,6 +14,43 @@ const result = (data: unknown, status = 200) =>
   });
 const active = new Map<string, Promise<Answer>>();
 const cache = new Map<string, Answer>();
+export async function GET(request: Request) {
+  const search = new URL(request.url).searchParams;
+  const slug = search.get("project"),
+    terms = fold((search.get("query") ?? "").slice(0, 100))
+      .split(" ")
+      .filter(Boolean);
+  const page = Number(search.get("page") ?? 0);
+  if (!Number.isSafeInteger(page) || page < 0 || page > 50000)
+    return result({}, 400);
+  const c = await getCatalogue();
+  const entries = c.entries
+    .filter((e) => {
+      if (e.project !== slug) return false;
+      const label = fold(e.title + " " + e.id + " " + (e.terms ?? ""));
+      return terms.every((t) => label.includes(t));
+    })
+    .sort(
+      (a, b) =>
+        Number(!!b.live) - Number(!!a.live) ||
+        a.title.localeCompare(b.title, "pt")
+    );
+  return result({
+    projects: c.projects,
+    total: entries.length,
+    entries: entries
+      .slice(page * 60, page * 60 + 60)
+      .map(({ project, id, kind, title, unit, columns, allowed }) => ({
+        project,
+        id,
+        kind,
+        title,
+        unit,
+        columns,
+        allowed,
+      })),
+  });
+}
 export async function POST(request: Request) {
   if (
     request.headers.get("origin") &&
@@ -21,21 +58,36 @@ export async function POST(request: Request) {
   )
     return result({}, 403);
   let question = "";
+  let exact: Plan | undefined;
   try {
     const raw = await request.text();
     if (raw.length > 1500) return result({}, 400);
-    question = JSON.parse(raw).question.trim();
+    const value = JSON.parse(raw);
+    if (value.plan) {
+      const parsed = planSchema.safeParse(value.plan);
+      if (!parsed.success)
+        return result(
+          {
+            text: "Verifica os períodos e os filtros. Usa anos ou datas no formato AAAA-MM-DD e até cinco filtros.",
+          },
+          400
+        );
+      exact = parsed.data;
+    } else question = value.question.trim();
   } catch {
     return result({}, 400);
   }
-  if (question.length < 5 || question.length > 320)
+  if (!exact && (question.length < 5 || question.length > 320))
     return result(
       { text: "Escreve uma pergunta entre 5 e 320 caracteres." },
       400
     );
   const c = await getCatalogue();
   const key =
-    c.edition + "/" + question.toLocaleLowerCase("pt").replace(/\s+/g, " ");
+    c.edition +
+    (exact
+      ? "/plano/" + JSON.stringify(exact)
+      : "/texto/" + question.toLocaleLowerCase("pt").replace(/\s+/g, " "));
   const known = cache.get(key);
   if (known) return result(known);
   if (!active.has(key) && active.size >= 4)
@@ -48,7 +100,9 @@ export async function POST(request: Request) {
   const job =
     active.get(key) ??
     (async (): Promise<Answer> => {
-      const { plan, via } = await interpret(c, question);
+      const { plan, via } = exact
+        ? { plan: exact, via: "directa" as const }
+        : await interpret(c, question);
       const r = await resolvePlan(plan);
       const reply: Answer = {
         text: r.sentence,
@@ -67,9 +121,15 @@ export async function POST(request: Request) {
         reply.columns = r.columns;
         reply.rows = r.rows.slice(0, 3);
       }
-      const live = c.entries.some((e) => e.project === plan.project && e.id === plan.id && e.live);
+      const live =
+        !!plan.other ||
+        plan.project === "atlas-demografico" ||
+        c.entries.some(
+          (e) => e.project === plan.project && e.id === plan.id && e.live
+        );
       if (!live) {
-        if (cache.size >= 200) cache.delete(cache.keys().next().value as string);
+        if (cache.size >= 200)
+          cache.delete(cache.keys().next().value as string);
         cache.set(key, reply);
       }
       return reply;

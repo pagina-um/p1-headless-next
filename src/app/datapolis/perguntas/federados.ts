@@ -1,3 +1,4 @@
+import { demographicEntries, readDemographic } from "./demografia";
 import { archives, ArchiveScope } from "./arquivos";
 // Read-only federation of registered public sources. No model-supplied URLs,
 // arbitrary SQL, private datasets or execution of downloaded JavaScript.
@@ -1047,6 +1048,7 @@ export function parseManifest(slug: string, value: unknown): Adapter[] {
     );
   });
 }
+export const sourceVersions = new Map<string, string>();
 let discovered: Adapter[] = [];
 let expires = 0;
 let discovery: Promise<Adapter[]> | undefined;
@@ -1063,11 +1065,20 @@ async function manifests() {
     const results = await Promise.all(
       slugs.map(async (slug) => {
         try {
-          return parseManifest(
+          const manifest = await json<{ edition?: string }>(
             slug,
-            await json<unknown>(slug, "/dados/datapolis/manifest.json", 5500)
+            "/dados/datapolis/manifest.json",
+            5500
           );
+          const specs = parseManifest(slug, manifest);
+          if (
+            typeof manifest.edition === "string" &&
+            /^[a-f0-9]{64}$/.test(manifest.edition)
+          )
+            sourceVersions.set(slug, manifest.edition);
+          return specs;
         } catch {
+          sourceVersions.delete(slug);
           return discovered.filter((a) => a.entry.project === slug);
         }
       })
@@ -1081,14 +1092,21 @@ async function manifests() {
   return discovery;
 }
 export async function withFederatedEntries(c: Catalogue): Promise<Catalogue> {
-  const [remote, statistical, economic] = await Promise.all([
+  const [remote, statistical, economic, demographic] = await Promise.all([
     manifests(),
     discoverStatistics(json),
     discoverEconomic(c, json),
+    demographicEntries(json),
   ]);
   const extra = [...adapters, ...remote]
     .map((a) => a.entry)
-    .concat(statistical, admissionEntries, clinicalEntry, economic);
+    .concat(
+      statistical,
+      admissionEntries,
+      clinicalEntry,
+      economic,
+      demographic
+    );
   const projects = PROJECTOS.map((p) => ({
     slug: p.slug,
     title: p.title,
@@ -1129,6 +1147,8 @@ export async function readFederated(entry: Entry, p: Plan): Promise<Datum> {
       );
     return readAdmissions(entry, p, json, bytes);
   }
+  if (entry.project === "atlas-demografico" && entry.id.startsWith("ine-"))
+    return readDemographic(entry, json);
   if (economicEntry(entry)) return readEconomic(entry, json);
   if (statisticalEntry(entry)) {
     try {
