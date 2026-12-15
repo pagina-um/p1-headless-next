@@ -11,7 +11,7 @@ export type Datum = {
   source: string;
   note: string;
   dynamic?: "demografia";
-  live?: "mortalidade" | "natal" | "casos";
+  live?: "mortalidade" | "natal" | "casos" | "cada" | "erc" | "patrimonio" | "associacoes";
 };
 export type Entry = Pick<
   Datum,
