@@ -2,6 +2,7 @@
 // arbitrary SQL, private datasets or execution of downloaded JavaScript.
 import { gunzipSync } from "node:zlib";
 import { priorityCatalogue, economicEntry, readEconomic } from "./prioritarios";
+import { discoverStatistics, statisticalEntry, readStatistics, StatisticalScope } from "./estatistica";
 import { catalog } from "../../admin/datapolis/catalogo";
 import { PROJECTOS, projectoHref } from "@/projectos/registry";
 import { fold, operations, type Catalogue, type Cell, type Column, type Datum, type Entry, type Plan } from "./modelo";
@@ -273,7 +274,8 @@ async function manifests() {
   return discovery;
 }
 export async function withFederatedEntries(c:Catalogue):Promise<Catalogue>{
-  const extra=[...adapters,...await manifests()].map(a=>a.entry);
+  const [remote,statistical]=await Promise.all([manifests(),discoverStatistics(json)]);
+  const extra=[...adapters,...remote].map(a=>a.entry).concat(statistical);
   const projects=PROJECTOS.map(p=>({slug:p.slug,title:p.title,href:projectoHref(p)}));
   const keys=new Set(extra.map(e=>e.project+"/"+e.id));
   const current=new Set(projects.map(p=>p.slug));
@@ -281,6 +283,10 @@ export async function withFederatedEntries(c:Catalogue):Promise<Catalogue>{
 }
 export async function readFederated(entry:Entry,p:Plan):Promise<Datum>{
   if(economicEntry(entry))return readEconomic(entry,json);
+  if(statisticalEntry(entry)) {
+    try { return await readStatistics(entry,p,json); }
+    catch (error) { if(error instanceof StatisticalScope)throw new SourceScope(error.message);throw error; }
+  }
   const a=[...adapters,...discovered].find(a=>a.entry.project===entry.project&&a.entry.id===entry.id);
   if(!a)throw Error("No public adapter");
   if(!a.entry.allowed?.includes(p.op))throw new SourceScope("A operação pedida não está documentada para esta tabela.");
