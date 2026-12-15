@@ -41,3 +41,28 @@ test("rejects incomplete years, invalid dates, duplicates, and mismatched column
 test("keeps all public property records and missing amounts", () => {
   expect(decodePublicRows("patrimonio",{records:[{year:2021,recipient:"A",donor:"B",purpose:"C",cents:10000},{year:2022,recipient:"D",cents:null}]})).toEqual([["A","2021","B","C",100],["D","2022",null,null,null]]);
 });
+
+
+import { parseManifest } from "./federados";
+
+const manifestFixture = {
+  version: 1,
+  datasets: [{
+    id: "observacoes", title: "Observações publicadas", note: "Dados de teste",
+    columns: [["Ano", "date", ""], ["Valor", "number", "€"]],
+    operations: ["somar"], additive: [1],
+    partitions: [{path:"/dados/datapolis/2021.json",from:"2021",to:"2021"}],
+  }],
+};
+test("accepts a versioned public dataset with explicit schema and allowed operations", () => {
+  const [a] = parseManifest("atlas-da-mortalidade", manifestFixture);
+  expect(a.entry).toMatchObject({id:"publico-observacoes",live:"federado",allowed:["somar"],additive:[1]});
+});
+test("rejects foreign paths, traversal, unknown operations, and nonnumeric sums", () => {
+  const d=manifestFixture.datasets[0];
+  for (const path of ["https://example.com/data.json","/dados/datapolis/../private.json","/api/admin.json"]) {
+    expect(()=>parseManifest("atlas-da-mortalidade",{version:1,datasets:[{...d,partitions:[{path}]}]})).toThrow();
+  }
+  expect(()=>parseManifest("atlas-da-mortalidade",{version:1,datasets:[{...d,operations:["delete"]}]})).toThrow();
+  expect(()=>parseManifest("atlas-da-mortalidade",{version:1,datasets:[{...d,additive:[0]}]})).toThrow();
+});
