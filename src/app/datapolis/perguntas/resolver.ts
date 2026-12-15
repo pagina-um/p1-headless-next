@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { completeDailyPeriod } from "./live";
+import { SourceScope } from "./federados";
 import { getCatalogue, getDatum } from "./dados";
 import {
   fold,
@@ -444,13 +445,19 @@ export async function resolvePlan(plan: Plan): Promise<Proof> {
     project = c.projects.find((x) => x.slug === p.project);
   if (!entry || !project)
     throw new Clarify("Este indicador não consta desta edição.");
-  const d = await getDatum(entry),
+  const read = async (e: typeof entry) => {
+    try { return await getDatum(e, p); } catch (error) {
+      if (error instanceof SourceScope) throw new Clarify(error.message);
+      throw error;
+    }
+  };
+  const d = await read(entry),
     other = p.other ? lookup(p.otherProject, p.other) : undefined;
   if (p.other && (!other || other.kind !== "series" || entry.kind !== "series"))
     insufficient("A comparação exige duas séries identificadas.");
   if (entry.kind === "series" && p.filters.length)
     insufficient("Esta série não contém a desagregação pedida.");
-  const otherDatum = other ? await getDatum(other) : undefined;
+  const otherDatum = other ? await read(other) : undefined;
   const r =
     d.kind === "series" ? await timeSeries(d, p, otherDatum) : table(d, p);
   return {
