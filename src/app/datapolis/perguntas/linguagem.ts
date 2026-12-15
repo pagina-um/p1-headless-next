@@ -458,6 +458,43 @@ export function questionPlan(
       q
     );
   if (records) {
+    const requested = selectMode(q);
+    const archive = (
+      slug: string,
+      id: string,
+      column: number,
+      value?: string
+    ) =>
+      safe(plan(slug, id, d, requested, -1, value ? [ft(column, value)] : []));
+    if (
+      /^(?:casos de politica|casos politicos|(?:casos|processos) (?:no |na |em |do )?(?:arquivo )?casos de politica)$/.test(
+        clean
+      )
+    )
+      return archive("casos-de-politica", "processos", 7, "Caso");
+    if (
+      /^(?:fichas documentais|documentos) (?:no |na |em |do |de )?(?:arquivo )?casos de politica$/.test(
+        clean
+      )
+    )
+      return archive("casos-de-politica", "processos", 7, "Ficha documental");
+    if (
+      /^contratos(?: indexados)? (?:de |do |no |em )?natal(?: em contas)?(?: (?:no |do )?(?:arquivo|levantamento|datapolis))?$/.test(
+        clean
+      )
+    )
+      return archive("natal-em-contas", "contratos", 9, "Contrato indexado");
+    if (
+      /^(?:registos|pistas(?: em apuramento)?) (?:de |do |no |em )?natal(?: em contas)?$/.test(
+        clean
+      )
+    )
+      return archive(
+        "natal-em-contas",
+        "contratos",
+        9,
+        clean.startsWith("pistas") ? "Pista em apuramento" : undefined
+      );
     for (const [slug, id, re] of recordBooks) {
       if (re.test(clean)) return safe(plan(slug, id, d, selectMode(q)));
     }

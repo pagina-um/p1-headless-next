@@ -23,14 +23,14 @@ export const planSchema = z.object({
   otherProject: z.string().max(85),
   other: z.string().max(100),
   op: z.enum(operations),
-  column: z.number().int().min(-1).max(40),
-  subjectColumn: z.number().int().min(-1).max(40).optional(),
+  column: z.number().int().min(-1).max(63),
+  subjectColumn: z.number().int().min(-1).max(63).optional(),
   from: date,
   to: date,
   filters: z
     .array(
       z.object({
-        column: z.number().int().min(0).max(40),
+        column: z.number().int().min(0).max(63),
         value: z.string().trim().min(1).max(100),
       })
     )
@@ -684,6 +684,40 @@ function table(d: Datum, p: Plan): Result {
       sentence = `${r[0]}${ixDate >= 0 ? " (" + showDate(String(r[ixDate])) + ")" : ""} — ${label}: ${value(Number(r[col]), unit)}.`;
     }
   }
+  if (p.op === "contar" && (d.live === "casos" || d.live === "natal")) {
+    const political = d.live === "casos",
+      ix = political ? 7 : 9;
+    const types = political
+      ? [
+          ["Caso", "caso", "casos"],
+          ["Ficha documental", "ficha documental", "fichas documentais"],
+        ]
+      : [
+          ["Contrato indexado", "contrato indexado", "contratos indexados"],
+          [
+            "Pista em apuramento",
+            "pista em apuramento",
+            "pistas em apuramento",
+          ],
+        ];
+    const parts: string[] = [];
+    for (const [type, one, many] of types) {
+      const count = rows.filter((r) => r[ix] === type).length;
+      if (count) parts.push(num(count) + " " + (count === 1 ? one : many));
+    }
+    const label = political ? "Casos de Política" : "Natal em Contas";
+    const constraints = p.filters
+      .filter((f) => f.column !== ix)
+      .map((f) => f.value);
+    const limits = [...constraints, selectedPeriod(p)].filter(Boolean);
+    if (rows.every((r) => types.some(([type]) => r[ix] === type)))
+      sentence =
+        label +
+        (limits.length ? " (" + limits.join(" · ") + ")" : "") +
+        " — " +
+        parts.join(" e ") +
+        ".";
+  }
   if (d.id.startsWith("sico-anual-") && p.op === "ultimo" && rows.length === 1)
     sentence =
       String(rows[0][0]) +
@@ -731,6 +765,13 @@ export async function resolvePlan(plan: Plan): Promise<Proof> {
       throw error;
     }
   };
+  if (
+    entry.columns &&
+    [p.column, p.subjectColumn ?? -1, ...p.filters.map((f) => f.column)].some(
+      (i) => i >= entry.columns!.length
+    )
+  )
+    throw new Clarify("A coluna pedida não existe neste quadro.");
   if (entry.allowed && !entry.allowed.includes(p.op))
     throw new Clarify("Esta operação não se aplica à série seleccionada.");
   if (p.filters.some((f) => !fold(f.value)))

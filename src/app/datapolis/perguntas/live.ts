@@ -37,8 +37,8 @@ export function withLiveEntries(c: Catalogue): Catalogue {
     ...c,
     entries: [
       ...c.entries.filter((e) => e !== previous).map((e): Entry => {
-        if (e.project === "natal-em-contas" && e.id === "contratos") return { ...e, live: "natal" };
-        if (e.project === "casos-de-politica" && e.id === "processos") return { ...e, live: "casos" };
+        if (e.project === "natal-em-contas" && e.id === "contratos") return { ...e, live: "natal", columns: [...(e.columns ?? []), ["Tipo de registo", "text", ""]] };
+        if (e.project === "casos-de-politica" && e.id === "processos") return { ...e, live: "casos", columns: [...(e.columns ?? []), ["Tipo de ficha", "text", ""]] };
         const direct = publicTables[e.project + "/" + e.id];
         return direct ? { ...e, live: direct.kind } : e;
       }),
@@ -151,11 +151,13 @@ export async function readLiveDatum(entry: Entry): Promise<Datum> {
   }
   if (entry.live === "natal" && entry.project === "natal-em-contas" && entry.id === "contratos") {
     const { records } = await import("../../projectos/natal-em-contas/archive");
-    return { ...entry, rows: records.map((r) => [r.subject, r.published || null, r.buyer, r.supplier, r.places.join(" · "), r.category, r.amount == null ? null : r.amount / 100, r.seasonAmount == null ? null : r.seasonAmount / 100, "https://paginaum.pt/projectos/natal-em-contas/contratos/" + encodeURIComponent(r.routeKey)]), source: "https://paginaum.pt/projectos/natal-em-contas", note: "Arquivo integral publicado de Natal em Contas, incluindo registos em apuramento. O preço contratual pode abranger várias épocas; a parcela da quadra só tem valor quando está documentada." };
+    return { ...entry, rows: records.map((r) => [r.subject, r.published || null, r.buyer, r.supplier, r.places.join(" · "), r.category, r.amount == null ? null : r.amount / 100, r.seasonAmount == null ? null : r.seasonAmount / 100, "https://paginaum.pt/projectos/natal-em-contas/contratos/" + encodeURIComponent(r.routeKey), r.group === "indexado" ? "Contrato indexado" : r.group === "pista" ? "Pista em apuramento" : null]), source: "https://paginaum.pt/projectos/natal-em-contas", note: "Arquivo integral publicado de Natal em Contas, incluindo registos em apuramento. O preço contratual pode abranger várias épocas; a parcela da quadra só tem valor quando está documentada." };
   }
   if (entry.live === "casos" && entry.project === "casos-de-politica" && entry.id === "processos") {
-    const { records } = await import("../../projecto/casos-de-politica/_lib/data");
-    return { ...entry, rows: records.map((r) => [r.title, r.date || String(r.year || ""), r.court, r.phase, r.status, r.summary, "https://paginaum.pt/projecto/casos-de-politica/casos/" + encodeURIComponent(r.id)]), source: "https://paginaum.pt/projecto/casos-de-politica", note: "Registos editoriais da edição publicada. A situação processual corresponde à informação documentada no arquivo." };
+    const { records, cases } = await import("../../projecto/casos-de-politica/_lib/data");
+    const casesOnly = new Set(cases.map(r => r.id));
+    if (new Set(records.map(r => r.id)).size !== records.length) throw Error("Duplicate political archive identifier");
+    return { ...entry, rows: records.map((r) => [r.title, r.date || String(r.year || ""), r.court, r.phase, r.status, r.summary, "https://paginaum.pt/projecto/casos-de-politica/casos/" + encodeURIComponent(r.id), casesOnly.has(r.id) ? "Caso" : "Ficha documental"]), source: "https://paginaum.pt/projecto/casos-de-politica", note: "O arquivo distingue os casos das fichas documentais. A situação processual corresponde à informação documentada no arquivo." };
   }
   if (entry.live !== "mortalidade" || entry.project !== mortality.project)
     throw Error("Unknown live adapter");
