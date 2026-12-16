@@ -218,6 +218,19 @@
       "source": "ICA",
       "editionUrl": "https://cinema-portugues-em-contas.pav-1969.chatgpt.site/",
       "manifestUrl": null
+    },
+    "o-estado-compra": {
+      "migration": "existing-routine",
+      "source": "IMPIC · BASE V2 e exportações oficiais de contratos e modificações",
+      "editionUrl": "https://o-estado-compra.pav-1969.chatgpt.site/",
+      "manifestUrl": "https://o-estado-compra.pav-1969.chatgpt.site/datapolis-manifest.json",
+      "editionEvidenceUrl": "https://o-estado-compra.pav-1969.chatgpt.site/datapolis-edicao.json",
+      "editionPayloadPath": "dados/indice.json",
+      "requiredSources": [
+        "base-v2",
+        "contratos",
+        "modificacoes"
+      ]
     }
   }
 }
