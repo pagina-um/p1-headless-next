@@ -218,7 +218,18 @@ real("Public edition integration", () => {
       })
     );
     const exactAnswer = await exact.json();
-    expect(exactAnswer.text.replace(/\s/g, "")).toContain("4609");
+    const source = await fetch(catalog["tribunal-de-contas"].probe, {
+      redirect: "error",
+      cache: "no-store",
+      signal: AbortSignal.timeout(15000),
+    });
+    expect(source.ok).toBe(true);
+    const { fichas } = await source.json();
+    expect(Number.isSafeInteger(fichas)).toBe(true);
+    expect(fichas).toBeGreaterThan(0);
+    expect(exactAnswer.text.replace(/\s/g, "")).toContain(
+      "contém" + fichas + "registos."
+    );
     expect(exactAnswer.proof).toMatch(/prova=[0-9a-f]{64}$/);
     const joined = await resolvePlan({
       ...plan,

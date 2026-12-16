@@ -14,6 +14,7 @@ const paths: Record<string, string[]> = {
     "/descritores.bin",
   ],
   "tribunal-de-contas": ["/pesquisa.json"],
+  "o-estado-compra": ["/data/index"],
   "atlas-da-seguranca": [
     "/dados/rasi-tipos.json",
     "/dados/rasi-territorios.json",
@@ -143,6 +144,42 @@ export async function records(slug: string, signal: AbortSignal) {
   for (const p of paths[slug] ?? []) {
     try {
       let value = await read(slug, p, signal);
+      if (slug === "o-estado-compra") {
+        // Only the dimensions and names already present in the public index.
+        // Never forward the query or index identifiers or review metadata.
+        if (
+          value?.manifest?.slug !== slug ||
+          value.manifest.validationPassed !== true ||
+          !/^[a-f0-9]{64}$/.test(value.version) ||
+          value.version !== value.manifest.sha256 ||
+          !Number.isSafeInteger(value.n) ||
+          value.n <= 0 ||
+          value.n !== value.manifest.recordCount ||
+          value.v !== value.manifest.cents
+        )
+          throw Error("Invalid purchase index");
+        const names: string[] = [];
+        for (const key of ["methods", "regions", "years", "b", "s"]) {
+          const group = value[key];
+          if (!Array.isArray(group) || !group.length)
+            throw Error("Missing purchase dimension");
+          for (const row of group) {
+            const name = key === "b" || key === "s" ? row.name : row.k;
+            if (typeof name !== "string" || !name.trim())
+              throw Error("Missing public label");
+            names.push(
+              key === "years"
+                ? "Contratos públicos publicados em " + name
+                : name
+            );
+          }
+        }
+        value = [
+          "Contratação pública · Portal BASE · IMPIC",
+          "Preço contratual, adjudicantes, adjudicatários e procedimentos",
+          ...names,
+        ];
+      }
       if (slug === "atlas-demografico") {
         if (!/^[a-f0-9]{64}$/.test(value.versao))
           throw Error("Invalid edition");

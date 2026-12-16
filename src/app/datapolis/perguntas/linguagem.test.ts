@@ -53,6 +53,12 @@ const real = enabled ? test : test.skip;
 type Case = [string, string, (string | number)?, number?];
 const security = "atlas-da-seguranca";
 const cases: Case[] = [
+  ["o-estado-compra", "Quantos contratos públicos foram publicados em 2025?"],
+  ["o-estado-compra", "Qual o preço contratual dos contratos públicos em 2025?"],
+  [
+    "memoria-economica-portugal",
+    "Confere o PIB a preços correntes nas duas Memórias em 2025.",
+  ],
   ["casos-de-politica", "Quantas fichas documentais no Casos de Política?"],
   ["casos-de-politica", "Quantos registos no Casos de Política?"],
   ["natal-em-contas", "Quantas pistas em apuramento no Natal em Contas?"],
@@ -282,6 +288,11 @@ const cases: Case[] = [
     2759,
   ],
 ];
+test("every registered project has a reproducible question", () => {
+  expect(new Set(cases.map(([slug]) => slug))).toEqual(
+    new Set(PROJECTOS.map((p) => p.slug))
+  );
+});
 real(
   "direct questions across the published catalogue produce reproducible evidence",
   async () => {
@@ -342,6 +353,26 @@ real(
           r.sentence.slice(0, 170)
         );
         expect(p.project).toBe(slug);
+        if (slug === "o-estado-compra") {
+          const col = question.startsWith("Quantos") ? 1 : 2;
+          expect(p).toMatchObject({
+            id: "base-years",
+            op: "somar",
+            from: "2025",
+            to: "2025",
+            column: col,
+          });
+          expect(r.rows).toHaveLength(1);
+          expect(r.rows[0][0]).toBe("2025");
+          expect(Number(r.rows[0][col])).toBeGreaterThan(0);
+        }
+        if (question.startsWith("Confere o PIB")) {
+          expect(p.otherProject).toBe("memoria-estatistica-portugal");
+          expect(r.rows).toHaveLength(1);
+          expect(r.rows[0][0]).toBe("2025");
+          expect(r.rows[0][1]).toBe(r.rows[0][2]);
+          expect(r.otherSource).toBeTruthy();
+        }
         if (slug === "casos-de-politica" || slug === "natal-em-contas") {
           const political = slug === "casos-de-politica";
           const source = political
