@@ -1,3 +1,4 @@
+import { recordEntry } from "../registos/tipos";
 import type { Entry, Datum, Cell } from "./modelo";
 type Read = <T>(slug: string, path: string, timeout?: number) => Promise<T>;
 type Metric = {
@@ -10,7 +11,22 @@ type Metric = {
   breaks?: string;
 };
 type Index = {
-  places: { id: string; name: string; level: string; district?: string }[];
+  places: {
+    id: string;
+    name: string;
+    level: string;
+    district?: string;
+    region?: string;
+    subregion?: string;
+    parent?: string;
+    island?: string;
+    first?: number;
+    last?: number;
+    areaKm2?: number;
+    parishes?: number;
+    lat?: number;
+    lon?: number;
+  }[];
   metrics: Metric[];
 };
 const project = "atlas-demografico";
@@ -83,7 +99,11 @@ export function demographicEntries(read: Read) {
   });
   return job;
 }
-export async function readDemographic(e: Entry, read: Read): Promise<Datum> {
+export async function readDemographic(
+  e: Entry,
+  read: Read,
+  records = false
+): Promise<Datum> {
   const snapshot = current;
   const m = snapshot?.index.metrics.find((v) => "ine-" + v.id === e.id);
   if (!snapshot || !m) throw Error("Demographic edition unavailable");
@@ -98,24 +118,54 @@ export async function readDemographic(e: Entry, read: Read): Promise<Datum> {
     const place = places.get(id);
     if (!place || vs.length !== data.years.length)
       throw Error("Incomplete territorial series");
+    const label = (key?: string) =>
+      key ? (places.get(key)?.name ?? key) : null;
+    const attributes: Cell[] = records
+      ? [
+          id,
+          place.level === "concelho" && /^m\d{4}$/.test(id)
+            ? id.slice(1)
+            : null,
+          label(place.region),
+          label(place.subregion),
+          label(place.island),
+          label(place.parent),
+          place.areaKm2 ?? null,
+          place.parishes ?? null,
+          place.lat ?? null,
+          place.lon ?? null,
+          place.first ? String(place.first) : null,
+          place.last ? String(place.last) : null,
+        ]
+      : [];
     vs.forEach((v, i) => {
-      if (v !== null) {
-        if (!Number.isFinite(v)) throw Error("Invalid observation");
+      if (records || v !== null) {
+        if (v !== null && !Number.isFinite(v))
+          throw Error("Invalid observation");
         rows.push([
           place.name,
           place.level,
           places.get(place.district ?? "")?.name ?? "",
           String(data.years[i]),
           v,
+          ...attributes,
         ]);
       }
     });
   }
   return {
-    ...e,
+    ...(records ? recordEntry(e) : e),
     dynamic: "demografia",
     source: origin + path,
-    note: [m.definition, m.breaks].filter(Boolean).join(" "),
+    note: [
+      m.definition,
+      m.breaks,
+      records
+        ? "Os atributos territoriais pertencem ao catálogo da edição. Não descrevem a geografia histórica de cada ano. Incluem-se os períodos sem valor explícito, identificados por um traço."
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" "),
     rows,
   };
 }

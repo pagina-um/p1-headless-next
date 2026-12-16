@@ -174,12 +174,16 @@ export function combine(
 ): Result {
   const sides = right ? [left, right] : [left];
   const sources = sides.map((s) => s.info);
-  const hash = createHash("sha256").update(
-    JSON.stringify([c.edition, sources, left.keys, right?.keys])
-  );
-  for (const side of sides)
+  const fingerprints = sides.map((side) => {
+    const hash = createHash("sha256").update(
+      JSON.stringify([c.edition, side.info, side.keys])
+    );
     for (const r of side.rows) hash.update(JSON.stringify(r));
-  const digest = hash.digest("hex");
+    return hash.digest("hex");
+  });
+  const digest = createHash("sha256")
+    .update(JSON.stringify(fingerprints))
+    .digest("hex");
   check(
     !expected || expected === digest,
     "Os dados mudaram. Recomece a consulta para manter a mesma edição."
@@ -275,6 +279,7 @@ export function combine(
     page,
     next: skip + rows.length < total,
     digest,
+    fingerprints,
     edition: c.edition,
     date: c.date,
     literal,

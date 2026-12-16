@@ -148,7 +148,8 @@ export async function readStatistics(
   const rows: Datum["rows"] = [];
   let path = "/dados/v-" + b + ".json";
   const append = (label: string, data: unknown) => {
-    for (const [t, n] of numericRows(data)) rows.push([label, t, n]);
+    for (const [t, n] of numericRows(data, !!p.window))
+      rows.push([label, t, n]);
   };
   if (
     Object.prototype.hasOwnProperty.call(dict, id) &&

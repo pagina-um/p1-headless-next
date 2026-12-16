@@ -46,9 +46,17 @@ export function normalizePeriod(value: string) {
     (_, a, sep, b) => a + (sep === "/" ? "/" : "–") + b
   );
 }
-export function numericRows(data: unknown): [string, number][] {
+export function numericRows(data: unknown): [string, number][];
+export function numericRows(
+  data: unknown,
+  includeMissing: boolean
+): [string, number | null][];
+export function numericRows(
+  data: unknown,
+  includeMissing = false
+): [string, number | null][] {
   if (!Array.isArray(data)) throw Error("Invalid series");
-  const rows: [string, number][] = [];
+  const rows: [string, number | null][] = [];
   const seen = new Set<string>();
   for (const r of data) {
     if (!Array.isArray(r) || r.length < 2) throw Error("Invalid observation");
@@ -56,14 +64,21 @@ export function numericRows(data: unknown): [string, number][] {
     if (!/^\d{4}(?:-Q[1-4]|-\d\d(?:-\d\d)?|[–/]\d{4})?$/.test(t) || seen.has(t))
       throw Error("Invalid period");
     seen.add(t);
-    if (r[1] === null || r[2] === "n") continue;
+    if (r[1] === null || r[2] === "n") {
+      if (includeMissing) rows.push([t, null]);
+      continue;
+    }
     if (typeof r[1] !== "number" || !Number.isFinite(r[1]))
       throw Error("Invalid value");
     rows.push([t, r[1]]);
   }
   return rows.sort((a, b) => a[0].localeCompare(b[0]));
 }
-export async function readEconomic(e: Entry, read: Reader): Promise<Datum> {
+export async function readEconomic(
+  e: Entry,
+  read: Reader,
+  includeMissing = false
+): Promise<Datum> {
   if (!economicEntry(e)) throw Error("Invalid indicator");
   const id = e.id.slice(3);
   let index = await read<Record<string, string>>(
@@ -97,7 +112,7 @@ export async function readEconomic(e: Entry, read: Reader): Promise<Datum> {
     ...e,
     title: series.n,
     unit: series.u,
-    rows: numericRows(series.y),
+    rows: numericRows(series.y, includeMissing),
     source:
       "https://p1-memoria-economica-portugal.pav-1969.chatgpt.site/" +
       (id.startsWith("rmmg-")

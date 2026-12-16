@@ -1278,10 +1278,10 @@ export async function readFederated(entry: Entry, p: Plan): Promise<Datum> {
     return readAdmissions(entry, p, json, bytes);
   }
   if (entry.project === "atlas-demografico" && entry.id.startsWith("ine-"))
-    return readDemographic(entry, json);
+    return readDemographic(entry, json, !!p.window);
   if (securityEntry(entry))
     return readSecurity(entry, p, json, origin(entry.project));
-  if (economicEntry(entry)) return readEconomic(entry, json);
+  if (economicEntry(entry)) return readEconomic(entry, json, !!p.window);
   if (statisticalEntry(entry)) {
     try {
       return await readStatistics(entry, p, json);
