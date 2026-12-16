@@ -1,3 +1,4 @@
+import { portion } from "./modelo";
 import type { Cell, Column, Entry, Plan } from "./modelo";
 type Reader = <T>(slug: string, path: string, timeout?: number) => Promise<T>;
 type Data = { rows: Cell[][]; source: string; note: string };
@@ -395,10 +396,14 @@ export function documents(read: Reader, origin: (slug: string) => string) {
               ].map(label),
             }));
         const rows: Cell[][] = [];
-        const years = Array.from(new Set(a.map((t) => t.year))).filter(
-          (y) =>
-            (!p.from || y >= p.from.slice(0, 4)) &&
-            (!p.to || y <= p.to.slice(0, 4))
+        const years = portion(
+          p,
+          Array.from(new Set(a.map((t) => t.year))).filter(
+            (y) =>
+              (!p.from || y >= p.from.slice(0, 4)) &&
+              (!p.to || y <= p.to.slice(0, 4))
+          ),
+          1
         );
         for (let j = 0; j < years.length; j += 4) {
           const files = await Promise.all(

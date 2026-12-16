@@ -1,3 +1,4 @@
+import { portion } from "./modelo";
 import { fold, type Datum, type Entry, type Plan } from "./modelo";
 import { numericRows } from "./prioritarios";
 
@@ -159,7 +160,7 @@ export async function readStatistics(
       await read<Variant[]>(slug, "/dados/var-" + id + ".json"),
       p
     );
-    const blocks = Array.from(new Set(variants.map((v) => v.b)));
+    const blocks = portion(p, Array.from(new Set(variants.map((v) => v.b))), 6);
     // Fetch bounded batches in source order. Never return only a prefix of
     // the requested variants, even if a later file is missing or invalid.
     const batchSize = 6;

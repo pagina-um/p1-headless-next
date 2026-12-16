@@ -1,5 +1,12 @@
 import { socialBook } from "./imigracao";
-import { fold, type Cell, type Column, type Entry, type Plan } from "./modelo";
+import {
+  portion,
+  fold,
+  type Cell,
+  type Column,
+  type Entry,
+  type Plan,
+} from "./modelo";
 
 import { createHash } from "node:crypto";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
@@ -83,7 +90,15 @@ function selected(p: Plan, s: string) {
   return (!p.from || s >= p.from) && (!p.to || s <= p.to + "\uffff");
 }
 function yearList(p: Plan, all: number[], max: number) {
-  const years = all.filter((y) => selected(p, String(y)));
+  const years = portion(
+    p,
+    all.filter((y) => selected(p, String(y))),
+    1
+  );
+  if (p.window && years.length) {
+    p.window.label = String(years[0]);
+    return years;
+  }
   if (
     !years.length ||
     years.length > max ||
@@ -174,7 +189,13 @@ export function archives({ json, bytes, origin }: Input) {
               v.rows === m.batches[i] && v.path === "/dados/i" + i + ".bin"
           )
       );
-      for (const b of blocks) {
+      for (const b of portion(
+        p,
+        blocks.filter(
+          (b) => (!p.from || p.from <= b.last) && (!p.to || p.to >= b.first)
+        ),
+        4
+      )) {
         if (
           (p.to && p.to.slice(0, 4) < b.first) ||
           (p.from && p.from.slice(0, 4) > b.last)
@@ -488,11 +509,15 @@ export function archives({ json, bytes, origin }: Input) {
           series: { label: string; group: string; values: (number | null)[] }[];
         };
       }>(slug, "/api/edicao");
-      if (!p.filters.some((f) => f.column === 0))
+      if (!p.window && !p.filters.some((f) => f.column === 0))
         throw new ArchiveScope(
           "Indica o nome da série ou território publicado no Atlas da Mortalidade."
         );
-      const series = d.series.filter((s) => matches(p, 0, s.label));
+      const series = portion(
+        p,
+        d.series.filter((s) => matches(p, 0, s.label)),
+        5
+      );
       if (!series.length || series.length > 5)
         throw new ArchiveScope("Indica uma série de mortalidade inequívoca.");
       const rows: Cell[][] = [];
@@ -877,7 +902,7 @@ export function archives({ json, bytes, origin }: Input) {
         catalog: string;
         partitions: number;
       }>(slug, "/data/manifest.json");
-      const [y] = yearList(p, m.years, 1);
+      const [y] = p.window ? [] : yearList(p, m.years, 1);
       const read = async (name: string) => {
         check(/^(catalogo|q-[a-z0-9-]+)-[a-f0-9]{14}\.bin$/.test(name));
         const b = await bytes(slug, "/data/" + name);
@@ -910,12 +935,16 @@ export function archives({ json, bytes, origin }: Input) {
           limits.set(field, ids);
         }
       }
-      const parts = c.shards.filter(
-        (s) =>
-          s.year === y &&
-          Array.from(limits).every(
-            ([f, ids]) => !s.dims[f] || s.dims[f].some((id) => ids.has(id))
-          )
+      const parts = portion(
+        p,
+        c.shards.filter(
+          (s) =>
+            (p.window ? selected(p, String(s.year)) : s.year === y) &&
+            Array.from(limits).every(
+              ([f, ids]) => !s.dims[f] || s.dims[f].some((id) => ids.has(id))
+            )
+        ),
+        1
       );
       if (parts.length > 14)
         throw new ArchiveScope(
@@ -926,7 +955,7 @@ export function archives({ json, bytes, origin }: Input) {
         const data = await read(s.path);
         inspectLedger(data, s.n, (raw) => {
           check(
-            raw.yr === y &&
+            raw.yr === s.year &&
               (raw.value === null || Number.isSafeInteger(raw.value))
           );
           for (const [field, ids] of Array.from(limits))
@@ -939,7 +968,7 @@ export function archives({ json, bytes, origin }: Input) {
           check(dims.every((v) => typeof v === "string"));
           rows.push([
             dims[0],
-            String(y),
+            String(s.year),
             raw.value == null ? null : Number(raw.value) / 100,
             ...dims.slice(1),
             c.entities[Number(raw.entity)]?.code ?? null,
@@ -1350,12 +1379,13 @@ export function archives({ json, bytes, origin }: Input) {
             .filter((part) => index.parts[c.id]?.includes(part))
             .map((part) => ({ c, part }))
         );
-      if (!parts.length || parts.length > 5)
+      const batch = portion(p, parts, 1);
+      if (!batch.length || batch.length > 5)
         throw new ArchiveScope(
           "Indica uma competição e uma época com fichas de jogo publicadas."
         );
       const rows: Cell[][] = [];
-      for (const { c, part } of parts) {
+      for (const { c, part } of batch) {
         check(/^[a-f0-9]{14}$/.test(c.id) && Number.isSafeInteger(part));
         const key = c.id + "-" + part + ".pack";
         const [games, sheets] = await Promise.all([
