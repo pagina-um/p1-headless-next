@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Cell, Datum } from "../perguntas/modelo";
 import { purchaseData, SourceScope } from "../perguntas/federados";
-import { contracts, type Query } from "./tipos";
+import { contracts, contractSheet, fields, type Query } from "./tipos";
 const parties = z.array(z.tuple([z.string(), z.string()]));
 const item = z.object({
   id: z.number().int().positive(),
@@ -51,7 +51,84 @@ export function readContracts(raw: unknown) {
   ]);
   return { rows, more: d.more };
 }
-export async function list(q: Query): Promise<{ data: Datum; more: boolean }> {
+
+const dossier = item.extend({
+  d: z.array(z.unknown()).min(20),
+  history: z.array(z.object({ stamp: z.string() })),
+});
+const version = z.string().regex(/^[a-f0-9]{64}$/);
+const edition = z.object({
+  version,
+  recordCount: z.number().int().positive(),
+  dataCutoff: z.string(),
+  validationPassed: z.literal(true),
+});
+const block = z.object({
+  version,
+  part: z.number().int().nonnegative(),
+  parts: z.number().int().positive(),
+  total: z.number().int().positive(),
+  cut: z.string(),
+  rows: z.array(dossier).max(6000),
+  more: z.boolean(),
+});
+function append(row: Cell[], d: z.infer<typeof dossier>) {
+  if (String(d.id) !== row[0]) throw Error("BASE detail mismatch");
+  fields.forEach((_, i) => {
+    const v = i === 20 ? d.history.map((r) => r.stamp) : d.d[i];
+    row.push(
+      v == null || v === ""
+        ? null
+        : i === 6 || i === 7
+          ? euro(z.number().int().parse(v))
+          : Array.isArray(v)
+            ? v.length
+              ? JSON.stringify(v)
+              : null
+            : String(v)
+    );
+  });
+}
+export function archive(raw: unknown, manifest: unknown, part: number) {
+  const a = block.parse(raw),
+    m = edition.parse(manifest);
+  if (
+    m.version !== a.version ||
+    a.total !== m.recordCount ||
+    a.cut !== m.dataCutoff ||
+    a.part !== part ||
+    part >= a.parts ||
+    a.more !== part + 1 < a.parts
+  )
+    throw Error("BASE edition changed");
+  const { rows, more } = readContracts(a);
+  rows.forEach((r, i) => append(r, a.rows[i]));
+  const data: Datum = {
+    ...contractSheet,
+    rows,
+    source: path + "/data/registos?version=" + m.version + "&part=" + part,
+    note:
+      "Edição de " +
+      a.cut +
+      " · " +
+      a.total.toLocaleString("pt-PT") +
+      " contratos publicados no conjunto da edição. Cada linha aparece no bloco da sua última versão. Os consórcios podem ter mais de um NIPC.",
+  };
+  return { data, more, parts: a.parts };
+}
+export async function list(
+  q: Query
+): Promise<{ data: Datum; more: boolean; parts?: number }> {
+  if (!q.native) {
+    const m = edition.parse(await purchaseData("/datapolis-manifest.json"));
+    return archive(
+      await purchaseData(
+        "/data/registos?version=" + m.version + "&part=" + q.part
+      ),
+      m,
+      q.part
+    );
+  }
   const size = 1000,
     offset = q.part * size;
   if (offset > 5000000)
@@ -78,64 +155,11 @@ export async function list(q: Query): Promise<{ data: Datum; more: boolean }> {
   };
   if (/^\d{1,8}$/.test(q.native) && rows.length === 1) {
     const detail = "/data/item?id=" + rows[0][0];
-    const d = item
-      .extend({
-        d: z.array(z.unknown()).min(20),
-        history: z.array(z.object({ stamp: z.string() })),
-      })
-      .parse(await purchaseData(detail));
-    if (String(d.id) !== rows[0][0]) throw Error("BASE detail mismatch");
+
+    const d = dossier.parse(await purchaseData(detail));
     data.source = path + detail;
-    data.columns = [...contracts.columns!];
-    const fields = [
-      "Tipo",
-      "Descrição",
-      "Código de procedimento",
-      "Anúncio",
-      "Prazo de execução",
-      "Fundamentação",
-      "Preço base",
-      "Preço efectivo declarado",
-      "Estado",
-      "Documento",
-      "Alterações",
-      "Propostas por lote",
-      "Decisão de adjudicação",
-      "Fecho",
-      "Regime",
-      "Observações",
-      "Descrição CPV",
-      "Acordo-quadro",
-      "Alterações de prazo",
-      "Alterações de preço",
-      "Histórico",
-    ];
-    fields.forEach((name, i) => {
-      const v = i === 20 ? d.history.map((r) => r.stamp) : d.d[i],
-        money = i === 6 || i === 7;
-      data.columns!.push([
-        name,
-        money
-          ? "number"
-          : i === 9
-            ? "link"
-            : i === 12 || i === 13
-              ? "date"
-              : "text",
-        money ? "€" : "",
-      ]);
-      rows[0].push(
-        v == null || v === ""
-          ? null
-          : money
-            ? euro(z.number().int().parse(v))
-            : Array.isArray(v)
-              ? v.length
-                ? JSON.stringify(v)
-                : null
-              : String(v)
-      );
-    });
+    data.columns = contractSheet.columns;
+    append(rows[0], d);
   }
   return { data, more };
 }

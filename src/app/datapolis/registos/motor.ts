@@ -131,7 +131,7 @@ export async function collect(c: Catalogue, e: Entry, q: Query): Promise<Data> {
     note: d.note,
     columns: cs,
     part: q.part,
-    parts: base ? undefined : (w.total ?? 1),
+    parts: base ? purchase?.parts : (w.total ?? 1),
     more: purchase?.more ?? q.part + 1 < (w.total ?? 1),
     scope: w.label || q.year || "",
     read: d.rows.length,

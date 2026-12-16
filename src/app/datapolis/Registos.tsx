@@ -4,6 +4,8 @@ import { num, type Project, type Entry } from "./perguntas/modelo";
 import {
   columns,
   contracts,
+  withDetails,
+  contractSheet,
   matchModes,
   type Batch,
   type Filter,
@@ -101,7 +103,15 @@ function Selector({
     };
   }, [term, project, page]);
   const entry = options?.entries.find((e) => e.id === q.id);
-  const cs = entry ? columns(entry) : [];
+  const cs = entry
+    ? columns(
+        entry.id === contracts.id
+          ? withDetails(q.native)
+            ? contractSheet
+            : contracts
+          : entry
+      )
+    : [];
   function update(values: Partial<Query>) {
     change({ ...q, part: 0, ...values });
   }
@@ -198,11 +208,18 @@ function Selector({
                 className={field}
                 value={q.native}
                 maxLength={160}
-                onChange={(e) => update({ native: e.target.value })}
+                onChange={(e) =>
+                  update({
+                    native: e.target.value,
+                    filters: q.filters.filter((f) => f.column < 15),
+                    keys: q.keys.filter((i) => i < 15),
+                  })
+                }
               />
               <span className="text-xs">
-                O número de contrato abre a ficha detalhada. O filtro é enviado
-                a O Estado Compra.
+                Em branco, pode consultar as 36 colunas por bloco. Um número de
+                contrato abre a ficha. Um NIPC ou texto pesquisa a lista
+                resumida de 15 colunas na fonte O Estado Compra.
               </span>
             </label>
           )}
@@ -367,8 +384,15 @@ function Table({ data }: { data: Result }) {
   return (
     <div className="my-4 space-y-3" aria-live="polite">
       <h3 className="font-serif text-xl font-bold">
-        {num(data.total)} {join ? "pares de registos" : "registos"} nas partes
-        consultadas
+        {num(data.total)}{" "}
+        {join
+          ? data.total === 1
+            ? "par de registos"
+            : "pares de registos"
+          : data.total === 1
+            ? "registo"
+            : "registos"}{" "}
+        nas partes consultadas
       </h3>
       {data.sources.map((s, i) => (
         <div key={i} className="break-words border-l-2 border-stone-500 pl-3">
@@ -378,7 +402,8 @@ function Table({ data }: { data: Result }) {
           <p>
             Parte {s.part + 1}
             {s.parts ? " de " + s.parts : ""} {s.scope && " · " + s.scope} ·{" "}
-            {num(s.read)} linhas lidas · {num(s.found)} após os filtros
+            {num(s.read)} {s.read === 1 ? "linha lida" : "linhas lidas"} ·{" "}
+            {num(s.found)} após os filtros
             {join &&
               " · " +
                 num(s.matched) +
@@ -670,6 +695,18 @@ export function Registos() {
     [preset, choose] = useState(0),
     [mode, change] = useState<"search" | "tables">("tables");
   const controller = useRef<AbortController | null>(null);
+  const area = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const reveal = () => {
+      if (window.location.hash === "#registos" && area.current) {
+        area.current.open = true;
+        toggle(true);
+      }
+    };
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const ac = new AbortController();
@@ -730,8 +767,12 @@ export function Registos() {
   return (
     <details
       id="registos"
+      ref={area}
       className="my-4 border-y-2 border-stone-900 py-4 text-sm text-stone-900"
-      onToggle={(e) => toggle(e.currentTarget.open)}
+      onToggle={(e) => {
+        toggle(e.currentTarget.open);
+        if (!e.currentTarget.open) wait(false);
+      }}
     >
       <summary className="cursor-pointer font-serif text-xl font-bold">
         Pesquisar e cruzar registos

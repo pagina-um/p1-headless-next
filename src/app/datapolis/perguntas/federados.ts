@@ -107,7 +107,11 @@ async function bytes(
     : b;
 }
 export async function purchaseData(path: string): Promise<unknown> {
-  if (!/^\/data\/(?:list|item)\?/.test(path)) throw Error("Invalid route");
+  if (
+    path !== "/datapolis-manifest.json" &&
+    !/^\/data\/(?:list|item|registos)\?/.test(path)
+  )
+    throw Error("Invalid route");
   return json("o-estado-compra", path, 22000);
 }
 const batchStore = new AsyncLocalStorage<Map<string, unknown>>();
