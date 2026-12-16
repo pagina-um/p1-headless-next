@@ -6,7 +6,7 @@ Use the same isolated Node 24 setup and private stdin credentials as Central, wi
 
 ```
 36d43de50fd33d76897e14a08a4d567810e4e98370be9305343a957c5384e111  scripts/datapolis/radar.mjs
-1393fc841ac8cd32f2b70ba5d0ed06438a47745d151682722be84bc8f95a86f7  src/app/admin/datapolis/catalogo.ts
+0801a9a3d1fd16e9812c738a87513f52cff14f17db0ca5e48062e9267ae1f66f  src/app/admin/datapolis/catalogo.ts
 ea5ec0538c5e30980f2797a5806e7fd07502eb4db7cb97ffe281b3dca32c6f56  src/app/admin/datapolis/estado.ts
 af6f53443c7d744a73c7beed041819190828761bba67cbe852de14ddc3332752  src/app/admin/datapolis/radar/modelo.ts
 08e3254c7494db1268b7debe8d1015fb6ba8b43ace99ffccf9aa57164f96aa5d  src/app/admin/datapolis/radar/motor.ts

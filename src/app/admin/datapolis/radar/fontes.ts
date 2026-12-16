@@ -103,6 +103,20 @@ export async function inspect(
     add(label, Array.from(totals.entries()), unit);
   };
   switch (slug) {
+    case "empresas-em-rede": {
+      const data = await get<{
+        events: { date: string; title: string; subject: string; reference: string; url: string }[];
+      }>("/dados/actos.json");
+      feed.scope = "Actos societários documentados · cobertura parcial";
+      feed.partial = true;
+      feed.events = data.events.map((e) => ({
+        date: e.date,
+        title: e.subject + " · " + e.title,
+        detail: e.reference,
+        url: e.url,
+      }));
+      break;
+    }
     case "casos-de-politica":
       feed.scope = "Actos processuais datados";
       break;

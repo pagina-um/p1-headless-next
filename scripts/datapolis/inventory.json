@@ -231,6 +231,18 @@
         "contratos",
         "modificacoes"
       ]
+    },
+    "empresas-em-rede": {
+      "migration": "existing-routine",
+      "source": "Ministério da Justiça · Actos societários e IMPIC · O Estado Compra",
+      "editionUrl": "https://empresas-em-rede.pav-1969.chatgpt.site/",
+      "manifestUrl": "https://empresas-em-rede.pav-1969.chatgpt.site/datapolis-manifest.json",
+      "editionEvidenceUrl": "https://empresas-em-rede.pav-1969.chatgpt.site/datapolis-edicao.json",
+      "editionPayloadPath": "dados/indice.json",
+      "requiredSources": [
+        "ministerio-justica",
+        "estado-compra"
+      ]
     }
   }
 }

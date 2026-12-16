@@ -367,6 +367,19 @@ export const PROJECTOS: Projecto[] = [
     credits: "PÁGINA UM",
   },
   {
+    slug: "empresas-em-rede",
+    seccao: "economia-financas",
+    title: "Empresas em Rede",
+    kicker: "Quem são os sócios, quem gere e quem contrata com o Estado.",
+    description:
+      "Pesquise empresas por NIPC ou nome, consulte os actos societários documentados e explore as ligações a sócios, gerentes e entidades públicas. A cobertura do registo comercial é parcial.",
+    icon: "users",
+    color: "#007C75",
+    colorDark: "#0D2B4A",
+    publishedAt: "2026-12-16",
+    credits: "PÁGINA UM",
+  },
+  {
     slug: "natal-em-contas",
     seccao: "economia-financas",
     routeBase: "/projectos",

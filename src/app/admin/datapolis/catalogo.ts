@@ -92,6 +92,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     time: "09h59",
     probe: "https://o-estado-compra.pav-1969.chatgpt.site/dados/indice.json",
   },
+  "empresas-em-rede": {
+    time: "11h30",
+    probe: "https://empresas-em-rede.pav-1969.chatgpt.site/dados/indice.json",
+  },
   "natal-em-contas": {
     time: "21h59",
     probe: "https://paginaum.pt/projectos/natal-em-contas/edicao-publica",
