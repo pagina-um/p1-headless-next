@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 const root = new URL("../../", import.meta.url);
 function parseRegistry(input){
@@ -31,20 +32,21 @@ function closeDay(instant){
  throw Error("Closing run outside the 23:00–04:59 attribution window; inspect manually.");
 }
 
-function validInstant(x){return typeof x==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?(?:Z|[+-]\d\d:\d\d)$/.test(x)&&Number.isFinite(Date.parse(x));}
+function validInstant(x){return typeof x==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d)$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x.slice(0,10)+"T00:00:00Z").toISOString().slice(0,10)===x.slice(0,10);}
 
-function validateManifest(m,slug,day,now){
+function validateManifest(m,slug,day,now,required=[]){
  const errors=[];
  if(!m||typeof m!=="object"||m.schemaVersion!==1||m.slug!==slug)return {state:"invalid-manifest",errors:["schema-or-slug"]};
  if(typeof m.version!=="string"||!/^[A-Za-z0-9._-]{1,128}$/.test(m.version))errors.push("version");
  if(typeof m.sha256!=="string"||!/^[a-f0-9]{64}$/.test(m.sha256))errors.push("sha256");
- if(!Number.isSafeInteger(m.recordCount)||m.recordCount<0)errors.push("record-count");
+ if(!Number.isSafeInteger(m.recordCount)||m.recordCount<=0)errors.push("record-count");
  if(typeof m.dataCutoff!=="string"||!/^\d{4}-\d\d-\d\d$/.test(m.dataCutoff)||!Number.isFinite(Date.parse(m.dataCutoff))||new Date(m.dataCutoff).toISOString().slice(0,10)!==m.dataCutoff||m.dataCutoff>day)errors.push("cutoff");
  for(const k of ["sourceCheckedAt","publishedAt","validatedAt"])if(!validInstant(m[k])||Date.parse(m[k])>now)errors.push(k);
  if(m.validationPassed!==true)errors.push("validation");
  if(!["changed","unchanged"].includes(m.sourceResult))errors.push("source-result");
  if(!Array.isArray(m.sources)||!m.sources.length||m.sources.some(s=>!s||typeof s.id!=="string"||!s.id||!validInstant(s.checkedAt)||Date.parse(s.checkedAt)>now||!["ok","unavailable"].includes(s.status))||new Set(m.sources.map(s=>s.id)).size!==m.sources.length)errors.push("sources");
  if(errors.length)return {state:"invalid-manifest",errors};
+ if(required.some(id=>!m.sources.some(s=>s.id===id)))return {state:"blocked-source",errors:["incomplete-source-list"]};
  if(m.sources.some(s=>s.status!=="ok"))return {state:"blocked-source",errors:[]};
  if(lisbonDay(m.sourceCheckedAt)!==day||m.sources.some(s=>lisbonDay(s.checkedAt)!==day))return {state:"stale-source-check",errors:[]};
  if(m.sources.some(s=>Date.parse(s.checkedAt)>Date.parse(m.sourceCheckedAt)))return {state:"invalid-manifest",errors:["source-order"]};
@@ -63,6 +65,24 @@ function validateEditionEvidence(value,slug,now){
  return valid?{state:"edition-evidence-observed",editionDate:value.editionDate,recordCount:value.recordCount,version:value.version}:{state:"invalid-edition-evidence"};
 }
 
+function corresponds(m,e,sha){
+ return !!e && e.editionEvidenceVersion===1 && e.slug===m.slug &&
+  e.version===m.version && e.recordCount===m.recordCount && e.sha256===m.sha256 &&
+  e.editionDate===m.dataCutoff && sha===m.sha256;
+}
+
+async function verifyReceipt(m,config){
+ const url=new URL(config.editionPayloadPath.replace("{version}",encodeURIComponent(m.version)),config.editionUrl);
+ if(url.origin!==safeURL(config.editionUrl).origin) return "unsafe-url";
+ const evidence=await probe(config.editionEvidenceUrl,true);
+ if(!evidence.ok)return "edition-evidence-unreachable";
+ const payload=await probe(url,"digest");
+ if(!payload.ok)return "edition-payload-unreachable";
+ if(!corresponds(m,evidence.value,payload.value))return "edition-mismatch";
+ const repeat=await probe(config.manifestUrl,true);
+ return repeat.ok&&JSON.stringify(m)===JSON.stringify(repeat.value)?"matched":"edition-changed-during-readback";
+}
+
 function selfTest(projects,inventory){
  let n=0;const eq=(a,b)=>{if(a!==b)throw Error("Self-test failed: "+a+" != "+b);n++;};
  const now=Date.parse("2026-07-14T22:59:00Z"),day="2026-07-14";
@@ -71,6 +91,21 @@ function selfTest(projects,inventory){
  eq(lisbonDay("2026-07-14T23:00:00Z"),"2026-07-15");
  eq(lisbonDay("2026-12-14T23:00:00Z"),"2026-12-14");
  eq(state(m),"manifest-reports-published");
+ const native={editionEvidenceVersion:1,slug:m.slug,sha256:m.sha256,version:m.version,recordCount:m.recordCount,editionDate:m.dataCutoff};
+ eq(corresponds(m,native,m.sha256),true);
+ eq(corresponds(m,native,"e".repeat(64)),false);
+ for(const key of Object.keys(native))eq(corresponds(m,{...native,[key]:null},m.sha256),false);
+ eq(state({...m,sourceCheckedAt:"2026-07-14T10:00:00.123456+00:00"}),"manifest-reports-published");
+ eq(state({...m,sourceCheckedAt:"2026-07-14T10:00:00.1234567Z"}),"invalid-manifest");
+ eq(state({...m,recordCount:0}),"invalid-manifest");
+ eq(validateManifest(m,m.slug,day,now,["source","absent"]).state,"blocked-source");
+ eq(validInstant("2026-02-31T02:00:00Z"),false);
+ for(const config of Object.values(inventory.projects).filter(x=>x.manifestUrl)){
+  eq(config.requiredSources?.length>0,true);
+  eq(safeURL(config.editionEvidenceUrl).origin,safeURL(config.manifestUrl).origin);
+  eq(safeURL(config.editionUrl).origin,safeURL(config.manifestUrl).origin);
+  eq(typeof config.editionPayloadPath,"string");
+ }
  eq(state({...m,sourceResult:"unchanged",publishedAt:"2026-07-13T10:00:00Z",validatedAt:"2026-07-13T09:00:00Z"}),"manifest-reports-unchanged");
  eq(state({...m,recordCount:-1}),"invalid-manifest");
  eq(state({...m,slug:"wrong"}),"invalid-manifest");
@@ -126,8 +161,10 @@ async function probe(url,json=false){
    const reader=response.body?.getReader();
    if(!reader)return {ok:false,reason:"empty"};
    let size=0;const chunks=[];
-   try{while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>262144){await reader.cancel();return {ok:false,reason:"oversize"};}chunks.push(Buffer.from(value));}}
+   const hash=json==="digest"?createHash("sha256"):null;
+   try{while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>(hash?8*1024*1024:262144)){await reader.cancel();return {ok:false,reason:"oversize"};}if(hash)hash.update(value);else chunks.push(Buffer.from(value));}}
    finally{reader.releaseLock();}
+   if(hash)return {ok:true,value:hash.digest("hex")};
    return {ok:true,value:JSON.parse(Buffer.concat(chunks).toString("utf8"))};
   }catch{if(attempt===0){await new Promise(r=>setTimeout(r,1500));continue;}return {ok:false,reason:"network-or-json-error"};}
  }
@@ -157,8 +194,11 @@ async function inspect(project,config,day){
  }
  const manifest=await probe(config.manifestUrl,true);
  if(!manifest.ok){out.state="manifest-unreachable";out.reason=manifest.reason;return out;}
- const result=validateManifest(manifest.value,project.slug,day,Date.now());out.state=result.state;out.errors=result.errors;
- if(out.state.startsWith("manifest-reports-")){out.version=manifest.value.version;out.recordCount=manifest.value.recordCount;out.dataCutoff=manifest.value.dataCutoff;out.publishedAt=manifest.value.publishedAt;}
+ const result=validateManifest(manifest.value,project.slug,day,Date.now(),config.requiredSources);out.state=result.state;out.errors=result.errors;
+ if(out.state.startsWith("manifest-reports-")){
+  out.readback=await verifyReceipt(manifest.value,config);
+  if(out.readback!=="matched"){out.state=out.readback;return out;}
+  out.version=manifest.value.version;out.recordCount=manifest.value.recordCount;out.dataCutoff=manifest.value.dataCutoff;out.publishedAt=manifest.value.publishedAt;}
  if(!route.ok||out.edition&&out.edition!=="reachable"){out.reportedState=out.state;out.state="public-route-unverified";}
  return out;
 }
