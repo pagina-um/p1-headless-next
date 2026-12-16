@@ -208,5 +208,12 @@
     "url": "https://o-estado-compra.pav-1969.chatgpt.site/#tab=metodo",
     "period": "Série desde 2012. A cobertura de 2008 a 2011 é parcial.",
     "reference": null
+  },
+  "empresas-em-rede": {
+    "source": "Ministério da Justiça, Portal BASE e fontes identificadas nas fichas",
+    "method": "Cada sociedade é identificada pelo NIPC. Os actos comprovam vínculos na data documentada. Cada contrato conta uma vez no total do grupo, mesmo com vários fornecedores.",
+    "url": "https://empresas-em-rede.pav-1969.chatgpt.site/#metodologia",
+    "period": "Cobertura parcial e cumulativa. As lacunas de informação não equivalem a zero.",
+    "reference": null
   }
 }

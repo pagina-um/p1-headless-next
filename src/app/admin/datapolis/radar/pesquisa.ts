@@ -248,6 +248,7 @@ export function discover(
           "atlas-associacoes-ambiente",
           "cinema-portugues-em-contas",
           "sad-em-contas",
+          "empresas-em-rede",
         ].includes(slug)
       ) {
         type News = {

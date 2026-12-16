@@ -289,6 +289,14 @@ export function questionPlan(
   const q = withoutDates(question);
   if (!q || d.years.length > 2) return;
   const safe = (p: Plan) => target(c, p);
+  if (!d.years.length && /^(?:quantos|lista os) actos societarios (?:no|do) empresas em rede$/.test(q))
+    return safe(plan("empresas-em-rede", "publico-actos", d, q.startsWith("quantos") ? "contar" : "listar"));
+  if (!d.years.length && /^quantas (?:empresas|sociedades) (?:no|do) empresas em rede$/.test(q))
+    return safe(plan("empresas-em-rede", "publico-empresas", d, "contar"));
+  const company = q.match(/^(?:quem sao os socios e gerentes|quais os actos societarios) (?:do )?(?:nipc )?(5[0-9]{8})$/);
+  if (company && !d.years.length)
+    return safe(plan("empresas-em-rede", q.startsWith("quem") ? "publico-pessoas" : "publico-actos", d, "listar", 0, [ft(0, company[1])]));
+
   if (
     /\b(?:estado compra|portal base|contratos publicos|contratacao publica)\b/.test(
       q
