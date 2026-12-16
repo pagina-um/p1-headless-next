@@ -5,7 +5,7 @@ import {
   type Plan,
 } from "../perguntas/modelo";
 import { combine, type Data } from "./motor";
-import { readContracts } from "./base";
+import { archive, readContracts } from "./base";
 import { POST } from "./route";
 const book = { date: "2026-12-16", edition: "test" };
 const party: Column = ["NIF do beneficiário", "text", ""];
@@ -134,4 +134,68 @@ test("origin and malformed input are rejected before source access", async () =>
     );
   expect((await send("https://example.org")).status).toBe(403);
   expect((await send("https://paginaum.pt")).status).toBe(400);
+});
+test("active BASE partitions bind every detail to its own record and reject stale editions", () => {
+  const m = {
+    version: "a".repeat(64),
+    recordCount: 2,
+    dataCutoff: "2026-12-16",
+    validationPassed: true,
+  };
+  const block = {
+    version: m.version,
+    part: 0,
+    parts: 2,
+    total: 2,
+    cut: m.dataCutoff,
+    more: true,
+    rows: [
+      {
+        id: 12,
+        pub: m.dataCutoff,
+        sig: "",
+        title: "A",
+        amt: 612000,
+        proc: "A",
+        method: "A",
+        mods: 0,
+        geo: "",
+        cpv: "",
+        s: "[]",
+        b: "[]",
+        d: [
+          "tipo",
+          "descrição",
+          "",
+          "",
+          "",
+          "",
+          8800,
+          null,
+          "",
+          "",
+          [],
+          [],
+          "",
+          "",
+          "",
+          "observação",
+          [],
+          "",
+          "",
+          "",
+        ],
+        history: [{ stamp: "2026-09-10" }],
+      },
+    ],
+  };
+  const { data, more } = archive(block, m, 0);
+  expect(more).toBe(true);
+  expect(data.rows[0]).toHaveLength(36);
+  expect(data.columns).toHaveLength(36);
+  expect(data.rows[0][21]).toBe(88);
+  expect(data.rows[0][22]).toBeNull();
+  expect(data.rows[0][30]).toBe("observação");
+  expect(() => archive(block, { ...m, version: "b".repeat(64) }, 0)).toThrow();
+  expect(() => archive({ ...block, more: false }, m, 0)).toThrow();
 });

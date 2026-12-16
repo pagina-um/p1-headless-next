@@ -32,6 +32,51 @@ export const contracts: Entry = {
     ["Ficha", "link", ""],
   ],
 };
+export const fields = [
+  "Tipo",
+  "Descrição",
+  "Código de procedimento",
+  "Anúncio",
+  "Prazo de execução",
+  "Fundamentação",
+  "Preço base",
+  "Preço efectivo declarado",
+  "Estado",
+  "Documento",
+  "Alterações",
+  "Propostas por lote",
+  "Decisão de adjudicação",
+  "Fecho",
+  "Regime",
+  "Observações",
+  "Descrição CPV",
+  "Acordo-quadro",
+  "Alterações de prazo",
+  "Alterações de preço",
+  "Histórico",
+];
+
+export const detailColumns: Column[] = fields.map((name, i) => {
+  const money = i === 6 || i === 7;
+  return [
+    name,
+    money
+      ? "number"
+      : i === 9
+        ? "link"
+        : i === 12 || i === 13
+          ? "date"
+          : "text",
+    money ? "€" : "",
+  ];
+});
+export const contractSheet: Entry = {
+  ...contracts,
+  columns: [...contracts.columns!, ...detailColumns],
+};
+export function withDetails(native: string) {
+  return !native.trim() || /^\d{1,8}$/.test(native.trim());
+}
 export const matchModes = {
   contains: "Contém",
   equal: "Igual a",
