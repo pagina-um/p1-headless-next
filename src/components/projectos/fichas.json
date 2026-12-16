@@ -201,5 +201,12 @@
     "url": "https://ica-ip.pt/pt/downloads/exibicao-e-distribuicao/",
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
     "reference": "2026-09-10"
+  },
+  "o-estado-compra": {
+    "source": "IMPIC · Portal BASE",
+    "method": "Cada contrato conta uma vez. Os preços contratuais são valores nominais e podem diferir dos pagamentos efectivos. A série anual usa a data de publicação.",
+    "url": "https://o-estado-compra.pav-1969.chatgpt.site/#tab=metodo",
+    "period": "Série desde 2012. A cobertura de 2008 a 2011 é parcial.",
+    "reference": null
   }
 }

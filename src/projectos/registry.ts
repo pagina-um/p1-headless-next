@@ -354,6 +354,19 @@ export const PROJECTOS: Projecto[] = [
     credits: "PÁGINA UM",
   },
   {
+    slug: "o-estado-compra",
+    seccao: "economia-financas",
+    title: "O Estado Compra",
+    kicker: "Quem compra, a quem compra, quanto paga e como contrata.",
+    description:
+      "Pesquise os contratos publicados no Portal BASE por entidade, fornecedor, concelho ou procedimento. Compare os montantes e consulte as modificações e os documentos de origem.",
+    icon: "landmark",
+    color: "#1656A6",
+    colorDark: "#123951",
+    publishedAt: "2026-12-16",
+    credits: "PÁGINA UM",
+  },
+  {
     slug: "natal-em-contas",
     seccao: "economia-financas",
     routeBase: "/projectos",
