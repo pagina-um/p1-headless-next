@@ -11,13 +11,29 @@ export type Datum = {
   source: string;
   note: string;
   dynamic?: "demografia";
-  live?: "mortalidade" | "natal" | "casos" | "cada" | "erc" | "patrimonio" | "associacoes" | "federado";
+  live?:
+    | "mortalidade"
+    | "natal"
+    | "casos"
+    | "cada"
+    | "erc"
+    | "patrimonio"
+    | "associacoes"
+    | "federado";
   allowed?: (typeof operations)[number][];
   additive?: number[];
 };
 export type Entry = Pick<
   Datum,
-  "id" | "kind" | "title" | "unit" | "columns" | "terms" | "live" | "allowed" | "additive"
+  | "id"
+  | "kind"
+  | "title"
+  | "unit"
+  | "columns"
+  | "terms"
+  | "live"
+  | "allowed"
+  | "additive"
 > & {
   project: string;
   entities?: string;
@@ -42,6 +58,7 @@ export const operations = [
   "listar",
 ] as const;
 export type Plan = {
+  window?: { index: number; total?: number; label?: string };
   project: string;
   id: string;
   other: string;
@@ -85,7 +102,12 @@ export type Answer = {
   unit?: string;
   highlight?: string[];
   via?: "IA" | "directa";
-  suggestions?: Array<{project:string;id:string;title:string;projectTitle:string}>;
+  suggestions?: Array<{
+    project: string;
+    id: string;
+    title: string;
+    projectTitle: string;
+  }>;
 };
 export const fold = (s: string) =>
   s
@@ -100,3 +122,13 @@ export const value = (n: number, u?: string) =>
   num(n) + (u ? (u === "%" || u === "Percentagem" ? "%" : " " + u) : "");
 export const showDate = (s: string) =>
   s.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3/$2/$1");
+
+// Internal cursor, never supplied by a generated plan. Normal answers keep
+// their original all-or-error semantics and cannot count just one partition.
+export function portion<T>(p: Plan, items: T[], size: number): T[] {
+  const w = p.window;
+  if (!w) return items;
+  w.total = Math.max(1, Math.ceil(items.length / size));
+  if (w.index >= w.total) throw Error("Unknown source partition");
+  return items.slice(w.index * size, (w.index + 1) * size);
+}

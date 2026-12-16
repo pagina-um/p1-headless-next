@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { educationHealth } from "./educacao-saude";
 import { migration, socialBook } from "./imigracao";
 import { documents } from "./documentos";
@@ -32,6 +33,7 @@ import { purchases } from "./compras";
 import { catalog } from "../../admin/datapolis/catalogo";
 import { PROJECTOS, projectoHref } from "@/projectos/registry";
 import {
+  portion,
   fold,
   operations,
   type Catalogue,
@@ -104,13 +106,24 @@ async function bytes(
     ? gunzipSync(b, { maxOutputLength: max })
     : b;
 }
+export async function purchaseData(path: string): Promise<unknown> {
+  if (!/^\/data\/(?:list|item)\?/.test(path)) throw Error("Invalid route");
+  return json("o-estado-compra", path, 22000);
+}
+const batchStore = new AsyncLocalStorage<Map<string, unknown>>();
+export function withinBatch<T>(run: () => Promise<T>) {
+  return batchStore.run(new Map(), run);
+}
 async function json<T>(
   slug: string,
   path: string,
   timeout?: number
 ): Promise<T> {
+  const cache = batchStore.getStore();
+  const key = slug + "/" + path;
+  if (cache?.has(key)) return cache.get(key) as T;
   const raw = (await bytes(slug, path, timeout)).toString("utf8").trim();
-  return JSON.parse(
+  const parsed = JSON.parse(
     path === "/data.js"
       ? raw.replace(/^window\.SAD_DATA\s*=\s*/, "").replace(/;$/, "")
       : path === "/"
@@ -119,6 +132,8 @@ async function json<T>(
           )?.[1] ?? "")
         : raw
   );
+  if (cache && raw.length < 4000000 && cache.size < 6) cache.set(key, parsed);
+  return parsed;
 }
 const scope = (p: Plan, column: number) =>
   p.filters.filter((f) => f.column === column).map((f) => fold(f.value));
@@ -222,7 +237,7 @@ const adapters: Adapter[] = [
     ["listar", "contar", "maximo", "minimo", "somar", "ultimo"],
     async (p) => {
       const slug = "observatorio-das-urgencias";
-      needPeriod(p);
+      if (!p.window) needPeriod(p);
       const ed = await json<{ version: string }>(slug, "/data/current.json");
       assert(/^[a-f0-9]{20}$/.test(ed.version));
       const dir = "/data/v/" + ed.version + "/";
@@ -240,10 +255,14 @@ const adapters: Adapter[] = [
         ids.every((i) => i >= 0) &&
           core.months.every((m) => /^\d{4}-\d{2}$/.test(m))
       );
-      const months = core.months.filter(
-        (m) =>
-          (!p.from || m >= p.from.slice(0, 7)) &&
-          (!p.to || m <= p.to.slice(0, 7) + "\uffff")
+      const months = portion(
+        p,
+        core.months.filter(
+          (m) =>
+            (!p.from || m >= p.from.slice(0, 7)) &&
+            (!p.to || m <= p.to.slice(0, 7) + "\uffff")
+        ),
+        4
       );
       budget(months.length, 12);
       if (!months.length)
@@ -329,16 +348,20 @@ const adapters: Adapter[] = [
           comps: { id: string; n: string; y: [string, number][] }[];
         }>(slug, "/data/catalogo.pack");
       const comps = c.comps.filter((x) => matches(x.n, scope(p, 2)));
-      const selected = comps.flatMap((x) =>
-        x.y
-          .filter(
-            ([s]) =>
-              matches(s, scope(p, 3)) &&
-              (!p.from ||
-                Number(s.slice(0, 4)) + 1 >= Number(p.from.slice(0, 4))) &&
-              (!p.to || Number(s.slice(0, 4)) <= Number(p.to.slice(0, 4)))
-          )
-          .map(([season, part]) => ({ x, season, part }))
+      const selected = portion(
+        p,
+        comps.flatMap((x) =>
+          x.y
+            .filter(
+              ([s]) =>
+                matches(s, scope(p, 3)) &&
+                (!p.from ||
+                  Number(s.slice(0, 4)) + 1 >= Number(p.from.slice(0, 4))) &&
+                (!p.to || Number(s.slice(0, 4)) <= Number(p.to.slice(0, 4)))
+            )
+            .map(([season, part]) => ({ x, season, part }))
+        ),
+        8
       );
       budget(selected.length, 24);
       if (!selected.length)
@@ -362,34 +385,33 @@ const adapters: Adapter[] = [
             assert(d && Array.isArray(d.m) && Array.isArray(d.t));
             for (const r of d.m) {
               const [t, h, a, g1, g2] = r;
-              if (
-                !Number.isInteger(g1) ||
-                !Number.isInteger(g2) ||
-                g1 < 0 ||
-                g2 < 0
-              )
-                continue;
-              const day = String(t).replace(
-                /^(\d{4})(\d{2})(\d{2})$/,
-                "$1-$2-$3"
-              );
+              const final =
+                Number.isInteger(g1) &&
+                Number.isInteger(g2) &&
+                g1 >= 0 &&
+                g2 >= 0;
+              if (!final && !p.window) continue;
+              const day =
+                t == null
+                  ? null
+                  : String(t).replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
               assert(
-                /^\d{4}-\d{2}-\d{2}$/.test(day) &&
+                (day === null || /^\d{4}-\d{2}-\d{2}$/.test(day)) &&
                   typeof d.t[h] === "string" &&
                   typeof d.t[a] === "string"
               );
-              if (period(p, day))
+              if (day == null ? !!p.window && !p.from && !p.to : period(p, day))
                 rows.push([
-                  d.t[h] + " " + g1 + "–" + g2 + " " + d.t[a],
+                  d.t[h] + (final ? " " + g1 + "–" + g2 + " " : " – ") + d.t[a],
                   day,
                   x.n,
                   season,
                   d.t[h],
                   d.t[a],
-                  g1,
-                  g2,
-                  g1 + g2,
-                  Math.abs(g1 - g2),
+                  final ? g1 : null,
+                  final ? g2 : null,
+                  final ? g1 + g2 : null,
+                  final ? Math.abs(g1 - g2) : null,
                   typeof d.url === "string" && d.url.startsWith("https://")
                     ? d.url
                     : null,
@@ -398,10 +420,18 @@ const adapters: Adapter[] = [
           }
         })
       );
+      if (p.window)
+        rows.sort(
+          (a, b) =>
+            String(a[1]).localeCompare(String(b[1])) ||
+            String(a).localeCompare(String(b))
+        );
       return {
         rows,
         source: origin(slug) + "/data/catalogo.pack",
-        note: "Jogos com resultado publicado nas competições e épocas seleccionadas. Não inclui jogos sem resultado.",
+        note: p.window
+          ? "Jogos por competição e época. Datas e resultados em falta permanecem em branco. Um filtro por ano civil só inclui jogos datados."
+          : "Jogos com resultado publicado nas competições e épocas seleccionadas. Não inclui jogos sem resultado.",
       };
     },
     [8]
@@ -474,6 +504,21 @@ const adapters: Adapter[] = [
     recordOps,
     async (p) => {
       const slug = "atlas-dos-cursos-superiores";
+      if (p.window) {
+        const index = await json<{ percurso: Record<string, unknown> }>(
+          slug,
+          "/dados/indice.json"
+        );
+        const [year] = portion(
+          p,
+          Object.keys(index.percurso).filter(
+            (y) => /^\d{4}$/.test(y) && period(p, y)
+          ),
+          1
+        );
+        p.window.label = year;
+        p = { ...p, from: year, to: year };
+      }
       needPeriod(p);
       const a = Number(p.from.slice(0, 4)),
         b = Number(p.to.slice(0, 4));
@@ -1054,14 +1099,21 @@ export function parseManifest(slug: string, value: unknown): Adapter[] {
       typeof s.terms === "string" ? s.terms.slice(0, 1000) : "",
       s.operations,
       async (p) => {
-        if (s.required?.some((i) => !p.filters.some((f) => f.column === i)))
+        if (
+          !p.window &&
+          s.required?.some((i) => !p.filters.some((f) => f.column === i))
+        )
           throw new SourceScope(
             "Indica a categoria ou entidade necessária para delimitar esta consulta."
           );
-        const parts = s.partitions.filter(
-          (x) =>
-            (!p.from || !x.to || x.to + "\uffff" >= p.from) &&
-            (!p.to || !x.from || x.from <= p.to + "\uffff")
+        const parts = portion(
+          p,
+          s.partitions.filter(
+            (x) =>
+              (!p.from || !x.to || x.to + "\uffff" >= p.from) &&
+              (!p.to || !x.from || x.from <= p.to + "\uffff")
+          ),
+          4
         );
         budget(parts.length, 20);
         const data = await Promise.all(

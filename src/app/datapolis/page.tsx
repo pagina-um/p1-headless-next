@@ -1,3 +1,4 @@
+import { Registos } from "./Registos";
 import { Pergunte } from "./Pergunte";
 import { Grafia } from "@/components/projectos/Grafia";
 import type { Metadata } from "next";
@@ -68,6 +69,7 @@ export default function DatapolisPage() {
           </div>
         </div>
         <Pergunte />
+        <Registos />
         <Catalogo />
       </main>
       <PostFooter />

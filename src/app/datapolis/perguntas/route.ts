@@ -1,3 +1,4 @@
+import { contracts } from "../registos/tipos";
 import { candidates } from "./pesquisar";
 import { getCatalogue } from "./dados";
 import { interpret } from "./interpretar";
@@ -27,7 +28,11 @@ export async function GET(request: Request) {
   const c = await getCatalogue();
   const selected = (search.get("query") ?? "").trim().toLowerCase();
   const projects = new Map(c.projects.map((p) => [p.slug, p.title]));
-  const entries = c.entries
+  const entries = (
+    search.get("registos") === "1" && projects.has(contracts.project)
+      ? [contracts, ...c.entries]
+      : c.entries
+  )
     .filter((e) => {
       if (slug ? e.project !== slug : !terms.length) return false;
       if (!terms.length) return true;

@@ -72,8 +72,8 @@ async function population(def: Datum): Promise<Datum> {
   }
   return { ...def, rows };
 }
-export async function getDatum(entry: Entry, plan: Plan) {
-  const c = await getCatalogue();
+export async function getDatum(entry: Entry, plan: Plan, current?: Catalogue) {
+  const c = current ?? await getCatalogue();
   if (!c.projects.some((p) => p.slug === entry.project))
     throw Error("Base desconhecida.");
   if (entry.live === "federado") return readFederated(entry, plan);

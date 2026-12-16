@@ -218,6 +218,75 @@ export async function readClinical(
     fold(String(meta.units[0][0])) !== "todas as unidades"
   )
     throw Error("Invalid Atlas schema");
+  if (p.window) {
+    const codes: Code[] = JSON.parse(
+      (await bytes(slug, "/dados/catalogo.atlas")).toString("utf8")
+    );
+    if (
+      !Array.isArray(codes) ||
+      Math.ceil(codes.length / meta.width) !== meta.chunkCount
+    )
+      throw Error("Invalid diagnosis catalogue");
+    const q = p.filters.find((f) => f.column === 2)?.value;
+    const blocks = Array.from(
+      new Set(
+        codes.flatMap((c, i) =>
+          !q || fold(c[2] + " " + c[3]).includes(fold(q))
+            ? [Math.floor(i / meta.width)]
+            : []
+        )
+      )
+    );
+    const block = blocks[Math.floor(p.window.index / 4)];
+    if (block == null)
+      throw new HospitalScope("Não encontrei esse diagnóstico no catálogo.");
+    p.window.total = 4 * blocks.length;
+    const path = "/dados/b" + block + ".atlas",
+      b = await bytes(slug, path);
+    const get = blockReader(meta, b, block),
+      start = 12 + 4 * (meta.width + 1);
+    const any = p.window.index % 4 >= 2,
+      valid = !!(p.window.index % 2);
+    const position = any ? "D1–D10" : "D1",
+      universe = valid ? "Com validade estatística" : "Todos";
+    const rows: Datum["rows"] = [];
+    p.window.label = "Bloco " + block + " · " + position + " · " + universe;
+    for (let i = 0; i < meta.width; i++) {
+      const id = block * meta.width + i,
+        c = codes[id];
+      if (!c) break;
+      const name = [c[2], c[3]].filter(Boolean).join(" · ");
+      const first = b.readUInt32LE(12 + i * 4),
+        end = b.readUInt32LE(16 + i * 4);
+      if (first > end || end > b.readUInt32LE(8))
+        throw Error("Invalid Atlas interval");
+      let previous = -1;
+      for (let j = first; j < end; j++) {
+        const key = b.readUInt16LE(start + 2 * j),
+          u = Math.floor(key / meta.years.length);
+        if (!meta.units[u] || previous >= key)
+          throw Error("Unknown hospital or duplicate");
+        previous = key;
+        const year = String(meta.years[key % meta.years.length]);
+        if ((p.from && year < p.from) || (p.to && year > p.to)) continue;
+        rows.push([
+          String(meta.units[u][0]),
+          year,
+          name,
+          ["9", "10"].includes(c[0]) ? "ICD-" + c[0] + "-CM" : c[0],
+          position,
+          universe,
+          ...get(id, key, any, valid),
+        ]);
+      }
+    }
+    return {
+      ...clinicalEntry,
+      rows,
+      source: base + path,
+      note: "Agregados públicos. Categorias, diagnósticos, unidades, total nacional e universos sobrepõem-se. Não somar doentes ou episódios entre estas linhas.",
+    };
+  }
   const terms = (k: number) =>
     p.filters.filter((f) => f.column === k).map((f) => fold(f.value));
   if ([2, 3, 4, 5].some((i) => terms(i).length > 1))
