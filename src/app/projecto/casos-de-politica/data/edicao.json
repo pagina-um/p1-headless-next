@@ -290,16 +290,16 @@
       "nature": "Criminal",
       "phase": "Acusações e julgamentos",
       "status": "Em julgamento · pedido de prescrição rejeitado",
-      "date": "2026-11-27",
-      "dateLabel": "2026-11-27",
+      "date": "2026-12-15",
+      "dateLabel": "2026-12-15",
       "datePrecision": "day",
-      "dateKind": "Data da notícia sobre a testemunha e a próxima sessão",
+      "dateKind": "Quarta sessão do julgamento em Sintra",
       "year": 2026,
       "title": "Duarte Lima: julgamento pela morte de Rosalina Ribeiro",
-      "summary": "O julgamento de Duarte Lima pela morte de Rosalina Ribeiro começou em Sintra em 5 de Novembro de 2026. Na sessão de 26 de Novembro, o tribunal voltou a pedir apoio ao Ministério dos Negócios Estrangeiros para localizar testemunhas no Brasil. A quarta sessão ficou marcada para 15 de Dezembro, às 13h45.",
-      "detail": "A acusação respeita ao homicídio ocorrido no Brasil em 2009. Na sessão de 19 de Novembro de 2026, o tribunal rejeitou o pedido de prescrição da defesa. O julgamento prosseguiu com a produção de prova.",
+      "summary": "Na quarta sessão, em 15 de Dezembro de 2026, o Tribunal de Sintra ouviu gravações de depoimentos de três testemunhas cuja morte as autoridades brasileiras confirmaram. O juiz marcou a continuação do julgamento para 8 de Abril de 2027.",
+      "detail": "A acusação respeita ao homicídio ocorrido no Brasil em 2009. Na sessão de 19 de Novembro de 2026, o tribunal rejeitou o pedido de prescrição da defesa. O julgamento prosseguiu com a produção de prova. Em 26 de Novembro, o tribunal voltou a pedir a intervenção do Ministério dos Negócios Estrangeiros para localizar testemunhas no Brasil. A marcação para Abril tem em conta a antecedência de 90 dias pedida pelas autoridades brasileiras para as notificações ainda em falta.",
       "affiliation": "PSD · antigo deputado e líder parlamentar. A imputação respeita a factos posteriores ao exercício desse cargo.",
-      "finality": "O julgamento decorre em primeira instância. A quarta sessão estava anunciada para 15 de Dezembro de 2026, às 13h45.",
+      "finality": "Julgamento em primeira instância. A sessão de 8 de Abril de 2027 está marcada. O tribunal ainda não decidiu a acusação de homicídio.",
       "penalty": "",
       "amount": null,
       "caseNumber": "",
@@ -307,13 +307,13 @@
       "location": "",
       "topic": "",
       "procedureType": "",
-      "reference": "Lusa / DIÁRIO de Notícias da Madeira · sessão de julgamento de 26-11-2026",
-      "sourceName": "Imprensa · Lusa",
+      "reference": "Público · João Pedro Pincha, quarta sessão em Sintra, 15 de Dezembro de 2026",
+      "sourceName": "Imprensa nacional",
       "source": {
-        "label": "Lusa / DIÁRIO de Notícias da Madeira · sessão de julgamento de 26-11-2026",
-        "href": "https://www.dnoticias.pt/2026/11/26/514421-tribunal-pede-ajuda-ao-mne-para-localizar-testemunhas-no-caso-de-duarte-lima/"
+        "label": "Público · João Pedro Pincha, quarta sessão em Sintra, 15 de Dezembro de 2026",
+        "href": "https://www.publico.pt/2026/12/15/sociedade/noticia/caso-duarte-lima-brasil-confirma-morte-tres-testemunhas-juiz-adia-julgamento-abril-2198431"
       },
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-16",
       "researchBatch": "history-2026-11-20",
       "related": [
         "lima-homeland"
@@ -358,9 +358,20 @@
           "dateLabel": "2026-11-27",
           "datePrecision": "day",
           "text": "O gestor de fortunas Michel Canals declara ao Observador que não recebeu a notificação para depor. O jornal indica 15 de Dezembro como data da quarta sessão."
+        },
+        {
+          "date": "2026-12-15",
+          "dateLabel": "2026-12-15",
+          "datePrecision": "day",
+          "text": "O tribunal ouve os depoimentos gravados de três testemunhas entretanto falecidas e marca a próxima sessão para 8 de Abril de 2027."
         }
       ],
       "sources": [
+        {
+          "label": "Público · João Pedro Pincha, quarta sessão em Sintra, 15 de Dezembro de 2026",
+          "href": "https://www.publico.pt/2026/12/15/sociedade/noticia/caso-duarte-lima-brasil-confirma-morte-tres-testemunhas-juiz-adia-julgamento-abril-2198431",
+          "kind": "Imprensa nacional"
+        },
         {
           "label": "Observador · testemunha esclarece falta de notificação e jornal indica a próxima sessão, 27 de Novembro de 2026",
           "href": "https://observador.pt/2026/11/27/duarte-lima-gestor-de-fortunas-suico-nao-apareceu-para-depor-porque-nao-foi-notificado-pelo-tribunal-de-sintra/",
@@ -2836,6 +2847,209 @@
       ],
       "mandate": null,
       "entityCases": []
+    },
+    {
+      "id": "domingos-gomes-afonso-viana-mandato-1988",
+      "parties": [
+        "PSD"
+      ],
+      "category": "Casos",
+      "nature": "Administrativo",
+      "phase": "Perdas de mandato revogadas ou anuladas",
+      "status": "Perda de mandato anulada · indemnização revista em recurso",
+      "date": "1996-12-03",
+      "dateLabel": "1996-12-03",
+      "datePrecision": "day",
+      "dateKind": "Acórdão sobre a indemnização pela perda de mandato anulada",
+      "year": 1996,
+      "title": "Viana do Castelo: indemnização a Domingos Gomes Afonso pela perda de mandato anulada",
+      "summary": "O Supremo Tribunal Administrativo confirmou em 1990 a anulação da deliberação que retirara o mandato ao vereador Domingos Gomes Afonso. Em 1996, reduziu de dois milhões para 750 mil escudos a indemnização por danos não patrimoniais a cargo da Câmara Municipal de Viana do Castelo.",
+      "detail": "A Câmara invocou uma dívida de electricidade de uma sociedade de que o vereador era gerente. Segundo o Supremo, a dívida já estava paga e o contrato de fornecimento não preenchia a norma de inelegibilidade invocada. Depois da execução parcial do acórdão, Domingos Gomes Afonso intentou uma acção de responsabilidade civil no Tribunal Administrativo de Círculo do Porto. O Supremo rejeitou o recurso do antigo vereador e acolheu em parte o da Câmara. Além de reduzir a compensação por danos não patrimoniais, limitou o reembolso de despesas processuais. Os 750 mil escudos correspondem apenas a uma parcela da indemnização.",
+      "affiliation": "Vereador eleito em Dezembro de 1985. O acórdão documenta a posterior eleição para a Assembleia Municipal pelas listas do PPD/PSD. A referência partidária respeita a essa eleição e não comprova filiação.",
+      "finality": "O Supremo confirmou a anulação em 1990 e decidiu os recursos na acção de indemnização em 1996. Não se apuraram a data do trânsito nem o valor total pago.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "1511/88 · recursos 27 825 (anulação) e 39 020 (indemnização)",
+      "court": "Supremo Tribunal Administrativo",
+      "location": "Viana do Castelo",
+      "topic": "",
+      "procedureType": "",
+      "reference": "Supremo Tribunal Administrativo · recurso 39 020, 3 de Dezembro de 1996, pp. 8143 a 8155",
+      "sourceName": "Supremo Tribunal Administrativo",
+      "source": {
+        "label": "Supremo Tribunal Administrativo · recurso 39 020, 3 de Dezembro de 1996, pp. 8143 a 8155",
+        "href": "https://files.diariodarepublica.pt/acordaos/1996/sta1s43/0814308155.pdf"
+      },
+      "checkedAt": "2026-12-16",
+      "researchBatch": "history-2026-12-16",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "domingos-gomes-afonso",
+          "name": "Domingos Gomes Afonso",
+          "fullName": "",
+          "role": "Vereador visado pela deliberação anulada e autor da acção de indemnização contra a Câmara.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1986-01-01",
+          "dateLabel": "1986-01-01",
+          "datePrecision": "day",
+          "text": "Inicia funções de vereador em regime de permanência."
+        },
+        {
+          "date": "1988-09-13",
+          "dateLabel": "1988-09-13",
+          "datePrecision": "day",
+          "text": "A Câmara delibera a perda de mandato e a redução dos vencimentos a metade."
+        },
+        {
+          "date": "1989-05-26",
+          "dateLabel": "1989-05-26",
+          "datePrecision": "day",
+          "text": "O Tribunal Administrativo de Círculo anula a deliberação municipal no processo 1511/88."
+        },
+        {
+          "date": "1990-03-20",
+          "dateLabel": "1990-03-20",
+          "datePrecision": "day",
+          "text": "O Supremo confirma a anulação no recurso 27 825."
+        },
+        {
+          "date": "1990-06-28",
+          "dateLabel": "1990-06-28",
+          "datePrecision": "day",
+          "text": "O antigo vereador requer a execução do acórdão."
+        },
+        {
+          "date": "1990-07-30",
+          "dateLabel": "1990-07-30",
+          "datePrecision": "day",
+          "text": "A Câmara dá execução parcial ao acórdão e manda pagar o subsídio de reintegração."
+        },
+        {
+          "date": "1996-12-03",
+          "dateLabel": "1996-12-03",
+          "datePrecision": "day",
+          "text": "Na acção de indemnização, o Supremo fixa em 750 mil escudos a compensação por danos não patrimoniais e revê o alcance do reembolso de despesas."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Supremo Tribunal Administrativo · recurso 39 020, 3 de Dezembro de 1996, pp. 8143 a 8155",
+          "href": "https://files.diariodarepublica.pt/acordaos/1996/sta1s43/0814308155.pdf",
+          "kind": "Decisão judicial"
+        }
+      ],
+      "mandate": {
+        "jurisdiction": "administrative",
+        "outcome": "reversed",
+        "decisionDate": "1990-03-20",
+        "decisionDateLabel": "1990-03-20",
+        "finality": "Anulação confirmada em recurso. Data do trânsito não apurada.",
+        "court": "Supremo Tribunal Administrativo",
+        "proceedings": "1511/88 · recurso 27 825",
+        "reason": "A dívida invocada já fora paga e o contrato não preenchia a previsão legal de inelegibilidade.",
+        "scope": "Mandato de vereador da Câmara Municipal de Viana do Castelo.",
+        "decisionSource": "https://files.diariodarepublica.pt/acordaos/1996/sta1s43/0814308155.pdf"
+      },
+      "entityCases": []
+    },
+    {
+      "id": "rui-cristina-albufeira-discriminacao-2026",
+      "parties": [
+        "CH"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Acusações e julgamentos",
+      "status": "Acusação por discriminação e incitamento ao ódio e à violência",
+      "date": "2026-09-22",
+      "dateLabel": "2026-09-22",
+      "datePrecision": "day",
+      "dateKind": "Anúncio da defesa sobre a instrução",
+      "year": 2026,
+      "title": "Albufeira: Rui Cristina acusado de discriminação e incitamento ao ódio e à violência",
+      "summary": "O Ministério Público acusou o presidente da Câmara de Albufeira por declarações sobre o acesso da comunidade cigana aos apoios à habitação. Rui Cristina negou ter pretendido discriminar e anunciou que contestaria a acusação em julgamento.",
+      "detail": "A discussão sobre habitação e terrenos municipais decorreu na Assembleia Municipal de 26 de Novembro de 2025. Segundo a acusação, o autarca excluiu nas suas declarações um grupo de moradores dos apoios municipais e atribuiu-lhe a falta de pagamento de impostos. Rui Cristina afirmou ter defendido critérios iguais para todos, em função das necessidades. O Ministério Público arquivou a parte do inquérito relativa às imputações de denúncia caluniosa e difamação agravada que o autarca fizera a uma deputada municipal. Esse arquivamento não abrange a acusação contra Rui Cristina.",
+      "affiliation": "Eleito presidente da Câmara de Albufeira pelo Chega em Outubro de 2025. A indicação identifica a lista eleitoral.",
+      "finality": "A defesa anunciou que não pediria instrução. Não se confirmou a abertura do julgamento nem uma decisão sobre a acusação.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "",
+      "court": "",
+      "location": "Albufeira",
+      "topic": "",
+      "procedureType": "",
+      "reference": "Ministério Público · DIAP Regional de Évora, divulgação da acusação em 17 de Agosto de 2026",
+      "sourceName": "Ministério Público",
+      "source": {
+        "label": "Ministério Público · DIAP Regional de Évora, divulgação da acusação em 17 de Agosto de 2026",
+        "href": "https://pgreg-evora.ministeriopublico.pt/destaque/discriminacao-e-incitamento-ao-odio-e-violencia-acusacao-mp-diap-regional-de-evora"
+      },
+      "checkedAt": "2026-12-16",
+      "researchBatch": "history-2026-12-16",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "rui-cristina",
+          "name": "Rui Cristina",
+          "fullName": "",
+          "role": "Presidente da Câmara de Albufeira e arguido acusado pelas declarações na Assembleia Municipal.",
+          "proceduralStatus": {
+            "code": "acusado",
+            "label": "Acusado",
+            "asOf": "2026-08-17",
+            "source": {
+              "label": "Ministério Público · DIAP Regional de Évora, divulgação da acusação em 17 de Agosto de 2026",
+              "href": "https://pgreg-evora.ministeriopublico.pt/destaque/discriminacao-e-incitamento-ao-odio-e-violencia-acusacao-mp-diap-regional-de-evora"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-11-26",
+          "dateLabel": "2025-11-26",
+          "datePrecision": "day",
+          "text": "Intervenção na Assembleia Municipal durante o debate sobre habitação e terrenos municipais."
+        },
+        {
+          "date": "2026-08-17",
+          "dateLabel": "2026-08-17",
+          "datePrecision": "day",
+          "text": "O DIAP Regional de Évora divulga a acusação contra o presidente da Câmara e o arquivamento relativo à deputada municipal."
+        },
+        {
+          "date": "2026-09-22",
+          "dateLabel": "2026-09-22",
+          "datePrecision": "day",
+          "text": "Rui Cristina anuncia que não vai requerer instrução e que contestará a acusação em julgamento."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Ministério Público · DIAP Regional de Évora, divulgação da acusação em 17 de Agosto de 2026",
+          "href": "https://pgreg-evora.ministeriopublico.pt/destaque/discriminacao-e-incitamento-ao-odio-e-violencia-acusacao-mp-diap-regional-de-evora",
+          "kind": "Ministério Público"
+        },
+        {
+          "label": "Algarve Primeiro / Lusa · identificação, eleição e posição da defesa, 22 de Setembro de 2026",
+          "href": "https://algarveprimeiro.com/d/autarca-de-albufeira-nao-vai-requerer-instrucao-em-processo-por-discriminacao/68050-1",
+          "kind": "Imprensa regional · Lusa"
+        },
+        {
+          "label": "Postal do Algarve · resposta do autarca, 22 de Setembro de 2026",
+          "href": "https://postal.pt/algarve/autarca-de-albufeira-nao-requer-instrucao-e-vai-contestar-acusacao-em-julgamento/",
+          "kind": "Imprensa regional"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
     }
   ],
   "pessoas": [
@@ -3134,6 +3348,43 @@
       },
       "portraitSource": null,
       "portrait": null
+    },
+    {
+      "id": "domingos-gomes-afonso",
+      "name": "Domingos Gomes Afonso",
+      "fullNames": [],
+      "recordIds": [
+        "domingos-gomes-afonso-viana-mandato-1988"
+      ],
+      "source": {
+        "label": "Supremo Tribunal Administrativo · recurso 39 020, 3 de Dezembro de 1996, pp. 8143 a 8155",
+        "href": "https://files.diariodarepublica.pt/acordaos/1996/sta1s43/0814308155.pdf"
+      },
+      "portraitSource": null,
+      "portrait": null
+    },
+    {
+      "id": "rui-cristina",
+      "name": "Rui Cristina",
+      "fullNames": [],
+      "recordIds": [
+        "cristina-albufeira-nomeacao",
+        "rui-cristina-albufeira-discriminacao-2026"
+      ],
+      "source": {
+        "label": "Barlavento / Lusa · acção administrativa e resposta do autarca",
+        "href": "https://www.barlavento.pt/ministerio-publico-rui-cristina-perda-mandato-albufeira/"
+      },
+      "portraitSource": null,
+      "portrait": {
+        "src": "/projectos/casos-de-politica/fotografias/rui-cristina.jpg",
+        "credit": "D.R.",
+        "license": "Autorizado",
+        "source": null,
+        "licenseUrl": "",
+        "position": 50,
+        "approval": "Fotografia aprovada na administração do protótipo e publicada à data da extracção."
+      }
     }
   ]
 }

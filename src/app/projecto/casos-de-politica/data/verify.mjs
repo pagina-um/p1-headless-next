@@ -73,10 +73,10 @@ for (const party of parties) {
     verifyDisplayDate(party.extinguished, `${party.id}.extinguished`);
 }
 
-assert.equal(cases.length, 537);
+assert.equal(cases.length, 539);
 assert.equal(cases.length, manifest.cases);
 assert.equal(documents.length, 1);
-assert.equal(people.length, 619);
+assert.equal(people.length, 620);
 assert.equal(people.length, manifest.people);
 assert.equal(parties.filter((p) => !p.historical).length, 24);
 assert.equal(parties.filter((p) => p.historical).length, 4);
@@ -151,6 +151,17 @@ for (const r of records) {
   )
     assert.notEqual(r.phase, "Perdas de mandato", r.id);
 }
+const viana = cases.find((c) => c.id === "domingos-gomes-afonso-viana-mandato-1988");
+assert.equal(viana?.mandate?.outcome, "reversed");
+assert.equal(viana.mandate.decisionDate, "1990-03-20");
+assert.equal(viana.date, "1996-12-03");
+assert.equal(viana.amount, null);
+assert(people.find((p) => p.id === "domingos-gomes-afonso")?.recordIds.includes(viana.id));
+const rosalina = cases.find((c) => c.id === "lima-rosalina-ribeiro");
+assert(rosalina.timeline.some((e) => e.date === "2026-12-15"));
+const cristina = people.find((p) => p.id === "rui-cristina");
+assert(cristina?.recordIds.includes("cristina-albufeira-nomeacao"));
+assert(cristina.recordIds.includes("rui-cristina-albufeira-discriminacao-2026"));
 const cabrita = people.find((p) => p.id === "conceicao-cabrita");
 assert(cabrita?.recordIds.includes("vrsa-cabrita-apoios-sociais"));
 assert.equal(cases.find((c) => c.id === "vrsa-cabrita-apoios-sociais")?.amount, null);
