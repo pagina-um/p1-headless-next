@@ -1,7 +1,7 @@
 import { candidates } from "./pesquisar";
 import { getCatalogue } from "./dados";
 import { interpret } from "./interpretar";
-import { Clarify, planSchema, resolvePlan } from "./resolver";
+import { Clarify, planSchema, resolvePlan, compatibleSeries } from "./resolver";
 import { fold, type Answer, type Plan } from "./modelo";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -38,7 +38,9 @@ export async function GET(request: Request) {
           e.project,
           projects.get(e.project),
           e.terms,
-          e.columns?.map((c) => c[0]).join(" "),
+          e.entities,
+          e.unit,
+          e.columns?.map((c) => c[0] + " " + c[2]).join(" "),
         ].join(" ")
       );
       return terms.every((t) => label.includes(t));
@@ -51,6 +53,30 @@ export async function GET(request: Request) {
         Number(!!b.live) - Number(!!a.live) ||
         a.title.localeCompare(b.title, "pt")
     );
+  const counterparts = new Map<string, { id: string; project: string }>();
+  for (const e of c.entries) {
+    if (
+      e.project !== "memoria-economica-portugal" &&
+      e.project !== "memoria-estatistica-portugal"
+    )
+      continue;
+    const key = /^(?:bp-|stat-\d{2}-slep-)(\d+)$/.exec(e.id)?.[1];
+    if (key)
+      counterparts.set(e.project + "/" + key, { id: e.id, project: e.project });
+  }
+  function counterpart(project: string, id: string) {
+    const key = /^(?:bp-|stat-\d{2}-slep-)(\d+)$/.exec(id)?.[1];
+    if (!key) return;
+    const other = counterparts.get(
+      (project === "memoria-economica-portugal"
+        ? "memoria-estatistica-portugal"
+        : "memoria-economica-portugal") +
+        "/" +
+        key
+    );
+    if (other && compatibleSeries({ project, id }, other))
+      return { ...other, title: projects.get(other.project) };
+  }
   return result({
     projects: c.projects,
     total: entries.length,
@@ -64,6 +90,7 @@ export async function GET(request: Request) {
         unit,
         columns,
         allowed,
+        counterpart: counterpart(project, id),
       })),
   });
 }

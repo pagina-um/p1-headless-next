@@ -88,7 +88,7 @@ function givenEndpoints(p: Plan, first: string, last: string) {
     (!p.from || first.startsWith(p.from)) && (!p.to || last.startsWith(p.to))
   );
 }
-function compatibleSeries(
+export function compatibleSeries(
   a: { id: string; project: string },
   b: { id: string; project: string }
 ) {
@@ -571,12 +571,43 @@ function table(d: Datum, p: Plan): Result {
             "A série não cobre todos os dias pedidos ou tem registos de serviço incompletos. Escolhe um intervalo com dados publicados."
           );
       }
-      if (!["€", "kg"].includes(unit) && !service && !football)
+      const purchases =
+        p.project === "o-estado-compra" &&
+        ["base-years", "base-methods", "base-regions"].includes(d.id);
+      if (purchases && d.id === "base-years" && (p.from || p.to)) {
+        const years = rows.map((r) => String(r[0])).sort();
+        if (
+          !givenEndpoints(p, years[0], years[years.length - 1]) ||
+          years.length !==
+            Number(years[years.length - 1]) - Number(years[0]) + 1
+        )
+          insufficient(
+            "A série não cobre todos os anos de publicação pedidos. Escolhe um intervalo contínuo com dados disponíveis."
+          );
+      }
+      if (!["€", "kg"].includes(unit) && !service && !football && !purchases)
         insufficient(
           "Este quadro não documenta um total aditivo para a medida pedida."
         );
       const sum = rows.reduce((n, r) => n + Number(r[col]), 0);
       sentence = `${label}${target}: ${value(sum, unit)}, somando ${num(rows.length)} registos com valor${rows.length !== total ? " de " + num(total) : ""}.`;
+      if (purchases) {
+        const amount =
+          col === 2
+            ? rows.reduce((n, r) => n + Math.round(Number(r[col]) * 100), 0) /
+              100
+            : sum;
+        sentence =
+          "O Estado Compra · " +
+          value(amount, unit) +
+          (col === 2 ? " de preço contratual conhecido" : " publicados") +
+          target +
+          (selectedPeriod(p)
+            ? " (" + selectedPeriod(p) + ")"
+            : " na edição consultada") +
+          ". " +
+          d.note.split(" Versão ")[0];
+      }
       if (service || football)
         sentence =
           label +
@@ -808,8 +839,39 @@ export async function resolvePlan(plan: Plan): Promise<Proof> {
       rows: datum.rows.map((r) => [r[1], r[2]]),
     };
   };
-  const main = toSeries(d);
-  const otherDatum = other ? toSeries(await read(other)) : undefined;
+  let main = toSeries(d);
+  let otherDatum = other ? toSeries(await read(other)) : undefined;
+  if (match && otherDatum) {
+    // A generic index label is only equivalent for the same provider ID,
+    // a verified reference year, and exactly the same complete observations.
+    const bp =
+      entry.project === "memoria-economica-portugal" ? main : otherDatum;
+    const series = bp === main ? otherDatum : main;
+    if (
+      bp.unit === "Índice (2025=100)" &&
+      series.unit === "Índice" &&
+      bp.rows.some(([t, n]) => t === "2025" && n === 100) &&
+      bp.rows.length === series.rows.length &&
+      bp.rows.every(
+        ([t, n], i) => t === series.rows[i][0] && n === series.rows[i][1]
+      )
+    ) {
+      if (bp === main) otherDatum = { ...series, unit: bp.unit };
+      else main = { ...series, unit: bp.unit };
+    }
+    const a = observed(main, p),
+      b = observed(otherDatum, p);
+    if (
+      !a.length ||
+      !b.length ||
+      !givenEndpoints(p, a[0][0], a[a.length - 1][0]) ||
+      a.length !== b.length ||
+      a.some(([t], i) => t !== b[i][0] || (i > 0 && a[i - 1][0] === t))
+    )
+      insufficient(
+        "As duas edições não cobrem os mesmos períodos pedidos. Escolhe datas comuns às duas séries."
+      );
+  }
   const r =
     main.kind === "series"
       ? await timeSeries(main, p, otherDatum)

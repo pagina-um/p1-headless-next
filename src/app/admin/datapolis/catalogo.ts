@@ -88,6 +88,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     probe:
       "https://patrimonio-publico-doado.pav-1969.chatgpt.site/data/arquivo.json",
   },
+  "o-estado-compra": {
+    time: "09h59",
+    probe: "https://o-estado-compra.pav-1969.chatgpt.site/dados/indice.json",
+  },
   "natal-em-contas": {
     time: "21h59",
     probe: "https://paginaum.pt/projectos/natal-em-contas/edicao-publica",

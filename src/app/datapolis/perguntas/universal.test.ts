@@ -9,6 +9,98 @@ import { GET, POST } from "./route";
 import { PROJECTOS } from "@/projectos/registry";
 import type { Plan } from "./modelo";
 
+import { createHash } from "node:crypto";
+import { catalog } from "../../admin/datapolis/catalogo";
+import { checkedPurchases, purchases } from "./compras";
+import { questionPlan } from "./linguagem";
+import { compatibleSeries } from "./resolver";
+test("the Central must track all current projects except the autonomous CORPUS", () => {
+  expect(Object.keys(catalog).sort()).toEqual(
+    PROJECTOS.map((p) => p.slug)
+      .filter((s) => s !== "corpus")
+      .sort()
+  );
+});
+test("BASE reconciles the active data, not a sum of historical imports and replacements", () => {
+  const bytes = Buffer.from(
+    JSON.stringify([
+      ["1".repeat(64), 2, 200],
+      ["2".repeat(64), 1, 170],
+    ])
+  );
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  const a = {
+    n: 2,
+    v: 270,
+    changes: 1,
+    missing: 0,
+    version: sha256,
+    cut: "2026-03-01",
+    years: [
+      { k: "2025", n: 1, v: 100 },
+      { k: "2026", n: 1, v: 170 },
+    ],
+    regions: [{ k: "Porto", n: 2, v: 270 }],
+    methods: [{ k: "Consulta prévia", n: 2, v: 270 }],
+    manifest: {
+      schemaVersion: 1,
+      slug: "o-estado-compra",
+      recordCount: 2,
+      cents: 270,
+      changes: 1,
+      version: sha256,
+      sha256,
+      validationPassed: true,
+      dataCutoff: "2026-03-01",
+    },
+  };
+  expect(checkedPurchases(a, bytes).n).toBe(2);
+  expect(() => checkedPurchases({ ...a, regions: [] }, bytes)).toThrow();
+  expect(() =>
+    checkedPurchases({ ...a, years: [a.years[0], a.years[0]] }, bytes)
+  ).toThrow();
+  expect(() => checkedPurchases({ ...a, v: 271 }, bytes)).toThrow();
+  expect(() => checkedPurchases(a, Buffer.from("[]"))).toThrow();
+});
+test("public purchases stay distinct from Christmas contracts and unsupported filters", () => {
+  const entries = purchases(
+    async () => Buffer.from(""),
+    () => ""
+  ).map((t) => t.entry);
+  const c = { entries, projects: [], date: "", edition: "" };
+  const d = { from: "2025", to: "2025", years: ["2025"] };
+  expect(
+    questionPlan(
+      c,
+      "Quantos contratos foram publicados em 2025 no O Estado Compra?",
+      d
+    )
+  ).toMatchObject({
+    project: "o-estado-compra",
+    id: "base-years",
+    op: "somar",
+    column: 1,
+  });
+  expect(
+    questionPlan(c, "Qual foi o valor dos contratos públicos em 2025?", d)
+  ).toMatchObject({ column: 2 });
+  expect(() =>
+    questionPlan(c, "Quantos contratos do Porto no Portal BASE em 2025?", d)
+  ).toThrow();
+});
+test("rejects a cross-project link with a different provider identifier", () => {
+  const bp = { project: "memoria-economica-portugal", id: "bp-12518356" };
+  const stat = {
+    project: "memoria-estatistica-portugal",
+    id: "stat-39-slep-12518356",
+  };
+  expect(compatibleSeries(bp, stat)).toBe(true);
+  expect(compatibleSeries(stat, bp)).toBe(true);
+  expect(compatibleSeries({ ...bp, id: "bp-12518303" }, stat)).toBe(false);
+  expect(compatibleSeries({ ...bp, project: "atlas-imigracao" }, stat)).toBe(
+    false
+  );
+});
 jest.mock("ai", () => ({}));
 test("the saved national episode series and the independent source totals reconcile", () => {
   const [book] = JSON.parse(
@@ -40,7 +132,9 @@ const enabled =
       "fix/datapolis-consulta-universal",
       "fix/datapolis-perguntas-fontes",
       "fix/datapolis-imigracao-arquivos",
-      "fix/datapolis-educacao-saude","fix/datapolis-urgencias-fontes","fix/datapolis-classes-arquivo",
+      "fix/datapolis-educacao-saude",
+      "fix/datapolis-urgencias-fontes",
+      "fix/datapolis-classes-arquivo",
     ].includes(process.env.VERCEL_GIT_COMMIT_REF ?? ""));
 const real = enabled ? describe : describe.skip;
 real("Public edition integration", () => {

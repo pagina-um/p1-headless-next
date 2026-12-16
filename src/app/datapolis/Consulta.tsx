@@ -14,7 +14,13 @@ const labels: Record<Plan["op"], string> = {
 };
 const field =
   "mt-1 block w-full min-w-0 rounded border border-stone-400 bg-white px-2 py-2 text-base";
-type Page = { projects: Project[]; entries: Entry[]; total: number };
+type Page = {
+  projects: Project[];
+  entries: (Entry & {
+    counterpart?: { id: string; project: string; title: string };
+  })[];
+  total: number;
+};
 export function Consulta({
   preset,
   ask,
@@ -217,17 +223,24 @@ export function Consulta({
                     );
                     const from = get("from"),
                       to = get("to") || from;
-                    void ask(entry.title, {
-                      project: entry.project,
-                      id: entry.id,
-                      op,
-                      column: Number(get("metric") || -1),
-                      from,
-                      to,
-                      filters,
-                      other: "",
-                      otherProject: "",
-                    });
+                    const other =
+                      op === "comparar" && get("cross")
+                        ? entry.counterpart
+                        : undefined;
+                    void ask(
+                      other ? entry.title + " · " + other.title : entry.title,
+                      {
+                        project: entry.project,
+                        id: entry.id,
+                        op,
+                        column: Number(get("metric") || -1),
+                        from,
+                        to,
+                        filters,
+                        other: other?.id ?? "",
+                        otherProject: other?.project ?? "",
+                      }
+                    );
                   }}
                 >
                   <p className="font-semibold">
@@ -336,6 +349,15 @@ export function Consulta({
                         ))}
                       </div>
                     </details>
+                  )}
+                  {op === "comparar" && entry.counterpart && (
+                    <label className="flex items-start gap-2 text-sm">
+                      <input name="cross" type="checkbox" className="mt-1" />
+                      <span>
+                        Conferir a mesma série em {entry.counterpart.title}. As
+                        duas edições usam o mesmo indicador de origem.
+                      </span>
+                    </label>
                   )}
                   <button
                     type="submit"

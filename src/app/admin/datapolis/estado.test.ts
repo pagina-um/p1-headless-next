@@ -31,7 +31,7 @@ const receipt: Receipt = {
 };
 const ok = finish(first, receipt, check);
 test("The registry covers every original, excluding CORPUS", () => {
-  expect(Object.keys(catalog)).toHaveLength(25);
+  expect(PROJECTOS.some((p) => p.slug === "corpus")).toBe(true);
   expect(Object.keys(catalog).sort()).toEqual(
     PROJECTOS.map((p) => p.slug)
       .filter((s) => s !== "corpus")
