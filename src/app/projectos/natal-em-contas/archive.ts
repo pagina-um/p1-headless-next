@@ -1,4 +1,5 @@
 import { tradicional } from "@/projectos/ortografia/grafia";
+import daily from "./data/impic-diario.json";
 import december15 from "./data/actualizacao-15-dezembro.json";
 import december12 from "./data/actualizacao-12-dezembro.json";
 import sector from "./data/sector-local.json";
@@ -33,7 +34,7 @@ export const nav = [
   { label: "Metodologia e fontes", href: `${base}/metodo` },
 ];
 export const { edition } = source;
-export const date = december15.date;
+export const date = daily.date;
 
 const methodUpdates: Record<string, string> = {
   ...update.methodUpdates,
@@ -41,6 +42,7 @@ const methodUpdates: Record<string, string> = {
   ...current.methodUpdates,
   ...december12.methodUpdates,
   ...december15.methodUpdates,
+  ...daily.methodUpdates,
 };
 export const method = [
   ...source.method.map(([title, detail]) => [
@@ -53,6 +55,7 @@ export const method = [
   ...sector.method,
   december12.method,
   december15.method,
+  daily.method,
   [
     "Repartição por edição",
     methodUpdates["Repartição por edição"] ?? review.method,
@@ -147,14 +150,27 @@ const throughTwelfth = [
   ...december12.records,
 ];
 const replacedByBase = new Set<string>(december15.replacedKeys);
-const dataset = [
+const previousBase = [
   ...throughTwelfth.filter((row) => !replacedByBase.has(row.key)),
   ...december15.records,
 ];
+// Keep the signed-off historical layers intact and apply the rolling BASE update once.
+const replacedByDaily = new Set<string>(daily.replacedKeys);
+const dataset = [
+  ...previousBase.filter((row) => !replacedByDaily.has(row.key)),
+  ...daily.records,
+];
+const seenContracts = new Set<string>();
+for (const row of dataset) {
+  if (seenContracts.has(row.id)) throw new Error("Duplicate BASE contract");
+  if (row.group === "indexado" && (row.amount == null || !Number.isSafeInteger(row.amount) || row.amount < 0))
+    throw new Error("Invalid indexed BASE amount");
+  seenContracts.add(row.id);
+}
 export const directory = createDirectory({
-  entities: { ...directoryData.entities, ...december12.entities, ...december15.entities },
-  buyers: { ...directoryData.buyers, ...december12.buyers, ...december15.buyers },
-  contracts: { ...directoryData.contracts, ...december12.contracts, ...december15.contracts },
+  entities: { ...directoryData.entities, ...december12.entities, ...december15.entities, ...daily.entities },
+  buyers: { ...directoryData.buyers, ...december12.buyers, ...december15.buyers, ...daily.buyers },
+  contracts: { ...directoryData.contracts, ...december12.contracts, ...december15.contracts, ...daily.contracts },
 }, dataset);
 export const records = dataset.map((row) => {
   const parties = attachParties(directory, row.id);
