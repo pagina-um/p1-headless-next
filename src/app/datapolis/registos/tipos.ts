@@ -123,6 +123,7 @@ export type Result = {
   page: number;
   next: boolean;
   digest: string;
+  fingerprints: string[];
   edition: string;
   date: string;
   literal: boolean;
@@ -151,3 +152,28 @@ export type Batch = {
   read: number;
   done: number;
 };
+
+export const placeColumns: Column[] = [
+  ["Identificador territorial", "text", ""],
+  ["Código do concelho", "text", ""],
+  ["Região", "text", ""],
+  ["Sub-região", "text", ""],
+  ["Ilha", "text", ""],
+  ["Unidade superior", "text", ""],
+  ["Área territorial", "number", "km²"],
+  ["Freguesias", "number", "freguesias"],
+  ["Latitude", "number", "graus"],
+  ["Longitude", "number", "graus"],
+  ["Primeiro ano do território", "date", ""],
+  ["Último ano do território", "date", ""],
+];
+export function recordEntry(e: Entry): Entry {
+  if (
+    e.project === "atlas-demografico" &&
+    e.id.startsWith("ine-") &&
+    e.live === "federado" &&
+    e.columns?.length === 5
+  )
+    return { ...e, columns: [...e.columns, ...placeColumns] };
+  return e;
+}

@@ -1,4 +1,4 @@
-import { contractSheet } from "../registos/tipos";
+import { contractSheet, recordEntry } from "../registos/tipos";
 import { candidates } from "./pesquisar";
 import { getCatalogue } from "./dados";
 import { interpret } from "./interpretar";
@@ -30,7 +30,7 @@ export async function GET(request: Request) {
   const projects = new Map(c.projects.map((p) => [p.slug, p.title]));
   const entries = (
     search.get("registos") === "1" && projects.has(contractSheet.project)
-      ? [contractSheet, ...c.entries]
+      ? [contractSheet, ...c.entries.map(recordEntry)]
       : c.entries
   )
     .filter((e) => {

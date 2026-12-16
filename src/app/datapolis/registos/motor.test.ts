@@ -1,3 +1,6 @@
+import { numericRows } from "../perguntas/prioritarios";
+import { recordEntry } from "./tipos";
+import { advance, validateStep } from "./percurso";
 import {
   portion,
   type Cell,
@@ -198,4 +201,56 @@ test("active BASE partitions bind every detail to its own record and reject stal
   expect(data.rows[0][30]).toBe("observação");
   expect(() => archive(block, { ...m, version: "b".repeat(64) }, 0)).toThrow();
   expect(() => archive({ ...block, more: false }, m, 0)).toThrow();
+});
+test("two by three public partitions run exactly once and stop on a changed source", () => {
+  const seen = new Map<string, string>();
+  let pos: { a: number; b: number } | null = { a: 0, b: 0 };
+  const visited: string[] = [];
+  while (pos) {
+    const l = data([["2025"]], [year]),
+      r = data([["2025"]], [year]);
+    Object.assign(l.info, { parts: 2, part: pos.a, more: pos.a < 1 });
+    Object.assign(r.info, { parts: 3, part: pos.b, more: pos.b < 2 });
+    const result = combine(l, r, 0, book);
+    validateStep(seen, pos, result, true);
+    visited.push(pos.a + "/" + pos.b);
+    expect(() =>
+      validateStep(
+        seen,
+        pos!,
+        { ...result, fingerprints: ["changed", "changed"] },
+        true
+      )
+    ).toThrow();
+    pos = advance(result);
+  }
+  expect(visited).toEqual(["0/0", "0/1", "0/2", "1/0", "1/1", "1/2"]);
+});
+test("missing periods are findable in records without entering ordinary numerical replies", () => {
+  const input = [
+    [2001, 3],
+    [2002, null],
+    [2003, 98, "n"],
+    [2004, 0],
+  ];
+  expect(numericRows(input)).toEqual([
+    ["2001", 3],
+    ["2004", 0],
+  ]);
+  expect(numericRows(input, true)).toEqual([
+    ["2001", 3],
+    ["2002", null],
+    ["2003", null],
+    ["2004", 0],
+  ]);
+  const e = recordEntry({
+    id: "ine-pop",
+    project: "atlas-demografico",
+    columns: [year, year, year, year, year],
+    title: "População",
+    kind: "table",
+    live: "federado",
+  });
+  expect(e.columns).toHaveLength(17);
+  expect(recordEntry(e)).toEqual(e);
 });

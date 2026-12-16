@@ -1,4 +1,5 @@
 "use client";
+import { Arquivo } from "./registos/Arquivo";
 import { useEffect, useRef, useState } from "react";
 import { num, type Project, type Entry } from "./perguntas/modelo";
 import {
@@ -441,7 +442,7 @@ function Table({ data }: { data: Result }) {
       ))}
       {data.sources.some((s) => s.more || s.part > 0) && (
         <p className="border-l-4 border-amber-600 bg-amber-50 p-3 font-semibold">
-          Resultado parcial. Esta consulta abrange apenas as partes indicadas.
+          Resultado da tabela. Esta vista abrange apenas as partes indicadas.
           Use os botões abaixo para percorrer o arquivo.
         </p>
       )}
@@ -903,6 +904,29 @@ export function Registos() {
             </button>
             {data && (
               <>
+                {data.sources.some((s) => s.part || s.more) && (
+                  <Arquivo
+                    data={data}
+                    disabled={busy}
+                    load={(pos, signal) =>
+                      ask<Result>(
+                        {
+                          left: { ...a, part: pos.a },
+                          right: cross ? { ...b, part: pos.b } : undefined,
+                        },
+                        signal
+                      )
+                    }
+                    open={(hit) =>
+                      run(
+                        { ...a, part: hit.a },
+                        { ...b, part: hit.b },
+                        0,
+                        hit.digest
+                      )
+                    }
+                  />
+                )}
                 <Table data={data} />
                 <div className="flex flex-wrap items-center gap-2">
                   {data.page > 0 && (
