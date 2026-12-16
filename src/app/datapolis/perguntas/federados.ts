@@ -28,6 +28,7 @@ import {
   admissionEntry,
   readAdmissions,
 } from "./internamentos";
+import { purchases } from "./compras";
 import { catalog } from "../../admin/datapolis/catalogo";
 import { PROJECTOS, projectoHref } from "@/projectos/registry";
 import {
@@ -184,6 +185,7 @@ const priorityNames = [
   ["sem_triagem", "Sem triagem"],
 ];
 const adapters: Adapter[] = [
+  ...purchases(bytes, origin),
   ...archives({ json, bytes, origin }),
   ...documents(json, origin),
   table(

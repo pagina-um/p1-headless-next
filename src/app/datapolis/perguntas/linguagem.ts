@@ -289,6 +289,79 @@ export function questionPlan(
   const q = withoutDates(question);
   if (!q || d.years.length > 2) return;
   const safe = (p: Plan) => target(c, p);
+  if (
+    /\b(?:estado compra|portal base|contratos publicos|contratacao publica)\b/.test(
+      q
+    )
+  ) {
+    const clean = q
+      .replace(
+        /(?:^| )(?:(?:no|do|de|da|na|em|segundo) )?(?:o )?(?:estado compra|portal base|contratacao publica)\b/g,
+        " "
+      )
+      .trim()
+      .replace(/ +/g, " ");
+    const count =
+      /^(?:quantos|numero (?:total )?de|total de) contratos(?: publicos)?(?: foram publicados| publicados| houve| existem| ha)?$/.test(
+        clean
+      );
+    const price =
+      /^(?:qual (?:foi |e )?(?:o )?)?(?:valor|preco|montante)(?: contratual)?(?: total)? dos contratos(?: publicos)?(?: publicados)?$/.test(
+        clean
+      );
+    if (count || price) {
+      if (
+        d.years.length === 2 &&
+        !/\b(?:entre|de|desde) \d{4} (?:e|a|ate) \d{4}\b/.test(fold(question))
+      )
+        throw new Clarify(
+          "Indica um intervalo contínuo de anos de publicação."
+        );
+      return safe(
+        plan("o-estado-compra", "base-years", d, "somar", price ? 2 : 1)
+      );
+    }
+    if (
+      /^(?:mostra|lista|quais sao) (?:os )?contratos(?: publicos)?(?: publicados)? por (?:ano|distrito|procedimento)$/.test(
+        clean
+      )
+    ) {
+      return safe(
+        plan(
+          "o-estado-compra",
+          clean.endsWith("ano")
+            ? "base-years"
+            : clean.endsWith("distrito")
+              ? "base-regions"
+              : "base-methods",
+          d,
+          "listar"
+        )
+      );
+    }
+    if (/\b(?:estado compra|portal base)\b/.test(q))
+      throw new Clarify(
+        "Em O Estado Compra podes consultar o número e o preço dos contratos por ano de publicação ou listar os totais por procedimento e distrito. Para filtrar contratos individuais, abre o projecto."
+      );
+  }
+  if (
+    /^(?:compara|confere|cruza) (?:o )?pib a precos correntes (?:nas duas memorias|na memoria economica e na memoria estatistica)$/.test(
+      q
+    )
+  ) {
+    const paired = c.entries.find(
+      (e) =>
+        e.project === "memoria-estatistica-portugal" &&
+        /^stat-\d{2}-slep-12518356$/.test(e.id)
+    );
+    if (!paired)
+      throw new Clarify("Falta a série correspondente numa das Memórias.");
+    return safe({
+      ...plan("memoria-economica-portugal", "bp-12518356", d, "comparar"),
+      other: paired.id,
+      otherProject: paired.project,
+    });
+  }
   const mortality = q.match(
     /^(?:em que|qual (?:foi )?o|qual (?:foi )?a) (dia|semana) (?:em que |com )?(?:se registaram |morreram |houve )?(mais|menos) (?:mortes|obitos|pessoas) (?:no |na |do |da )(distrito|concelho|municipio|regiao de saude) (?:de |do |da |dos |das )?(.+)$/
   );
