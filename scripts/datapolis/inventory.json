@@ -70,10 +70,17 @@
       "manifestUrl": null
     },
     "deliberacoes-erc": {
-      "migration": "collector-needed",
+      "migration": "existing-routine",
       "source": "ERC",
       "editionUrl": "https://arquivo-deliberacoes-erc.pav-1969.chatgpt.site/",
-      "manifestUrl": null
+      "manifestUrl": "https://arquivo-deliberacoes-erc.pav-1969.chatgpt.site/datapolis-manifest.json",
+      "editionEvidenceUrl": "https://arquivo-deliberacoes-erc.pav-1969.chatgpt.site/datapolis-edicao.json",
+      "editionPayloadPath": "dados/indice.json",
+      "requiredSources": [
+        "erc",
+        "categorias",
+        "meios"
+      ]
     },
     "corpus": {
       "migration": "independent-platform",
@@ -93,13 +100,31 @@
       "migration": "existing-routine",
       "source": "SNS",
       "editionUrl": "https://observatorio-das-urgencias.pav-1969.chatgpt.site/",
-      "manifestUrl": null
+      "manifestUrl": "https://observatorio-das-urgencias.pav-1969.chatgpt.site/datapolis/manifest.json",
+      "editionEvidenceUrl": "https://observatorio-das-urgencias.pav-1969.chatgpt.site/datapolis/evidence.json",
+      "editionPayloadPath": "data/v/{version}/inventario.json",
+      "requiredSources": [
+        "sns-sdm",
+        "sns-mensal",
+        "spms",
+        "sesaram",
+        "arquivo"
+      ]
     },
     "atlas-da-mortalidade": {
       "migration": "existing-routine",
       "source": "DGS/SICO, INE, EuroMOMO",
       "editionUrl": "https://observatorio-mortalidade-sico.pav-1969.chatgpt.site/",
-      "manifestUrl": null
+      "manifestUrl": "https://observatorio-mortalidade-sico.pav-1969.chatgpt.site/api/manifesto",
+      "editionEvidenceUrl": "https://observatorio-mortalidade-sico.pav-1969.chatgpt.site/api/edicao-publica",
+      "editionPayloadPath": "api/edicao",
+      "requiredSources": [
+        "sico-geral",
+        "sico-ars",
+        "sico-idades",
+        "sico-concelho",
+        "sico-distrito"
+      ]
     },
     "atlas-demografico": {
       "migration": "existing-routine",
@@ -118,8 +143,21 @@
       "migration": "existing-routine",
       "source": "Assembleia da República",
       "editionUrl": "https://caderno-parlamentar.pav-1969.chatgpt.site/",
-      "legacyManifest": "https://caderno-parlamentar.pav-1969.chatgpt.site/data/idp/relatorio.json",
-      "manifestUrl": null
+      "manifestUrl": "https://caderno-parlamentar.pav-1969.chatgpt.site/datapolis-manifest.json",
+      "editionEvidenceUrl": "https://caderno-parlamentar.pav-1969.chatgpt.site/edicao-publica",
+      "editionPayloadPath": "data/idp/relatorio.json",
+      "requiredSources": [
+        "mandatos",
+        "pautas",
+        "iniciativas",
+        "perguntas",
+        "actividade",
+        "diarios",
+        "artv",
+        "mesa",
+        "actas",
+        "missoes"
+      ]
     },
     "patrimonio-publico-doado": {
       "migration": "collector-needed",
@@ -137,6 +175,12 @@
       "migration": "collector-needed",
       "source": "DGSI, Tribunal Constitucional, Tribunal de Contas",
       "editionUrl": "https://atlas-jurisprudencia-pagina-um.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "tribunal-de-contas": {
+      "migration": "collector-needed",
+      "source": "Tribunal de Contas",
+      "editionUrl": "https://datapolis-tribunal-de-contas-p1.pav-1969.chatgpt.site/",
       "manifestUrl": null
     },
     "atlas-da-seguranca": {
