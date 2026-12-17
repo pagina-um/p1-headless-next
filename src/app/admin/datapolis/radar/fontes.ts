@@ -103,6 +103,32 @@ export async function inspect(
     add(label, Array.from(totals.entries()), unit);
   };
   switch (slug) {
+    case "fora-de-ordem": {
+      const rows = await get<(string | null)[][]>(
+        "/dados/datapolis/registos.json"
+      );
+      const edition = await get<{ recordCount: number }>();
+      if (!Array.isArray(rows) || !rows.length || rows.length !== edition.recordCount)
+        throw Error("edition");
+      feed.scope = "Linguagem de confronto nos plenários · registos revistos";
+      feed.partial = true;
+      feed.events = rows.map((row) => {
+        const [date, name, party, , category] = row;
+        const url = row[22];
+        if (
+          !date || !name || !party || !category || !row[10] ||
+          !url?.startsWith("https://debates.parlamento.pt/")
+        )
+          throw Error("format");
+        return {
+          date,
+          title: name + " (" + party + ") · " + category,
+          detail: row[10],
+          url,
+        };
+      });
+      break;
+    }
     case "empresas-em-rede": {
       const data = await get<{
         events: { date: string; title: string; subject: string; reference: string; url: string }[];

@@ -47,7 +47,7 @@ export const SECCOES_PROJECTOS = {
   },
   politica: {
     title: "Política",
-    description: "Acompanhe o trabalho parlamentar e consulte os registos da Assembleia da República.",
+    description: "Acompanhe o trabalho dos deputados e explore a linguagem dos debates parlamentares desde a Assembleia Constituinte.",
   },
   "economia-financas": {
     title: "Economia & Finanças",
@@ -339,6 +339,19 @@ export const PROJECTOS: Projecto[] = [
     color: "#28613F",
     colorDark: "#1B462E",
     publishedAt: "2026-12-04",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "fora-de-ordem",
+    seccao: "politica",
+    title: "Fora de Ordem",
+    kicker: "Linguagem de confronto nos plenários",
+    description:
+      "Quem disse o quê e a quem? Pesquise insultos, acusações e outras expressões de confronto desde a Constituinte. Compare deputados e partidos por ano civil ou legislatura e consulte os Diários.",
+    icon: "book-open",
+    color: "#315781",
+    colorDark: "#193859",
+    publishedAt: "2026-12-17",
     credits: "PÁGINA UM",
   },
   {

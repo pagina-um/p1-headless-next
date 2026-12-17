@@ -79,6 +79,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     probe:
       "https://raw.githubusercontent.com/pagina-um/p1-headless-next/dados-atlas-imigracao/edicao.json",
   },
+  "fora-de-ordem": {
+    time: "Por edição",
+    probe: "https://fora-de-ordem-parlamento.pav-1969.chatgpt.site/datapolis-edicao.json",
+  },
   "caderno-parlamentar": {
     time: "23h30",
     probe: "https://caderno-parlamentar.pav-1969.chatgpt.site/data/index.json",

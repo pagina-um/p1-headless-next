@@ -132,6 +132,13 @@
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
     "reference": ""
   },
+  "fora-de-ordem": {
+    "source": "Diários da Assembleia Constituinte e da Assembleia da República, ParlaIbero-PT e DemocrIA",
+    "method": "Cada intervenção ou aparte seleccionado conta uma vez. A revisão por inteligência artificial considera o contexto e assinala destinatários incertos. A classificação descreve as expressões usadas. As acusações carecem de verificação própria. A cobertura, a duração dos mandatos e o tempo de palavra variam.",
+    "url": "https://debates.parlamento.pt/",
+    "period": "Actualização por edição, após revisão dos registos. Consulte a cobertura dos Diários na Metodologia.",
+    "reference": "2026-11-20"
+  },
   "patrimonio-publico-doado": {
     "source": "Inspecção-Geral de Finanças",
     "method": "Os valores correspondem às doações declaradas pelas entidades públicas em cada exercício.",
