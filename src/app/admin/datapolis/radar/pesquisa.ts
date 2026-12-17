@@ -248,6 +248,7 @@ export function discover(
           "atlas-associacoes-ambiente",
           "cinema-portugues-em-contas",
           "sad-em-contas",
+          "governantes-e-as-suas-redes",
           "fora-de-ordem",
           "empresas-em-rede",
         ].includes(slug)

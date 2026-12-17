@@ -289,6 +289,13 @@ export function questionPlan(
   const q = withoutDates(question);
   if (!q || d.years.length > 2) return;
   const safe = (p: Plan) => target(c, p);
+  if (!d.years.length && /^(?:quantos|lista os) governantes (?:estao |constam )?(?:no|do) (?:arquivo )?governantes e as suas redes$/.test(q))
+    return safe(plan("governantes-e-as-suas-redes", "publico-governantes", d, q.startsWith("lista") ? "listar" : "contar"));
+  if (!d.years.length && /^(?:quantas|lista as) (?:funcoes|ligacoes) externas (?:no|do) (?:arquivo )?governantes e as suas redes$/.test(q))
+    return safe(plan("governantes-e-as-suas-redes", "publico-percursos", d, q.startsWith("lista") ? "listar" : "contar"));
+  const externalRoles = !d.years.length && q.match(/^(quantas|lista as) (?:funcoes|ligacoes) externas (de|na|no) (.+)$/);
+  if (externalRoles)
+    return safe(plan("governantes-e-as-suas-redes", "publico-percursos", d, externalRoles[1] === "quantas" ? "contar" : "listar", -1, [ft(externalRoles[2] === "de" ? 0 : 1, externalRoles[3])]));
   if (
     /^(?:quantos registos|quantas intervencoes|lista os registos|lista as intervencoes) (?:no|do) (?:arquivo )?fora de ordem$/.test(q)
   )

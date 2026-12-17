@@ -47,7 +47,7 @@ export const SECCOES_PROJECTOS = {
   },
   politica: {
     title: "Política",
-    description: "Acompanhe o trabalho dos deputados e explore a linguagem dos debates parlamentares desde a Assembleia Constituinte.",
+    description: "Conheça os governantes e as suas redes desde 1974, acompanhe o trabalho dos deputados e explore a linguagem dos debates parlamentares.",
   },
   "economia-financas": {
     title: "Economia & Finanças",
@@ -351,6 +351,19 @@ export const PROJECTOS: Projecto[] = [
     icon: "book-open",
     color: "#315781",
     colorDark: "#193859",
+    publishedAt: "2026-12-17",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "governantes-e-as-suas-redes",
+    seccao: "politica",
+    title: "Governantes e as suas redes",
+    kicker: "Governos e percursos profissionais desde 1974",
+    description:
+      "Quem passou pelos governos portugueses desde 1974? Consulte as fichas dos governantes, cruze os seus percursos e descubra as empresas e instituições que têm em comum.",
+    icon: "users",
+    color: "#2B5265",
+    colorDark: "#172A3D",
     publishedAt: "2026-12-17",
     credits: "PÁGINA UM",
   },

@@ -103,6 +103,29 @@ export async function inspect(
     add(label, Array.from(totals.entries()), unit);
   };
   switch (slug) {
+    case "governantes-e-as-suas-redes": {
+      const rows = await get<(string | number | null)[][]>(
+        "/dados/datapolis/percursos.json"
+      );
+      const edition = await get<{ externalRecords: number }>();
+      if (!Array.isArray(rows) || !rows.length || rows.length !== edition.externalRecords)
+        throw Error("edition");
+      feed.scope = "Inícios documentados de funções externas com data completa";
+      feed.partial = true;
+      feed.events = rows.flatMap(([person, entity, role, , , start, , , note, , url]) => {
+        if (typeof start !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(start))
+          return [];
+        if (!person || !entity || !role || typeof url !== "string" || !url.startsWith("https://"))
+          throw Error("format");
+        return [{
+          date: start,
+          title: person + " · " + entity,
+          detail: [role, note].filter(Boolean).join(" · "),
+          url,
+        }];
+      });
+      break;
+    }
     case "fora-de-ordem": {
       const rows = await get<(string | null)[][]>(
         "/dados/datapolis/registos.json"
