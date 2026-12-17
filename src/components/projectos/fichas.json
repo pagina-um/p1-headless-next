@@ -132,6 +132,13 @@
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
     "reference": ""
   },
+  "governantes-e-as-suas-redes": {
+    "source": "Assembleia da República, Diário da República, Governo, registos comerciais, empresas e imprensa",
+    "method": "Cada ficha distingue os cargos governativos das funções externas e identifica as fontes. Uma referência datada pode documentar uma função sem estabelecer o início ou o fim do mandato. A passagem pela mesma entidade não demonstra contacto pessoal, simultaneidade ou conflito de interesses.",
+    "url": "https://governantes-de-portugal-p1.pav-1969.chatgpt.site/#fontes",
+    "period": "Desde o I Governo Provisório de 1974. Actualização por edição, após conferência das fontes.",
+    "reference": "2026-12-17"
+  },
   "fora-de-ordem": {
     "source": "Diários da Assembleia Constituinte e da Assembleia da República, ParlaIbero-PT e DemocrIA",
     "method": "Cada intervenção ou aparte seleccionado conta uma vez. A revisão por inteligência artificial considera o contexto e assinala destinatários incertos. A classificação descreve as expressões usadas. As acusações carecem de verificação própria. A cobertura, a duração dos mandatos e o tempo de palavra variam.",

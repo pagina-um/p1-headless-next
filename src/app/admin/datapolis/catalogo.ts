@@ -79,6 +79,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     probe:
       "https://raw.githubusercontent.com/pagina-um/p1-headless-next/dados-atlas-imigracao/edicao.json",
   },
+  "governantes-e-as-suas-redes": {
+    time: "Por edição",
+    probe: "https://governantes-de-portugal-p1.pav-1969.chatgpt.site/datapolis-edicao.json",
+  },
   "fora-de-ordem": {
     time: "18h59",
     probe: "https://fora-de-ordem-parlamento.pav-1969.chatgpt.site/datapolis-edicao.json",
