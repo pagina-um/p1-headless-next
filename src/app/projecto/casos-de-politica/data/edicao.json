@@ -9,14 +9,14 @@
       "nature": "Criminal",
       "phase": "Acusações e julgamentos",
       "status": "Julgamento principal em curso · apensação recusada",
-      "date": "2026-12-11",
-      "dateLabel": "2026-12-11",
+      "date": "2026-12-16",
+      "dateLabel": "2026-12-16",
       "datePrecision": "day",
-      "dateKind": "Despacho que recusa a apensação",
+      "dateKind": "Audição de Zeinal Bava no julgamento principal",
       "year": 2026,
       "title": "José Sócrates: julgamento da Operação Marquês e decisão sobre processo conexo",
-      "summary": "Em 11 de Dezembro, a juíza Susana Seca recusou juntar ao julgamento principal da Operação Marquês o processo secundário contra José Sócrates e Carlos Santos Silva. Ordenou a devolução dos autos ao juiz titular do Juízo 18 do Tribunal Central Criminal de Lisboa.",
-      "detail": "O julgamento principal começou em 3 de Julho de 2025. Em Janeiro de 2026, a Relação de Lisboa decidiu um conflito anterior a favor do julgamento separado. Em 27 de Outubro, o juiz Rúben Vieira determinou a remessa dos autos secundários para o processo principal. No despacho de 11 de Dezembro, consultado pelo Observador, Susana Seca considerou já ter decidido a apensação e ordenou a devolução do processo 16017/21.9T8LSB. Sócrates tem negado a prática de crimes.",
+      "summary": "Na sessão de 16 de Dezembro de 2026, em resposta ao advogado de José Sócrates, Zeinal Bava afirmou que o Governo se manteve neutral na oferta pública de aquisição da Sonae sobre a Portugal Telecom. O antigo presidente da PT disse desconhecer qualquer intervenção do executivo junto dos accionistas.",
+      "detail": "O julgamento principal começou em 3 de Julho de 2025. Em Janeiro de 2026, a Relação de Lisboa decidiu um conflito anterior a favor do julgamento separado. Em 27 de Outubro, o juiz Rúben Vieira determinou a remessa dos autos secundários para o processo principal. No despacho de 11 de Dezembro, consultado pelo Observador, Susana Seca considerou já ter decidido a apensação e ordenou a devolução do processo 16017/21.9T8LSB. Sócrates tem negado a prática de crimes. Na sessão de 15 de Dezembro, Zeinal Bava, também arguido, atribuiu ao conselho de administração da PT as decisões da empresa sobre a oferta. As declarações sobre a posição do Governo na sessão seguinte correspondem à versão de Bava. O tribunal ainda não decidiu a acusação no julgamento principal.",
       "affiliation": "PS · antigo secretário-geral e primeiro-ministro. Desfiliou-se em 2018. A associação é histórica, não uma indicação de militância actual.",
       "finality": "O despacho de 11 de Dezembro decide a tramitação. Não aprecia a culpa dos arguidos. Um eventual novo conflito de competência ficou por confirmar.",
       "penalty": "",
@@ -26,13 +26,13 @@
       "location": "",
       "topic": "",
       "procedureType": "",
-      "reference": "Observador · despacho de Susana Seca de 11 de Dezembro",
-      "sourceName": "Imprensa · consulta de despacho",
+      "reference": "ECO · declarações de Zeinal Bava em tribunal, 16 de Dezembro de 2026",
+      "sourceName": "Imprensa nacional",
       "source": {
-        "label": "Observador · despacho de Susana Seca de 11 de Dezembro",
-        "href": "https://observador.pt/2026/12/11/marques-juiza-susana-seca-volta-a-recusar-juntar-processo-secundario-de-socrates-e-santos-silva-ao-julgamento-do-caso-principal/"
+        "label": "ECO · declarações de Zeinal Bava em tribunal, 16 de Dezembro de 2026",
+        "href": "https://eco.sapo.pt/2026/12/16/bava-garante-que-estado-teve-posicao-neutral-na-opa-da-sonae-sobre-a-pt/"
       },
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-17",
       "researchBatch": "",
       "related": [
         "socrates-freeport-arquivamento",
@@ -79,6 +79,18 @@
           "dateLabel": "2026-12-11",
           "datePrecision": "day",
           "text": "Susana Seca recusa a apensação e manda devolver os autos ao Juízo 18."
+        },
+        {
+          "date": "2026-12-15",
+          "dateLabel": "2026-12-15",
+          "datePrecision": "day",
+          "text": "Zeinal Bava começa a prestar declarações e afirma que o conselho de administração da PT decidiu em conjunto sobre a oferta da Sonae."
+        },
+        {
+          "date": "2026-12-16",
+          "dateLabel": "2026-12-16",
+          "datePrecision": "day",
+          "text": "Questionado pela defesa de José Sócrates, Bava afirma que o Governo se manteve neutral durante a oferta e diz desconhecer pressões sobre os accionistas."
         }
       ],
       "sources": [
@@ -106,6 +118,21 @@
           "label": "Observador · despacho de Susana Seca de 11 de Dezembro",
           "href": "https://observador.pt/2026/12/11/marques-juiza-susana-seca-volta-a-recusar-juntar-processo-secundario-de-socrates-e-santos-silva-ao-julgamento-do-caso-principal/",
           "kind": "Imprensa · consulta de despacho"
+        },
+        {
+          "label": "ECO / Lusa · primeira sessão de declarações de Bava, 15 de Dezembro de 2026",
+          "href": "https://eco.sapo.pt/2026/12/15/operacao-marques-antigo-presidente-da-pt-zeinal-bava-vai-responder-a-todas-as-questoes-diz-defesa/",
+          "kind": "Imprensa nacional"
+        },
+        {
+          "label": "ECO · declarações de Zeinal Bava em tribunal, 16 de Dezembro de 2026",
+          "href": "https://eco.sapo.pt/2026/12/16/bava-garante-que-estado-teve-posicao-neutral-na-opa-da-sonae-sobre-a-pt/",
+          "kind": "Imprensa nacional"
+        },
+        {
+          "label": "Observador · segunda sessão de declarações de Bava, 16 de Dezembro de 2026",
+          "href": "https://observador.pt/liveblogs/operacao-marques-zeinal-bava-regressa-ao-tribunal-para-prestar-declaracoes-pelo-segundo-dia/",
+          "kind": "Imprensa nacional"
         }
       ],
       "mandate": null,
@@ -3050,6 +3077,177 @@
       ],
       "mandate": null,
       "entityCases": []
+    },
+    {
+      "id": "martins-junior-machico-difamacao-1990",
+      "parties": [
+        "UDP"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Absolvições",
+      "status": "Absolvição no Tribunal do Funchal",
+      "date": "1990-02-12",
+      "dateLabel": "1990-02-12",
+      "datePrecision": "day",
+      "dateKind": "Data da emissão da RTP sobre a absolvição",
+      "year": 1990,
+      "title": "Machico: José Martins Júnior absolvido no processo de difamação sobre as pratas da Assembleia Regional",
+      "summary": "O Tribunal do Funchal absolveu José Martins Júnior, então presidente da Câmara de Machico, no processo de difamação movido pelo PSD da Madeira. Estavam em causa declarações sobre o alegado desaparecimento de objectos de prata da Assembleia Regional.",
+      "detail": "A reportagem da RTP mostra a leitura da sentença e recolhe declarações do autarca e de Miguel Albuquerque, que interveio como advogado da acusação. A absolvição diz respeito à imputação de difamação. A reportagem não permite estabelecer o destino dos objectos.",
+      "affiliation": "José Martins Júnior foi eleito presidente da Câmara de Machico pela UDP em 1989. A Assembleia Legislativa da Madeira documenta também o seu percurso posterior como deputado regional eleito pelo PS.",
+      "finality": "A RTP noticiou a absolvição em 12 de Fevereiro de 1990. Não se confirmou a data exacta da sentença, eventual recurso ou trânsito em julgado.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "",
+      "court": "Tribunal do Funchal",
+      "location": "Machico, Madeira",
+      "topic": "",
+      "procedureType": "",
+      "reference": "RTP · Jornal das 9, emissão de 12 de Fevereiro de 1990",
+      "sourceName": "RTP Arquivos",
+      "source": {
+        "label": "RTP · Jornal das 9, emissão de 12 de Fevereiro de 1990",
+        "href": "https://arquivos.rtp.pt/conteudos/sentenca-do-julgamento-de-martins-junior/"
+      },
+      "checkedAt": "2026-12-17",
+      "researchBatch": "history-2026-12-17",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "jose-martins-junior",
+          "name": "José Martins Júnior",
+          "fullName": "",
+          "role": "Presidente da Câmara de Machico, arguido absolvido da acusação de difamação.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1990-02-12",
+          "dateLabel": "1990-02-12",
+          "datePrecision": "day",
+          "text": "A RTP noticia a absolvição e mostra a leitura da sentença no Funchal."
+        }
+      ],
+      "sources": [
+        {
+          "label": "RTP · Jornal das 9, emissão de 12 de Fevereiro de 1990",
+          "href": "https://arquivos.rtp.pt/conteudos/sentenca-do-julgamento-de-martins-junior/",
+          "kind": "Arquivo audiovisual"
+        },
+        {
+          "label": "Assembleia Legislativa da Madeira · cargos políticos, 13 de Junho de 2025",
+          "href": "https://www.alram.pt/pt/noticias/xv-legislatura/i-sessao-legislativa/2025/junho/presidente-da-assembleia-legislativa-da-madeira-manifesta-pesar-pelo-falecimento-do-padre-martins-junior/",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "DIÁRIO de Notícias da Madeira · eleição pela UDP em Machico, 22 de Setembro de 2025",
+          "href": "https://www.dnoticias.pt/2025/9/22/463787-machico-foi-a-unica-autarquia-da-regiao-a-ser-liderada-por-tres-partidos-diferentes/",
+          "kind": "Imprensa regional"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
+    },
+    {
+      "id": "martins-junior-machico-inelegibilidade-1983",
+      "parties": [
+        "UDP"
+      ],
+      "category": "Casos",
+      "nature": "Administrativo",
+      "phase": "Perdas de mandato",
+      "status": "Perda deliberada pela Câmara · desfecho do processo original não localizado",
+      "date": "1983-01-11",
+      "dateLabel": "1983-01-11",
+      "datePrecision": "day",
+      "dateKind": "Deliberação da Câmara de Machico, documentada no acórdão TC 602/1989",
+      "year": 1983,
+      "title": "Martins Júnior: perda camarária de 1983 por alegada inelegibilidade",
+      "summary": "O TC documenta a perda declarada em 1983. Uma decisão eleitoral posterior admitiu a sua candidatura em 1989.",
+      "detail": "O acórdão 602/1989 relata que a Câmara de Machico declarou a perda em 11 de Janeiro de 1983, por inelegibilidade. Refere também um parecer unânime da PGR de 23 de Novembro de 1983 favorável à elegibilidade. Em 1989, o TC rejeitou a impugnação do PSD e admitiu a candidatura de Martins Júnior pela UDP, discutindo os poderes de jurisdição eclesiástica de um sacerdote suspenso. Essa decisão eleitoral não equivale, por si só, à anulação da deliberação de 1983. O mesmo acórdão relata um antecedente na freguesia. Segundo o parecer da PGR citado pelo tribunal, após as eleições de 1979 o presidente da Assembleia Municipal de Machico recusou-se durante três meses a dar posse a Martins Júnior como presidente da Junta de Freguesia de Machico, também por considerar que era inelegível.",
+      "affiliation": "UDP · associação política histórica documentada pela Assembleia Legislativa da Madeira e candidatura nominal de 1989. Não se imputa este episódio ao PS, partido por cujas listas concorreu posteriormente.",
+      "finality": "Desfecho contencioso da deliberação de 1983 não apurado. Elegibilidade reconhecida em processo eleitoral de 1989.",
+      "penalty": "Perda de mandato por deliberação camarária, distinta de sanção criminal.",
+      "amount": null,
+      "caseNumber": "Processo original não recuperado; referência retrospectiva em TC 323/89, acórdão 602/1989",
+      "court": "Câmara Municipal de Machico; Tribunal Constitucional (processo eleitoral posterior)",
+      "location": "Machico, Madeira",
+      "topic": "",
+      "procedureType": "",
+      "reference": "Tribunal Constitucional · acórdão 602/1989, de 07/12/1989 · fonte oficial",
+      "sourceName": "Decisão judicial",
+      "source": {
+        "label": "Tribunal Constitucional · acórdão 602/1989, de 07/12/1989 · fonte oficial",
+        "href": "https://www.tribunalconstitucional.pt/tc/acordaos/19890602.html"
+      },
+      "checkedAt": "2026-12-17",
+      "researchBatch": "mandates-round8-2026-11-20",
+      "related": [
+        "martins-junior-machico-faltas-1989"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "jose-martins-junior",
+          "name": "José Martins Júnior",
+          "fullName": "",
+          "role": "Vereador de Machico eleito em 12/12/1982; sacerdote cuja elegibilidade foi discutida.",
+          "proceduralStatus": null
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1983-01-11",
+          "dateLabel": "1983-01-11",
+          "datePrecision": "day",
+          "text": "Câmara declara a perda por inelegibilidade."
+        },
+        {
+          "date": "1983-11-23",
+          "dateLabel": "1983-11-23",
+          "datePrecision": "day",
+          "text": "Parecer da PGR favorável à elegibilidade, referido pelo TC."
+        },
+        {
+          "date": "1989-12-07",
+          "dateLabel": "1989-12-07",
+          "datePrecision": "day",
+          "text": "TC admite candidatura em processo eleitoral distinto."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Tribunal Constitucional · acórdão 602/1989, de 07/12/1989 · fonte oficial",
+          "href": "https://www.tribunalconstitucional.pt/tc/acordaos/19890602.html",
+          "kind": "Decisão judicial"
+        },
+        {
+          "label": "TC · acórdão 602/1989, relato nominal da deliberação de 1983, reproduzido na DGSL",
+          "href": "https://dgsl.pt/acordaos/ac32a0aec2d04544",
+          "kind": "Decisão judicial (reprodução)"
+        },
+        {
+          "label": "Assembleia Legislativa da Madeira · percurso eleitoral de Martins Júnior",
+          "href": "https://www.alram.pt/pt/noticias/xv-legislatura/i-sessao-legislativa/2025/junho/presidente-da-assembleia-legislativa-da-madeira-manifesta-pesar-pelo-falecimento-do-padre-martins-junior/",
+          "kind": "Documento oficial"
+        }
+      ],
+      "mandate": {
+        "jurisdiction": "administrative",
+        "outcome": "decreed",
+        "decisionDate": "1983-01-11",
+        "decisionDateLabel": "1983-01-11",
+        "finality": "Deliberação documentada retrospectivamente; desfecho próprio não apurado.",
+        "court": "Câmara Municipal de Machico",
+        "proceedings": "",
+        "reason": "",
+        "scope": "",
+        "decisionSource": ""
+      },
+      "entityCases": []
     }
   ],
   "pessoas": [
@@ -3384,6 +3582,33 @@
         "licenseUrl": "",
         "position": 50,
         "approval": "Fotografia aprovada na administração do protótipo e publicada à data da extracção."
+      }
+    },
+    {
+      "id": "jose-martins-junior",
+      "name": "José Martins Júnior",
+      "fullNames": [],
+      "recordIds": [
+        "martins-junior-machico-difamacao-1990",
+        "martins-junior-machico-faltas-1989",
+        "martins-junior-machico-inelegibilidade-1983"
+      ],
+      "source": {
+        "label": "DN Madeira · edição de 04/06/1989 · Martins Júnior desmente perda de mandato",
+        "href": "https://static-storage.dnoticias.pt/www-assets.dnoticias.pt/documents/PT-ABM-COLJOR-DN_19890604.pdf"
+      },
+      "portraitSource": null,
+      "portrait": {
+        "src": "/projectos/casos-de-politica/fotografias/jose-martins-junior.jpg",
+        "credit": "Ribeira Seca",
+        "license": "CC BY-SA 4.0",
+        "source": {
+          "label": "Fotografia de origem",
+          "href": "https://commons.wikimedia.org/wiki/File:Martins_J%C3%BAnior.jpg"
+        },
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "position": 15,
+        "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
       }
     }
   ]

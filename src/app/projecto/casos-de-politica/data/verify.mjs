@@ -73,7 +73,7 @@ for (const party of parties) {
     verifyDisplayDate(party.extinguished, `${party.id}.extinguished`);
 }
 
-assert.equal(cases.length, 539);
+assert.equal(cases.length, 540);
 assert.equal(cases.length, manifest.cases);
 assert.equal(documents.length, 1);
 assert.equal(people.length, 620);
@@ -151,6 +151,13 @@ for (const r of records) {
   )
     assert.notEqual(r.phase, "Perdas de mandato", r.id);
 }
+const machico = cases.find((c) => c.id === "martins-junior-machico-difamacao-1990");
+assert.equal(machico?.phase, "Absolvições");
+assert.equal(machico.mandate, null);
+assert(people.find((p) => p.id === "jose-martins-junior")?.recordIds.includes(machico.id));
+const marques = cases.find((c) => c.id === "socrates-marques");
+for (const date of ["2026-12-11", "2026-12-15", "2026-12-16"])
+  assert(marques.timeline.some((e) => e.date === date));
 const viana = cases.find((c) => c.id === "domingos-gomes-afonso-viana-mandato-1988");
 assert.equal(viana?.mandate?.outcome, "reversed");
 assert.equal(viana.mandate.decisionDate, "1990-03-20");
