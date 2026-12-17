@@ -289,6 +289,17 @@ export function questionPlan(
   const q = withoutDates(question);
   if (!q || d.years.length > 2) return;
   const safe = (p: Plan) => target(c, p);
+  if (
+    /^(?:quantos registos|quantas intervencoes|lista os registos|lista as intervencoes) (?:no|do) (?:arquivo )?fora de ordem$/.test(q)
+  )
+    return safe(
+      plan(
+        "fora-de-ordem",
+        "publico-registos",
+        d,
+        q.startsWith("lista") ? "listar" : "contar"
+      )
+    );
   if (!d.years.length && /^(?:quantos|lista os) actos societarios (?:no|do) empresas em rede$/.test(q))
     return safe(plan("empresas-em-rede", "publico-actos", d, q.startsWith("quantos") ? "contar" : "listar"));
   if (!d.years.length && /^quantas (?:empresas|sociedades) (?:no|do) empresas em rede$/.test(q))

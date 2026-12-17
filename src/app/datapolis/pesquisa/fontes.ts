@@ -46,6 +46,7 @@ const paths: Record<string, string[]> = {
   "memoria-economica-portugal": ["/dados/catalogo.json"],
   "estado-em-contas": ["/data/manifest.json"],
   "observatorio-das-urgencias": ["/data/current.json"],
+  "fora-de-ordem": ["/dados/datapolis/registos.json"],
   "caderno-parlamentar": ["/data/index.json", "/data/actas.json"],
 };
 
@@ -63,6 +64,12 @@ export const labels: Record<string, string[]> = {
     "Acidente vascular cerebral",
     "Centros de trauma",
     "Triagem de Manchester",
+  ],
+  "fora-de-ordem": [
+    "Linguagem de confronto nos debates parlamentares",
+    "Assembleia Constituinte e Assembleia da República",
+    "Calão, insultos, acusações, ordens hostis e rótulos políticos",
+    "Rankings e gráficos por deputado, partido, ano civil e legislatura",
   ],
   "portugal-mineiro": minerals,
 };
