@@ -9,14 +9,14 @@
       "nature": "Criminal",
       "phase": "Acusações e julgamentos",
       "status": "Julgamento principal em curso · apensação recusada",
-      "date": "2026-12-16",
-      "dateLabel": "2026-12-16",
+      "date": "2026-12-17",
+      "dateLabel": "2026-12-17",
       "datePrecision": "day",
-      "dateKind": "Audição de Zeinal Bava no julgamento principal",
+      "dateKind": "Terceiro dia de declarações de Zeinal Bava",
       "year": 2026,
       "title": "José Sócrates: julgamento da Operação Marquês e decisão sobre processo conexo",
-      "summary": "Na sessão de 16 de Dezembro de 2026, em resposta ao advogado de José Sócrates, Zeinal Bava afirmou que o Governo se manteve neutral na oferta pública de aquisição da Sonae sobre a Portugal Telecom. O antigo presidente da PT disse desconhecer qualquer intervenção do executivo junto dos accionistas.",
-      "detail": "O julgamento principal começou em 3 de Julho de 2025. Em Janeiro de 2026, a Relação de Lisboa decidiu um conflito anterior a favor do julgamento separado. Em 27 de Outubro, o juiz Rúben Vieira determinou a remessa dos autos secundários para o processo principal. No despacho de 11 de Dezembro, consultado pelo Observador, Susana Seca considerou já ter decidido a apensação e ordenou a devolução do processo 16017/21.9T8LSB. Sócrates tem negado a prática de crimes. Na sessão de 15 de Dezembro, Zeinal Bava, também arguido, atribuiu ao conselho de administração da PT as decisões da empresa sobre a oferta. As declarações sobre a posição do Governo na sessão seguinte correspondem à versão de Bava. O tribunal ainda não decidiu a acusação no julgamento principal.",
+      "summary": "Na sessão de 17 de Dezembro de 2026, Zeinal Bava negou ter recebido instruções de José Sócrates para a Portugal Telecom investir na operadora brasileira Oi. Segundo o antigo presidente executivo da PT, também arguido, a decisão coube ao conselho de administração.",
+      "detail": "O julgamento principal começou em 3 de Julho de 2025. Em Janeiro de 2026, a Relação de Lisboa decidiu um conflito anterior a favor do julgamento separado. Em 27 de Outubro, o juiz Rúben Vieira determinou a remessa dos autos secundários para o processo principal. No despacho de 11 de Dezembro, consultado pelo Observador, Susana Seca considerou já ter decidido a apensação e ordenou a devolução do processo 16017/21.9T8LSB. Sócrates tem negado a prática de crimes. Na sessão de 15 de Dezembro, Zeinal Bava, também arguido, atribuiu ao conselho de administração da PT as decisões da empresa sobre a oferta. Em 16 de Dezembro, Bava afirmou que o Governo se manteve neutral na oferta da Sonae sobre a PT. A Lusa noticiou em 18 de Dezembro que estavam previstas novas sessões para 5, 6 e 7 de Janeiro de 2027. O tribunal ainda não decidiu a acusação no julgamento principal.",
       "affiliation": "PS · antigo secretário-geral e primeiro-ministro. Desfiliou-se em 2018. A associação é histórica, não uma indicação de militância actual.",
       "finality": "O despacho de 11 de Dezembro decide a tramitação. Não aprecia a culpa dos arguidos. Um eventual novo conflito de competência ficou por confirmar.",
       "penalty": "",
@@ -26,13 +26,13 @@
       "location": "",
       "topic": "",
       "procedureType": "",
-      "reference": "ECO · declarações de Zeinal Bava em tribunal, 16 de Dezembro de 2026",
-      "sourceName": "Imprensa nacional",
+      "reference": "Observador · declarações de Zeinal Bava sobre a Oi, 17 de Dezembro de 2026",
+      "sourceName": "Imprensa nacional e regional",
       "source": {
-        "label": "ECO · declarações de Zeinal Bava em tribunal, 16 de Dezembro de 2026",
-        "href": "https://eco.sapo.pt/2026/12/16/bava-garante-que-estado-teve-posicao-neutral-na-opa-da-sonae-sobre-a-pt/"
+        "label": "Observador · declarações de Zeinal Bava sobre a Oi, 17 de Dezembro de 2026",
+        "href": "https://observador.pt/especiais/o-terceiro-take-de-zeinal-bava-na-operacao-marques-o-dia-em-que-todos-os-caminhos-foram-dar-ao-beco-da-oi/"
       },
-      "checkedAt": "2026-12-17",
+      "checkedAt": "2026-12-19",
       "researchBatch": "",
       "related": [
         "socrates-freeport-arquivamento",
@@ -91,6 +91,12 @@
           "dateLabel": "2026-12-16",
           "datePrecision": "day",
           "text": "Questionado pela defesa de José Sócrates, Bava afirma que o Governo se manteve neutral durante a oferta e diz desconhecer pressões sobre os accionistas."
+        },
+        {
+          "date": "2026-12-17",
+          "dateLabel": "2026-12-17",
+          "datePrecision": "day",
+          "text": "Bava nega ter recebido instruções de Sócrates para a entrada da PT na Oi e contesta ter agido em benefício do BES."
         }
       ],
       "sources": [
@@ -133,6 +139,21 @@
           "label": "Observador · segunda sessão de declarações de Bava, 16 de Dezembro de 2026",
           "href": "https://observador.pt/liveblogs/operacao-marques-zeinal-bava-regressa-ao-tribunal-para-prestar-declaracoes-pelo-segundo-dia/",
           "kind": "Imprensa nacional"
+        },
+        {
+          "label": "Observador · declarações de Zeinal Bava sobre a Oi, 17 de Dezembro de 2026",
+          "href": "https://observador.pt/especiais/o-terceiro-take-de-zeinal-bava-na-operacao-marques-o-dia-em-que-todos-os-caminhos-foram-dar-ao-beco-da-oi/",
+          "kind": "Imprensa nacional"
+        },
+        {
+          "label": "ECO · decisão do conselho de administração da PT, 17 de Dezembro de 2026",
+          "href": "https://eco.sapo.pt/2026/12/17/zeinal-bava-afasta-responsabilidade-individual-na-escolha-da-oi-e-aponta-falhas-na-operacao-brasileira/",
+          "kind": "Imprensa nacional"
+        },
+        {
+          "label": "Diário de Notícias da Madeira / Lusa · sessão de dia 17 e próximas datas, 18 de Dezembro de 2026",
+          "href": "https://www.dnoticias.pt/2026/12/18/516728-zeinal-bava-distancia-se-de-estrategia-de-salgado-para-o-bes-no-brasil/",
+          "kind": "Imprensa regional"
         }
       ],
       "mandate": null,
@@ -3248,6 +3269,105 @@
         "decisionSource": ""
       },
       "entityCases": []
+    },
+    {
+      "id": "meira-ajudas-investigacao",
+      "parties": [
+        "PCP"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Investigações",
+      "status": "Inquérito · constituição como arguida confirmada",
+      "date": "2026-12-17",
+      "dateLabel": "2026-12-17",
+      "datePrecision": "day",
+      "dateKind": "Anúncio da constituição como arguida",
+      "year": 2026,
+      "title": "Setúbal: investigação sobre ajudas de custo e viagens de Maria das Dores Meira",
+      "summary": "Em 17 de Dezembro de 2026, Maria das Dores Meira anunciou que foi constituída arguida no inquérito sobre ajudas de custo e viagens no mandato de 2017 a 2021. A autarca disse querer esclarecer os factos e apresentar a sua defesa.",
+      "detail": "A Polícia Judiciária fez buscas na Câmara de Setúbal em Janeiro de 2026. A RTP corrigiu a notícia inicial após uma fonte policial esclarecer à Lusa que, naquele momento, não estava prevista a constituição da autarca como arguida. Em Dezembro, o Observador noticiou suspeitas de peculato por eventual duplicação de ajudas de custo e despesas sem justificação documental. A candidatura de Meira contestara a credibilidade da auditoria. A absolvição no processo dos folhetos sobre o IMI respeita a factos distintos.",
+      "affiliation": "Ligação histórica ao PCP/CDU no mandato de 2017–2021. Desfiliou-se do PCP em 2024 e foi eleita pelo movimento independente Setúbal de Volta em 2025.",
+      "finality": "O dia exacto da constituição como arguida não foi apurado. Até 19 de Dezembro de 2026 não se localizou acusação nem decisão sobre a culpa neste inquérito.",
+      "penalty": "",
+      "amount": null,
+      "caseNumber": "",
+      "court": "",
+      "location": "",
+      "topic": "",
+      "procedureType": "",
+      "reference": "Observador · comunicado da autarca e suspeitas de peculato, 17 de Dezembro de 2026",
+      "sourceName": "Imprensa nacional e regional",
+      "source": {
+        "label": "Observador · comunicado da autarca e suspeitas de peculato, 17 de Dezembro de 2026",
+        "href": "https://observador.pt/2026/12/17/maria-das-dores-meira-constituida-arguida-em-caso-de-suspeita-de-peculato/"
+      },
+      "checkedAt": "2026-12-19",
+      "researchBatch": "",
+      "related": [
+        "meira-folhetos-imi"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "maria-das-dores-meira",
+          "name": "Maria das Dores Meira",
+          "fullName": "",
+          "role": "Presidente da Câmara de Setúbal eleita pela CDU no mandato em causa. Reeleita em 2025 por um movimento independente. Anunciou a constituição como arguida neste inquérito.",
+          "proceduralStatus": {
+            "code": "arguido",
+            "label": "Arguida em inquérito",
+            "asOf": "2026-12-17",
+            "source": {
+              "label": "Observador · comunicado da autarca e suspeitas de peculato, 17 de Dezembro de 2026",
+              "href": "https://observador.pt/2026/12/17/maria-das-dores-meira-constituida-arguida-em-caso-de-suspeita-de-peculato/"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-01-08",
+          "dateLabel": "2026-01-08",
+          "datePrecision": "day",
+          "text": "Buscas da PJ e esclarecimento sobre a situação processual da autarca."
+        },
+        {
+          "date": "2026-12-17",
+          "dateLabel": "2026-12-17",
+          "datePrecision": "day",
+          "text": "Maria das Dores Meira comunica que foi constituída arguida. A data identifica a divulgação pública do estatuto."
+        }
+      ],
+      "sources": [
+        {
+          "label": "RTP · buscas e correcção sobre constituição de arguida",
+          "href": "https://www.rtp.pt/noticias/pais/pj-faz-buscas-na-camara-de-setubal-sobre-pagamento-de-ajudas-de-custo-e-viagens_n1708685",
+          "kind": "Imprensa · fontes policiais e Lusa"
+        },
+        {
+          "label": "Renascença / Lusa · percurso partidário e candidatura independente",
+          "href": "https://rr.pt/noticia/politica/2026/07/16/autarca-de-setubal-maria-das-dores-meira-suspende-mandato-por-motivos-de-saude/478518/",
+          "kind": "Imprensa · contexto biográfico"
+        },
+        {
+          "label": "Observador · comunicado da autarca e suspeitas de peculato, 17 de Dezembro de 2026",
+          "href": "https://observador.pt/2026/12/17/maria-das-dores-meira-constituida-arguida-em-caso-de-suspeita-de-peculato/",
+          "kind": "Imprensa nacional"
+        },
+        {
+          "label": "O Setubalense · buscas e constituição como arguida, 18 de Dezembro de 2026",
+          "href": "https://osetubalense.com/local/setubal/dores-meira-constituida-arguida-no-processo-do-recebimento-de-ajudas-de-custos/",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Diário de Notícias · posição da autarca, 18 de Dezembro de 2026",
+          "href": "https://www.dn.pt/sociedade/maria-das-dores-meira-constituda-arguida-autarca-espera-esclarecer-os-factos-para-colaborar-no-apuramento-da-verdade",
+          "kind": "Imprensa nacional"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
     }
   ],
   "pessoas": [
@@ -3609,6 +3729,32 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "position": 15,
         "approval": "Identidade e condições de reutilização verificadas na fonte da fotografia."
+      }
+    },
+    {
+      "id": "maria-das-dores-meira",
+      "name": "Maria das Dores Meira",
+      "fullNames": [],
+      "recordIds": [
+        "meira-ajudas-investigacao",
+        "meira-folhetos-imi"
+      ],
+      "source": {
+        "label": "Observador · comunicado da autarca e suspeitas de peculato, 17 de Dezembro de 2026",
+        "href": "https://observador.pt/2026/12/17/maria-das-dores-meira-constituida-arguida-em-caso-de-suspeita-de-peculato/"
+      },
+      "portraitSource": null,
+      "portrait": {
+        "src": "/projectos/casos-de-politica/fotografias/maria-das-dores-meira.jpg",
+        "credit": "Ordem dos Contabilistas Certificados",
+        "license": "CC BY-ND 2.0",
+        "source": {
+          "label": "Fotografia de origem",
+          "href": "https://www.flickr.com/photos/58289494@N08/6834853245"
+        },
+        "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+        "position": 50,
+        "approval": "A legenda do encontro em Setúbal identifica a então presidente da autarquia, Maria das Dores Meira. Fotografia integral."
       }
     }
   ]

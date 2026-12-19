@@ -156,7 +156,7 @@ assert.equal(machico?.phase, "Absolvições");
 assert.equal(machico.mandate, null);
 assert(people.find((p) => p.id === "jose-martins-junior")?.recordIds.includes(machico.id));
 const marques = cases.find((c) => c.id === "socrates-marques");
-for (const date of ["2026-12-11", "2026-12-15", "2026-12-16"])
+for (const date of ["2026-12-11", "2026-12-15", "2026-12-16", "2026-12-17"])
   assert(marques.timeline.some((e) => e.date === date));
 const viana = cases.find((c) => c.id === "domingos-gomes-afonso-viana-mandato-1988");
 assert.equal(viana?.mandate?.outcome, "reversed");
@@ -262,7 +262,13 @@ assert.equal(
   }).length,
   1
 );
-assert.equal(cases.filter(isInquest).length, 5);
+assert.equal(cases.filter(isInquest).length, 6);
+const meira = cases.find((r) => r.id === "meira-ajudas-investigacao");
+assert(isInquest(meira));
+const autarca = meira.people.find((p) => p.id === "maria-das-dores-meira");
+assert.equal(autarca.proceduralStatus.asOf, "2026-12-17");
+assert(meira.timeline.some((e) => e.date === "2026-01-08"));
+assert.equal(cases.find((r) => r.id === "meira-folhetos-imi").phase, "Absolvições");
 const influencer = cases.find((r) => r.id === "influencer-inqueritos");
 assert.equal(
   influencer.people.find((p) => p.name === "António Costa").proceduralStatus
