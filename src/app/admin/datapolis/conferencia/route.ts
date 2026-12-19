@@ -11,8 +11,8 @@ export async function GET(req: Request) {
   if (auth !== "ok") return editorialExportDenied(auth);
   return Response.json(
     {
-      "casos-de-politica": await casos().json(),
-      "natal-em-contas": await natal().json(),
+      "casos-de-politica": await casos(req).json(),
+      "natal-em-contas": await natal(req).json(),
     },
     { headers: EDITORIAL_EXPORT_HEADERS }
   );
