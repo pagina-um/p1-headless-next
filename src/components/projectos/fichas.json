@@ -76,6 +76,13 @@
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
     "reference": "2025"
   },
+  "liberdade-de-imprensa": {
+    "source": "PÁGINA UM · Ocorrências e fontes documentais",
+    "method": "O levantamento cruza pareceres da CADA, decisões judiciais, notícias e relatos documentados. Distingue o órgão afectado da publicação que noticia o caso e identifica o agente indicado pelas fontes. Uma queixa, por si só, não prova uma violação da liberdade de imprensa.",
+    "url": "https://liberdade-imprensa-portugal.pav-1969.chatgpt.site/#metodologia",
+    "period": "Desde 2001. Recolha parcial, revista por edição.",
+    "reference": "2026-12-19"
+  },
   "transparencia-dos-media": {
     "source": "ERC · Portal da Transparência",
     "method": "A informação sobre propriedade e financiamento corresponde aos períodos declarados por cada entidade.",

@@ -297,6 +297,17 @@ export function questionPlan(
   if (externalRoles)
     return safe(plan("governantes-e-as-suas-redes", "publico-percursos", d, externalRoles[1] === "quantas" ? "contar" : "listar", -1, [ft(externalRoles[2] === "de" ? 0 : 1, externalRoles[3])]));
   if (
+    /^(?:quantas ocorrencias|quantos registos|lista as ocorrencias|lista os registos) (?:(?:estao )?registad[oa]s |ha |constam )?(?:(?:no |do )?(?:observatorio (?:da |de )?)?|sobre (?:a )?|de |da |na )liberdade de imprensa(?: em portugal)?$/.test(q)
+  )
+    return safe(
+      plan(
+        "liberdade-de-imprensa",
+        "publico-ocorrencias",
+        d,
+        q.startsWith("lista") ? "listar" : "contar"
+      )
+    );
+  if (
     /^(?:quantos registos|quantas intervencoes|lista os registos|lista as intervencoes) (?:no|do) (?:arquivo )?fora de ordem$/.test(q)
   )
     return safe(
