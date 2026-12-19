@@ -55,7 +55,7 @@ export const SECCOES_PROJECTOS = {
   },
   comunicacao: {
     title: "Comunicação",
-    description: "Os órgãos de comunicação social e as decisões que regulam a sua actividade em Portugal.",
+    description: "Explore as ocorrências que afectam a liberdade de imprensa em Portugal, a propriedade dos órgãos de comunicação social e as decisões da ERC.",
   },
   populacao: {
     title: "População",
@@ -223,6 +223,19 @@ export const PROJECTOS: Projecto[] = [
     color: "#326448",
     colorDark: "#173D2A",
     publishedAt: "2026-12-09",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "liberdade-de-imprensa",
+    seccao: "comunicacao",
+    title: "Liberdade de Imprensa em Portugal",
+    kicker: "Obstáculos ao exercício do jornalismo",
+    description:
+      "Pesquise recusas de acesso a documentos, agressões e processos judiciais por jornalista, órgão afectado ou agente indicado. Consulte a evolução anual e as fontes de cada ocorrência.",
+    icon: "file-search",
+    color: "#235676",
+    colorDark: "#15344C",
+    publishedAt: "2026-12-19",
     credits: "PÁGINA UM",
   },
   {

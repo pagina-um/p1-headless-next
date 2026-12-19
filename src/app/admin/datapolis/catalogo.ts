@@ -44,6 +44,11 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     probe:
       "https://pagina-um-apoios-publicos.pav-1969.chatgpt.site/data/actual/manifest.json",
   },
+  "liberdade-de-imprensa": {
+    time: "Por edição",
+    probe:
+      "https://liberdade-imprensa-portugal.pav-1969.chatgpt.site/dados/datapolis/registos.json",
+  },
   "transparencia-dos-media": {
     time: "18h59",
     probe:

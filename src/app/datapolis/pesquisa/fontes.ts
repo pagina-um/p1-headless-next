@@ -34,6 +34,7 @@ const paths: Record<string, string[]> = {
     "/dados/percurso/2026.json",
   ],
   "escolas-em-contexto": ["/data/catalogo.json"],
+  "liberdade-de-imprensa": ["/dados/datapolis/registos.json"],
   "transparencia-dos-media": ["/dados/pesquisa-global.json"],
   "deliberacoes-erc": ["/dados/indice.json"],
   "atlas-do-futebol": ["/data/catalogo.pack", "/data/equipas.pack"],
@@ -55,6 +56,12 @@ const paths: Record<string, string[]> = {
 // These remain searchable during an upstream outage.
 export const labels: Record<string, string[]> = {
   ...headings,
+  "liberdade-de-imprensa": [
+    "Liberdade de imprensa em Portugal",
+    "Jornalistas e órgãos de comunicação social afectados",
+    "Recusas de acesso a documentos administrativos e pareceres da CADA",
+    "Agressões, ameaças e processos judiciais",
+  ],
   "memoria-economica-portugal": [
     "Salário mínimo a preços da época",
     "Salário mínimo a preços de 2025",
