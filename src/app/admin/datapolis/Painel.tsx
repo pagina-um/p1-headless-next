@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, useCallback, useRef } from "react";
-import { diagnosis, scheduled, matches } from "./diagnostico";
+import { diagnosis, summary, matches } from "./diagnostico";
 import type { State, Receipt } from "./estado";
 
 type Row = State & { slug: string; current: boolean };
@@ -175,13 +175,10 @@ export default function Panel({
         : problem(p)
           ? "Com falhas"
           : "Pendentes";
-  const waiting = items.filter((p) => p.job && !p.job.started);
-  const running = items.filter((p) => p.job?.started);
-  const done = items.filter((p) => state(p) === "Confirmados");
-  const auto = done.filter((p) => scheduled(p.history?.[0])).length;
-  const publishedCount = done.filter(
-    (p) => p.history?.[0]?.outcome === "published"
-  ).length;
+  const totals = summary(items, last || "1970-01-01T00:00:00Z");
+  const inFilter = (p: (typeof items)[number], name: string) =>
+    name === "Todos" ||
+    (name === "Confirmados" ? !!p.current : state(p) === name);
   const events = items
     .flatMap((p) => {
       const log: { at: string; title: string; text: string }[] = [];
@@ -219,7 +216,7 @@ export default function Panel({
   ).length;
   const visible = items.filter(
     (p) =>
-      (filter === "Todos" || state(p) === filter) &&
+      inFilter(p, filter) &&
       (!group || problem(p)?.group === group) &&
       p.title
         .toLocaleLowerCase("pt")
@@ -278,46 +275,55 @@ export default function Panel({
             <strong>
               {error
                 ? "Ligação interrompida · dados anteriores"
-                : "Acompanhamento automático"}
+                : "Estado da fila e das publicações"}
             </strong>
-            <span>Consulta a cada 30 s</span>
+            <span>Leitura do painel a cada 30 s</span>
           </div>
           <p className="mt-3 text-lg font-bold" aria-live="polite">
-            {done.length} de {items.length} confirmados ·{" "}
-            {Math.round((100 * done.length) / items.length)}%
+            {totals.current} de {items.length} com prova válida hoje ·{" "}
+            {Math.round((100 * totals.current) / items.length)}%
           </p>
           <div className="my-3 grid grid-cols-2 gap-3 text-sm">
             <div className="rounded bg-stone-100 p-3">
               <strong className="block text-xl">
-                {auto} de {items.length}
+                {totals.automatic} de {items.length}
               </strong>
-              Com prova agendada hoje
+              Com prova de rotina agendada hoje
             </div>
             <div className="rounded bg-stone-100 p-3">
-              <strong className="block text-xl">{publishedCount}</strong>Com
-              nova publicação confirmada
+              <strong className="block text-xl">{totals.published}</strong>Com
+              publicação confirmada hoje
             </div>
           </div>
           <p className="text-xs text-stone-600">
-            Conta a última execução confirmada de cada projecto. Os pedidos
-            manuais ficam fora da prova agendada. Uma edição sem novidades pode
-            manter-se publicada.
+            Um projecto pode estar confirmado e ter outro pedido na fila. A
+            prova válida exige que o último resultado coincida com a edição
+            pública. As duas caixas contam projectos com comprovativos de hoje,
+            mesmo que uma tentativa posterior tenha falhado. Os pedidos manuais
+            ficam fora da prova agendada.
           </p>
           <progress
-            aria-label="Pedidos confirmados"
+            aria-label="Projectos com prova válida"
             className="block my-2 w-full h-3 accent-green-700"
-            value={done.length}
+            value={totals.current}
             max={items.length}
           />
           <p className="text-sm">
-            {running.length
-              ? running.length + " com início registado e sem resultado final."
+            {totals.running
+              ? totals.running + " com início registado e sem resultado final."
               : "Nenhuma execução com início registado por concluir."}{" "}
-            {waiting.length > 0 && waiting.length + " a aguardar início."}
+            {totals.waiting > 0 && totals.waiting + " a aguardar início."}
           </p>
-          {waiting.length > 0 && !running.length && (
+          {totals.oldest && (
+            <p className="text-sm">
+              Pedido mais antigo por iniciar · {date(totals.oldest)} · há{" "}
+              {age(totals.oldest)}
+            </p>
+          )}
+          {totals.waiting > 0 && !totals.running && (
             <p className="mt-2 text-sm font-bold text-amber-900">
-              Fila sem execução activa registada
+              Fila sem execução activa registada. A consulta do painel não
+              inicia a recolha.
             </p>
           )}
           <p className="mt-2 text-xs text-stone-600">
@@ -369,9 +375,7 @@ export default function Panel({
             }
           >
             <span className="block text-3xl font-bold tabular-nums">
-              {last
-                ? items.filter((p) => f === "Todos" || state(p) === f).length
-                : "—"}
+              {last ? items.filter((p) => inFilter(p, f)).length : "—"}
             </span>
             {f}
           </button>
@@ -489,6 +493,7 @@ export default function Panel({
                   }
                 >
                   {status}
+                  {p.job && p.current ? " · Com prova válida hoje" : ""}
                 </span>
               </div>
               <dl className="my-3 grid grid-cols-2 gap-3 text-sm md:grid-cols-5">

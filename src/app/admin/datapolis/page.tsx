@@ -36,13 +36,26 @@ export default async function Central() {
           Central de actualizações
         </h1>
         <p className="mt-3 max-w-3xl text-sm text-stone-600">
-          Horários de Lisboa. Os pedidos entram na fila da próxima execução
-          disponível. A Central consulta a fila às 04h59, 09h59, 18h59, 21h59 e
-          23h59. O CORPUS mantém a gestão autónoma.
+          A Central coordena a recolha às 04h59, 09h59, 18h59, 21h59 e 23h59 de
+          Lisboa. Os projectos com rotina própria seguem os seus horários. Cada
+          rotina valida as novidades, publica e volta a ler a edição pública.
+          Sem novidades, mantém a edição. O CORPUS tem gestão autónoma.
         </p>
       </div>
-      <Link href="/admin/datapolis/radar" prefetch={false} className="mt-4 inline-block rounded bg-red-800 px-4 py-3 font-semibold text-white hover:bg-red-900">Radar de investigação · Pistas e alertas →</Link>
-      <Link href="/admin/datapolis/cobertura" prefetch={false} className="mt-4 block font-semibold text-red-800 underline">Conferir a cobertura da pesquisa nas bases de dados</Link>
+      <Link
+        href="/admin/datapolis/radar"
+        prefetch={false}
+        className="mt-4 inline-block rounded bg-red-800 px-4 py-3 font-semibold text-white hover:bg-red-900"
+      >
+        Radar de investigação · Pistas e alertas →
+      </Link>
+      <Link
+        href="/admin/datapolis/cobertura"
+        prefetch={false}
+        className="mt-4 block font-semibold text-red-800 underline"
+      >
+        Conferir a cobertura da pesquisa nas bases de dados
+      </Link>
       <Panel projects={projects} reasons={reasons} />
     </main>
   );

@@ -101,3 +101,37 @@ export function matches(
     Object.keys(a).every((k) => Object.hasOwn(b, k) && b[k] === a[k])
   );
 }
+
+// A fila descreve o próximo trabalho. A prova refere-se ao trabalho concluído.
+export function summary(
+  rows: (Partial<State> & { current?: boolean })[],
+  now: string
+) {
+  const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Lisbon" });
+  const today = day.format(new Date(now));
+  const result = {
+    current: 0,
+    automatic: 0,
+    published: 0,
+    running: 0,
+    waiting: 0,
+    oldest: "",
+  };
+  for (const { job, current, history } of rows) {
+    if (job?.started) result.running++;
+    else if (job) {
+      result.waiting++;
+      if (!result.oldest || job.requested < result.oldest)
+        result.oldest = job.requested;
+    }
+    // current é validado no servidor com a assinatura da última releitura.
+    if (current) result.current++;
+    const receipts =
+      history?.filter(
+        (r) => day.format(new Date(r.at)) === today && r.digest && r.proof
+      ) || [];
+    if (receipts.some(scheduled)) result.automatic++;
+    if (receipts.some((r) => r.outcome === "published")) result.published++;
+  }
+  return result;
+}
