@@ -71,7 +71,7 @@ export const SECCOES_PROJECTOS = {
   },
   ambiente: {
     title: "Ambiente",
-    description: "Explore os incêndios rurais desde 1980, as emissões industriais e as concessões mineiras. Consulte também as contas das associações de ambiente e os apoios públicos que recebem.",
+    description: "Consulte a qualidade da água da torneira, os incêndios rurais, as emissões industriais e as concessões mineiras. Conheça as contas das associações de ambiente e os apoios públicos que recebem.",
   },
   cultura: {
     title: "Cultura",
@@ -542,6 +542,18 @@ export const PROJECTOS: Projecto[] = [
     color: "#286449",
     colorDark: "#163E33",
     publishedAt: "2026-12-10",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "a-agua-que-bebemos",
+    seccao: "ambiente",
+    title: "A Água que Bebemos",
+    kicker: "Qual é a qualidade da água da torneira no seu concelho?",
+    description: "Compare os resultados anuais desde 2002. Consulte os controlos por zona de abastecimento e cruze os dados da ERSAR com as entidades gestoras, os autarcas e as emissões industriais.",
+    icon: "map",
+    color: "#0867C6",
+    colorDark: "#063866",
+    publishedAt: "2026-12-20",
     credits: "PÁGINA UM",
   },
   {

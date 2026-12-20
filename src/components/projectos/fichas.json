@@ -230,6 +230,13 @@
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
     "reference": ""
   },
+  "a-agua-que-bebemos": {
+    "source": "ERSAR · Relatório Anual dos Serviços de Águas e Resíduos em Portugal e séries por concelho e entidade gestora",
+    "method": "O indicador Água Segura combina o cumprimento da frequência de amostragem com a percentagem de análises conformes. A ausência de controlos pode baixar o indicador. A coincidência territorial de uma emissão industrial não demonstra contaminação da rede.",
+    "url": "https://ersar.pt/pt_consumidor_qualidade-da-agua_pesquisa-por-concelho.html",
+    "period": "Séries anuais desde 2002. Cobertura parcial dos Açores até 2009. Verificação diária de novas edições e rectificações.",
+    "reference": "2026-12-20"
+  },
   "atlas-incendios-rurais": {
     "source": "ICNF · Sistema de Gestão de Informação de Incêndios Florestais",
     "method": "Os totais atribuem a área de cada incêndio ao local onde começou. Os perímetros cartográficos mostram a área atingida, que pode atravessar limites administrativos. As médias móveis incluem o ano indicado e os nove ou catorze anos anteriores.",
