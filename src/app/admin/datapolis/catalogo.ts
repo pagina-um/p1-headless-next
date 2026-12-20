@@ -159,6 +159,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     time: "06h30",
     probe: "https://atlas-associacoes-ambiente.pav-1969.chatgpt.site/data.json",
   },
+  "municipios-em-contas": {
+    time: "09h59",
+    probe: "https://municipios-em-contas-pagina-um.pav-1969.chatgpt.site/datapolis-edicao.json",
+  },
   "quem-manda-nas-empresas": {
     time: "18h59",
     probe: "https://quem-manda-nas-empresas.pav-1969.chatgpt.site/datapolis-edicao.json",

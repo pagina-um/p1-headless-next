@@ -26,6 +26,23 @@
       "editionUrl": "https://atlas-incendios-rurais-pagina-um.pav-1969.chatgpt.site/",
       "manifestUrl": null
     },
+    "municipios-em-contas": {
+      "migration": "existing-routine",
+      "source": "DGAL, INE via Portugal em Dados, OCC, CCDR LVT",
+      "editionUrl": "https://municipios-em-contas-pagina-um.pav-1969.chatgpt.site/",
+      "manifestUrl": "https://municipios-em-contas-pagina-um.pav-1969.chatgpt.site/datapolis-manifest.json",
+      "editionEvidenceUrl": "https://municipios-em-contas-pagina-um.pav-1969.chatgpt.site/datapolis-edicao.json",
+      "editionPayloadPath": "dados/contas.json",
+      "requiredSources": [
+        "dgal-contas",
+        "dgal-divida",
+        "dgal-limites",
+        "dgal-biblioteca",
+        "ine-populacao",
+        "occ-anuario",
+        "ccdr-lvt"
+      ]
+    },
       "quem-manda-nas-empresas": {
         "migration": "existing-routine",
         "source": "GLEIF · LEI, relationships and ELF codes, Empresas em Rede · public edition",

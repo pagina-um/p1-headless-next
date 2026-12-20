@@ -290,6 +290,13 @@ export function questionPlan(
   const q = withoutDates(question);
   if (!q || d.years.length > 2) return;
   if (!d.years.length && !d.from && !d.to) {
+    if (/^quantos (?:concelhos|municipios) (?:no|em) municipios em contas$/.test(q))
+      return target(c, plan("municipios-em-contas", "publico-contas", d, "contar"));
+    const municipality = q.match(
+      /^(?:contas|financas municipais) (?:do |de |da )?(?:municipio de |concelho de )?(?:nipc )?([5679][0-9]{8})$/
+    );
+    if (municipality)
+      return target(c, plan("municipios-em-contas", "publico-contas", d, "listar", 0, [ft(0, municipality[1])]));
     const parent = q.match(
       /^(?:qual (?:e )?a empresa mae|quem (?:consolida as contas|e a empresa mae)) (?:da empresa |da sociedade |do )?(?:nipc )?([5679][0-9]{8})$/
     );
