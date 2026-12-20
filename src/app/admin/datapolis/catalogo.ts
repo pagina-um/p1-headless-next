@@ -74,6 +74,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     probe:
       "https://observatorio-mortalidade-sico.pav-1969.chatgpt.site/api/edicao",
   },
+  "observatorio-de-farmacovigilancia": {
+    time: "Por edição",
+    probe: "https://observatorio-farmacovigilancia.pav-1969.chatgpt.site/data/catalogo.json",
+  },
   "atlas-demografico": {
     time: "09h00",
     probe:

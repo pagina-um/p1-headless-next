@@ -53,6 +53,8 @@ const real = enabled ? test : test.skip;
 type Case = [string, string, (string | number)?, number?];
 const security = "atlas-da-seguranca";
 const cases: Case[] = [
+  ["observatorio-de-farmacovigilancia", "Quantos medicamentos constam do Observatório de Farmacovigilância?"],
+  ["observatorio-de-farmacovigilancia", "Quantas notificações recebeu o Infarmed em 2025?", 12349, 1],
   ["governantes-e-as-suas-redes", "Quantos governantes estão no arquivo Governantes e as suas redes?"],
   ["fora-de-ordem", "Quantos registos no Fora de Ordem?"],
   [

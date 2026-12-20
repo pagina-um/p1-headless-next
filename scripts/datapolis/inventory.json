@@ -117,6 +117,12 @@
         "arquivo"
       ]
     },
+    "observatorio-de-farmacovigilancia": {
+      "migration": "collector-needed",
+      "source": "EudraVigilance · Agência Europeia de Medicamentos e Infarmed",
+      "editionUrl": "https://observatorio-farmacovigilancia.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
     "atlas-da-mortalidade": {
       "migration": "existing-routine",
       "source": "DGS/SICO, INE, EuroMOMO",

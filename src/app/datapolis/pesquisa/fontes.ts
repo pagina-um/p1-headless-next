@@ -2,10 +2,12 @@ import headings from "./rubricas.json";
 import minerals from "./mineiro.json";
 import { gunzipSync } from "node:zlib";
 import { catalog } from "../../admin/datapolis/catalogo";
+import { directoryRows, medicineDirectoryPath, pharmacovigilanceSlug } from "@/projectos/farmacovigilancia";
 import { records as cases } from "../../projecto/casos-de-politica/_lib/data";
 import { records as contracts } from "../../projectos/natal-em-contas/archive";
 
 const paths: Record<string, string[]> = {
+  [pharmacovigilanceSlug]: [medicineDirectoryPath],
   "atlas-da-mortalidade": ["/dados/mapa.json"],
   "pareceres-cada": ["/indice.json"],
   "atlas-da-jurisprudencia": [
@@ -165,6 +167,8 @@ export async function records(slug: string, signal: AbortSignal) {
   for (const p of paths[slug] ?? []) {
     try {
       let value = await read(slug, p, signal);
+      if (slug === pharmacovigilanceSlug)
+        value = directoryRows(value).map(([name, , original]) => [name, original]);
       if (slug === "o-estado-compra") {
         // Only the dimensions and names already present in the public index.
         // Never forward the query or index identifiers or review metadata.

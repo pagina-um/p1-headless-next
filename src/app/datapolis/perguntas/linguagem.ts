@@ -1,5 +1,6 @@
 import { fold, type Catalogue, type Entry, type Plan } from "./modelo";
 import { Clarify } from "./resolver";
+import { pharmacovigilanceSlug } from "@/projectos/farmacovigilancia";
 import { action, ft, plan, securityQuestion, withoutDates } from "./territorio";
 type Period = { from: string; to: string; years: string[] };
 type Filter = Plan["filters"][number];
@@ -289,6 +290,15 @@ export function questionPlan(
   const q = withoutDates(question);
   if (!q || d.years.length > 2) return;
   const safe = (p: Plan) => target(c, p);
+  const directory = q.match(/^(?:quantos|quantas|lista os|lista as) (medicamentos|substancias(?: activas| ativas)?) (?:constam |ha |existem )?(?:no|do) (?:directorio (?:do )?)?observatorio de farmacovigilancia$/);
+  if (directory) {
+    if (d.years.length) throw new Clarify("O directório descreve a edição publicada. Para a contagem de medicamentos ou substâncias, retire o ano da pergunta.");
+    const kind = directory[1] === "medicamentos" ? "Medicamento" : "Substância activa";
+    return safe(plan(pharmacovigilanceSlug, "directorio", d, q.startsWith("lista") ? "listar" : "contar", -1, [ft(1, kind)]));
+  }
+  if (d.from === d.to && /^\d{4}$/.test(d.from) &&
+      /^quantas notificacoes (?:recebeu o infarmed|foram recebidas pelo infarmed)$/.test(q))
+    return safe(plan(pharmacovigilanceSlug, "infarmed-anual", d, "ultimo", 1));
   if (!d.years.length && /^(?:quantos|lista os) governantes (?:estao |constam )?(?:no|do) (?:arquivo )?governantes e as suas redes$/.test(q))
     return safe(plan("governantes-e-as-suas-redes", "publico-governantes", d, q.startsWith("lista") ? "listar" : "contar"));
   if (!d.years.length && /^(?:quantas|lista as) (?:funcoes|ligacoes) externas (?:no|do) (?:arquivo )?governantes e as suas redes$/.test(q))

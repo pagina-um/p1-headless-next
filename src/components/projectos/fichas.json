@@ -111,6 +111,13 @@
     "period": "Diária, segundo a divulgação do SNS.",
     "reference": "2026-12-12"
   },
+  "observatorio-de-farmacovigilancia": {
+    "source": "Agência Europeia de Medicamentos · EudraVigilance",
+    "method": "Cada notificação regista uma suspeita e pode mencionar vários medicamentos e reacções. Atribuir uma reacção ou um óbito a um medicamento exige uma avaliação do caso.",
+    "url": "https://www.adrreports.eu/pt/understanding_reports.html",
+    "period": "Cada relatório indica o período abrangido. O panorama anual identifica a fonte de cada série europeia e portuguesa.",
+    "reference": null
+  },
   "atlas-da-mortalidade": {
     "source": "SICO · Vigilância da mortalidade",
     "method": "Os registos mais recentes podem ser revistos. Distinga os óbitos observados das estimativas.",
