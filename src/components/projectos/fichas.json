@@ -69,6 +69,13 @@
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
     "reference": "2025"
   },
+  "quem-vive-dos-fundos-europeus": {
+    "source": "Estrutura de Missão Recuperar Portugal e Agência para o Desenvolvimento e Coesão",
+    "method": "O montante aprovado soma os projectos do PRR e as operações do Portugal 2030 e do FAMI 2030. Os pagamentos e os contratos dizem respeito ao PRR. Os preços dos contratos não acrescem aos fundos aprovados. As fichas cruzam os identificadores divulgados pelas fontes.",
+    "url": "https://fundos-europeus-pagina-um.pav-1969.chatgpt.site/#fontes",
+    "period": "Verificação diária às 17h30, hora de Lisboa. Cada uma das sete listagens tem a sua data de referência em Fontes e método.",
+    "reference": ""
+  },
   "atlas-dos-apoios-publicos": {
     "source": "Inspecção-Geral de Finanças",
     "method": "Os apoios são agrupados por ano, entidade concedente e beneficiário.",
@@ -228,6 +235,13 @@
     "method": "A inscrição no registo e a atribuição de apoios são apuradas em fontes distintas.",
     "url": "https://onga.apambiente.pt/?pesquisaExecutada=true",
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
+    "reference": ""
+  },
+  "ensaios-clinicos-portugal": {
+    "source": "ClinicalTrials.gov · National Library of Medicine e EU Clinical Trials Register",
+    "method": "Cada estudo de intervenção com pelo menos um local em Portugal conta uma vez pelo identificador NCT. O número EudraCT permite consultar as entidades que declararam apoio financeiro ou material na ficha portuguesa. O promotor pode partilhar o financiamento. A falta de resultados no ClinicalTrials.gov não exclui a publicação noutras fontes.",
+    "url": "https://clinicaltrials.gov/",
+    "period": "Verificação diária pela Central. As datas de início e de conclusão referem-se ao ensaio global. A edição indica a data dos dados.",
     "reference": ""
   },
   "a-agua-que-bebemos": {

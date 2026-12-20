@@ -35,7 +35,7 @@ export const SECCOES_PROJECTOS = {
   },
   saude: {
     title: "Saúde",
-    description: "Explore os internamentos, as urgências do SNS e a mortalidade em Portugal. Consulte também as notificações de suspeitas de reacções adversas a medicamentos.",
+    description: "Consulte os ensaios clínicos e os seus promotores, as suspeitas de reacções adversas a medicamentos, os internamentos, as urgências do SNS e a mortalidade em Portugal.",
   },
   justica: {
     title: "Justiça & Segurança",
@@ -51,7 +51,7 @@ export const SECCOES_PROJECTOS = {
   },
   "economia-financas": {
     title: "Economia & Finanças",
-    description: "Explore a história da economia portuguesa, acompanhe a execução do Orçamento do Estado e pesquise benefícios fiscais e subvenções por entidade. Descubra quem recebeu bens públicos e consulte os contratos das festas de Natal e de passagem de ano.",
+    description: "Explore a história da economia portuguesa, acompanhe a execução do Orçamento do Estado e pesquise fundos europeus, benefícios fiscais e subvenções por entidade. Descubra quem recebeu bens públicos e consulte os contratos das festas de Natal e de passagem de ano.",
   },
   comunicacao: {
     title: "Comunicação",
@@ -214,6 +214,18 @@ export const PROJECTOS: Projecto[] = [
     credits: "PÁGINA UM",
   },
   {
+    slug: "quem-vive-dos-fundos-europeus",
+    seccao: "economia-financas",
+    title: "Quem vive dos fundos europeus?",
+    kicker: "Do financiamento europeu à contratação de fornecedores",
+    description: "Pesquise por nome ou NIPC, compare os apoios do PRR, do Portugal 2030 e do FAMI 2030 e siga os contratos públicos do PRR até aos fornecedores.",
+    icon: "bar-chart",
+    color: "#1556B6",
+    colorDark: "#0A2859",
+    publishedAt: "2026-12-20",
+    credits: "PÁGINA UM",
+  },
+  {
     slug: "atlas-dos-apoios-publicos",
     seccao: "economia-financas",
     title: "Atlas dos Apoios Públicos",
@@ -313,6 +325,19 @@ export const PROJECTOS: Projecto[] = [
     color: "#24654A",
     colorDark: "#113F36",
     publishedAt: "2026-12-13",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "ensaios-clinicos-portugal",
+    seccao: "saude",
+    title: "Quem financia a investigação clínica?",
+    kicker: "Ensaios clínicos com centros em Portugal",
+    description:
+      "Identifique os promotores dos ensaios clínicos, quem declarou apoio financeiro ou material e quais os estudos concluídos com resultados disponíveis no ClinicalTrials.gov.",
+    icon: "activity",
+    color: "#6338BE",
+    colorDark: "#291957",
+    publishedAt: "2026-12-20",
     credits: "PÁGINA UM",
   },
   {

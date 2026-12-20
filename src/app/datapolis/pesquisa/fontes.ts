@@ -23,6 +23,7 @@ const paths: Record<string, string[]> = {
     "/dados/rasi-territorios.json",
     "/dados/apav-apoios.json",
   ],
+  "ensaios-clinicos-portugal": ["/dados/datapolis/pesquisa.json"],
   "a-agua-que-bebemos": ["/dados/datapolis/pesquisa.json"],
   "atlas-incendios-rurais": ["/dados/datapolis/pesquisa.json"],
   "atlas-associacoes-ambiente": ["/data.json"],
@@ -42,6 +43,7 @@ const paths: Record<string, string[]> = {
   "transparencia-dos-media": ["/dados/pesquisa-global.json"],
   "deliberacoes-erc": ["/dados/indice.json"],
   "atlas-do-futebol": ["/data/catalogo.pack", "/data/equipas.pack"],
+  "quem-vive-dos-fundos-europeus": ["/data/names.bin", "/data/titles.bin"],
   "atlas-dos-apoios-publicos": [
     "/data/actual/manifest.json",
     "/data/actual/donors.json.gz",
@@ -60,6 +62,12 @@ const paths: Record<string, string[]> = {
 // Public directory labels from the embedded mineral atlas and selected edition headings.
 // These remain searchable during an upstream outage.
 export const labels: Record<string, string[]> = {
+  "quem-vive-dos-fundos-europeus": [
+    "Plano de Recuperação e Resiliência",
+    "PRR, Portugal 2030 e FAMI 2030",
+    "Fundo para o Asilo, a Migração e a Integração",
+    "Fundos europeus, beneficiários, intermediários, adjudicantes e fornecedores",
+  ],
   ...headings,
   "liberdade-de-imprensa": [
     "Liberdade de imprensa em Portugal",
@@ -175,6 +183,8 @@ export async function records(slug: string, signal: AbortSignal) {
   for (const p of paths[slug] ?? []) {
     try {
       let value = await read(slug, p, signal);
+      if (slug === "quem-vive-dos-fundos-europeus" && p === "/data/names.bin")
+        value = value.slice(1).map((r: unknown[]) => [r[1], r[4]]);
       if (slug === pharmacovigilanceSlug)
         value = directoryRows(value).map(([name, , original]) => [name, original]);
       if (slug === "o-estado-compra") {

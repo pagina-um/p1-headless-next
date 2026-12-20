@@ -53,6 +53,8 @@ const real = enabled ? test : test.skip;
 type Case = [string, string, (string | number)?, number?];
 const security = "atlas-da-seguranca";
 const cases: Case[] = [
+  ["ensaios-clinicos-portugal", "Quantos ensaios clínicos com centros em Portugal?", undefined, 1],
+  ["ensaios-clinicos-portugal", "Quantos ensaios clínicos tiveram início em 2025?", undefined, 1],
   ["observatorio-de-farmacovigilancia", "Quantos medicamentos constam do Observatório de Farmacovigilância?"],
   ["observatorio-de-farmacovigilancia", "Quantas notificações recebeu o Infarmed em 2025?", 12349, 1],
   ["palavra-de-governo", "Quantos programas de governo constam do Palavra de Governo?"],
@@ -62,6 +64,8 @@ const cases: Case[] = [
     "liberdade-de-imprensa",
     "Quantas ocorrências estão registadas no Observatório da Liberdade de Imprensa?",
   ],
+  ["quem-vive-dos-fundos-europeus", "Quantos contratos públicos do PRR?"],
+  ["quem-vive-dos-fundos-europeus", "Quanto foi pago no PRR?"],
   ["empresas-em-rede", "Quantos actos societários no Empresas em Rede?"],
   ["a-agua-que-bebemos", "Qual a percentagem de água segura em Portugal continental em 2025?", 98.84, 1],
   ["a-agua-que-bebemos", "Qual a percentagem de água segura no concelho de Fornos de Algodres em 2025?", 4.99, 1],

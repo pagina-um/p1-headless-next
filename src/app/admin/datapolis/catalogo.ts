@@ -39,6 +39,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     probe:
       "https://beneficios-fiscais-portugal.pav-1969.chatgpt.site/data/summary.json",
   },
+  "quem-vive-dos-fundos-europeus": {
+    time: "17h30",
+    probe: "https://fundos-europeus-pagina-um.pav-1969.chatgpt.site/dados/datapolis/manifest.json",
+  },
   "atlas-dos-apoios-publicos": {
     time: "09h59",
     probe:
@@ -150,6 +154,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
   "atlas-associacoes-ambiente": {
     time: "06h30",
     probe: "https://atlas-associacoes-ambiente.pav-1969.chatgpt.site/data.json",
+  },
+  "ensaios-clinicos-portugal": {
+    time: "18h59",
+    probe: "https://ensaios-clinicos-portugal.pav-1969.chatgpt.site/datapolis-edicao.json",
   },
   "a-agua-que-bebemos": {
     time: "21h59",
