@@ -289,6 +289,19 @@ export function questionPlan(
     );
   const q = withoutDates(question);
   if (!q || d.years.length > 2) return;
+  if (!d.years.length && !d.from && !d.to) {
+    const funds: Record<string, number> = {
+      "quantos projectos e operacoes dos fundos europeus": 1,
+      "quantos projetos e operacoes dos fundos europeus": 1,
+      "quantos beneficiarios identificados dos fundos europeus": 2,
+      "qual o montante aprovado nos fundos europeus": 3,
+      "quanto foi pago no prr": 4,
+      "quantos contratos publicos do prr": 5,
+      "qual o valor dos contratos publicos do prr": 6,
+    };
+    if (Object.hasOwn(funds, q))
+      return target(c, plan("quem-vive-dos-fundos-europeus", "publico-sintese", d, "ultimo", funds[q]));
+  }
   const safe = (p: Plan) => target(c, p);
   if (d.from === d.to && /^\d{4}$/.test(d.from)) {
     const fires = /^(?:quantos incendios rurais|quantas ocorrencias de incendios rurais)(?: houve| se registaram| foram registad[oa]s)?(?: em portugal continental| no continente)?$/.test(q);

@@ -69,6 +69,13 @@
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
     "reference": "2025"
   },
+  "quem-vive-dos-fundos-europeus": {
+    "source": "Estrutura de Missão Recuperar Portugal e Agência para o Desenvolvimento e Coesão",
+    "method": "O montante aprovado soma os projectos do PRR e as operações do Portugal 2030 e do FAMI 2030. Os pagamentos e os contratos dizem respeito ao PRR. Os preços dos contratos não acrescem aos fundos aprovados. As fichas cruzam os identificadores divulgados pelas fontes.",
+    "url": "https://fundos-europeus-pagina-um.pav-1969.chatgpt.site/#fontes",
+    "period": "Verificação diária às 17h30, hora de Lisboa. Cada uma das sete listagens tem a sua data de referência em Fontes e método.",
+    "reference": ""
+  },
   "atlas-dos-apoios-publicos": {
     "source": "Inspecção-Geral de Finanças",
     "method": "Os apoios são agrupados por ano, entidade concedente e beneficiário.",
