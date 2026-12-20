@@ -18,7 +18,7 @@ function list(v: unknown): Row[] {
 const text = (v: unknown) => typeof v === "string" ? v.trim() : "";
 function nipc(s: string) {
   if (!/^[56789]\d{8}$/.test(s)) return false;
-  const n = [...s.slice(0, 8)].reduce((a, x, i) => a + Number(x) * (9 - i), 0);
+  const n = s.slice(0, 8).split("").reduce((a, x, i) => a + Number(x) * (9 - i), 0);
   return (11 - n % 11) % 11 % 10 === Number(s[8]);
 }
 function integer(v: unknown) {
@@ -110,7 +110,7 @@ async function contracts(k: string, side: string, year: string, sort: string, pa
       cpv: text(c.cpv), geo: text(c.geo), mods: integer(c.mods ?? 0) };
   });
   const groups = list(stats.groups);
-  const years = [...new Set(groups.map(g => text(g.k)).filter(y => /^\d{4}$/.test(y)))].sort().reverse();
+  const years = Array.from(new Set(groups.map(g => text(g.k)).filter(y => /^\d{4}$/.test(y)))).sort().reverse();
   const totals = groups.filter(g => !year || g.k === year).reduce<{ n: number; cents: number; known: number }>(
     (a, g) => ({ n: a.n + integer(g.n), cents: a.cents + (money(g.v) ?? 0), known: a.known + integer(g.known) }),
     { n: 0, cents: 0, known: 0 }
