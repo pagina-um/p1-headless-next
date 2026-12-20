@@ -290,6 +290,30 @@ export function questionPlan(
   const q = withoutDates(question);
   if (!q || d.years.length > 2) return;
   const safe = (p: Plan) => target(c, p);
+  const trials = q.match(
+    /^quantos ensaios clinicos(?: (promovidos pela industria|concluidos sem resultados|concluidos|com apoio declarado))?(?: (?:com centros )?em portugal)?(?: (?:tiveram inicio|se iniciaram|comecaram|ha|existem|constam do registo))?$/
+  );
+  if (trials) {
+    const slug = "ensaios-clinicos-portugal";
+    const metric = new Map([
+      ["promovidos pela industria", 2],
+      ["concluidos", 3],
+      ["concluidos sem resultados", 4],
+      ["com apoio declarado", 5],
+    ]);
+    if (!d.years.length || (d.from === d.to && /^\d{4}$/.test(d.from))) {
+      return safe(
+        plan(
+          slug,
+          d.years.length ? "publico-anos" : "publico-sintese",
+          d,
+          "ultimo",
+          metric.get(trials[1]) ?? 1
+        )
+      );
+    }
+    throw new Clarify("Indique um único ano de início dos ensaios clínicos.");
+  }
   if (d.from === d.to && /^\d{4}$/.test(d.from)) {
     const fires = /^(?:quantos incendios rurais|quantas ocorrencias de incendios rurais)(?: houve| se registaram| foram registad[oa]s)?(?: em portugal continental| no continente)?$/.test(q);
     const area = /^(?:qual (?:foi )?a area ardida (?:em |por )incendios rurais|quantos hectares arderam em incendios rurais)(?: em portugal continental| no continente)?$/.test(q);

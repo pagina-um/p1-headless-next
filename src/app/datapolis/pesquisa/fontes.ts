@@ -23,6 +23,7 @@ const paths: Record<string, string[]> = {
     "/dados/rasi-territorios.json",
     "/dados/apav-apoios.json",
   ],
+  "ensaios-clinicos-portugal": ["/dados/datapolis/pesquisa.json"],
   "atlas-incendios-rurais": ["/dados/datapolis/pesquisa.json"],
   "atlas-associacoes-ambiente": ["/data.json"],
   "atlas-dos-internamentos": ["/dados/indice.json", "/dados/catalogo.atlas"],

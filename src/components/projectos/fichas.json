@@ -230,6 +230,13 @@
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
     "reference": ""
   },
+  "ensaios-clinicos-portugal": {
+    "source": "ClinicalTrials.gov · National Library of Medicine e EU Clinical Trials Register",
+    "method": "Cada estudo de intervenção com pelo menos um local em Portugal conta uma vez pelo identificador NCT. O número EudraCT permite consultar as entidades que declararam apoio financeiro ou material na ficha portuguesa. O promotor pode partilhar o financiamento. A falta de resultados no ClinicalTrials.gov não exclui a publicação noutras fontes.",
+    "url": "https://clinicaltrials.gov/",
+    "period": "Verificação diária pela Central. As datas de início e de conclusão referem-se ao ensaio global. A edição indica a data dos dados.",
+    "reference": ""
+  },
   "atlas-incendios-rurais": {
     "source": "ICNF · Sistema de Gestão de Informação de Incêndios Florestais",
     "method": "Os totais atribuem a área de cada incêndio ao local onde começou. Os perímetros cartográficos mostram a área atingida, que pode atravessar limites administrativos. As médias móveis incluem o ano indicado e os nove ou catorze anos anteriores.",
