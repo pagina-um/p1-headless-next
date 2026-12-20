@@ -3368,6 +3368,134 @@
       ],
       "mandate": null,
       "entityCases": []
+    },
+    {
+      "id": "gaviao-piscina-alamal-2023",
+      "parties": [
+        "PS"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Condenações criminais",
+      "status": "Primeira instância · José Pio condenado e António Severino absolvido",
+      "date": "2023-03-14",
+      "dateLabel": "2023-03-14",
+      "datePrecision": "day",
+      "dateKind": "Leitura da sentença em primeira instância",
+      "year": 2023,
+      "title": "Gavião — Tribunal de Portalegre condenou José Pio e absolveu António Severino no caso da piscina do Alamal",
+      "summary": "Em 14 de Março de 2023, o Tribunal de Portalegre condenou o então presidente da Câmara de Gavião, José Pio, por abuso de poder e absolveu o vice-presidente, António Severino. José Pio anunciou que iria recorrer.",
+      "detail": "O processo incidiu sobre a construção de uma piscina no Alamal River Club, em área da Reserva Ecológica Nacional. José Pio disse à Lusa que a obra não tinha parecer favorável da Comissão de Coordenação e Desenvolvimento Regional do Alentejo. Na reunião de Câmara de 15 de Março, leu o comunicado em que contestava a sentença e sustentava ter agido de boa fé e no interesse público. Em Fevereiro de 2025, a Lusa ainda o identificava como presidente da Câmara. Essa notícia não esclarece o desfecho judicial.",
+      "affiliation": "José Pio e António Severino foram eleitos pelo PS em 2021. O Médio Tejo identificou Severino como presidente da Comissão Política Concelhia do PS de Gavião em Março de 2023.",
+      "finality": "Sentença de primeira instância. José Pio anunciou que iria recorrer. Até 20 de Dezembro de 2026 não foi possível confirmar a interposição do recurso, uma decisão posterior, o trânsito em julgado ou a execução da perda de mandato.",
+      "penalty": "José Pio foi condenado em primeira instância a dois anos e seis meses de prisão, com execução suspensa, e à perda de mandato. António Severino foi absolvido.",
+      "amount": null,
+      "caseNumber": "",
+      "court": "Tribunal de Portalegre",
+      "location": "Gavião",
+      "topic": "",
+      "procedureType": "",
+      "reference": "SÁBADO / Lusa · sentença de Portalegre, 14 de Março de 2023",
+      "sourceName": "SÁBADO / Lusa",
+      "source": {
+        "label": "SÁBADO / Lusa · sentença de Portalegre, 14 de Março de 2023",
+        "href": "https://www.sabado.pt/ultima-hora/detalhe/presidente-da-camara-de-gaviao-condenado-a-perda-de-mandato-por-abuso-de-poder"
+      },
+      "checkedAt": "2026-12-20",
+      "researchBatch": "imprensa-regional-2026-12-20",
+      "related": [],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "jose-pio",
+          "name": "José Pio",
+          "fullName": "José Fernando da Silva Pio",
+          "role": "Presidente da Câmara de Gavião à data da sentença. Condenado por abuso de poder em primeira instância. Anunciou que iria recorrer.",
+          "proceduralStatus": {
+            "code": "condenado",
+            "label": "Condenado em primeira instância",
+            "asOf": "2023-03-14",
+            "source": {
+              "label": "SÁBADO / Lusa · sentença de Portalegre, 14 de Março de 2023",
+              "href": "https://www.sabado.pt/ultima-hora/detalhe/presidente-da-camara-de-gaviao-condenado-a-perda-de-mandato-por-abuso-de-poder"
+            }
+          }
+        },
+        {
+          "id": "antonio-severino",
+          "name": "António Severino",
+          "fullName": "António Manuel Gomes Severino",
+          "role": "Vice-presidente da Câmara de Gavião à data da sentença. Absolvido no mesmo processo.",
+          "proceduralStatus": {
+            "code": "absolvido",
+            "label": "Absolvido em primeira instância",
+            "asOf": "2023-03-14",
+            "source": {
+              "label": "SÁBADO / Lusa · sentença de Portalegre, 14 de Março de 2023",
+              "href": "https://www.sabado.pt/ultima-hora/detalhe/presidente-da-camara-de-gaviao-condenado-a-perda-de-mandato-por-abuso-de-poder"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-03-14",
+          "dateLabel": "2023-03-14",
+          "datePrecision": "day",
+          "text": "O Tribunal de Portalegre condenou José Pio por abuso de poder e absolveu António Severino. José Pio anunciou a intenção de recorrer."
+        },
+        {
+          "date": "2023-03-15",
+          "dateLabel": "2023-03-15",
+          "datePrecision": "day",
+          "text": "A Câmara registou em acta a posição de José Pio sobre a sentença e a intervenção de António Severino."
+        }
+      ],
+      "sources": [
+        {
+          "label": "SÁBADO / Lusa · sentença de Portalegre, 14 de Março de 2023",
+          "href": "https://www.sabado.pt/ultima-hora/detalhe/presidente-da-camara-de-gaviao-condenado-a-perda-de-mandato-por-abuso-de-poder",
+          "kind": "Imprensa nacional"
+        },
+        {
+          "label": "Câmara Municipal de Gavião · acta n.º 06/2023, reunião de 15 de Março",
+          "href": "https://cm-gaviao.pt/wp-content/uploads/2023/04/ata-n_006_2023-2023_03_15.pdf",
+          "kind": "Documento oficial"
+        },
+        {
+          "label": "Jornal Alto Alentejo · sentença e intenção de recorrer, 14 de Março de 2023",
+          "href": "https://jornalaltoalentejo.sapo.pt/2023/03/14/presidente-da-camara-de-gaviao-recorre-de-decisao-condenatoria-de-perda-de-mandato/",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Médio Tejo · declarações dos dois autarcas, 15 de Março de 2023",
+          "href": "https://mediotejo.net/gaviao-autarca-diz-que-agiu-de-boa-fe-e-vai-recorrer-de-sentenca-que-dita-a-sua-condenacao/",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Médio Tejo · tomada de posse do executivo, 21 de Outubro de 2021",
+          "href": "https://mediotejo.net/gaviao-jose-pio-ps-compromete-se-em-concluir-obras-e-critica-campanha-suja-de-vulgares-malfeitores/",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Jornal de Abrantes / Lusa · executivo de Gavião, 26 de Fevereiro de 2025",
+          "href": "https://jornaldeabrantes.sapo.pt/politica/ps-candidata-a-camara-de-gaviao-vice-presidente-antonio-severino",
+          "kind": "Imprensa regional"
+        }
+      ],
+      "mandate": {
+        "jurisdiction": "criminal",
+        "outcome": "decreed",
+        "decisionDate": "2023-03-14",
+        "decisionDateLabel": "2023-03-14",
+        "finality": "Sentença de primeira instância. José Pio anunciou que iria recorrer. Até 20 de Dezembro de 2026 não foi possível confirmar a interposição do recurso, uma decisão posterior, o trânsito em julgado ou a execução da perda de mandato.",
+        "court": "Tribunal de Portalegre",
+        "proceedings": "",
+        "reason": "Condenação de José Pio por abuso de poder em primeira instância.",
+        "scope": "Mandato de José Pio como presidente da Câmara de Gavião. António Severino foi absolvido.",
+        "decisionSource": "https://www.sabado.pt/ultima-hora/detalhe/presidente-da-camara-de-gaviao-condenado-a-perda-de-mandato-por-abuso-de-poder"
+      },
+      "entityCases": []
     }
   ],
   "pessoas": [
@@ -3756,6 +3884,38 @@
         "position": 50,
         "approval": "A legenda do encontro em Setúbal identifica a então presidente da autarquia, Maria das Dores Meira. Fotografia integral."
       }
+    },
+    {
+      "id": "jose-pio",
+      "name": "José Pio",
+      "fullNames": [
+        "José Fernando da Silva Pio"
+      ],
+      "recordIds": [
+        "gaviao-piscina-alamal-2023"
+      ],
+      "source": {
+        "label": "Câmara Municipal de Gavião · acta n.º 06/2023, reunião de 15 de Março",
+        "href": "https://cm-gaviao.pt/wp-content/uploads/2023/04/ata-n_006_2023-2023_03_15.pdf"
+      },
+      "portraitSource": null,
+      "portrait": null
+    },
+    {
+      "id": "antonio-severino",
+      "name": "António Severino",
+      "fullNames": [
+        "António Manuel Gomes Severino"
+      ],
+      "recordIds": [
+        "gaviao-piscina-alamal-2023"
+      ],
+      "source": {
+        "label": "Câmara Municipal de Gavião · acta n.º 06/2023, reunião de 15 de Março",
+        "href": "https://cm-gaviao.pt/wp-content/uploads/2023/04/ata-n_006_2023-2023_03_15.pdf"
+      },
+      "portraitSource": null,
+      "portrait": null
     }
   ]
 }
