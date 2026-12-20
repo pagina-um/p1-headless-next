@@ -289,6 +289,34 @@ export function questionPlan(
   const q = withoutDates(question);
   if (!q || d.years.length > 2) return;
   const safe = (p: Plan) => target(c, p);
+  if (!d.years.length) {
+    const programmes = q.match(
+      /^(quantos|lista os) (?:programas(?: de governo)?|governos(?: constitucionais)?) (?:(?:ha|constam|estao) )?(?:no|do) (?:arquivo )?palavra de governo$/
+    );
+    if (programmes)
+      return safe(
+        plan(
+          "palavra-de-governo",
+          "publico-governos",
+          d,
+          programmes[1] === "quantos" ? "contar" : "listar"
+        )
+      );
+    const records = q.match(
+      /^(quantas|lista as) (?:fichas(?: activas)?|medidas)(?: do ([ivx]{1,5}) governo(?: constitucional)?)? (?:(?:ha|constam|estao) )?(?:no|do) (?:arquivo )?palavra de governo$/
+    );
+    if (records)
+      return safe(
+        plan(
+          "palavra-de-governo",
+          "publico-fichas",
+          d,
+          records[1] === "quantas" ? "contar" : "listar",
+          -1,
+          records[2] ? [ft(1, records[2].toUpperCase())] : []
+        )
+      );
+  }
   if (!d.years.length && /^(?:quantos|lista os) governantes (?:estao |constam )?(?:no|do) (?:arquivo )?governantes e as suas redes$/.test(q))
     return safe(plan("governantes-e-as-suas-redes", "publico-governantes", d, q.startsWith("lista") ? "listar" : "contar"));
   if (!d.years.length && /^(?:quantas|lista as) (?:funcoes|ligacoes) externas (?:no|do) (?:arquivo )?governantes e as suas redes$/.test(q))

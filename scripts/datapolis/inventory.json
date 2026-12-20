@@ -145,6 +145,14 @@
       "editionUrl": "https://atlas-imigracao-pagina-um.pav-1969.chatgpt.site/",
       "manifestUrl": null
     },
+    "palavra-de-governo": {
+      "migration": "collector-needed",
+      "source": "Programas dos Governos Constitucionais, Assembleia da República, Diário da República e documentação das entidades responsáveis pela execução.",
+      "editionUrl": "https://palavra-de-governo-p1.pav-1969.chatgpt.site/",
+      "manifestUrl": null,
+      "editionEvidenceUrl": "https://palavra-de-governo-p1.pav-1969.chatgpt.site/datapolis-edicao.json",
+      "editionPayloadPath": "dados/datapolis/fichas.json"
+    },
     "governantes-e-as-suas-redes": {
       "migration": "collector-needed",
       "source": "Assembleia da República, Diário da República, Governo, registos comerciais, empresas e imprensa",
