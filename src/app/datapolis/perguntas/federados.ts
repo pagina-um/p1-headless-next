@@ -30,6 +30,10 @@ import {
   readAdmissions,
 } from "./internamentos";
 import { purchases } from "./compras";
+import {
+  directoryRows, infarmedRows, medicineDirectoryPath, reportSeriesPath,
+  pharmacovigilanceSlug, type MedicineDirectory, type InfarmedSeries,
+} from "@/projectos/farmacovigilancia";
 import { catalog } from "../../admin/datapolis/catalogo";
 import { PROJECTOS, projectoHref } from "@/projectos/registry";
 import {
@@ -204,6 +208,26 @@ const priorityNames = [
   ["sem_triagem", "Sem triagem"],
 ];
 const adapters: Adapter[] = [
+  table(
+    pharmacovigilanceSlug, "directorio", "Directório de medicamentos e substâncias activas",
+    [col("Designação"), col("Tipo de entrada"), col("Designação na EMA"), col("Ficha", "link")],
+    "medicamento substância activa fármaco EudraVigilance EMA", ["contar", "listar"],
+    async () => ({
+      rows: directoryRows(await json<MedicineDirectory>(pharmacovigilanceSlug, medicineDirectoryPath)),
+      source: origin(pharmacovigilanceSlug) + medicineDirectoryPath,
+      note: "Cada linha corresponde a uma entrada do directório da EMA. O tipo distingue medicamentos de substâncias activas e associações.",
+    })
+  ),
+  table(
+    pharmacovigilanceSlug, "infarmed-anual", "Notificações recebidas pelo Sistema Nacional de Farmacovigilância",
+    [col("Ano", "date"), col("Notificações recebidas", "number", "notificações"), col("Relatório do Infarmed", "link")],
+    "Infarmed Portugal notificações suspeitas reacções adversas série anual", baseOps,
+    async () => ({
+      rows: infarmedRows(await json<InfarmedSeries>(pharmacovigilanceSlug, reportSeriesPath)),
+      source: origin(pharmacovigilanceSlug) + reportSeriesPath,
+      note: "O total anual conta as notificações recebidas pelo sistema português. A validação pelo Infarmed pode reunir várias notificações num único caso.",
+    })
+  ),
   ...purchases(bytes, origin),
   ...archives({ json, bytes, origin }),
   ...documents(json, origin),

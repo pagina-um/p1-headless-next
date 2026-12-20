@@ -3,6 +3,7 @@ import { fresh } from "./motor";
 import { gunzipSync } from "node:zlib";
 import { catalog } from "../catalogo";
 import { tradicional } from "@/projectos/ortografia/grafia";
+import { pharmacovigilanceSlug, reportSeriesPath, infarmedRows, type InfarmedSeries } from "@/projectos/farmacovigilancia";
 
 export type Point = [string, number];
 export type Signal = {
@@ -103,6 +104,14 @@ export async function inspect(
     add(label, Array.from(totals.entries()), unit);
   };
   switch (slug) {
+    case pharmacovigilanceSlug: {
+      const rows = infarmedRows(await get<InfarmedSeries>(reportSeriesPath));
+      feed.scope = "Notificações anuais recebidas pelo Sistema Nacional de Farmacovigilância";
+      add(feed.scope, rows.map(([year, reports]) => [year, reports]), "notificações", "infarmed-anual", {
+        source: new URL(reportSeriesPath, root).href,
+      });
+      break;
+    }
     case "governantes-e-as-suas-redes": {
       const rows = await get<(string | number | null)[][]>(
         "/dados/datapolis/percursos.json"

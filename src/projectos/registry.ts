@@ -35,7 +35,7 @@ export const SECCOES_PROJECTOS = {
   },
   saude: {
     title: "Saúde",
-    description: "Consulte os internamentos hospitalares, acompanhe a actividade das urgências do SNS e explore a evolução da mortalidade em Portugal.",
+    description: "Explore os internamentos, as urgências do SNS e a mortalidade em Portugal. Consulte também as notificações de suspeitas de reacções adversas a medicamentos.",
   },
   justica: {
     title: "Justiça & Segurança",
@@ -313,6 +313,19 @@ export const PROJECTOS: Projecto[] = [
     color: "#24654A",
     colorDark: "#113F36",
     publishedAt: "2026-12-13",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "observatorio-de-farmacovigilancia",
+    seccao: "saude",
+    title: "Observatório de Farmacovigilância",
+    kicker: "Suspeitas de reacções adversas a medicamentos",
+    description:
+      "Pesquise medicamentos e substâncias activas no EudraVigilance. Consulte as reacções descritas em cada notificação e acompanhe as séries anuais da Agência Europeia de Medicamentos e do Infarmed.",
+    icon: "file-search",
+    color: "#45667D",
+    colorDark: "#293E52",
+    publishedAt: "2026-12-20",
     credits: "PÁGINA UM",
   },
   {
