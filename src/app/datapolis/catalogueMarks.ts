@@ -98,6 +98,7 @@ export const projectMarks: Partial<Record<string, ProjectMark>> = {
 
   "pareceres-cada": [FileSearch, "#007662", "#d5f3e7"],
   "quem-manda-nas-empresas": [Building2, "#445ca8", "#e1e7fc"],
+  "saude-as-claras": [HeartPulse, "#205952", "#e0f0eb"],
 
   "caderno-parlamentar": [BookOpen, "#305ba0", "#deeaff"],
   "fora-de-ordem": [MessagesSquare, "#aa3b65", "#fce1eb"],
