@@ -39,6 +39,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     probe:
       "https://beneficios-fiscais-portugal.pav-1969.chatgpt.site/data/summary.json",
   },
+  "quem-vive-dos-fundos-europeus": {
+    time: "17h30",
+    probe: "https://fundos-europeus-pagina-um.pav-1969.chatgpt.site/dados/datapolis/manifest.json",
+  },
   "atlas-dos-apoios-publicos": {
     time: "09h59",
     probe:
