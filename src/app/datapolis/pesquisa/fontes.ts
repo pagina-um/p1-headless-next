@@ -19,6 +19,7 @@ const paths: Record<string, string[]> = {
   "o-estado-compra": ["/data/index"],
   "empresas-em-rede": ["/dados/temas.json"],
   "municipios-em-contas": ["/dados/datapolis/pesquisa.json"],
+  "os-interesses-do-poder": ["/dados/datapolis/pesquisa.json"],
   "quem-manda-nas-empresas": ["/dados/datapolis/pesquisa.json"],
   "saude-as-claras": ["/data/arquivo.json"],
   "atlas-da-seguranca": [
@@ -80,6 +81,11 @@ export const labels: Record<string, string[]> = {
   "saude-as-claras": [
     "INFARMED · Contribuições e aceitações de benefícios",
     "Beneficiários e financiadores de apoios nos sectores dos medicamentos e dispositivos médicos",
+  ],
+  "os-interesses-do-poder": [
+    "Entidade para a Transparência · Registo de interesses",
+    "Titulares de cargos políticos, deputados, governantes, autarcas e dirigentes partidários",
+    "Declarações de substituição, funções, participações sociais e serviços prestados",
   ],
   "quem-manda-nas-empresas": [
     "GLEIF · Identificador internacional de entidade jurídica (LEI)",

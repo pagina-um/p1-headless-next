@@ -163,6 +163,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     time: "09h59",
     probe: "https://municipios-em-contas-pagina-um.pav-1969.chatgpt.site/datapolis-edicao.json",
   },
+  "os-interesses-do-poder": {
+    time: "21h59",
+    probe: "https://os-interesses-do-poder.pav-1969.chatgpt.site/datapolis-edicao.json",
+  },
   "quem-manda-nas-empresas": {
     time: "18h59",
     probe: "https://quem-manda-nas-empresas.pav-1969.chatgpt.site/datapolis-edicao.json",

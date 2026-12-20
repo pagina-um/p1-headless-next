@@ -130,6 +130,18 @@ export const PROJECTOS: Projecto[] = [
     credits: "PÁGINA UM",
   },
   {
+    slug: "os-interesses-do-poder",
+    seccao: "transparencia",
+    title: "Os Interesses do Poder",
+    kicker: "Declarações e registos de interesses",
+    description: "Compare a primeira e a última declaração de cada titular. Consulte os cargos, as sociedades e os serviços declarados e veja o que mudou em cada substituição.",
+    icon: "database",
+    color: "#005546",
+    colorDark: "#003D35",
+    publishedAt: "2026-12-20",
+    credits: "PÁGINA UM",
+  },
+  {
     slug: "quem-manda-nas-empresas",
     seccao: "transparencia",
     title: "Quem manda nas empresas?",

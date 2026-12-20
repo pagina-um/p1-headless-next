@@ -43,6 +43,15 @@
         "ccdr-lvt"
       ]
     },
+    "os-interesses-do-poder": {
+      "migration": "existing-routine",
+      "source": "Entidade para a Transparência · Public interests register",
+      "editionUrl": "https://os-interesses-do-poder.pav-1969.chatgpt.site/",
+      "manifestUrl": "https://os-interesses-do-poder.pav-1969.chatgpt.site/datapolis-manifest.json",
+      "editionEvidenceUrl": "https://os-interesses-do-poder.pav-1969.chatgpt.site/datapolis-edicao.json",
+      "editionPayloadPath": "dados.js",
+      "requiredSources": ["ept"]
+    },
       "quem-manda-nas-empresas": {
         "migration": "existing-routine",
         "source": "GLEIF · LEI, relationships and ELF codes, Empresas em Rede · public edition",
