@@ -12,5 +12,5 @@ export const metadata = {
 };
 
 export default function ObservatorioDeFarmacovigilancia() {
-  return <ProjectoEmbed slug={slug} src={pharmacovigilanceSite} />;
+  return <ProjectoEmbed slug={slug} src={`${pharmacovigilanceSite}/?embed=1`} />;
 }
