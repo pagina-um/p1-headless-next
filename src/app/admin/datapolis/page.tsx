@@ -43,6 +43,13 @@ export default async function Central() {
         </p>
       </div>
       <Link
+        href="/admin/datapolis/controlo"
+        prefetch={false}
+        className="mt-4 mr-2 inline-block rounded bg-teal-800 px-4 py-3 font-semibold text-white hover:bg-teal-900"
+      >
+        Painel de controlo · Verificações e histórico
+      </Link>
+      <Link
         href="/admin/datapolis/radar"
         prefetch={false}
         className="mt-4 inline-block rounded bg-red-800 px-4 py-3 font-semibold text-white hover:bg-red-900"

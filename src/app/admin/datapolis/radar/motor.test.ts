@@ -12,6 +12,7 @@ import {
 } from "./motor";
 import { defaults, types, type Story, type Radar } from "./modelo";
 import { catalog } from "../catalogo";
+import { PROJECTOS } from "@/projectos/registry";
 const slugs = Object.keys(catalog);
 const sample: Story = {
   slug: "a",
@@ -36,7 +37,11 @@ beforeEach(() => {
 const add = (change: Partial<Story> = {}) =>
   admit(r, { ...sample, ...change }, types, "2026-12-14T08:00Z");
 test("scope and settings", () => {
-  expect(slugs).toHaveLength(25);
+  expect([...slugs].sort()).toEqual(
+    PROJECTOS.map((p) => p.slug)
+      .filter((slug) => slug !== "corpus")
+      .sort()
+  );
   expect(defaults([...slugs, "corpus"]).rules.corpus).toBeUndefined();
   expect(settings(defaults(slugs), slugs)).toEqual(defaults(slugs));
   expect(() => settings({ ...r.settings, hour: 24 }, ["a", "b"])).toThrow();
