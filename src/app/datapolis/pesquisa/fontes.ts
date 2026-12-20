@@ -47,6 +47,7 @@ const paths: Record<string, string[]> = {
   "memoria-economica-portugal": ["/dados/catalogo.json"],
   "estado-em-contas": ["/data/manifest.json"],
   "observatorio-das-urgencias": ["/data/current.json"],
+  "palavra-de-governo": ["/dados/datapolis/registos.json"],
   "governantes-e-as-suas-redes": ["/db.json"],
   "fora-de-ordem": ["/dados/datapolis/registos.json"],
   "caderno-parlamentar": ["/data/index.json", "/data/actas.json"],
@@ -72,6 +73,11 @@ export const labels: Record<string, string[]> = {
     "Acidente vascular cerebral",
     "Centros de trauma",
     "Triagem de Manchester",
+  ],
+  "palavra-de-governo": [
+    "Programas dos Governos Constitucionais desde 1976",
+    "Medidas por Governo e sector, diplomas e provas de execução",
+    "Índice de Cumprimento Governativo",
   ],
   "governantes-e-as-suas-redes": [
     "Governantes de Portugal desde 1974",
