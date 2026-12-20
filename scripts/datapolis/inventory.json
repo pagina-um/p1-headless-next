@@ -14,6 +14,21 @@
       "editionUrl": "https://pagina-um-pareceres-cada.pav-1969.chatgpt.site/",
       "manifestUrl": null
     },
+    "atlas-incendios-rurais": {
+      "migration": "collector-needed",
+      "source": "ICNF · Sistema de Gestão de Informação de Incêndios Florestais",
+      "editionUrl": "https://atlas-incendios-rurais-pagina-um.pav-1969.chatgpt.site/",
+      "manifestUrl": null
+    },
+    "ensaios-clinicos-portugal": {
+      "migration": "existing-routine",
+      "source": "ClinicalTrials.gov and EU Clinical Trials Register",
+      "editionUrl": "https://ensaios-clinicos-portugal.pav-1969.chatgpt.site/",
+      "manifestUrl": "https://ensaios-clinicos-portugal.pav-1969.chatgpt.site/datapolis-manifest.json",
+      "editionEvidenceUrl": "https://ensaios-clinicos-portugal.pav-1969.chatgpt.site/datapolis-edicao.json",
+      "editionPayloadPath": "dados/indice.json",
+      "requiredSources": ["clinicaltrials", "eudract-pt"]
+    },
     "atlas-do-futebol": {
       "migration": "existing-routine",
       "source": "FPF, leagues and federation records",

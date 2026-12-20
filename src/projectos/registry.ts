@@ -35,7 +35,7 @@ export const SECCOES_PROJECTOS = {
   },
   saude: {
     title: "Saúde",
-    description: "Explore os internamentos, as urgências do SNS e a mortalidade em Portugal. Consulte também as notificações de suspeitas de reacções adversas a medicamentos.",
+    description: "Consulte os ensaios clínicos e os seus promotores, as suspeitas de reacções adversas a medicamentos, os internamentos, as urgências do SNS e a mortalidade em Portugal.",
   },
   justica: {
     title: "Justiça & Segurança",
@@ -313,6 +313,19 @@ export const PROJECTOS: Projecto[] = [
     color: "#24654A",
     colorDark: "#113F36",
     publishedAt: "2026-12-13",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "ensaios-clinicos-portugal",
+    seccao: "saude",
+    title: "Quem financia a investigação clínica?",
+    kicker: "Ensaios clínicos com centros em Portugal",
+    description:
+      "Identifique os promotores dos ensaios clínicos, quem declarou apoio financeiro ou material e quais os estudos concluídos com resultados disponíveis no ClinicalTrials.gov.",
+    icon: "activity",
+    color: "#6338BE",
+    colorDark: "#291957",
+    publishedAt: "2026-12-20",
     credits: "PÁGINA UM",
   },
   {
