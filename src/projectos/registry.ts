@@ -71,7 +71,7 @@ export const SECCOES_PROJECTOS = {
   },
   ambiente: {
     title: "Ambiente",
-    description: "Consulte, por concelho, as emissões declaradas pelas instalações industriais e compare as antigas concessões mineiras com os direitos mineiros em vigor. Explore também as associações de ambiente, as suas contas e os apoios públicos que recebem.",
+    description: "Explore os incêndios rurais desde 1980, as emissões industriais e as concessões mineiras. Consulte também as contas das associações de ambiente e os apoios públicos que recebem.",
   },
   cultura: {
     title: "Cultura",
@@ -542,6 +542,18 @@ export const PROJECTOS: Projecto[] = [
     color: "#286449",
     colorDark: "#163E33",
     publishedAt: "2026-12-10",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "atlas-incendios-rurais",
+    seccao: "ambiente",
+    title: "Atlas dos Incêndios Rurais",
+    kicker: "Onde começaram os incêndios e quanto ardeu desde 1980?",
+    description: "Compare a área ardida e o número de ocorrências em Portugal continental por distrito, concelho ou freguesia. Escolha um período, consulte os mapas e acompanhe a evolução anual com médias móveis de 10 e 15 anos.",
+    icon: "map",
+    color: "#326658",
+    colorDark: "#1C433B",
+    publishedAt: "2026-12-20",
     credits: "PÁGINA UM",
   },
   {

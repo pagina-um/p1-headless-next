@@ -63,6 +63,8 @@ const cases: Case[] = [
     "Quantas ocorrências estão registadas no Observatório da Liberdade de Imprensa?",
   ],
   ["empresas-em-rede", "Quantos actos societários no Empresas em Rede?"],
+  ["atlas-incendios-rurais", "Quantos incêndios rurais houve em Portugal continental em 2025?", 8249, 1],
+  ["atlas-incendios-rurais", "Qual foi a área ardida em incêndios rurais em 2025?", 270664.616407, 2],
   ["o-estado-compra", "Quantos contratos públicos foram publicados em 2025?"],
   ["o-estado-compra", "Qual o preço contratual dos contratos públicos em 2025?"],
   [
