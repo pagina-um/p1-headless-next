@@ -151,6 +151,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     time: "06h30",
     probe: "https://atlas-associacoes-ambiente.pav-1969.chatgpt.site/data.json",
   },
+  "atlas-incendios-rurais": {
+    time: "Por edição",
+    probe: "https://atlas-incendios-rurais-pagina-um.pav-1969.chatgpt.site/dados/datapolis/manifest.json",
+  },
   "cinema-portugues-em-contas": {
     time: "21h59",
     probe: "https://cinema-portugues-em-contas.pav-1969.chatgpt.site/",

@@ -290,6 +290,17 @@ export function questionPlan(
   const q = withoutDates(question);
   if (!q || d.years.length > 2) return;
   const safe = (p: Plan) => target(c, p);
+  if (d.from === d.to && /^\d{4}$/.test(d.from)) {
+    const fires = /^(?:quantos incendios rurais|quantas ocorrencias de incendios rurais)(?: houve| se registaram| foram registad[oa]s)?(?: em portugal continental| no continente)?$/.test(q);
+    const area = /^(?:qual (?:foi )?a area ardida (?:em |por )incendios rurais|quantos hectares arderam em incendios rurais)(?: em portugal continental| no continente)?$/.test(q);
+    const breakdown = /^(?:lista|mostra) (?:os )?incendios rurais por (distrito|concelho)$/.exec(q);
+    if (fires || area || breakdown) {
+      const slug = "atlas-incendios-rurais";
+      if (breakdown)
+        return safe(plan(slug, breakdown[1] === "distrito" ? "publico-distritos" : "publico-concelhos", d, "listar"));
+      return safe(plan(slug, "publico-anos", d, "ultimo", area ? 2 : 1));
+    }
+  }
   const directory = q.match(/^(?:quantos|quantas|lista os|lista as) (medicamentos|substancias(?: activas| ativas)?) (?:constam |ha |existem )?(?:no|do) (?:directorio (?:do )?)?observatorio de farmacovigilancia$/);
   if (directory) {
     if (d.years.length) throw new Clarify("O directório descreve a edição publicada. Para a contagem de medicamentos ou substâncias, retire o ano da pergunta.");
