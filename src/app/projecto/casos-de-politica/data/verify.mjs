@@ -73,10 +73,10 @@ for (const party of parties) {
     verifyDisplayDate(party.extinguished, `${party.id}.extinguished`);
 }
 
-assert.equal(cases.length, 540);
+assert.equal(cases.length, 541);
 assert.equal(cases.length, manifest.cases);
 assert.equal(documents.length, 1);
-assert.equal(people.length, 620);
+assert.equal(people.length, 622);
 assert.equal(people.length, manifest.people);
 assert.equal(parties.filter((p) => !p.historical).length, 24);
 assert.equal(parties.filter((p) => p.historical).length, 4);
@@ -150,6 +150,18 @@ for (const r of records) {
     )
   )
     assert.notEqual(r.phase, "Perdas de mandato", r.id);
+}
+const alamal = cases.find((r) => r.id === "gaviao-piscina-alamal-2023");
+assert.equal(alamal.date, "2023-03-14");
+assert.equal(alamal.mandate?.outcome, "decreed");
+assert.equal(alamal.mandate.decisionDate, alamal.date);
+assert.deepEqual(
+  Object.fromEntries(alamal.people.map((p) => [p.id, p.proceduralStatus.code])),
+  { "jose-pio": "condenado", "antonio-severino": "absolvido" }
+);
+for (const p of alamal.people) {
+  assert.equal(p.proceduralStatus.asOf, alamal.date);
+  assert(alamal.sources.some((s) => s.href === p.proceduralStatus.source.href));
 }
 const machico = cases.find((c) => c.id === "martins-junior-machico-difamacao-1990");
 assert.equal(machico?.phase, "Absolvições");
