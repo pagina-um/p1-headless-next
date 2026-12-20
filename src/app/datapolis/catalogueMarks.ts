@@ -97,6 +97,7 @@ export const projectMarks: Partial<Record<string, ProjectMark>> = {
   "casos-de-politica": [FolderSearch, "#a0502f", "#ffe6d7"],
 
   "pareceres-cada": [FileSearch, "#007662", "#d5f3e7"],
+  "os-interesses-do-poder": [Eye, "#005546", "#d9f1e7"],
   "quem-manda-nas-empresas": [Building2, "#445ca8", "#e1e7fc"],
   "saude-as-claras": [HeartPulse, "#205952", "#e0f0eb"],
 

@@ -55,6 +55,8 @@ const security = "atlas-da-seguranca";
 const cases: Case[] = [
   ["municipios-em-contas", "Quantos concelhos no Municípios em Contas?", 308],
   ["saude-as-claras", "Quantas contribuições constam do Saúde às Claras em 2025?", undefined, 1],
+  ["os-interesses-do-poder", "Quantas fichas constam de Os Interesses do Poder?"],
+  ["os-interesses-do-poder", "Quantas declarações nos Interesses do Poder?"],
   ["quem-manda-nas-empresas", "Quantos registos com endereço legal em Portugal na GLEIF?"],
   ["ensaios-clinicos-portugal", "Quantos ensaios clínicos com centros em Portugal?", undefined, 1],
   ["ensaios-clinicos-portugal", "Quantos ensaios clínicos tiveram início em 2025?", undefined, 1],

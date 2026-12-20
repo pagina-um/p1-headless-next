@@ -297,6 +297,10 @@ export function questionPlan(
     );
     if (municipality)
       return target(c, plan("municipios-em-contas", "publico-contas", d, "listar", 0, [ft(0, municipality[1])]));
+    if (/^quant(?:as fichas(?: de titular)?|os titulares) (?:no|em|tem o|tem os|nos|constam de) (?:os )?interesses do poder$/.test(q))
+      return target(c, plan("os-interesses-do-poder", "publico-titulares", d, "contar"));
+    if (/^quantas declaracoes (?:no|em|tem o|tem os|nos|constam de) (?:os )?interesses do poder$/.test(q))
+      return target(c, plan("os-interesses-do-poder", "publico-declaracoes", d, "contar"));
     const parent = q.match(
       /^(?:qual (?:e )?a empresa mae|quem (?:consolida as contas|e a empresa mae)) (?:da empresa |da sociedade |do )?(?:nipc )?([5679][0-9]{8})$/
     );

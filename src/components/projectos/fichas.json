@@ -251,6 +251,13 @@
     "period": "Verificação diária às 09h59 de Lisboa. Os dados mudam quando as fontes publicam novos valores ou rectificações.",
     "reference": ""
   },
+  "os-interesses-do-poder": {
+    "source": "Entidade para a Transparência · Consulta pública",
+    "method": "O directório reúne os cargos por identificador. Nas fichas políticas, a comparação distingue entregas por data e séries do mesmo cargo. Cada substituição remete para a versão indicada na fonte. A falta de resultados ou de campos visíveis não demonstra incumprimento. O registo de interesses não cobre a totalidade dos rendimentos e do património. As fotografias têm fonte na ficha.",
+    "url": "https://entidadetransparencia.pt/",
+    "period": "Verificação diária às 21h59 de Lisboa. A edição muda quando se confirmam novos dados.",
+    "reference": ""
+  },
     "quem-manda-nas-empresas": {
       "source": "Global Legal Entity Identifier Foundation (GLEIF) e Empresas em Rede · PÁGINA UM",
       "method": "Cada registo corresponde a um identificador LEI com endereço legal em Portugal. A empresa-mãe directa e a final são as que consolidam as contas, quando declaradas. Estas relações não identificam, por si só, os beneficiários efectivos. O cruzamento com a contratação pública usa o NIPC e não prova que o grupo fosse o mesmo à data do contrato.",
