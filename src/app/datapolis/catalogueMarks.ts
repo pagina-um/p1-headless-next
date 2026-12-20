@@ -107,6 +107,7 @@ export const projectMarks: Partial<Record<string, ProjectMark>> = {
   "memoria-economica-portugal": [TrendingUp, "#16688f", "#d9eef9"],
   "estado-em-contas": [PieChart, "#25704e", "#d9f2e4"],
   "beneficios-fiscais-portugal": [BadgePercent, "#98477d", "#f7e1f3"],
+  "municipios-em-contas": [Landmark, "#006e69", "#d4f1eb"],
   "quem-vive-dos-fundos-europeus": [Euro, "#3454b7", "#dfe7ff"],
   "atlas-dos-apoios-publicos": [HandCoins, "#4a7522", "#e6f3d7"],
   "patrimonio-publico-doado": [KeyRound, "#a35422", "#ffe6d5"],

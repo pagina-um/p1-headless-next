@@ -18,6 +18,7 @@ const paths: Record<string, string[]> = {
   "tribunal-de-contas": ["/pesquisa.json"],
   "o-estado-compra": ["/data/index"],
   "empresas-em-rede": ["/dados/temas.json"],
+  "municipios-em-contas": ["/dados/datapolis/pesquisa.json"],
   "quem-manda-nas-empresas": ["/dados/datapolis/pesquisa.json"],
   "atlas-da-seguranca": [
     "/dados/rasi-tipos.json",
@@ -68,6 +69,11 @@ export const labels: Record<string, string[]> = {
     "PRR, Portugal 2030 e FAMI 2030",
     "Fundo para o Asilo, a Migração e a Integração",
     "Fundos europeus, beneficiários, intermediários, adjudicantes e fornecedores",
+  ],
+  "municipios-em-contas": [
+    "Contas de gerência dos 308 municípios portugueses",
+    "Receita cobrada, impostos, despesa paga e transferências",
+    "Dívida municipal e limites de endividamento por concelho",
   ],
   ...headings,
   "quem-manda-nas-empresas": [

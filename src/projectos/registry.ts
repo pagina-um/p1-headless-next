@@ -226,6 +226,18 @@ export const PROJECTOS: Projecto[] = [
     credits: "PÁGINA UM",
   },
   {
+    slug: "municipios-em-contas",
+    seccao: "economia-financas",
+    title: "Municípios em Contas",
+    kicker: "Finanças locais",
+    description: "Quanto cobra e quanto gasta a sua câmara? Explore as contas dos 308 municípios, compare a dívida entre concelhos e veja nos mapas como evoluiu ao longo dos anos.",
+    icon: "landmark",
+    color: "#006E69",
+    colorDark: "#073E42",
+    publishedAt: "2026-12-20",
+    credits: "PÁGINA UM",
+  },
+  {
     slug: "quem-vive-dos-fundos-europeus",
     seccao: "economia-financas",
     title: "Quem vive dos fundos europeus?",
