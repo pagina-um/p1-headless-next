@@ -18,6 +18,7 @@ const paths: Record<string, string[]> = {
   "tribunal-de-contas": ["/pesquisa.json"],
   "o-estado-compra": ["/data/index"],
   "empresas-em-rede": ["/dados/temas.json"],
+  "quem-manda-nas-empresas": ["/dados/datapolis/pesquisa.json"],
   "atlas-da-seguranca": [
     "/dados/rasi-tipos.json",
     "/dados/rasi-territorios.json",
@@ -69,6 +70,11 @@ export const labels: Record<string, string[]> = {
     "Fundos europeus, beneficiários, intermediários, adjudicantes e fornecedores",
   ],
   ...headings,
+  "quem-manda-nas-empresas": [
+    "GLEIF · Identificador internacional de entidade jurídica (LEI)",
+    "Empresas-mãe directas e finais, grupos económicos e consolidação de contas",
+    "Contratação pública e ligações internacionais por NIPC",
+  ],
   "liberdade-de-imprensa": [
     "Liberdade de imprensa em Portugal",
     "Jornalistas e órgãos de comunicação social afectados",

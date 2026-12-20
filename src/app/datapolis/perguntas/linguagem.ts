@@ -290,6 +290,13 @@ export function questionPlan(
   const q = withoutDates(question);
   if (!q || d.years.length > 2) return;
   if (!d.years.length && !d.from && !d.to) {
+    const parent = q.match(
+      /^(?:qual (?:e )?a empresa mae|quem (?:consolida as contas|e a empresa mae)) (?:da empresa |da sociedade |do )?(?:nipc )?([5679][0-9]{8})$/
+    );
+    if (parent)
+      return target(c, plan("quem-manda-nas-empresas", "publico-entidades", d, "listar", 0, [ft(0, parent[1])]));
+    if (/^quant(?:os registos|as entidades) (?:com (?:endereco legal|sede) em portugal )?(?:na gleif|no quem manda nas empresas)$/.test(q))
+      return target(c, plan("quem-manda-nas-empresas", "publico-entidades", d, "contar"));
     const funds: Record<string, number> = {
       "quantos projectos e operacoes dos fundos europeus": 1,
       "quantos projetos e operacoes dos fundos europeus": 1,

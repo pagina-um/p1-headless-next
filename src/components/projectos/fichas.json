@@ -237,6 +237,13 @@
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
     "reference": ""
   },
+    "quem-manda-nas-empresas": {
+      "source": "Global Legal Entity Identifier Foundation (GLEIF) e Empresas em Rede · PÁGINA UM",
+      "method": "Cada registo corresponde a um identificador LEI com endereço legal em Portugal. A empresa-mãe directa e a final são as que consolidam as contas, quando declaradas. Estas relações não identificam, por si só, os beneficiários efectivos. O cruzamento com a contratação pública usa o NIPC e não prova que o grupo fosse o mesmo à data do contrato.",
+      "url": "https://www.gleif.org/pt/lei-data/gleif-api",
+      "period": "Verificação diária às 18h59 de Lisboa. A edição indica as datas da GLEIF e do Empresas em Rede.",
+      "reference": ""
+    },
   "ensaios-clinicos-portugal": {
     "source": "ClinicalTrials.gov · National Library of Medicine e EU Clinical Trials Register",
     "method": "Cada estudo de intervenção com pelo menos um local em Portugal conta uma vez pelo identificador NCT. O número EudraCT permite consultar as entidades que declararam apoio financeiro ou material na ficha portuguesa. O promotor pode partilhar o financiamento. A falta de resultados no ClinicalTrials.gov não exclui a publicação noutras fontes.",

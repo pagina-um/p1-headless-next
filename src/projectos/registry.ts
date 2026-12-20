@@ -43,7 +43,7 @@ export const SECCOES_PROJECTOS = {
   },
   transparencia: {
     title: "Transparência",
-    description: "Acompanhe o acesso à informação pública em Portugal. Saiba que documentos foram pedidos, a que entidades e com que resultado.",
+    description: "Acompanhe o acesso aos documentos administrativos e consulte os pareceres da CADA. Conheça as ligações entre as empresas com contratos públicos e os grupos que consolidam as suas contas.",
   },
   politica: {
     title: "Política",
@@ -127,6 +127,18 @@ export const PROJECTOS: Projecto[] = [
     color: "#006551",
     colorDark: "#093F36",
     publishedAt: "2026-12-12",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "quem-manda-nas-empresas",
+    seccao: "transparencia",
+    title: "Quem manda nas empresas?",
+    kicker: "Empresas-mãe e contratação pública",
+    description: "Pesquise por nome ou NIPC. Descubra que empresas consolidam as contas das entidades em Portugal, em que países têm sede e quais as sociedades com contratos públicos.",
+    icon: "database",
+    color: "#066F63",
+    colorDark: "#073B35",
+    publishedAt: "2026-12-20",
     credits: "PÁGINA UM",
   },
   {
