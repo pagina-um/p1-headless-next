@@ -209,6 +209,30 @@ const priorityNames = [
 ];
 const adapters: Adapter[] = [
   table(
+    "saude-as-claras", "cobertura-anual", "Declarações recolhidas no Saúde às Claras por ano da listagem",
+    [col("Ano", "date"), col("Contribuições recolhidas", "number", "declarações"), col("Aceitações recolhidas", "number", "declarações")],
+    "INFARMED saúde às claras cobertura anual contribuições aceitações medicamentos dispositivos médicos",
+    ["ultimo", "listar"],
+    async () => {
+      const slug = "saude-as-claras";
+      const path = "/data/arquivo.json";
+      const { coverage } = await json<{ coverage: { year: number; contrib: number; accept: number }[] }>(slug, path);
+      assert(Array.isArray(coverage) && coverage.length > 0);
+      const years = new Set<number>();
+      const rows = coverage.map(({ year, contrib, accept }): Cell[] => {
+        assert(Number.isInteger(year) && year >= 2013 && !years.has(year));
+        assert(Number.isSafeInteger(contrib) && contrib >= 0 && Number.isSafeInteger(accept) && accept >= 0);
+        years.add(year);
+        return [String(year), contrib, accept];
+      });
+      return {
+        rows,
+        source: origin(slug) + path,
+        note: "Cobertura parcial. Os números contam declarações recolhidas por ano da listagem. Um zero indica que o arquivo não recolheu declarações dessa lista.",
+      };
+    }
+  ),
+  table(
     pharmacovigilanceSlug, "directorio", "Directório de medicamentos e substâncias activas",
     [col("Designação"), col("Tipo de entrada"), col("Designação na EMA"), col("Ficha", "link")],
     "medicamento substância activa fármaco EudraVigilance EMA", ["contar", "listar"],

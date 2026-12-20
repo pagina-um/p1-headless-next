@@ -20,6 +20,13 @@
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
     "reference": "2026-11-25"
   },
+  "saude-as-claras": {
+    "source": "INFARMED · Declarações de contribuições e aceitações",
+    "method": "O arquivo reúne declarações relativas a medicamentos e dispositivos médicos. A cobertura varia por ano e é parcial. Os montantes referem-se às declarações recolhidas. Cada ficha conserva as grafias de origem dos beneficiários.",
+    "url": "https://extranet.infarmed.pt/pmro/Publico/ListagemPublica.aspx",
+    "period": "A secção Metodologia apresenta a cobertura por ano e a data de consulta do arquivo.",
+    "reference": null
+  },
   "atlas-do-futebol": {
     "source": "Federações e organizadores das competições",
     "method": "Os resultados e as classificações referem-se à época e à competição seleccionadas.",

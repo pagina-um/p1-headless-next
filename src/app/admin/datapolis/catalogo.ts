@@ -8,6 +8,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     time: "04h59",
     probe: "https://pagina-um-pareceres-cada.pav-1969.chatgpt.site/indice.json",
   },
+  "saude-as-claras": {
+    time: "Por edição",
+    probe: "https://saude-as-claras-pagina-um.pav-1969.chatgpt.site/data/arquivo.json",
+  },
   "atlas-do-futebol": {
     time: "10h00 e 22h00",
     probe: "https://atlas-do-futebol.pav-1969.chatgpt.site/data/resumo.json",

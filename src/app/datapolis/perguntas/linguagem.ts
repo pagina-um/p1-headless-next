@@ -342,6 +342,9 @@ export function questionPlan(
     throw new Clarify("Indique um único ano de início dos ensaios clínicos.");
   }
   if (d.from === d.to && /^\d{4}$/.test(d.from)) {
+    const benefits = /^quantas (contribuicoes|aceitacoes) (?:constam do|ha no) (?:arquivo )?saude as claras$/.exec(q);
+    if (benefits)
+      return safe(plan("saude-as-claras", "cobertura-anual", d, "ultimo", benefits[1] === "contribuicoes" ? 1 : 2));
     const water = /^(?:qual (?:foi |e )?a (?:percentagem|taxa) de |(?:qual |quanta )?)agua segura(?: houve| foi registada)?(?: em | no concelho de | no | na )(.+)$/.exec(q);
     const waterList = /^(?:lista|mostra) (?:a )?(?:percentagem de )?agua segura por (concelho|entidade gestora)$/.exec(q);
     if (water || waterList) {

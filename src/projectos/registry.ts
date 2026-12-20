@@ -43,7 +43,7 @@ export const SECCOES_PROJECTOS = {
   },
   transparencia: {
     title: "Transparência",
-    description: "Acompanhe o acesso aos documentos administrativos e consulte os pareceres da CADA. Conheça as ligações entre as empresas com contratos públicos e os grupos que consolidam as suas contas.",
+    description: "Consulte os pareceres da CADA sobre o acesso a documentos administrativos. Conheça os grupos que consolidam as contas das empresas com contratos públicos e descubra quem financia e quem recebe os apoios declarados ao INFARMED.",
   },
   politica: {
     title: "Política",
@@ -138,6 +138,18 @@ export const PROJECTOS: Projecto[] = [
     icon: "database",
     color: "#066F63",
     colorDark: "#073B35",
+    publishedAt: "2026-12-20",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "saude-as-claras",
+    seccao: "transparencia",
+    title: "Saúde às Claras",
+    kicker: "Quem financia e quem recebe na saúde?",
+    description: "Pesquise os apoios declarados ao INFARMED por beneficiário, financiador e ano. Consulte os montantes, as declarações de origem e as grafias reunidas em cada ficha.",
+    icon: "activity",
+    color: "#205952",
+    colorDark: "#143D36",
     publishedAt: "2026-12-20",
     credits: "PÁGINA UM",
   },

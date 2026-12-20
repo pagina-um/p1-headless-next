@@ -20,6 +20,7 @@ const paths: Record<string, string[]> = {
   "empresas-em-rede": ["/dados/temas.json"],
   "municipios-em-contas": ["/dados/datapolis/pesquisa.json"],
   "quem-manda-nas-empresas": ["/dados/datapolis/pesquisa.json"],
+  "saude-as-claras": ["/data/arquivo.json"],
   "atlas-da-seguranca": [
     "/dados/rasi-tipos.json",
     "/dados/rasi-territorios.json",
@@ -76,6 +77,10 @@ export const labels: Record<string, string[]> = {
     "Dívida municipal e limites de endividamento por concelho",
   ],
   ...headings,
+  "saude-as-claras": [
+    "INFARMED · Contribuições e aceitações de benefícios",
+    "Beneficiários e financiadores de apoios nos sectores dos medicamentos e dispositivos médicos",
+  ],
   "quem-manda-nas-empresas": [
     "GLEIF · Identificador internacional de entidade jurídica (LEI)",
     "Empresas-mãe directas e finais, grupos económicos e consolidação de contas",
@@ -195,6 +200,8 @@ export async function records(slug: string, signal: AbortSignal) {
   for (const p of paths[slug] ?? []) {
     try {
       let value = await read(slug, p, signal);
+      if (slug === "saude-as-claras")
+        value = value.rows.map((row: unknown[]) => [row[4], row[5]]);
       if (slug === "quem-vive-dos-fundos-europeus" && p === "/data/names.bin")
         value = value.slice(1).map((r: unknown[]) => [r[1], r[4]]);
       if (slug === pharmacovigilanceSlug)
