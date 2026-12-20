@@ -146,6 +146,13 @@
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
     "reference": ""
   },
+  "palavra-de-governo": {
+    "source": "Programas dos Governos Constitucionais, Assembleia da República, Diário da República e documentação das entidades responsáveis pela execução.",
+    "method": "Cada ficha remete para a página do programa. A análise distingue a iniciativa, a aprovação, a publicação e a execução. A falta de prova não demonstra incumprimento. Uma ficha sem pontuação não vale zero. O índice agregado aguarda a revisão do conjunto.",
+    "url": "https://palavra-de-governo-p1.pav-1969.chatgpt.site/",
+    "period": "Do I ao XXV Governo Constitucional, desde 1976. Revisão em curso e actualização por edição.",
+    "reference": "2026-12-20"
+  },
   "governantes-e-as-suas-redes": {
     "source": "Assembleia da República, Diário da República, Governo, registos comerciais, empresas e imprensa",
     "method": "Cada ficha distingue os cargos governativos das funções externas e identifica as fontes. Uma referência datada pode documentar uma função sem estabelecer o início ou o fim do mandato. A passagem pela mesma entidade não demonstra contacto pessoal, simultaneidade ou conflito de interesses.",

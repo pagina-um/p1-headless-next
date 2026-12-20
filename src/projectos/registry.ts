@@ -47,7 +47,7 @@ export const SECCOES_PROJECTOS = {
   },
   politica: {
     title: "Política",
-    description: "Conheça os governantes e as suas redes desde 1974, acompanhe o trabalho dos deputados e explore a linguagem dos debates parlamentares.",
+    description: "Conheça os governantes e as suas redes, consulte os programas de governo e acompanhe o trabalho dos deputados e a linguagem dos debates parlamentares.",
   },
   "economia-financas": {
     title: "Economia & Finanças",
@@ -391,6 +391,19 @@ export const PROJECTOS: Projecto[] = [
     color: "#2B5265",
     colorDark: "#172A3D",
     publishedAt: "2026-12-17",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "palavra-de-governo",
+    seccao: "politica",
+    title: "Palavra de Governo",
+    kicker: "Programas dos Governos Constitucionais desde 1976",
+    description:
+      "O que prometeram os governos e o que fizeram? Pesquise as medidas por sector, consulte os diplomas e veja que provas de execução foram encontradas. A revisão está em curso.",
+    icon: "file-search",
+    color: "#1256A2",
+    colorDark: "#142E49",
+    publishedAt: "2026-12-20",
     credits: "PÁGINA UM",
   },
   {
