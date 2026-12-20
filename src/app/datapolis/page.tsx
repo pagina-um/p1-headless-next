@@ -1,3 +1,4 @@
+import { LayoutGrid } from "lucide-react";
 import { Registos } from "./Registos";
 import { Pergunte } from "./Pergunte";
 import { Grafia } from "@/components/projectos/Grafia";
@@ -60,12 +61,20 @@ export default function DatapolisPage() {
             <p className="font-serif text-2xl font-bold leading-tight md:text-3xl">
               Conhecer a sociedade através dos dados.
             </p>
-            <details className="mt-3 text-base leading-relaxed text-stone-700">
-              <summary className="cursor-pointer font-semibold text-[#ae0010] underline underline-offset-4">
-                Sobre o DATAPOLIS
-              </summary>
-              <Apresentacao />
-            </details>
+            <div className="mt-3 flex flex-wrap items-start gap-x-6 gap-y-2">
+              <a
+                href="#catalogo"
+                className="inline-flex items-center gap-2 font-semibold leading-relaxed text-[#ae0010] underline underline-offset-4"
+              >
+                <LayoutGrid aria-hidden size={17} /> Ver catálogo
+              </a>
+              <details className="text-base leading-relaxed text-stone-700 open:w-full">
+                <summary className="cursor-pointer font-semibold text-[#ae0010] underline underline-offset-4">
+                  Sobre o DATAPOLIS
+                </summary>
+                <Apresentacao />
+              </details>
+            </div>
           </div>
         </div>
         <Pergunte />
