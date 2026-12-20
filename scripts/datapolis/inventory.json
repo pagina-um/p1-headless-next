@@ -20,6 +20,20 @@
       "editionUrl": "https://atlas-incendios-rurais-pagina-um.pav-1969.chatgpt.site/",
       "manifestUrl": null
     },
+      "quem-manda-nas-empresas": {
+        "migration": "existing-routine",
+        "source": "GLEIF · LEI, relationships and ELF codes, Empresas em Rede · public edition",
+        "editionUrl": "https://quem-manda-nas-empresas.pav-1969.chatgpt.site/",
+        "manifestUrl": "https://quem-manda-nas-empresas.pav-1969.chatgpt.site/datapolis-manifest.json",
+        "editionEvidenceUrl": "https://quem-manda-nas-empresas.pav-1969.chatgpt.site/datapolis-edicao.json",
+        "editionPayloadPath": "dados/entidades.json",
+        "requiredSources": [
+          "gleif-pt",
+          "gleif-parents",
+          "gleif-elf",
+          "empresas-em-rede"
+        ]
+      },
     "ensaios-clinicos-portugal": {
       "migration": "existing-routine",
       "source": "ClinicalTrials.gov and EU Clinical Trials Register",
