@@ -159,6 +159,10 @@ export const catalog: Record<string, { time: string; probe: string }> = {
     time: "18h59",
     probe: "https://ensaios-clinicos-portugal.pav-1969.chatgpt.site/datapolis-edicao.json",
   },
+  "a-agua-que-bebemos": {
+    time: "21h59",
+    probe: "https://a-agua-que-bebemos.pav-1969.chatgpt.site/datapolis-edicao.json",
+  },
   "atlas-incendios-rurais": {
     time: "Por edição",
     probe: "https://atlas-incendios-rurais-pagina-um.pav-1969.chatgpt.site/dados/datapolis/manifest.json",

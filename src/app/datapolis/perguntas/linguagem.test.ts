@@ -67,6 +67,8 @@ const cases: Case[] = [
   ["quem-vive-dos-fundos-europeus", "Quantos contratos públicos do PRR?"],
   ["quem-vive-dos-fundos-europeus", "Quanto foi pago no PRR?"],
   ["empresas-em-rede", "Quantos actos societários no Empresas em Rede?"],
+  ["a-agua-que-bebemos", "Qual a percentagem de água segura em Portugal continental em 2025?", 98.84, 1],
+  ["a-agua-que-bebemos", "Qual a percentagem de água segura no concelho de Fornos de Algodres em 2025?", 4.99, 1],
   ["atlas-incendios-rurais", "Quantos incêndios rurais houve em Portugal continental em 2025?", 8249, 1],
   ["atlas-incendios-rurais", "Qual foi a área ardida em incêndios rurais em 2025?", 270664.616407, 2],
   ["o-estado-compra", "Quantos contratos públicos foram publicados em 2025?"],

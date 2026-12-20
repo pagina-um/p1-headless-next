@@ -328,6 +328,21 @@ export function questionPlan(
     throw new Clarify("Indique um único ano de início dos ensaios clínicos.");
   }
   if (d.from === d.to && /^\d{4}$/.test(d.from)) {
+    const water = /^(?:qual (?:foi |e )?a (?:percentagem|taxa) de |(?:qual |quanta )?)agua segura(?: houve| foi registada)?(?: em | no concelho de | no | na )(.+)$/.exec(q);
+    const waterList = /^(?:lista|mostra) (?:a )?(?:percentagem de )?agua segura por (concelho|entidade gestora)$/.exec(q);
+    if (water || waterList) {
+      const slug = "a-agua-que-bebemos";
+      if (waterList)
+        return safe(plan(slug, waterList[1] === "concelho" ? "publico-concelhos" : "publico-entidades", d, "listar"));
+      const place = water![1];
+      if (["portugal continental", "continente"].includes(place))
+        return safe(plan(slug, "publico-continente", d, "ultimo", 1));
+      if (place === "portugal")
+        throw new Clarify("A série nacional cobre Portugal continental. Indique o continente ou um concelho.");
+      if (place === "lagoa")
+        throw new Clarify("Indique Lagoa (Faro) ou Lagoa (Açores).");
+      return safe(plan(slug, "publico-concelhos", d, "ultimo", 1, [ft(4, place)]));
+    }
     const fires = /^(?:quantos incendios rurais|quantas ocorrencias de incendios rurais)(?: houve| se registaram| foram registad[oa]s)?(?: em portugal continental| no continente)?$/.test(q);
     const area = /^(?:qual (?:foi )?a area ardida (?:em |por )incendios rurais|quantos hectares arderam em incendios rurais)(?: em portugal continental| no continente)?$/.test(q);
     const breakdown = /^(?:lista|mostra) (?:os )?incendios rurais por (distrito|concelho)$/.exec(q);
