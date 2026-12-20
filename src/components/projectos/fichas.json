@@ -237,6 +237,13 @@
     "period": "Consulta diária prevista. Os dados mudam quando a fonte divulga novidades.",
     "reference": ""
   },
+  "municipios-em-contas": {
+    "source": "Direcção-Geral das Autarquias Locais, INE via Portugal em Dados, Ordem dos Contabilistas Certificados e CCDR de Lisboa e Vale do Tejo",
+    "method": "O PÁGINA UM cruza as contas de gerência, os mapas anuais de endividamento e a população residente. A receita do ano exclui o saldo da gerência anterior. O limite de dívida de 2026 não indica o montante em dívida. Consulte a cobertura de cada série em Método.",
+    "url": "https://portalautarquico.dgal.gov.pt/pt-PT/financas-locais/dados-financeiros/contas-de-gerencia/",
+    "period": "Verificação diária às 09h59 de Lisboa. Os dados mudam quando as fontes publicam novos valores ou rectificações.",
+    "reference": ""
+  },
     "quem-manda-nas-empresas": {
       "source": "Global Legal Entity Identifier Foundation (GLEIF) e Empresas em Rede · PÁGINA UM",
       "method": "Cada registo corresponde a um identificador LEI com endereço legal em Portugal. A empresa-mãe directa e a final são as que consolidam as contas, quando declaradas. Estas relações não identificam, por si só, os beneficiários efectivos. O cruzamento com a contratação pública usa o NIPC e não prova que o grupo fosse o mesmo à data do contrato.",
