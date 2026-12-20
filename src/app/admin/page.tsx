@@ -1,4 +1,4 @@
-import { LayoutDashboard } from "lucide-react";
+import { Activity, LayoutDashboard, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { AdminPanel } from "@/components/admin/AdminPanel";
 import { ADMIN_PASSWORD, ADMIN_USERNAME } from "@/services/config";
@@ -37,9 +37,14 @@ export default function AdminPage() {
     <main className="max-w-7xl mx-auto px-4 py-8">
       <div className="mb-4 flex flex-wrap items-stretch gap-2">
         <Link href="/admin/datapolis" prefetch={false} className="inline-flex items-center bg-red-800 hover:bg-red-900 text-white px-4 py-2">DATAPOLIS · Central de actualizações</Link>
-        <Link href="/admin/datapolis/controlo" prefetch={false} className="inline-flex items-center gap-2 bg-teal-800 hover:bg-teal-900 text-white px-4 py-2">
+        <a href="/admin/datapolis/controlo/abrir" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-teal-800 hover:bg-teal-900 text-white px-4 py-2">
           <LayoutDashboard aria-hidden size={17} />
           DATAPOLIS · Painel de controlo
+          <ExternalLink aria-hidden size={15} />
+        </a>
+        <Link href="/admin/datapolis/controlo" prefetch={false} className="inline-flex items-center gap-2 border border-teal-800 bg-white px-4 py-2 font-semibold text-teal-900 hover:bg-teal-50">
+          <Activity aria-hidden size={17} />
+          Fila em directo
         </Link>
       </div>
       <div className="mb-4"><Link href="/admin/exportacao-editorial" prefetch={false} className="inline-flex items-center bg-gray-900 hover:bg-gray-700 text-white px-4 py-2">Exportação editorial · Revistas</Link></div>

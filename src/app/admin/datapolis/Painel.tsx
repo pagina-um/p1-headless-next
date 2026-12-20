@@ -10,6 +10,8 @@ type Project = {
   url: string;
   time: string;
   probe: string;
+  section: string;
+  panel: boolean;
 };
 const actionStyle =
   "rounded border border-stone-300 bg-white px-3 py-2 text-sm font-semibold hover:bg-stone-100 disabled:opacity-50";
@@ -46,6 +48,8 @@ export default function Panel({
   const [rows, setRows] = useState<Row[]>([]);
   const [group, setGroup] = useState("");
   const [query, setQuery] = useState(initialQuery);
+  const [section, setSection] = useState("");
+  const [cycle, setCycle] = useState("");
   const [filter, setFilter] = useState("Todos");
   const [busy, setBusy] = useState("");
   const [notice, setNotice] = useState("");
@@ -219,6 +223,8 @@ export default function Panel({
   const visible = items.filter(
     (p) =>
       inFilter(p, filter) &&
+      (!section || section === p.section) &&
+      (!cycle || cycle === p.time) &&
       (!group || problem(p)?.group === group) &&
       p.title
         .toLocaleLowerCase("pt")
@@ -428,6 +434,32 @@ export default function Panel({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
+        <select
+          aria-label="Secção"
+          className={actionStyle}
+          value={section}
+          onChange={(e) => setSection(e.target.value)}
+        >
+          <option value="">Todas as secções</option>
+          {Array.from(new Set(projects.map((p) => p.section)))
+            .sort((a, b) => a.localeCompare(b, "pt"))
+            .map((value) => (
+              <option key={value}>{value}</option>
+            ))}
+        </select>
+        <select
+          aria-label="Horário"
+          className={actionStyle}
+          value={cycle}
+          onChange={(e) => setCycle(e.target.value)}
+        >
+          <option value="">Todos os horários</option>
+          {Array.from(new Set(projects.map((p) => p.time)))
+            .sort()
+            .map((value) => (
+              <option key={value}>{value}</option>
+            ))}
+        </select>
         <button className={actionStyle} onClick={reload}>
           Consultar estado
         </button>
@@ -436,7 +468,8 @@ export default function Panel({
           disabled={disabled || !pending}
           onClick={() => act("pending")}
         >
-          Actualizar pendentes e falhas{last ? " (" + pending + ")" : ""}
+          Actualizar todos os pendentes e falhas
+          {last ? " (" + pending + ")" : ""}
         </button>
       </div>
       <div aria-live="polite" className="my-4 text-sm">
@@ -587,6 +620,19 @@ export default function Panel({
                 </p>
               )}
               <div className="flex flex-wrap gap-2">
+                {p.panel && (
+                  <a
+                    className="rounded border border-teal-800 px-3 py-2 text-sm font-semibold text-teal-900 hover:bg-teal-50"
+                    href={
+                      "/admin/datapolis/controlo/abrir?projecto=" +
+                      encodeURIComponent(p.slug)
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ficha e histórico ↗
+                  </a>
+                )}
                 <button
                   disabled={disabled || !!p.job}
                   onClick={() => act("update", p.slug)}

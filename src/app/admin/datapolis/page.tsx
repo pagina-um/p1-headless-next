@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { headers } from "next/headers";
 import { editorialExportAuth } from "@/services/editorial-export-auth";
-import { PROJECTOS, projectoHref } from "@/projectos/registry";
+import {
+  PROJECTOS,
+  SECCOES_PROJECTOS,
+  projectoHref,
+} from "@/projectos/registry";
 import { catalog } from "./catalogo";
 import { reasons } from "./estado";
 import Panel from "./Painel";
@@ -21,6 +25,8 @@ export default async function Central() {
     slug: p.slug,
     title: p.title,
     url: projectoHref(p),
+    section: p.seccao ? SECCOES_PROJECTOS[p.seccao].title : "Sem secção",
+    panel: !!process.env.DATAPOLIS_PANEL_ORIGIN,
     ...catalog[p.slug],
   }));
   return (
@@ -42,13 +48,14 @@ export default async function Central() {
           Sem novidades, mantém a edição. O CORPUS tem gestão autónoma.
         </p>
       </div>
-      <Link
-        href="/admin/datapolis/controlo"
-        prefetch={false}
+      <a
+        href="/admin/datapolis/controlo/abrir"
+        target="_blank"
+        rel="noopener noreferrer"
         className="mt-4 mr-2 inline-block rounded bg-teal-800 px-4 py-3 font-semibold text-white hover:bg-teal-900"
       >
-        Painel de controlo · Verificações e histórico
-      </Link>
+        Painel de controlo · Verificações e histórico ↗
+      </a>
       <Link
         href="/admin/datapolis/radar"
         prefetch={false}
