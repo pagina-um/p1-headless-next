@@ -35,15 +35,17 @@ const verified = (r: Receipt) =>
 const endpoint = "/admin/datapolis/operacoes";
 
 export default function Panel({
+  initialQuery = "",
   projects,
   reasons,
 }: {
+  initialQuery?: string;
   projects: Project[];
   reasons: Record<string, string>;
 }) {
   const [rows, setRows] = useState<Row[]>([]);
   const [group, setGroup] = useState("");
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   const [filter, setFilter] = useState("Todos");
   const [busy, setBusy] = useState("");
   const [notice, setNotice] = useState("");
