@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export function CulturaSupplement({
@@ -8,36 +9,35 @@ export function CulturaSupplement({
   compact: boolean;
 }) {
   const frame =
-    "@container flex w-full flex-col items-center justify-center overflow-hidden rounded-md border border-[#d7c299] bg-gradient-to-br from-[#faf4e9] via-[#f5ecd9] to-[#ecdfc3] text-stone-950 shadow-sm";
-  const size = isAdmin ? "h-full" : "h-28 lg:h-full";
-  const wordmark = (
-    <>
-      <span
-        className={`flex items-center justify-center gap-[3cqw] font-sans font-semibold uppercase leading-none text-[#785326] before:h-px before:w-[12cqw] before:bg-[#bc9a65] after:h-px after:w-[12cqw] after:bg-[#bc9a65] ${compact ? "text-[clamp(7px,3cqw,9px)] tracking-[0.18em]" : "text-[clamp(7px,3.3cqw,12px)] tracking-[0.27em]"}`}
-      >
-        Suplemento
-      </span>
-      <span
-        className={`font-instrument italic tracking-tight leading-none ${compact ? "text-[min(18cqw,31px)]" : "mt-1 text-[min(19cqw,64px)]"}`}
-      >
-        Cultura
-      </span>
-    </>
+    "flex w-full min-w-0 items-center justify-center overflow-hidden rounded-md border border-[#d9d3cb] bg-[#fffcf6] px-3 shadow-sm";
+  const padding = compact ? "py-1" : "py-2";
+  const logo = (
+    <Image
+      src="/cultura/suplemento-cultura.webp"
+      alt="Suplemento Cultura"
+      width={1080}
+      height={360}
+      unoptimized
+      draggable={false}
+      className="pointer-events-none block h-full w-full select-none object-contain"
+    />
   );
+
   if (isAdmin)
     return (
-      <div className={`${frame} ${size} pointer-events-none select-none`}>
-        {wordmark}
+      <div className={`${frame} ${padding} pointer-events-none h-full`}>
+        {logo}
       </div>
     );
+
   return (
     <Link
       href="/cultura"
       prefetch={false}
       aria-label="Suplemento Cultura"
-      className={`${frame} ${size} transition-colors hover:border-amber-800 hover:text-[#72430e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-900`}
+      className={`${frame} ${padding} h-28 transition-colors hover:border-primary hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:h-full`}
     >
-      {wordmark}
+      {logo}
     </Link>
   );
 }
