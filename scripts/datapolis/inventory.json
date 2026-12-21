@@ -335,7 +335,7 @@
       "migration": "existing-routine",
       "source": "APA/RNOE and IGF",
       "editionUrl": "https://atlas-associacoes-ambiente.pav-1969.chatgpt.site/",
-      "manifestUrl": null
+      "manifestUrl": "https://atlas-associacoes-ambiente.pav-1969.chatgpt.site/datapolis-manifest.json"
     },
     "cinema-portugues-em-contas": {
       "migration": "collector-needed",
