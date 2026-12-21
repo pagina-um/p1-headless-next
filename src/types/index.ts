@@ -96,7 +96,8 @@ export type Block = StoryBlock | CategoryBlock | StaticBlock;
 export interface GridState {
   videoBlockVersion?: 1;
   culturaBlockVersion?: 1;
-  culturaFacebookBlockVersion?: 1;
+  // Version 2 requires an explicit editor choice; version 1 could auto-insert.
+  culturaFacebookBlockVersion?: 1 | 2;
   blocks: Block[];
   createdAt: string;
 }

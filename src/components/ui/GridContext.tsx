@@ -197,7 +197,7 @@ export function GridProvider({
           ...previous,
           ...(type === "culturaBanner"
             ? { culturaBlockVersion: 1 as const }
-            : { culturaFacebookBlockVersion: 1 as const }),
+            : { culturaFacebookBlockVersion: 2 as const }),
           blocks: [
             ...previous.blocks,
             type === "culturaBanner"

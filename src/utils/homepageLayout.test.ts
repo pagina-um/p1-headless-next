@@ -31,7 +31,7 @@ const grid: GridState = {
   blocks: [lower, video, mag, left],
   createdAt: "",
   videoBlockVersion: 1,
-  culturaFacebookBlockVersion: 1,
+  culturaFacebookBlockVersion: 2,
 };
 
 it("places the compact Cultura link under the right column exactly once", () => {
@@ -68,7 +68,7 @@ it("supports a legacy magazine layout and a pre-existing gap under the video", (
   const old = homepageLayout({
     blocks: [mag, item("lead", 0, 0, 7, 4), item("below", 0, 4, 10, 3)],
     createdAt: "",
-    culturaFacebookBlockVersion: 1,
+    culturaFacebookBlockVersion: 2,
   });
   expect(old.blocks.map((b) => b.gridPosition.y)).toEqual([0, 0, 9, 4, 7]);
   const free = homepageLayout({ ...grid, blocks: [left, mag, video] });
@@ -81,24 +81,33 @@ it("supports a legacy magazine layout and a pre-existing gap under the video", (
   });
 });
 
-it("adds a separate Facebook block in a free slot without altering the existing layout", () => {
+it("never inserts the Facebook block without an explicit editor choice", () => {
   const original = homepageLayout(grid);
   const legacy: GridState = { ...original, culturaFacebookBlockVersion: undefined };
   const migrated = homepageLayout(legacy);
-  const card = migrated.blocks[migrated.blocks.length - 1];
+  expect(migrated.blocks).toEqual(original.blocks);
+  expect(migrated.culturaFacebookBlockVersion).toBe(2);
+  expect(homepageLayout(migrated)).toBe(migrated);
+  const card = newCulturaFacebookBlock(migrated.blocks);
   expect(card).toMatchObject({
     uId: "p1-cultura-facebook",
     type: "culturaFacebook",
     gridPosition: { x: 7, y: 14, width: 3, height: 2 },
   });
-  expect(migrated.blocks.slice(0, -1)).toEqual(original.blocks);
-  expect(homepageLayout(migrated)).toBe(migrated);
-  const removed = { ...migrated, blocks: original.blocks };
+  // An old auto-inserted card must disappear, even if the grid was saved.
+  const old: GridState = {
+    ...migrated,
+    culturaFacebookBlockVersion: 1,
+    blocks: [...original.blocks, card],
+  };
+  expect(homepageLayout(old)).toEqual(migrated);
+  // An explicitly added card can be moved, deleted, and added again.
+  const moved = { ...card, gridPosition: { x: 0, y: 24, width: 4, height: 1 } };
+  const withMoved = { ...migrated, blocks: [...original.blocks, moved] };
+  expect(homepageLayout(withMoved)).toBe(withMoved);
+  const removed = { ...withMoved, blocks: original.blocks };
   expect(homepageLayout(removed)).toBe(removed);
   expect(newCulturaFacebookBlock(removed.blocks)).toEqual(card);
-  const moved = { ...card, gridPosition: { x: 0, y: 24, width: 4, height: 1 } };
-  const withMoved = { ...legacy, blocks: [...original.blocks, moved] };
-  expect(homepageLayout(withMoved).blocks).toEqual(withMoved.blocks);
 });
 
 it("uses the available space immediately below the existing culture banner", () => {
