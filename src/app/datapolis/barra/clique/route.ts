@@ -1,13 +1,15 @@
-import { projectFromClick } from "@/projectos/bannerStats";
-import { recordBannerClick } from "@/projectos/bannerStore";
+import { bannerEvent } from "@/projectos/bannerStats";
+import { recordBannerEvent } from "@/projectos/bannerStore";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
-  const slug = projectFromClick(request, process.env.VERCEL_ENV);
-  if (slug) {
+  const event = await bannerEvent(request, process.env.VERCEL_ENV).catch(
+    () => null
+  );
+  if (event) {
     try {
-      await recordBannerClick(slug);
+      await recordBannerEvent(event);
     } catch {
       console.error("DataPolis banner counter unavailable");
     }

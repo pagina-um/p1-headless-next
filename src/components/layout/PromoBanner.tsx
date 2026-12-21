@@ -1,26 +1,26 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Shuffle } from "lucide-react";
 import { DESTAQUES, PROJECT_PROMPTS } from "@/config/destaques";
 import { PROJECTOS, projectoHref, type Projecto } from "@/projectos/registry";
 import { ProjectoIcon } from "@/projectos/icons";
 import { nextProject } from "./bannerRotation";
-
-// The link stays native. No requests on impressions, catalogue or shuffle.
-function countProjectClick(slug: string) {
-  void fetch("/datapolis/barra/clique?projecto=" + encodeURIComponent(slug), {
-    method: "POST",
-    credentials: "omit",
-    referrerPolicy: "origin",
-    keepalive: true,
-  }).catch(() => {});
-}
+import { createExposure, observeExposure } from "./bannerExposure";
 
 export function PromoBanner() {
   const pathname = usePathname();
   const [project, setProject] = useState<Projecto>();
+  const projectLink = useRef<HTMLAnchorElement>(null);
+  const exposure = useMemo(
+    () => project && createExposure(project.slug),
+    [project]
+  );
+  useEffect(() => {
+    if (exposure && projectLink.current)
+      return observeExposure(projectLink.current, exposure);
+  }, [exposure]);
   const lastPath = useRef<string | null>(null);
   const current = useRef<string | undefined>(undefined);
   const advance = useCallback(() => {
@@ -89,14 +89,15 @@ export function PromoBanner() {
           aria-atomic="true"
         >
           <a
+            ref={projectLink}
             href={project ? projectoHref(project) : banner.href + "#catalogo"}
             onClick={(event) => {
-              if (project && event.isTrusted && event.button === 0)
-                countProjectClick(project.slug);
+              if (exposure && event.isTrusted && event.button === 0)
+                exposure.click();
             }}
             onAuxClick={(event) => {
-              if (project && event.isTrusted && event.button === 1)
-                countProjectClick(project.slug);
+              if (exposure && event.isTrusted && event.button === 1)
+                exposure.click();
             }}
             className="group flex min-h-9 w-fit max-w-full items-center gap-2 rounded-sm text-sm leading-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-white md:text-[15px] xl:gap-4"
           >

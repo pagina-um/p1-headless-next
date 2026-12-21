@@ -1,5 +1,10 @@
 import { PROJECTOS } from "./registry";
-import { periodKeys, projectFromClick, rankProjects } from "./bannerStats";
+import {
+  bannerEvent,
+  periodKeys,
+  projectFromRequest,
+  rankProjects,
+} from "./bannerStats";
 
 const [first, second, third] = PROJECTOS;
 const origin = "https://paginaum.pt";
@@ -21,7 +26,7 @@ function click(
 
 it("only accepts production clicks on catalogue projects from this origin", () => {
   for (const project of PROJECTOS)
-    expect(projectFromClick(click(project.slug), "production")).toBe(
+    expect(projectFromRequest(click(project.slug), "production")).toBe(
       project.slug
     );
   for (const request of [
@@ -35,9 +40,9 @@ it("only accepts production clicks on catalogue projects from this origin", () =
     click(undefined, { "user-agent": "Googlebot/2.1" }),
     click(undefined, { "sec-purpose": "prefetch" }),
   ]) {
-    expect(projectFromClick(request, "production")).toBeNull();
+    expect(projectFromRequest(request, "production")).toBeNull();
   }
-  expect(projectFromClick(click(), "preview")).toBeNull();
+  expect(projectFromRequest(click(), "preview")).toBeNull();
 });
 
 it("ranks the entire catalogue, preserving zeros, ties and shares", () => {
@@ -71,4 +76,57 @@ it("uses Lisbon calendar dates across the summer shift and includes today once",
   expect(periodKeys(1, now)).toEqual([week[0]]);
   expect(new Set(periodKeys(30, now)).size).toBe(30);
   expect(periodKeys(0, now)).toEqual(periodKeys(0, new Date(0)));
+});
+
+it("separates old clicks from measured clicks and weights the overall rate by views", () => {
+  const a = first.slug,
+    b = second.slug,
+    c = third.slug;
+  const result = rankProjects(
+    [
+      {
+        [a]: 50,
+        [b]: 12,
+        ["view:" + a]: 90,
+        ["click:" + a]: 5,
+        ["view:" + b]: 10,
+        ["click:" + b]: 2,
+        ["view:" + c]: 10,
+      },
+      ["view:" + a, "10", "click:" + a, "1"],
+    ],
+    "taxa"
+  );
+  expect(result).toMatchObject({
+    total: 62,
+    matched: 8,
+    views: 120,
+    rate: 8 / 120,
+  });
+  expect(result.rows[0]).toMatchObject({ project: second, rate: 0.2, rank: 1 });
+  expect(result.rows[1]).toMatchObject({ project: first, rate: 0.06, rank: 2 });
+  expect(result.rows[2]).toMatchObject({ project: third, rate: 0, rank: 3 });
+  expect(result.rows[3]).toMatchObject({ rate: null, rank: null });
+  expect(rankProjects([{ [a]: 13 }], "taxa").rate).toBeNull();
+});
+it("checks event kinds and anonymous presentation tokens", async () => {
+  const original = click();
+  const send = (kind: string, body: string) =>
+    bannerEvent(
+      new Request(original.url + "&evento=" + kind, {
+        headers: original.headers,
+        method: "POST",
+        body,
+      }),
+      "production"
+    );
+  const token = "a".repeat(32);
+  expect(await bannerEvent(original, "production")).toEqual({
+    kind: "legacy",
+    slug: first.slug,
+  });
+  for (const kind of ["click", "view"])
+    expect(await send(kind, token)).toEqual({ kind, slug: first.slug, token });
+  expect(await send("other", token)).toBeNull();
+  expect(await send("view", "bad")).toBeNull();
 });
