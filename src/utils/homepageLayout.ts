@@ -92,8 +92,16 @@ export function newCulturaFacebookBlock(blocks: Block[]): StaticBlock {
     if (p.x < x + width && p.x + p.width > x && p.y < y + height && p.y + p.height > y)
       y = p.y + p.height;
   }
+  // Each placement needs its own React/grid identity. Preserve the first
+  // block's existing ID, and allocate a free suffix for any additional copy.
+  const usedIds = new Set(blocks.map(b => b.uId));
+  const baseId = "p1-cultura-facebook";
+  let uId = baseId;
+  for (let suffix = 2; usedIds.has(uId); suffix++) {
+    uId = `${baseId}-${suffix}`;
+  }
   return {
-    uId: "p1-cultura-facebook",
+    uId,
     blockType: "static",
     type: "culturaFacebook",
     title,

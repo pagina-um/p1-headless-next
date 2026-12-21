@@ -127,3 +127,22 @@ it("allows the optional Facebook block in both the homepage and Cultura editors"
   expect(card.gridPosition).toEqual({ x: 7, y: 4, width: 3, height: 2 });
   expect(blocks).toHaveLength(1);
 });
+
+it("creates independently movable and removable Facebook copies without collisions", () => {
+  const existing = homepageLayout(grid);
+  const first = newCulturaFacebookBlock(existing.blocks);
+  const second = newCulturaFacebookBlock([...existing.blocks, first]);
+  const third = newCulturaFacebookBlock([...existing.blocks, first, second]);
+  expect(new Set([first.uId, second.uId, third.uId]).size).toBe(3);
+  expect(second.gridPosition.y).toBe(first.gridPosition.y + first.gridPosition.height);
+  expect(third.gridPosition.y).toBe(second.gridPosition.y + second.gridPosition.height);
+  const moved = { ...second, gridPosition: { x: 1, y: 30, width: 4, height: 1 } };
+  const saved = { ...existing, blocks: [...existing.blocks, first, moved, third] };
+  expect(homepageLayout(saved)).toBe(saved);
+  const removed = { ...saved, blocks: saved.blocks.filter(b => b.uId !== first.uId) };
+  expect(homepageLayout(removed)).toBe(removed);
+  expect(removed.blocks).toContain(moved);
+  expect(removed.blocks).toContain(third);
+  const addedAgain = newCulturaFacebookBlock(removed.blocks);
+  expect(removed.blocks.some(b => b.uId === addedAgain.uId)).toBe(false);
+});

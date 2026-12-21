@@ -195,7 +195,7 @@ export function GridProvider({
       if (type === "culturaBanner" && apiEndpoint !== "/api/grid") return;
       if (type === "culturaFacebook" && !canAddCulturaFacebook) return;
       setGridState(previous => {
-        if (previous.blocks.some(b => b.blockType === "static" && b.type === type)) return previous;
+        if (type === "culturaBanner" && previous.blocks.some(b => b.blockType === "static" && b.type === type)) return previous;
         return {
           ...previous,
           ...(type === "culturaBanner"
