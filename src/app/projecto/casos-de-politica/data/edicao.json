@@ -3496,6 +3496,148 @@
         "decisionSource": "https://www.sabado.pt/ultima-hora/detalhe/presidente-da-camara-de-gaviao-condenado-a-perda-de-mandato-por-abuso-de-poder"
       },
       "entityCases": []
+    },
+    {
+      "id": "ribeira-grande-remuneracoes",
+      "parties": [
+        "PS"
+      ],
+      "category": "Casos",
+      "nature": "Criminal",
+      "phase": "Condenações criminais",
+      "status": "Condenação em recurso após absolvição",
+      "date": "2024-09-26",
+      "dateLabel": "2024-09-26",
+      "datePrecision": "day",
+      "dateKind": "Acórdão da Relação de Lisboa",
+      "year": 2024,
+      "title": "Ribeira Grande: Ricardo Silva e José António Brum condenados em recurso por peculato",
+      "summary": "Em 26 de Setembro de 2024, a Relação de Lisboa deu provimento ao recurso do Ministério Público e revogou a absolvição dos dois antigos autarcas. Condenou Ricardo Silva e José António Brum, em co-autoria, por peculato na forma continuada.",
+      "detail": "De Janeiro de 2006 a Outubro de 2013, Brum recebeu a remuneração autárquica por inteiro enquanto exercia actividade privada remunerada. Brum declarou que desconhecia a redução aplicável e Silva afirmou que desconhecia a remuneração privada. A Relação considerou que o tribunal de primeira instância cometera erro notório na apreciação da prova. A condenação financeira de 2018 pertence a outro processo.",
+      "affiliation": "PS · antigos autarcas socialistas da Ribeira Grande: Ricardo Silva, presidente, e José António Brum, vereador e vice-presidente.",
+      "finality": "Condenação em recurso. Até 21 de Dezembro de 2026 não foi possível confirmar o trânsito em julgado ou uma decisão posterior.",
+      "penalty": "A Relação condenou cada arguido a quatro anos de prisão, com execução suspensa durante três anos, e a 80 dias de multa à taxa diária de 40 euros (3.200 euros).",
+      "amount": null,
+      "caseNumber": "1137/20.5T9PDL.L1-9",
+      "court": "Tribunal da Relação de Lisboa · 9.ª Secção Criminal",
+      "location": "Ribeira Grande, São Miguel, Açores",
+      "topic": "Remunerações autárquicas e acumulação de actividade privada",
+      "procedureType": "Recurso penal",
+      "reference": "Relação de Lisboa · acórdão de 26 de Setembro de 2024",
+      "sourceName": "Tribunal da Relação de Lisboa",
+      "source": {
+        "label": "Relação de Lisboa · acórdão de 26 de Setembro de 2024",
+        "href": "https://diariodarepublica.pt/dr/detalhe/acordao/1137-2024-929987475"
+      },
+      "checkedAt": "2026-12-21",
+      "researchBatch": "imprensa-nacional-regional-2026-11-20",
+      "related": [
+        "ribeira-grande-remuneracoes-financeiro"
+      ],
+      "partyOutcomes": {},
+      "people": [
+        {
+          "id": "ricardo-silva",
+          "name": "Ricardo Silva",
+          "fullName": "",
+          "role": "Antigo presidente da Câmara da Ribeira Grande. Condenado em recurso.",
+          "proceduralStatus": {
+            "code": "condenado",
+            "label": "Condenado em recurso após absolvição",
+            "asOf": "2024-09-26",
+            "source": {
+              "label": "Açoriano Oriental · condenação em recurso",
+              "href": "https://www.acorianooriental.pt/noticia/relacao-condena-antigo-presidente-e-vice-da-camara-da-ribeira-grande-364365"
+            }
+          }
+        },
+        {
+          "id": "jose-antonio-brum",
+          "name": "José António Brum",
+          "fullName": "",
+          "role": "Antigo vereador e vice-presidente. Condenado em recurso.",
+          "proceduralStatus": {
+            "code": "condenado",
+            "label": "Condenado em recurso após absolvição",
+            "asOf": "2024-09-26",
+            "source": {
+              "label": "Açoriano Oriental · condenação em recurso",
+              "href": "https://www.acorianooriental.pt/noticia/relacao-condena-antigo-presidente-e-vice-da-camara-da-ribeira-grande-364365"
+            }
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-01-22",
+          "dateLabel": "2024-01-22",
+          "datePrecision": "day",
+          "text": "Absolvição em primeira instância."
+        },
+        {
+          "date": "2024-09-26",
+          "dateLabel": "2024-09-26",
+          "datePrecision": "day",
+          "text": "A Relação de Lisboa revoga a absolvição e condena os dois antigos autarcas por peculato. A cada um aplica quatro anos de prisão, suspensos por três anos, e 3.200 euros de multa."
+        },
+        {
+          "date": "2024-10-07",
+          "dateLabel": "2024-10-07",
+          "datePrecision": "day",
+          "text": "Açoriano Oriental noticia a condenação em recurso."
+        },
+        {
+          "date": "2024-11-04",
+          "dateLabel": "2024-11-04",
+          "datePrecision": "day",
+          "text": "A Procuradoria-Geral Regional de Lisboa divulga o resultado do recurso do Ministério Público."
+        },
+        {
+          "date": "2024-11-05",
+          "dateLabel": "2024-11-05",
+          "datePrecision": "day",
+          "text": "Lusa divulga a decisão e a quantificação das penas."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Relação de Lisboa · acórdão de 26 de Setembro de 2024",
+          "href": "https://diariodarepublica.pt/dr/detalhe/acordao/1137-2024-929987475",
+          "kind": "Decisão judicial"
+        },
+        {
+          "label": "Procuradoria-Geral Regional de Lisboa · recurso do Ministério Público, 4 de Novembro de 2024",
+          "href": "https://pgreg-lisboa.ministeriopublico.pt/destaque/peculato-provimento-de-recurso-interposto-pelo-ministerio-publico-tribunal-da-relacao-de",
+          "kind": "Comunicado oficial"
+        },
+        {
+          "label": "RTP Açores · condenação dos antigos autarcas, 7 de Outubro de 2024",
+          "href": "https://acores.rtp.pt/local/tribunal-da-relacao-aplica-pena-suspensa-de-4-anos-a-antigos-autarcas-da-ribeira-grande/",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Açoriano Oriental · condenação em recurso",
+          "href": "https://www.acorianooriental.pt/noticia/relacao-condena-antigo-presidente-e-vice-da-camara-da-ribeira-grande-364365",
+          "kind": "Imprensa regional"
+        },
+        {
+          "label": "Renascença / Lusa · penas e objecto do processo",
+          "href": "https://rr.pt/noticia/pais/2024/11/05/relacao-de-lisboa-condena-ex-autarcas-da-camara-da-ribeira-grande-por-peculato/400252/",
+          "kind": "Imprensa · Lusa"
+        },
+        {
+          "label": "24 Notícias / Lusa · identificação partidária e defesa",
+          "href": "https://24noticias.sapo.pt/atualidade/artigos/ex-autarcas-da-ribeira-grande-nos-acores-acusados-de-peculato-declaram-se-inocentes",
+          "kind": "Imprensa · Lusa"
+        },
+        {
+          "label": "RTP Açores · absolvição inicial",
+          "href": "https://acores.rtp.pt/local/ricardo-silva-e-jose-antonio-brum-absolvidos/",
+          "kind": "Imprensa regional"
+        }
+      ],
+      "mandate": null,
+      "entityCases": []
     }
   ],
   "pessoas": [

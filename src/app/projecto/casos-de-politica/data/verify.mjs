@@ -163,6 +163,21 @@ for (const p of alamal.people) {
   assert.equal(p.proceduralStatus.asOf, alamal.date);
   assert(alamal.sources.some((s) => s.href === p.proceduralStatus.source.href));
 }
+const ribeira = cases.find((c) => c.id === "ribeira-grande-remuneracoes");
+assert.equal(ribeira?.caseNumber, "1137/20.5T9PDL.L1-9");
+assert.equal(ribeira.date, "2024-09-26");
+assert.deepEqual(
+  ribeira.timeline.map((event) => event.date),
+  ["2024-01-22", ribeira.date, "2024-10-07", "2024-11-04", "2024-11-05"]
+);
+assert.deepEqual(ribeira.people.map((p) => p.id).sort(), ["jose-antonio-brum", "ricardo-silva"]);
+for (const p of ribeira.people) {
+  assert.equal(p.proceduralStatus.code, "condenado");
+  assert.equal(p.proceduralStatus.asOf, ribeira.date);
+  assert(ribeira.sources.some((s) => s.href === p.proceduralStatus.source.href));
+}
+assert(ribeira.related.includes("ribeira-grande-remuneracoes-financeiro"));
+
 const machico = cases.find((c) => c.id === "martins-junior-machico-difamacao-1990");
 assert.equal(machico?.phase, "Absolvições");
 assert.equal(machico.mandate, null);
