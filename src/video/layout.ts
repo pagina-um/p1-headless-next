@@ -1,3 +1,4 @@
+import { PRIMARY_SLOT, type VideoSlot } from "./model";
 import type { Block, GridState, StaticBlock } from "@/types";
 import { STATIC_BLOCKS } from "@/constants/blocks";
 
@@ -5,14 +6,32 @@ export function isVideoBlock(block: Block) {
   return block.blockType === "static" && block.type === "videoDestaque";
 }
 
-export function newVideoBlock(blocks: Block[]): StaticBlock {
+export function hasVideoSlot(blocks: Block[], slot: string) {
+  return blocks.some(
+    (block) =>
+      block.blockType === "static" &&
+      block.type === "videoDestaque" &&
+      (block.videoSlot ?? PRIMARY_SLOT) === slot
+  );
+}
+
+export function videoForBlock(block: Block, videos?: VideoSlot[]) {
+  if (block.blockType !== "static" || block.type !== "videoDestaque") return;
+  return videos?.find((v) => v.slot === (block.videoSlot ?? PRIMARY_SLOT));
+}
+
+export function newVideoBlock(
+  blocks: Block[],
+  slot = PRIMARY_SLOT
+): StaticBlock {
   const { title, content, defaultSize } = STATIC_BLOCKS.videoDestaque;
   const bottom = blocks.reduce(
     (end, { gridPosition: p }) => Math.max(end, p.y + p.height),
     0
   );
   return {
-    uId: "p1-video-destaque",
+    uId: slot === PRIMARY_SLOT ? "p1-video-destaque" : "p1-video-" + slot,
+    videoSlot: slot,
     blockType: "static",
     type: "videoDestaque",
     title,

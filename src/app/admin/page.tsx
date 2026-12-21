@@ -1,5 +1,5 @@
 import { VideoEditor } from "@/components/video/VideoEditor";
-import { homepageVideo } from "@/video/store";
+import { videoLibrary } from "@/video/store";
 import { Activity, LayoutDashboard, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { AdminPanel } from "@/components/admin/AdminPanel";
@@ -51,8 +51,8 @@ export default async function AdminPage() {
       </div>
       <div className="mb-4"><Link href="/admin/exportacao-editorial" prefetch={false} className="inline-flex items-center bg-gray-900 hover:bg-gray-700 text-white px-4 py-2">Exportação editorial · Revistas</Link></div>
       <div className="mb-4"><Link href="/admin/revistas" prefetch={false} className="inline-flex items-center bg-gray-900 hover:bg-gray-700 text-white px-4 py-2">Gerir revistas digitais</Link></div>
-      <div className="mb-4"><Link href="/admin/video" prefetch={false} className="inline-flex items-center bg-gray-900 hover:bg-gray-700 text-white px-4 py-2">Vídeo em destaque · Cliques</Link></div>
-      <VideoEditor video={await homepageVideo()}>
+      <div className="mb-4"><Link href="/admin/video" prefetch={false} className="inline-flex items-center bg-gray-900 hover:bg-gray-700 text-white px-4 py-2">Vídeos em destaque · Cliques</Link></div>
+      <VideoEditor videos={await videoLibrary(true).catch(() => undefined)}>
         <AdminPanel showPromotions historias={historiasMeta()} />
       </VideoEditor>
     </main>

@@ -1,9 +1,11 @@
+import { PRIMARY_SLOT, validSlot } from "@/video/model";
 import { countClick } from "@/video/store";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   const url = new URL(request.url);
+  const slot = url.searchParams.get("slot") ?? PRIMARY_SLOT;
   const id = url.searchParams.get("id") || "";
   const h = request.headers;
   const response = new Response(null, {
@@ -17,6 +19,7 @@ export async function POST(request: Request) {
     (h.has("sec-fetch-site") && h.get("sec-fetch-site") !== "same-origin") ||
     h.has("purpose") ||
     h.has("sec-purpose") ||
+    !validSlot(slot) ||
     !/^[\w-]{11}$/.test(id) ||
     /bot\b|crawler|spider|preview|headless|curl\/|wget\//i.test(
       h.get("user-agent") || ""
@@ -24,7 +27,7 @@ export async function POST(request: Request) {
   )
     return response;
   try {
-    await countClick(id);
+    await countClick(id, slot);
   } catch {
     console.error("Video counter unavailable");
   }

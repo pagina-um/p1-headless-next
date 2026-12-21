@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useRef } from "react";
-import { isVideoBlock, newVideoBlock } from "@/video/layout";
+import { PRIMARY_SLOT, validSlot } from "@/video/model";
+import { hasVideoSlot, newVideoBlock } from "@/video/layout";
 import { BLOCK_MIN_ROWS, STATIC_BLOCKS } from "@/constants/blocks";
 import {
   GridState,
@@ -32,7 +33,7 @@ type GridContextType = {
   handleSave: () => Promise<void>;
   handleCreateCategoryBlock: (id: number, name: string) => void;
   handleUpdateBlockSettings: (block: Block) => void;
-  handleCreateStaticBlock: (title: StaticBlockType) => void;
+  handleCreateStaticBlock: (title: StaticBlockType, slot?: string) => void;
   handleCreateStoryBlock: (databaseId: number, postId: string) => void;
   handleCreateHistoriaBlock: (slug: string) => void;
   handleClearLayout: () => void;
@@ -184,14 +185,14 @@ export function GridProvider({
     });
   };
 
-  const handleCreateStaticBlock = (type: StaticBlockType) => {
+  const handleCreateStaticBlock = (type: StaticBlockType, slot = PRIMARY_SLOT) => {
     if (!gridState) return;
     if (type === "videoDestaque") {
-      if (apiEndpoint !== "/api/grid" || gridState.blocks.some(isVideoBlock)) return;
+      if (apiEndpoint !== "/api/grid" || !validSlot(slot) || hasVideoSlot(gridState.blocks, slot)) return;
       setGridState({
         ...gridState,
         videoBlockVersion: 1,
-        blocks: [...gridState.blocks, newVideoBlock(gridState.blocks)],
+        blocks: [...gridState.blocks, newVideoBlock(gridState.blocks, slot)],
       });
       return;
     }

@@ -66,6 +66,7 @@ export interface StaticBlock extends BaseBlock {
   title: string;
   content: string;
   type: StaticBlockType;
+  videoSlot?: string;
 }
 
 // Canonical list of static block type strings (runtime + type-level source of truth)

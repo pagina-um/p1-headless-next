@@ -1,5 +1,5 @@
 import { withVideoBlock } from "@/video/layout";
-import { homepageVideo } from "@/video/store";
+import { homepageVideos } from "@/video/store";
 import { NewsGrid } from "@/components/grid/NewsGrid";
 import { GridState } from "@/types";
 import { PostFooter } from "@/components/post/PostFooter";
@@ -33,7 +33,7 @@ async function getInitialState(): Promise<GridState | null> {
 }
 
 export default async function HomePage() {
-  const [initialState, video] = await Promise.all([getInitialState(), homepageVideo()]);
+  const [initialState, videos] = await Promise.all([getInitialState(), homepageVideos()]);
   if (!initialState) {
     return (
       <main className="max-w-7xl mx-auto pb-8">
@@ -47,7 +47,7 @@ export default async function HomePage() {
     <>
       <Header />
       <main className="max-w-7xl mx-auto pb-8">
-        <NewsGrid blocks={withVideoBlock(initialState).blocks} video={video} />
+        <NewsGrid blocks={withVideoBlock(initialState).blocks} videos={videos} />
       </main>
       <PostFooter />
     </>
