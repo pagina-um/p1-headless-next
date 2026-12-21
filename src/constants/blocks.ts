@@ -92,10 +92,9 @@ export const STATIC_BLOCKS: Record<string, StaticBlockDefinition> = {
   },
   culturaBanner: {
     type: "culturaBanner",
-    title: "Banner Cultura",
-    content:
-      "Banner destacado com as 6 histórias mais recentes da grelha de Cultura.",
-    defaultSize: { width: 6, height: 4 },
+    title: "Suplemento Cultura",
+    content: "Ligação directa ao suplemento de Cultura.",
+    defaultSize: { width: 3, height: 2 },
   },
   projecto: {
     type: "projecto",

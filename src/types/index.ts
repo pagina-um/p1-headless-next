@@ -94,6 +94,7 @@ export type Block = StoryBlock | CategoryBlock | StaticBlock;
 // Grid state
 export interface GridState {
   videoBlockVersion?: 1;
+  culturaBlockVersion?: 1;
   blocks: Block[];
   createdAt: string;
 }
