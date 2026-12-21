@@ -16,12 +16,8 @@ export function StaticBlockCreator({ onCreateBlock }: StaticBlockCreatorProps) {
   const hasCultura = gridState?.blocks.some(
     b => b.blockType === "static" && b.type === "culturaBanner"
   );
-  const hasCulturaFacebook = gridState?.blocks.some(
-    b => b.blockType === "static" && b.type === "culturaFacebook"
-  );
   const isPlaced = (type: StaticBlockType) =>
-    (type === "culturaBanner" && hasCultura) ||
-    (type === "culturaFacebook" && hasCulturaFacebook);
+    type === "culturaBanner" && hasCultura;
   const videos = useEditorVideos();
   const blocks = Object.values(STATIC_BLOCKS).filter(
     block => block.type !== "videoDestaque" &&
