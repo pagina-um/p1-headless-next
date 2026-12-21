@@ -48,6 +48,13 @@ export default async function Central() {
           Sem novidades, mantém a edição. O CORPUS tem gestão autónoma.
         </p>
       </div>
+      <Link
+        href="/admin/datapolis/cliques"
+        prefetch={false}
+        className="mt-4 mr-2 inline-block rounded bg-blue-800 px-4 py-3 font-semibold text-white hover:bg-blue-900"
+      >
+        Cliques na barra azul
+      </Link>
       <a
         href="/admin/datapolis/controlo/abrir"
         target="_blank"
