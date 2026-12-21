@@ -41,7 +41,7 @@ export function StaticBlock({ block, isAdmin }: StaticBlockProps) {
   };
 
   if (block.type === "videoDestaque") {
-    return isAdmin ? <VideoGridCard /> : null;
+    return isAdmin ? <VideoGridCard block={block} /> : null;
   }
 
   if (block.type === "revistaSemanal") {

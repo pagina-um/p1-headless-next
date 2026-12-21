@@ -5,7 +5,7 @@ import {
   EDITORIAL_EXPORT_HEADERS,
 } from "@/services/editorial-export-auth";
 import { saveVideo, VIDEO_TAG } from "@/video/store";
-import { youtubeId } from "@/video/model";
+import { PRIMARY_SLOT, validSlot, youtubeId } from "@/video/model";
 
 export async function POST(request: Request) {
   const auth = editorialExportAuth(request.headers);
@@ -32,15 +32,19 @@ export async function POST(request: Request) {
     });
   if (process.env.VERCEL_ENV === "preview") return done("previsualizacao");
   const form = await request.formData();
+  const target = String(form.get("slot") ?? PRIMARY_SLOT);
+  const slot =
+    target === "new" ? crypto.randomUUID().replaceAll("-", "") : target;
+  if (!validSlot(slot)) return done("invalido");
   const id = youtubeId(String(form.get("url") || ""));
   const title = String(form.get("title") || "").trim();
   if (!id || !title || title.length > 90) return done("invalido");
   try {
-    await saveVideo({ id, title, enabled: form.get("enabled") === "on" });
+    await saveVideo({ id, title, enabled: form.get("enabled") === "on" }, slot);
   } catch {
     return done("erro");
   }
   revalidateTag(VIDEO_TAG);
   revalidatePath("/");
-  return done("guardado");
+  return done(target === "new" ? "criado" : "guardado");
 }

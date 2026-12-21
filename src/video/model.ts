@@ -45,3 +45,15 @@ export function parseVideo(value: unknown): FeaturedVideo {
     throw new Error("Invalid featured video");
   return { id: item.id, title: item.title.trim(), enabled: item.enabled };
 }
+
+export const PRIMARY_SLOT = "main";
+export type VideoSlot = FeaturedVideo & { slot: string };
+
+export function validSlot(slot: string) {
+  return slot === PRIMARY_SLOT || /^[a-f0-9]{32}$/.test(slot);
+}
+
+// The original block keeps the historic per-YouTube-ID hash field.
+export function clickField(slot: string, id: string) {
+  return slot === PRIMARY_SLOT ? id : slot + ":" + id;
+}

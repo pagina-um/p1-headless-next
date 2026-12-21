@@ -2,19 +2,25 @@
 
 import Image from "next/image";
 import { Play } from "lucide-react";
-import { anniversary, youtubeLink, type FeaturedVideo } from "@/video/model";
+import {
+  anniversary,
+  youtubeLink,
+  type FeaturedVideo,
+  type VideoSlot,
+} from "@/video/model";
 
 export function VideoBlock({
   video,
   preview = false,
 }: {
-  video: FeaturedVideo;
+  video: VideoSlot;
   preview?: boolean;
 }) {
   function record() {
     if (preview) return;
     // Keep navigation native and independent of analytics, including on mobile.
-    void fetch("/video/clique?id=" + encodeURIComponent(video.id), {
+    const query = new URLSearchParams({ id: video.id, slot: video.slot });
+    void fetch("/video/clique?" + query, {
       method: "POST",
       credentials: "omit",
       keepalive: true,

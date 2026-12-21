@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import type { FeaturedVideo } from "@/video/model";
+import type { VideoSlot } from "@/video/model";
+import { videoForBlock } from "@/video/layout";
 import { VideoBlock } from "../video/VideoBlock";
 import { Block, StoryBlock } from "@/types";
 import { RevistaBlockServer } from "../revistas/RevistaBlock.server";
@@ -23,7 +24,7 @@ import {
 
 interface NewsGridProps {
   blocks: Block[];
-  video?: FeaturedVideo | null;
+  videos?: VideoSlot[];
 }
 
 // WPGraphQL caps connection queries at 100 nodes. Chunking keeps an oversized
@@ -91,7 +92,7 @@ async function fetchStoryPosts(
   );
 }
 
-export async function NewsGrid({ blocks = [], video }: NewsGridProps) {
+export async function NewsGrid({ blocks = [], videos }: NewsGridProps) {
   const hasContent = blocks?.length > 0;
 
   if (!hasContent) {
@@ -105,7 +106,8 @@ export async function NewsGrid({ blocks = [], video }: NewsGridProps) {
   return (
     <div className="layout grid grid-cols-1 lg:grid-cols-10 gap-4 lg:mt-4 lg:mx-4">
       {sortedBlocks.map((block, i) => {
-        if (block.blockType === "static" && block.type === "videoDestaque" && !video) return null;
+        const video = videoForBlock(block, videos);
+        if (block.blockType === "static" && block.type === "videoDestaque" && !video?.enabled) return null;
         const isLandscape =
           block.gridPosition.width * 1.5 > block.gridPosition.height;
         return (

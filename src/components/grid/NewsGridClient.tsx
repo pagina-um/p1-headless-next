@@ -1,6 +1,7 @@
 "use client";
 import type { CSSProperties } from "react";
-import { useEditorVideo } from "../video/VideoEditor";
+import { useEditorVideos } from "../video/VideoEditor";
+import { videoForBlock } from "@/video/layout";
 import { VideoBlock } from "../video/VideoBlock";
 
 import { Block } from "@/types";
@@ -19,7 +20,7 @@ interface NewsGridProps {
 
 // only for the preview page
 export function NewsGridClient({ blocks }: NewsGridProps) {
-  const video = useEditorVideo();
+  const videos = useEditorVideos();
   const hasContent = blocks.length > 0;
   const { allPostsIdsInStoryBlock } = useGrid();
   if (!hasContent) {
@@ -31,7 +32,8 @@ export function NewsGridClient({ blocks }: NewsGridProps) {
   return (
     <div className="layout grid grid-cols-1 lg:grid-cols-10 gap-4 lg:mt-4">
       {sortedBlocks.map((block) => {
-        if (block.blockType === "static" && block.type === "videoDestaque" && !video) return null;
+        const video = videoForBlock(block, videos);
+        if (block.blockType === "static" && block.type === "videoDestaque" && !video?.enabled) return null;
         const isLandscape =
           block.gridPosition.width * 1.5 > block.gridPosition.height;
         return (
