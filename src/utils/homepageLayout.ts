@@ -101,11 +101,14 @@ export function newCulturaFacebookBlock(blocks: Block[]): StaticBlock {
 
 export function homepageLayout(raw: GridState): GridState {
   const grid = withCulturaBlock(raw);
-  if (grid.culturaFacebookBlockVersion === 1) return grid;
-  const next: GridState = { ...grid, culturaFacebookBlockVersion: 1 };
-  if (
-    !grid.blocks.length ||
-    grid.blocks.some(b => b.blockType === "static" && b.type === "culturaFacebook")
-  ) return next;
-  return { ...next, blocks: [...grid.blocks, newCulturaFacebookBlock(grid.blocks)] };
+  if (grid.culturaFacebookBlockVersion === 2) return grid;
+  // Reset the earlier automatic placement, even if an editor saved that grid.
+  // From now on this block exists only when explicitly added from the catalogue.
+  return {
+    ...grid,
+    culturaFacebookBlockVersion: 2,
+    blocks: grid.blocks.filter(
+      b => b.blockType !== "static" || b.type !== "culturaFacebook"
+    ),
+  };
 }
