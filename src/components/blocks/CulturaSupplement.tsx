@@ -1,5 +1,19 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+
+function recordClick() {
+  // The preview uses the same component. Only the public homepage counts.
+  if (window.location.pathname !== "/") return;
+  void fetch("/cultura/clique", {
+    method: "POST",
+    credentials: "omit",
+    keepalive: true,
+    referrer: window.location.origin + window.location.pathname,
+    referrerPolicy: "same-origin",
+  }).catch(() => {});
+}
 
 export function CulturaSupplement({
   isAdmin,
@@ -34,6 +48,10 @@ export function CulturaSupplement({
     <Link
       href="/cultura"
       prefetch={false}
+      onClick={recordClick}
+      onAuxClick={(event) => {
+        if (event.button === 1) recordClick();
+      }}
       aria-label="Suplemento Cultura"
       className={`${frame} ${padding} h-28 transition-colors hover:border-primary hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:h-full`}
     >
