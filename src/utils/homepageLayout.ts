@@ -21,7 +21,7 @@ export function newCulturaBlock(blocks: Block[]): StaticBlock {
 
 // Both the public page and the editor read the same initial placement.
 // Never write on read. Once saved, all edits (including removal) take precedence.
-export function homepageLayout(raw: GridState): GridState {
+function withCulturaBlock(raw: GridState): GridState {
   const grid = withVideoBlock(raw);
   if (grid.culturaBlockVersion === 1) return grid;
   const next: GridState = { ...grid, culturaBlockVersion: 1 };
@@ -69,4 +69,43 @@ export function homepageLayout(raw: GridState): GridState {
     return block;
   });
   return { ...next, blocks: [...blocks, card] };
+}
+
+export function newCulturaFacebookBlock(blocks: Block[]): StaticBlock {
+  const { title, content, defaultSize } = STATIC_BLOCKS.culturaFacebook;
+  const { width, height } = defaultSize;
+  const anchor = blocks.find(
+    (b) => b.blockType === "static" && b.type === "culturaBanner"
+  )?.gridPosition;
+  const x = Math.max(0, Math.min(anchor?.x ?? GRID_COLUMNS - width, GRID_COLUMNS - width));
+  let y = anchor ? anchor.y + anchor.height : blocks.reduce(
+    (end, { gridPosition: p }) => Math.max(end, p.y + p.height),
+    0
+  );
+  // Find a free slot without moving or resizing any editorial blocks.
+  const sorted = [...blocks].sort((a, b) => a.gridPosition.y - b.gridPosition.y);
+  for (const { gridPosition: p } of sorted) {
+    if (p.x < x + width && p.x + p.width > x && p.y < y + height && p.y + p.height > y)
+      y = p.y + p.height;
+  }
+  return {
+    uId: "p1-cultura-facebook",
+    blockType: "static",
+    type: "culturaFacebook",
+    title,
+    content,
+    mobilePriority: null,
+    gridPosition: { x, y, width, height },
+  };
+}
+
+export function homepageLayout(raw: GridState): GridState {
+  const grid = withCulturaBlock(raw);
+  if (grid.culturaFacebookBlockVersion === 1) return grid;
+  const next: GridState = { ...grid, culturaFacebookBlockVersion: 1 };
+  if (
+    !grid.blocks.length ||
+    grid.blocks.some(b => b.blockType === "static" && b.type === "culturaFacebook")
+  ) return next;
+  return { ...next, blocks: [...grid.blocks, newCulturaFacebookBlock(grid.blocks)] };
 }

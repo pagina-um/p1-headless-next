@@ -80,6 +80,7 @@ export const STATIC_BLOCK_TYPES = [
   "bookPresalePrimado",
   "bookPresaleValores",
   "culturaBanner",
+  "culturaFacebook",
   "projecto",
   "historias",
   "revistaSemanal",
@@ -95,6 +96,7 @@ export type Block = StoryBlock | CategoryBlock | StaticBlock;
 export interface GridState {
   videoBlockVersion?: 1;
   culturaBlockVersion?: 1;
+  culturaFacebookBlockVersion?: 1;
   blocks: Block[];
   createdAt: string;
 }

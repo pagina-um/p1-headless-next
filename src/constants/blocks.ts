@@ -96,6 +96,12 @@ export const STATIC_BLOCKS: Record<string, StaticBlockDefinition> = {
     content: "Ligação directa ao suplemento de Cultura.",
     defaultSize: { width: 3, height: 2 },
   },
+  culturaFacebook: {
+    type: "culturaFacebook",
+    title: "Cultura · Facebook",
+    content: "Subscreva o Suplemento Cultura no Facebook.",
+    defaultSize: { width: 3, height: 2 },
+  },
   projecto: {
     type: "projecto",
     title: "Projecto em destaque",

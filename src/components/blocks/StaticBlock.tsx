@@ -1,3 +1,4 @@
+import { CulturaFacebook } from "./CulturaFacebook";
 import { CulturaSupplement } from "./CulturaSupplement";
 import { VideoGridCard } from "../video/VideoEditor";
 import React from "react";
@@ -177,6 +178,10 @@ export function StaticBlock({ block, isAdmin }: StaticBlockProps) {
         />
       </div>
     );
+  }
+
+  if (block.type === "culturaFacebook") {
+    return <CulturaFacebook isAdmin={isAdmin} compact={block.gridPosition.height === 1} />;
   }
 
   if (isCulturaBanner) {
