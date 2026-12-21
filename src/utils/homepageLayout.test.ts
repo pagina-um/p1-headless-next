@@ -1,5 +1,5 @@
 import type { GridState, StaticBlock } from "@/types";
-import { homepageLayout, newCulturaBlock, newCulturaFacebookBlock } from "./homepageLayout";
+import { homepageLayout, newCulturaBlock, newCulturaFacebookBlock, supportsCulturaFacebookGrid } from "./homepageLayout";
 import { newVideoBlock } from "@/video/layout";
 
 function item(
@@ -115,4 +115,15 @@ it("uses the available space immediately below the existing culture banner", () 
   expect(newCulturaFacebookBlock(original.blocks).gridPosition).toEqual(
     { x: 7, y: 9, width: 3, height: 2 }
   );
+});
+
+it("allows the optional Facebook block in both the homepage and Cultura editors", () => {
+  expect(supportsCulturaFacebookGrid("/api/grid")).toBe(true);
+  expect(supportsCulturaFacebookGrid("/api/grid-cultura")).toBe(true);
+  expect(supportsCulturaFacebookGrid("/api/grid-other")).toBe(false);
+  const blocks = [item("culture-story", 0, 0, 10, 4)];
+  const card = newCulturaFacebookBlock(blocks);
+  expect(card.type).toBe("culturaFacebook");
+  expect(card.gridPosition).toEqual({ x: 7, y: 4, width: 3, height: 2 });
+  expect(blocks).toHaveLength(1);
 });

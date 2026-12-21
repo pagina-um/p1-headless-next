@@ -12,7 +12,7 @@ interface StaticBlockCreatorProps {
 }
 
 export function StaticBlockCreator({ onCreateBlock }: StaticBlockCreatorProps) {
-  const { gridState, isHomepage } = useGrid();
+  const { gridState, isHomepage, canAddCulturaFacebook } = useGrid();
   const hasCultura = gridState?.blocks.some(
     b => b.blockType === "static" && b.type === "culturaBanner"
   );
@@ -25,7 +25,8 @@ export function StaticBlockCreator({ onCreateBlock }: StaticBlockCreatorProps) {
   const videos = useEditorVideos();
   const blocks = Object.values(STATIC_BLOCKS).filter(
     block => block.type !== "videoDestaque" &&
-      ((block.type !== "culturaBanner" && block.type !== "culturaFacebook") || isHomepage)
+      (block.type !== "culturaBanner" || isHomepage) &&
+      (block.type !== "culturaFacebook" || canAddCulturaFacebook)
   );
   return (
     <div>

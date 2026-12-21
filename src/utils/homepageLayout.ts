@@ -71,6 +71,10 @@ function withCulturaBlock(raw: GridState): GridState {
   return { ...next, blocks: [...blocks, card] };
 }
 
+export function supportsCulturaFacebookGrid(apiEndpoint: string): boolean {
+  return apiEndpoint === "/api/grid" || apiEndpoint === "/api/grid-cultura";
+}
+
 export function newCulturaFacebookBlock(blocks: Block[]): StaticBlock {
   const { title, content, defaultSize } = STATIC_BLOCKS.culturaFacebook;
   const { width, height } = defaultSize;
