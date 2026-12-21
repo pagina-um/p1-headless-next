@@ -1,3 +1,4 @@
+import { withVideoBlock } from "@/video/layout";
 import { homepageVideo } from "@/video/store";
 import { NewsGrid } from "@/components/grid/NewsGrid";
 import { GridState } from "@/types";
@@ -46,7 +47,7 @@ export default async function HomePage() {
     <>
       <Header />
       <main className="max-w-7xl mx-auto pb-8">
-        <NewsGrid blocks={initialState.blocks} video={video} />
+        <NewsGrid blocks={withVideoBlock(initialState).blocks} video={video} />
       </main>
       <PostFooter />
     </>

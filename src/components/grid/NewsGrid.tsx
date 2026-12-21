@@ -102,40 +102,29 @@ export async function NewsGrid({ blocks = [], video }: NewsGridProps) {
   const storyPostsIds = getStoryPostsIds(sortedBlocks);
   const storyPosts = await fetchStoryPosts(sortedBlocks);
 
-  const magazine = sortedBlocks.find(
-    (b) => b.blockType === "static" && b.type === "revistaSemanal"
-  );
-  // Desktop uses fixed 48px tracks. Extend only the last magazine track
-  // by the 176px banner and 16px gap. Never rewrite saved coordinates.
-  const row = magazine && video
-    ? magazine.gridPosition.y + magazine.gridPosition.height
-    : 0;
-  const rows = row > 1 ? `repeat(${row - 1}, 48px) 240px` : "240px";
-
   return (
-    <div
-      className={twMerge(
-        "layout grid grid-cols-1 lg:grid-cols-10 gap-4 lg:mt-4 lg:mx-4",
-        row > 0 && "lg:[grid-template-rows:var(--p1-video-rows)]"
-      )}
-      style={row > 0 ? ({ "--p1-video-rows": rows } as CSSProperties) : undefined}
-    >
+    <div className="layout grid grid-cols-1 lg:grid-cols-10 gap-4 lg:mt-4 lg:mx-4">
       {sortedBlocks.map((block, i) => {
+        if (block.blockType === "static" && block.type === "videoDestaque" && !video) return null;
         const isLandscape =
           block.gridPosition.width * 1.5 > block.gridPosition.height;
         return (
           <div
             key={block.uId}
+            style={{
+              "--p1-row": `${block.gridPosition.y + 1} / span ${block.gridPosition.height}`,
+            } as CSSProperties}
             className={twMerge(
               "col-span-1",
               `lg:col-start-${block.gridPosition.x + 1}`,
               `lg:col-span-${block.gridPosition.width}`,
-              `lg:row-start-${block.gridPosition.y + 1}`,
-              `lg:row-span-${block.gridPosition.height}`,
+              "lg:[grid-row:var(--p1-row)]",
               i === 0 && "max-md:mt-4"
             )}
           >
-            {block.blockType === "story" && block.historiaSlug ? (
+            {block.blockType === "static" && block.type === "videoDestaque" ? (
+              video && <VideoBlock video={video} />
+            ) : block.blockType === "story" && block.historiaSlug ? (
               <NewsStoryServer
                 story={block}
                 post={(() => {
@@ -164,14 +153,7 @@ export async function NewsGrid({ blocks = [], video }: NewsGridProps) {
             ) : block.blockType === "static" && block.type === "culturaBanner" ? (
               <CulturaBannerServer block={block} />
             ) : block.blockType === "static" && block.type === "revistaSemanal" ? (
-              video && block === magazine ? (
-                <div className="flex h-full min-w-0 flex-col gap-4">
-                  <div className="min-h-0 flex-1"><RevistaBlockServer /></div>
-                  <div className="shrink-0"><VideoBlock video={video} /></div>
-                </div>
-              ) : (
-                <RevistaBlockServer />
-              )
+              <RevistaBlockServer />
             ) : block.blockType === "static" && block.type === "historias" ? (
               <HistoriasBlockServer block={block} />
             ) : (
@@ -180,11 +162,6 @@ export async function NewsGrid({ blocks = [], video }: NewsGridProps) {
           </div>
         );
       })}
-      {video && !magazine && (
-        <div className="col-span-1 lg:col-span-4 lg:row-span-3">
-          <VideoBlock video={video} />
-        </div>
-      )}
     </div>
   );
 }

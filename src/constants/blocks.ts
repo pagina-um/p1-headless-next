@@ -104,6 +104,12 @@ export const STATIC_BLOCKS: Record<string, StaticBlockDefinition> = {
       "Cartão do projecto especial escolhido em src/config/destaques.ts (blocoHomepage).",
     defaultSize: { width: 3, height: 3 },
   },
+  videoDestaque: {
+    type: "videoDestaque",
+    title: "Vídeo em destaque",
+    content: "Abre o vídeo no YouTube. Arraste o bloco para o lugar pretendido na grelha.",
+    defaultSize: { width: 3, height: 3 },
+  },
   revistaSemanal: {
     type: "revistaSemanal",
     title: "Revista Semanal",

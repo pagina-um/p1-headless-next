@@ -1,7 +1,9 @@
+import { VideoEditor } from "@/components/video/VideoEditor";
+import { homepageVideo } from "@/video/store";
 import Link from "next/link";
 import { PreviewWrapper } from "./PreviewWrapper";
 
-export default function PreviewPage() {
+export default async function PreviewPage() {
   return (
     <main className="max-w-7xl mx-auto pb-8">
       <div className="p-4 mb-4 bg-yellow-50 border-l-4 border-yellow-400">
@@ -14,7 +16,9 @@ export default function PreviewPage() {
           e clique "Guardar Layout".
         </p>
       </div>
-      <PreviewWrapper />
+      <VideoEditor video={await homepageVideo()}>
+        <PreviewWrapper />
+      </VideoEditor>
     </main>
   );
 }
