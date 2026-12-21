@@ -49,6 +49,7 @@ export default function AdminPage() {
       </div>
       <div className="mb-4"><Link href="/admin/exportacao-editorial" prefetch={false} className="inline-flex items-center bg-gray-900 hover:bg-gray-700 text-white px-4 py-2">Exportação editorial · Revistas</Link></div>
       <div className="mb-4"><Link href="/admin/revistas" prefetch={false} className="inline-flex items-center bg-gray-900 hover:bg-gray-700 text-white px-4 py-2">Gerir revistas digitais</Link></div>
+      <div className="mb-4"><Link href="/admin/video" prefetch={false} className="inline-flex items-center bg-gray-900 hover:bg-gray-700 text-white px-4 py-2">Vídeo em destaque · Cliques</Link></div>
       <AdminPanel showPromotions historias={historiasMeta()} />
     </main>
   );
