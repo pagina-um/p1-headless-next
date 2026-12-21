@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useRef } from "react";
-import { newCulturaBlock, newCulturaFacebookBlock } from "@/utils/homepageLayout";
+import { newCulturaBlock, newCulturaFacebookBlock, supportsCulturaFacebookGrid } from "@/utils/homepageLayout";
 import { PRIMARY_SLOT, validSlot } from "@/video/model";
 import { hasVideoSlot, newVideoBlock } from "@/video/layout";
 import { BLOCK_MIN_ROWS, STATIC_BLOCKS } from "@/constants/blocks";
@@ -25,6 +25,7 @@ import { getStoryPostsIds } from "@/utils/categoryUtils";
 type GridContextType = {
   gridState: GridState | undefined;
   isHomepage: boolean;
+  canAddCulturaFacebook: boolean;
   isSaving: boolean;
   hasUnsavedChanges: boolean;
   showToast: boolean;
@@ -61,6 +62,7 @@ export function GridProvider({
   children: React.ReactNode;
   apiEndpoint?: string;
 }) {
+  const canAddCulturaFacebook = supportsCulturaFacebookGrid(apiEndpoint);
   const [gridState, setGridState] = useState<GridState>(initialGridState);
   const [isSaving, setIsSaving] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
@@ -190,7 +192,8 @@ export function GridProvider({
   const handleCreateStaticBlock = (type: StaticBlockType, slot = PRIMARY_SLOT) => {
     if (!gridState) return;
     if (type === "culturaBanner" || type === "culturaFacebook") {
-      if (apiEndpoint !== "/api/grid") return;
+      if (type === "culturaBanner" && apiEndpoint !== "/api/grid") return;
+      if (type === "culturaFacebook" && !canAddCulturaFacebook) return;
       setGridState(previous => {
         if (previous.blocks.some(b => b.blockType === "static" && b.type === type)) return previous;
         return {
@@ -308,6 +311,7 @@ export function GridProvider({
 
   const value = {
     isHomepage: apiEndpoint === "/api/grid",
+    canAddCulturaFacebook,
     gridState,
     isSaving,
     hasUnsavedChanges,
