@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useRef } from "react";
-import { newCulturaBlock } from "@/utils/homepageLayout";
+import { newCulturaBlock, newCulturaFacebookBlock } from "@/utils/homepageLayout";
 import { PRIMARY_SLOT, validSlot } from "@/video/model";
 import { hasVideoSlot, newVideoBlock } from "@/video/layout";
 import { BLOCK_MIN_ROWS, STATIC_BLOCKS } from "@/constants/blocks";
@@ -189,14 +189,21 @@ export function GridProvider({
 
   const handleCreateStaticBlock = (type: StaticBlockType, slot = PRIMARY_SLOT) => {
     if (!gridState) return;
-    if (type === "culturaBanner") {
+    if (type === "culturaBanner" || type === "culturaFacebook") {
       if (apiEndpoint !== "/api/grid") return;
       setGridState(previous => {
         if (previous.blocks.some(b => b.blockType === "static" && b.type === type)) return previous;
         return {
           ...previous,
-          culturaBlockVersion: 1,
-          blocks: [...previous.blocks, newCulturaBlock(previous.blocks)],
+          ...(type === "culturaBanner"
+            ? { culturaBlockVersion: 1 as const }
+            : { culturaFacebookBlockVersion: 1 as const }),
+          blocks: [
+            ...previous.blocks,
+            type === "culturaBanner"
+              ? newCulturaBlock(previous.blocks)
+              : newCulturaFacebookBlock(previous.blocks),
+          ],
         };
       });
       return;
