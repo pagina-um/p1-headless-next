@@ -1,11 +1,40 @@
 import "server-only";
-import { periodKeys, rankProjects, type Days } from "./bannerStats";
+import {
+  eventKeys,
+  periodKeys,
+  rankProjects,
+  type BannerEvent,
+  type Days,
+  type Order,
+} from "./bannerStats";
 
-// Keep lifetime totals and a short rolling series. No visitor data.
+// The first event (including a fast click) establishes one appearance.
+// Keep a short-lived anonymous receipt to handle reordered events and
+// attribute clicks after Lisbon midnight to the original impression day.
+// The existing click counters always retain their own event date.
 const increment = `
-redis.call('HINCRBY',KEYS[1],ARGV[1],1)
-redis.call('HINCRBY',KEYS[2],ARGV[1],1)
-redis.call('EXPIRE',KEYS[2],2764800)
+local slug=ARGV[1]
+local kind=ARGV[2]
+local function add(day,field)
+  redis.call('HINCRBY',KEYS[1],field,1)
+  redis.call('HINCRBY',day,field,1)
+  redis.call('EXPIRE',day,2764800)
+end
+if kind=='legacy' or kind=='click' then
+  add(KEYS[2],slug)
+end
+if kind~='legacy' then
+  local day=redis.call('GET',KEYS[4])
+  if not day then
+    day=KEYS[2]
+    redis.call('SET',KEYS[4],day,'EX',79200)
+    add(day,'view:'..slug)
+  end
+  if kind=='click' then
+    if day==KEYS[3] then add(KEYS[3],'click:'..slug)
+    else add(KEYS[2],'click:'..slug) end
+  end
+end
 return 1
 `;
 
@@ -27,20 +56,25 @@ async function command(path: string, body: unknown): Promise<unknown> {
   return response.json();
 }
 
-export async function recordBannerClick(slug: string, now = new Date()) {
+export async function recordBannerEvent(event: BannerEvent, now = new Date()) {
+  const keys = eventKeys(event, now);
   const reply = (await command("", [
     "EVAL",
     increment,
-    2,
-    ...periodKeys(0, now),
-    ...periodKeys(1, now),
-    slug,
+    keys.length,
+    ...keys,
+    event.slug,
+    event.kind,
   ])) as { result?: unknown; error?: unknown };
   if (reply?.error || Number(reply?.result) !== 1)
-    throw Error("Failed to count click");
+    throw Error("Failed to count banner event");
 }
 
-export async function readBannerStats(days: Days, now = new Date()) {
+export async function readBannerStats(
+  days: Days,
+  now = new Date(),
+  order: Order = "total"
+) {
   const keys = periodKeys(days, now);
   const replies = await command(
     "/pipeline",
@@ -53,6 +87,7 @@ export async function readBannerStats(days: Days, now = new Date()) {
       if (!reply || reply.error || !("result" in reply))
         throw Error("Invalid statistics");
       return reply.result;
-    })
+    }),
+    order
   );
 }
