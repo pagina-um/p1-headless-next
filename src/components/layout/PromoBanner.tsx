@@ -8,6 +8,16 @@ import { PROJECTOS, projectoHref, type Projecto } from "@/projectos/registry";
 import { ProjectoIcon } from "@/projectos/icons";
 import { nextProject } from "./bannerRotation";
 
+// The link stays native. No requests on impressions, catalogue or shuffle.
+function countProjectClick(slug: string) {
+  void fetch("/datapolis/barra/clique?projecto=" + encodeURIComponent(slug), {
+    method: "POST",
+    credentials: "omit",
+    referrerPolicy: "origin",
+    keepalive: true,
+  }).catch(() => {});
+}
+
 export function PromoBanner() {
   const pathname = usePathname();
   const [project, setProject] = useState<Projecto>();
@@ -80,6 +90,14 @@ export function PromoBanner() {
         >
           <a
             href={project ? projectoHref(project) : banner.href + "#catalogo"}
+            onClick={(event) => {
+              if (project && event.isTrusted && event.button === 0)
+                countProjectClick(project.slug);
+            }}
+            onAuxClick={(event) => {
+              if (project && event.isTrusted && event.button === 1)
+                countProjectClick(project.slug);
+            }}
             className="group flex min-h-9 w-fit max-w-full items-center gap-2 rounded-sm text-sm leading-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-white md:text-[15px] xl:gap-4"
           >
             <span className="inline-flex min-w-0 items-center gap-2 font-semibold underline decoration-white/50 underline-offset-4 group-hover:decoration-white">
