@@ -85,7 +85,10 @@ export default async function VideoAdmin({
             Mostrar na página inicial
           </label>
           <p className="text-sm text-stone-600">
-            A faixa aparece sob a Revista Semanal. Ao substituir o vídeo ou o
+            Na <Link href="/admin" className="underline">grelha da página inicial</Link>,
+            arraste o bloco «Vídeo em destaque» e escolha «Guardar Layout».
+            Se o tiver retirado, volte a adicioná-lo em «Blocos Estáticos».
+            Ao substituir o vídeo ou o
             título, a imagem do aniversário dá lugar ao novo título e ao botão
             de reprodução.
           </p>
@@ -100,7 +103,7 @@ export default async function VideoAdmin({
           <h2 className="mb-3 font-serif text-xl font-bold">
             {video.enabled ? "Activo" : "Oculto"}
           </h2>
-          <VideoBlock video={video} preview />
+          <div className="lg:h-44"><VideoBlock video={video} preview /></div>
           <p className="mt-5 text-lg font-bold">
             {clicks === null
               ? "Contagem indisponível"

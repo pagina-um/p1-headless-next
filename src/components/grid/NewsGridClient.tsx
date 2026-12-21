@@ -1,4 +1,7 @@
 "use client";
+import type { CSSProperties } from "react";
+import { useEditorVideo } from "../video/VideoEditor";
+import { VideoBlock } from "../video/VideoBlock";
 
 import { Block } from "@/types";
 import { NewsStoryClient } from "../blocks/NewsStory/NewsStory.client";
@@ -16,6 +19,7 @@ interface NewsGridProps {
 
 // only for the preview page
 export function NewsGridClient({ blocks }: NewsGridProps) {
+  const video = useEditorVideo();
   const hasContent = blocks.length > 0;
   const { allPostsIdsInStoryBlock } = useGrid();
   if (!hasContent) {
@@ -27,20 +31,25 @@ export function NewsGridClient({ blocks }: NewsGridProps) {
   return (
     <div className="layout grid grid-cols-1 lg:grid-cols-10 gap-4 lg:mt-4">
       {sortedBlocks.map((block) => {
+        if (block.blockType === "static" && block.type === "videoDestaque" && !video) return null;
         const isLandscape =
           block.gridPosition.width * 1.5 > block.gridPosition.height;
         return (
           <div
             key={block.uId}
+            style={{
+              "--p1-row": `${block.gridPosition.y + 1} / span ${block.gridPosition.height}`,
+            } as CSSProperties}
             className={twMerge(
               "col-span-1",
               `lg:col-start-${block.gridPosition.x + 1}`,
               `lg:col-span-${block.gridPosition.width}`,
-              `lg:row-start-${block.gridPosition.y + 1}`,
-              `lg:row-span-${block.gridPosition.height}`
+              "lg:[grid-row:var(--p1-row)]"
             )}
           >
-            {block.blockType === "story" ? (
+            {block.blockType === "static" && block.type === "videoDestaque" ? (
+              video && <VideoBlock video={video} preview />
+            ) : block.blockType === "story" ? (
               <NewsStoryClient story={block} />
             ) : block.blockType === "category" ? (
               isLandscape ? (

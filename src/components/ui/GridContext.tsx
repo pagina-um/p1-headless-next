@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useRef } from "react";
+import { isVideoBlock, newVideoBlock } from "@/video/layout";
 import { BLOCK_MIN_ROWS, STATIC_BLOCKS } from "@/constants/blocks";
 import {
   GridState,
@@ -185,6 +186,15 @@ export function GridProvider({
 
   const handleCreateStaticBlock = (type: StaticBlockType) => {
     if (!gridState) return;
+    if (type === "videoDestaque") {
+      if (apiEndpoint !== "/api/grid" || gridState.blocks.some(isVideoBlock)) return;
+      setGridState({
+        ...gridState,
+        videoBlockVersion: 1,
+        blocks: [...gridState.blocks, newVideoBlock(gridState.blocks)],
+      });
+      return;
+    }
     const newBlock: StaticBlock = {
       uId: Date.now().toString(),
       title: STATIC_BLOCKS[type].title,

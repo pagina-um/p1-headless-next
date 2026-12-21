@@ -82,6 +82,7 @@ export const STATIC_BLOCK_TYPES = [
   "projecto",
   "historias",
   "revistaSemanal",
+  "videoDestaque",
 ] as const;
 
 export type StaticBlockType = (typeof STATIC_BLOCK_TYPES)[number];
@@ -91,6 +92,7 @@ export type Block = StoryBlock | CategoryBlock | StaticBlock;
 
 // Grid state
 export interface GridState {
+  videoBlockVersion?: 1;
   blocks: Block[];
   createdAt: string;
 }

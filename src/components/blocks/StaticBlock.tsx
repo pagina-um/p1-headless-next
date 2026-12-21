@@ -1,3 +1,4 @@
+import { VideoGridCard } from "../video/VideoEditor";
 import React from "react";
 import { RevistaPreview } from "../revistas/RevistaPreview";
 import { Layout, Mail, Mic, Tag } from "lucide-react";
@@ -38,6 +39,10 @@ export function StaticBlock({ block, isAdmin }: StaticBlockProps) {
     gridColumn: `span ${block.gridPosition?.width || 1}`,
     gridRow: `span ${block.gridPosition?.height || 1}`,
   };
+
+  if (block.type === "videoDestaque") {
+    return isAdmin ? <VideoGridCard /> : null;
+  }
 
   if (block.type === "revistaSemanal") {
     return <RevistaPreview />;

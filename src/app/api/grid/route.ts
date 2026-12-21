@@ -1,3 +1,4 @@
+import { withVideoBlock } from "@/video/layout";
 import { revalidatePath, revalidateTag } from "next/cache";
 import {
   loadGridStateLocal,
@@ -62,7 +63,7 @@ export async function GET() {
       }
     }
 
-    return Response.json(gridState);
+    return Response.json(gridState ? withVideoBlock(gridState) : gridState);
   } catch (error) {
     console.error("Failed to load grid state:", error);
     return Response.json(DEFAULT_GRID_STATE);
