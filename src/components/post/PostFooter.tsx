@@ -83,6 +83,12 @@ export function PostFooter() {
               Código de Principios
             </Link>
             <Link
+              href="/uso-da-inteligencia-artificial"
+              className="hover:text-primary transition-colors duration-200 text-sm uppercase tracking-wider text-slate-400"
+            >
+              Uso da Inteligência Artificial
+            </Link>
+            <Link
               href="/politica-de-correccoes"
               className="hover:text-primary transition-colors duration-200 text-sm uppercase tracking-wider text-slate-400"
             >
