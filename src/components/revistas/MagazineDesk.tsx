@@ -21,8 +21,11 @@ export async function MagazineDesk({ desk }: { desk: Desk }) {
         </Link>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <h1 className="font-serif text-3xl font-bold">
-            {cultura ? "Suplemento Cultura" : "Revista Semanal"}
+            Gerir revistas digitais
           </h1>
+          <Link href={home + "/exportacao-editorial"} prefetch={false} className="text-sm font-bold text-primary-dark underline">
+            Exportação editorial
+          </Link>
           {desk !== "cultura" && (
             <Link
               prefetch={false}
@@ -41,7 +44,7 @@ export async function MagazineDesk({ desk }: { desk: Desk }) {
           </Link>
         </div>
         <p className="mt-3 text-stone-600">
-          Carregue o PDF na Biblioteca Multimédia do WordPress e cole o
+          <strong>{cultura ? "Suplemento Cultura" : "Revista Semanal"}</strong> · Carregue o PDF na Biblioteca Multimédia do WordPress e cole o
           endereço. O arquivo mantém as edições anteriores e o bloco estático
           apresenta a mais recente.
         </p>

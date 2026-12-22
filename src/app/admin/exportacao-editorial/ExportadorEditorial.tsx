@@ -58,14 +58,14 @@ function plain(html: string | undefined) { return template(html || "").content.t
 function escape(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
-async function endpoint(params: Record<string, string>, signal: AbortSignal) {
-  const r = await fetch("/admin/exportacao-editorial/dados?" + new URLSearchParams(params), {
+async function endpoint(base: string, params: Record<string, string>, signal: AbortSignal) {
+  const r = await fetch(base + "?" + new URLSearchParams(params), {
     credentials: "same-origin", cache: "no-store", signal,
   });
   if (!r.ok) throw new Error("HTTP " + r.status);
   return r;
 }
-async function inventory(from: string, to: string, signal: AbortSignal, cutoff?: string): Promise<List> {
+async function inventory(base: string, from: string, to: string, signal: AbortSignal, cutoff?: string): Promise<List> {
   const result: List = { items: [], next: null, cutoff: "", stories: [], infografias: {} };
   const cursors = new Set<string>(), ids = new Map<number, string>();
   let next: string | null = null;
@@ -73,7 +73,7 @@ async function inventory(from: string, to: string, signal: AbortSignal, cutoff?:
     const p: Record<string, string> = { kind: "list", from, to };
     if (next) p.after = next;
     if (cutoff) p.cutoff = cutoff;
-    const page: List = await (await endpoint(p, signal)).json();
+    const page: List = await (await endpoint(base, p, signal)).json();
     if (!Array.isArray(page.items) || !page.cutoff) throw new Error("Inventário inválido.");
     if (!cutoff) cutoff = page.cutoff;
     if (page.cutoff !== cutoff) throw new Error("Hora de fecho inconsistente.");
@@ -138,9 +138,10 @@ function documentHtml(article: Article, body: string, cover: Asset | null) {
     '">Publicação original</a></p></header>' + coverHtml + body + '</article></body></html>';
 }
 
-export function ExportadorEditorial() {
+export function ExportadorEditorial({ cultura = false }: { cultura?: boolean }) {
+  const base = (cultura ? "/admin-cultura" : "/admin") + "/exportacao-editorial/dados";
   const [to, setTo] = useState(() => lisbonDay(new Date()));
-  const [from, setFrom] = useState(() => lisbonDay(new Date(Date.now() - 6 * 86400000)));
+  const [from, setFrom] = useState(() => lisbonDay(new Date(Date.now() - (cultura ? 13 : 6) * 86400000)));
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
@@ -164,7 +165,7 @@ export function ExportadorEditorial() {
     function json(name: string, data: unknown) { add(name, JSON.stringify(data, null, 2)); }
     async function download(url: string): Promise<Asset> {
       const existing = byUrl.get(url); if (existing) return existing;
-      const res = await endpoint({ kind: "asset", url }, signal);
+      const res = await endpoint(base, { kind: "asset", url }, signal);
       const mime = (res.headers.get("content-type") || "").split(";")[0];
       if (!MIME_EXT[mime]) throw new Error("Formato de imagem não reconhecido.");
       const bytes = new Uint8Array(await res.arrayBuffer());
@@ -190,7 +191,7 @@ export function ExportadorEditorial() {
       return null;
     }
     try {
-      const source = await inventory(from, to, signal);
+      const source = await inventory(base, from, to, signal);
       const storySlugs = new Set(source.stories.map(s => s.slug));
       const posts = source.items.filter(p => !storySlugs.has(p.slug));
       const totalArticles = posts.length + source.stories.length;
@@ -201,7 +202,7 @@ export function ExportadorEditorial() {
         const key = safeName(String(p.databaseId) + "-" + p.slug);
         let a: Article;
         try {
-          const result = await (await endpoint({ kind: "article", id: String(p.databaseId) }, signal)).json();
+          const result = await (await endpoint(base, { kind: "article", id: String(p.databaseId) }, signal)).json();
           a = result.article;
           if (!a || a.databaseId !== p.databaseId || a.slug !== p.slug || a.date !== p.date ||
               typeof a.content !== "string" || !a.content.trim()) throw new Error("Publicação alterada ou vazia.");
@@ -295,7 +296,7 @@ export function ExportadorEditorial() {
       }
       json("publicidade/livros.json", { books, shop: editorialShop, note: "Ligações e condições comerciais a confirmar na loja na data de publicação." });
       setStatus("A conferir o inventário e a criar o ZIP…");
-      const check = await inventory(from, to, signal, source.cutoff);
+      const check = await inventory(base, from, to, signal, source.cutoff);
       const signature = (list: List) => JSON.stringify([
         list.items.map(p => [p.databaseId,p.slug,p.date,p.dateGmt]).sort((a,b) => String(a[0]).localeCompare(String(b[0]))),
         list.stories.map(s => [s.slug,s.publishedAt]).sort(),
@@ -319,7 +320,7 @@ export function ExportadorEditorial() {
       const blob = buildZip(entries);
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
-      link.href = url; link.download = "Pagina_UM_Exportacao_" + from + "_" + to + (warnings.length ? "_COM_AVISOS" : "") + ".zip";
+      link.href = url; link.download = (cultura ? "Pagina_UM_Cultura_Exportacao_" : "Pagina_UM_Exportacao_") + from + "_" + to + (warnings.length ? "_COM_AVISOS" : "") + ".zip";
       document.body.append(link); link.click(); link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 60000);
       setSummary(totalArticles + " publicações · " + report.fullTexts + " textos integrais · " + byHash.size + " imagens únicas · " + warnings.length + " avisos.");

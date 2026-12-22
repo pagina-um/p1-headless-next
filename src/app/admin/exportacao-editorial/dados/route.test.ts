@@ -1,9 +1,12 @@
+jest.mock("server-only", () => ({}), { virtual: true });
 jest.mock("@/services/config", () => ({
+  ADMIN_CULTURA_USERNAME: "culture", ADMIN_CULTURA_PASSWORD: "test-culture",
   ADMIN_USERNAME: "editor", ADMIN_PASSWORD: "test-password", WP_URL: "https://wordpress.example/",
 }));
 jest.mock("@/historias/registry", () => ({ historiasMeta: () => [], historiaPath: () => "" }));
 jest.mock("@/infografias/registry", () => ({ INFOGRAFIAS: {} }));
 
+import { GET as cultureGET } from "@/app/admin-cultura/exportacao-editorial/dados/route";
 import { GET } from "./route";
 
 const base = "https://paginaum.pt/admin/exportacao-editorial/dados";
@@ -60,4 +63,19 @@ test("denies arbitrary media origins before network access", async () => {
   const r = await GET(request("kind=asset&url=" + encodeURIComponent("https://evil.example/image.jpg")));
   expect(r.status).toBe(400);
   expect(mockFetch).not.toHaveBeenCalled();
+});
+
+test("Cultura exports the same public content with independent access", async () => {
+  const url = "https://paginaum.pt/admin-cultura/exportacao-editorial/dados?kind=article&id=7";
+  const culture = new Request(url, {headers: {authorization: "Basic " + Buffer.from("culture:test-culture").toString("base64")}});
+  expect((await cultureGET(new Request(url))).status).toBe(401);
+  expect((await cultureGET(new Request(url,{headers:{authorization:auth}}))).status).toBe(401);
+  expect((await GET(culture)).status).toBe(401);
+  expect(mockFetch).not.toHaveBeenCalled();
+  mockFetch.mockResolvedValueOnce(graphql({post}));
+  const r = await cultureGET(culture);
+  expect(r.status).toBe(200);
+  expect((await r.json()).article.content).toBe(post.content);
+  mockFetch.mockResolvedValueOnce(graphql({post:{...post,isRestricted:true}}));
+  expect((await cultureGET(culture)).status).toBe(404);
 });
