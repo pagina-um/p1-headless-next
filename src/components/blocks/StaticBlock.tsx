@@ -1,3 +1,5 @@
+import { ShopPromoBlock } from "./ShopPromoBlock";
+import { isShopPromoType } from "@/config/shopPromos";
 import { CulturaFacebook } from "./CulturaFacebook";
 import { CulturaSupplement } from "./CulturaSupplement";
 import { VideoGridCard } from "../video/VideoEditor";
@@ -41,6 +43,10 @@ export function StaticBlock({ block, isAdmin }: StaticBlockProps) {
     gridColumn: `span ${block.gridPosition?.width || 1}`,
     gridRow: `span ${block.gridPosition?.height || 1}`,
   };
+
+  if (isShopPromoType(block.type)) {
+    return <ShopPromoBlock type={block.type} isAdmin={isAdmin} />;
+  }
 
   if (block.type === "videoDestaque") {
     return isAdmin ? <VideoGridCard block={block} /> : null;

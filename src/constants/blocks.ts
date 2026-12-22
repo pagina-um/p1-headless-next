@@ -1,4 +1,5 @@
 import type { StaticBlockType } from "../types";
+import { SHOP_PROMO_TYPES, shopPromoDefinition } from "@/config/shopPromos";
 
 type StaticBlockDefinition = {
   type: StaticBlockType;
@@ -90,6 +91,9 @@ export const STATIC_BLOCKS: Record<string, StaticBlockDefinition> = {
       "Valores em vez de Ideologias, de Pedro Almeida Vieira, em pré-venda.",
     defaultSize: { width: 4, height: 3 },
   },
+  ...Object.fromEntries(
+    SHOP_PROMO_TYPES.map(type => [type, shopPromoDefinition(type)])
+  ),
   culturaBanner: {
     type: "culturaBanner",
     title: "Suplemento Cultura",
