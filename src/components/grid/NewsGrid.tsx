@@ -151,8 +151,8 @@ export async function NewsGrid({ blocks = [], videos }: NewsGridProps) {
                   excludePostIds={storyPostsIds}
                 />
               )
-            ) : block.blockType === "static" && block.type === "revistaSemanal" ? (
-              <RevistaBlockServer />
+            ) : block.blockType === "static" && (block.type === "revistaSemanal" || block.type === "revistaCultura") ? (
+              <RevistaBlockServer cultura={block.type === "revistaCultura"} />
             ) : block.blockType === "static" && block.type === "historias" ? (
               <HistoriasBlockServer block={block} />
             ) : (

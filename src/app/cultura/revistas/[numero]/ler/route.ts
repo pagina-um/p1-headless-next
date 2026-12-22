@@ -1,4 +1,5 @@
-import { culturaIssues } from "@/revistas/cultura";
+import { magazineMediaUrl } from "@/revistas/model";
+import { getRevista } from "@/revistas/store";
 import { device, source, shouldCount } from "@/revistas/analytics-core";
 import { recordOpening } from "@/revistas/analytics-store";
 
@@ -16,9 +17,9 @@ const headers = {
 async function open(request: Request, { params }: Props, count: boolean) {
   const { numero } = await params;
   const issue =
-    /^\d{1,6}$/.test(numero) &&
-    culturaIssues.find((i) => i.number === Number(numero));
-  if (!issue) return new Response(null, { status: 404, headers });
+    /^\d{1,6}$/.test(numero) && (await getRevista(Number(numero), true));
+  const url = issue && magazineMediaUrl(issue.pdfUrl, "pdf");
+  if (!issue || !url) return new Response(null, { status: 404, headers });
   // Only editorial catalogue destinations, never a request-supplied URL.
   if (count && shouldCount(request, process.env.VERCEL_ENV)) {
     try {
@@ -35,7 +36,7 @@ async function open(request: Request, { params }: Props, count: boolean) {
   }
   return new Response(null, {
     status: 302,
-    headers: { ...headers, Location: issue.pdfUrl },
+    headers: { ...headers, Location: url },
   });
 }
 export async function GET(r: Request, p: Props) {

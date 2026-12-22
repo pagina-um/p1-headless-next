@@ -38,6 +38,7 @@ export function source(r:Request):Source{
       if (new URL(r.url).pathname.startsWith("/cultura/revistas/")) {
         if (path === "/cultura") return "homepage";
         if (path === "/cultura/revistas") return "arquivo";
+        if (/^\/cultura\/revistas\/\d{1,6}$/.test(path)) return "edicao";
       }
       if(path==="/")return "homepage";
       if(path==="/revistas")return "arquivo";

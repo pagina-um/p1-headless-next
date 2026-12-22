@@ -34,7 +34,10 @@ export default function AdminCulturaPage() {
   if (process.env.NODE_ENV === "production") verifyBasicAuth();
   return (
     <main className="max-w-7xl mx-auto px-4 py-8">
-      <div className="mb-4">
+      <div className="mb-4 flex flex-wrap gap-3">
+        <Link prefetch={false} href="/admin-cultura/revistas" className="inline-flex bg-primary px-4 py-2 text-sm font-bold text-white">
+          Gerir revistas digitais
+        </Link>
         <Link prefetch={false} href="/admin-cultura/estatisticas" className="inline-flex bg-gray-900 px-4 py-2 text-sm font-bold text-white">
           Suplemento Cultura · Downloads do PDF
         </Link>
