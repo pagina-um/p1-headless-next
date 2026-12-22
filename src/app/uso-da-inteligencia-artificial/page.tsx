@@ -133,7 +133,7 @@ export default function CartaInteligenciaArtificial() {
             objectos numa fotografia documental, nem para simular declarações de
             pessoas reais.
           </p>
-          <h2>7. Quando informamos o leitor</h2>
+          <h2>7. A transparência perante os leitores</h2>
           <p>
             A correcção ortográfica e a transcrição de apoio, uma vez conferidas
             pelo jornalista, dispensam menção individual. Quando o recurso à IA
@@ -148,6 +148,16 @@ export default function CartaInteligenciaArtificial() {
             número de identificação fiscal e refez as somas.&quot; Numa
             investigação sobre ajustes directos, por exemplo, esta explicação
             será mais útil ao leitor do que a simples menção ao uso de IA.
+          </p>
+          <p>
+            A Revista Semanal do PÁGINA UM e a edição quinzenal do suplemento
+            CULTURA são produzidas por inteligência artificial, segundo
+            critérios de paginação e composição gráfica previamente definidos
+            pela Direcção, designadamente quanto à hierarquização dos conteúdos,
+            à tipografia, à distribuição dos textos e das imagens e à identidade
+            visual de cada publicação. A selecção dos conteúdos e a aprovação
+            final de cada edição permanecem sob responsabilidade editorial do
+            PÁGINA UM.
           </p>
           <h2>8. A responsabilidade pelo erro</h2>
           <p>
