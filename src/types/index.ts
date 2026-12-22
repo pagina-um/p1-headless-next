@@ -87,6 +87,7 @@ export const STATIC_BLOCK_TYPES = [
   "projecto",
   "historias",
   "revistaSemanal",
+  "revistaCultura",
   "videoDestaque",
 ] as const;
 
@@ -98,6 +99,7 @@ export type Block = StoryBlock | CategoryBlock | StaticBlock;
 // Grid state
 export interface GridState {
   videoBlockVersion?: 1;
+  culturaMagazineVersion?: 1;
   culturaBlockVersion?: 1;
   // Version 2 requires an explicit editor choice; version 1 could auto-insert.
   culturaFacebookBlockVersion?: 1 | 2;

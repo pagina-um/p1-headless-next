@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AdminPanel } from "@/components/admin/AdminPanel";
 import { ADMIN_PASSWORD, ADMIN_USERNAME } from "@/services/config";
 import { headers } from "next/headers";
@@ -33,6 +34,11 @@ export default function AdminCulturaPage() {
   if (process.env.NODE_ENV === "production") verifyBasicAuth();
   return (
     <main className="max-w-7xl mx-auto px-4 py-8">
+      <div className="mb-4">
+        <Link prefetch={false} href="/admin-cultura/estatisticas" className="inline-flex bg-gray-900 px-4 py-2 text-sm font-bold text-white">
+          Suplemento Cultura · Downloads do PDF
+        </Link>
+      </div>
       <AdminPanel
         previewPath="/admin-cultura/preview"
         sectionLabel="Cultura"

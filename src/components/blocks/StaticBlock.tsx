@@ -4,6 +4,8 @@ import { CulturaFacebook } from "./CulturaFacebook";
 import { CulturaSupplement } from "./CulturaSupplement";
 import { VideoGridCard } from "../video/VideoEditor";
 import React from "react";
+import { RevistaCard } from "../revistas/RevistaCard";
+import { culturaIssues } from "@/revistas/cultura";
 import { RevistaPreview } from "../revistas/RevistaPreview";
 import { Layout, Mail, Mic, Tag } from "lucide-react";
 import { StaticBlock as StaticBlockType } from "../../types";
@@ -50,6 +52,10 @@ export function StaticBlock({ block, isAdmin }: StaticBlockProps) {
 
   if (block.type === "videoDestaque") {
     return isAdmin ? <VideoGridCard block={block} /> : null;
+  }
+
+  if (block.type === "revistaCultura") {
+    return <RevistaCard issue={culturaIssues[0]} cultura isAdmin={isAdmin} />;
   }
 
   if (block.type === "revistaSemanal") {

@@ -1,6 +1,8 @@
 import "server-only";
 import { lisbonDay, decodeStats, type Source, type Device, type Stats } from "./analytics-core";
-export const statsKey=(n:number)=>"revistas:audiencia:v1:"+n;
+type Series = "semanal" | "cultura";
+export const statsKey = (n: number, series: Series = "semanal") =>
+  (series === "cultura" ? "revistas:cultura:audiencia:v1:" : "revistas:audiencia:v1:") + n;
 // One atomic command per opening; HGETALL cannot see a partially updated issue.
 export const INCREMENT_SCRIPT=`
 local key=KEYS[1]
@@ -27,15 +29,15 @@ async function command(path:string,body:unknown,timeout:number):Promise<unknown>
   if(!r.ok)throw Error("Statistics unavailable");
   return await r.json();
 }
-export async function recordOpening(n:number,source:Source,device:Device,now=new Date()){
-  const r=await command("",["EVAL",INCREMENT_SCRIPT,1,statsKey(n),String(now.getTime()),lisbonDay(now),source,device],4000) as {result?:unknown;error?:unknown};
+export async function recordOpening(n:number,source:Source,device:Device,now=new Date(),series:Series="semanal"){
+  const r=await command("",["EVAL",INCREMENT_SCRIPT,1,statsKey(n,series),String(now.getTime()),lisbonDay(now),source,device],4000) as {result?:unknown;error?:unknown};
   if(r?.error||Number(r?.result)!==1)throw Error("Counter write failed");
 }
-export async function readStatistics(numbers:number[]):Promise<Stats[]>{
+export async function readStatistics(numbers:number[],series:Series="semanal"):Promise<Stats[]>{
   const result:Stats[]=[];
   for(let i=0;i<numbers.length;i+=25){
     const group=numbers.slice(i,i+25);
-    const rows=await command("/pipeline",group.map(n=>["HGETALL",statsKey(n)]),8000);
+    const rows=await command("/pipeline",group.map(n=>["HGETALL",statsKey(n,series)]),8000);
     if(!Array.isArray(rows)||rows.length!==group.length)throw Error("Statistics unavailable");
     for(let j=0;j<group.length;j++){
       const row=rows[j];if(!row||row.error||!("result" in row))throw Error("Statistics unavailable");

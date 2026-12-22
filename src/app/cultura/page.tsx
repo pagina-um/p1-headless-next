@@ -1,3 +1,4 @@
+import { culturaMagazineLayout } from "@/utils/culturaMagazineLayout";
 import { NewsGrid } from "@/components/grid/NewsGrid";
 import { GridState } from "@/types";
 import { PostFooter } from "@/components/post/PostFooter";
@@ -40,7 +41,7 @@ export default async function CulturaPage() {
     <>
       <Header section="Cultura" accentColor="#f5f0e8" />
       <main className="max-w-7xl mx-auto pb-8">
-        <NewsGrid blocks={initialState.blocks} />
+        <NewsGrid blocks={culturaMagazineLayout(initialState).blocks} />
       </main>
       <PostFooter />
     </>

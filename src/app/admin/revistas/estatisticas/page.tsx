@@ -1,3 +1,4 @@
+import { CulturaDownloads } from "@/components/revistas/CulturaDownloads";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
@@ -63,6 +64,8 @@ export default async function StatisticsPage({searchParams}:{searchParams:Promis
     </div>
     <p className="mt-6 text-[11px] uppercase tracking-wider text-primary-dark">Administração · Acesso reservado</p>
     <h1 className="mt-2 font-serif text-3xl font-bold md:text-5xl">Estatísticas de leitura</h1>
+    <CulturaDownloads compact />
+    <h2 className="mt-6 font-serif text-2xl font-bold">Revista Semanal</h2>
     <p className="mt-3 text-sm text-stone-600">Pedidos de abertura do PDF através das ligações do PÁGINA UM, desde o início da medição. Não correspondem a leitores únicos nem a descarregamentos completos.</p>
     <form action={root} className="mt-5 flex flex-wrap items-end gap-3">
       <label className="block min-w-0 flex-1 text-sm font-semibold">Edição<select name="edicao" defaultValue={selected===null?"todas":String(selected)} className="mt-1 block w-full max-w-lg rounded border border-gray-300 bg-white p-2">
