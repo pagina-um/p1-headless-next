@@ -1,3 +1,5 @@
+import { SHOP_PROMO_TYPES } from "@/config/shopPromos";
+
 // Position types
 export interface GridPosition {
   x: number;
@@ -79,6 +81,7 @@ export const STATIC_BLOCK_TYPES = [
   "bookPresale",
   "bookPresalePrimado",
   "bookPresaleValores",
+  ...SHOP_PROMO_TYPES,
   "culturaBanner",
   "culturaFacebook",
   "projecto",

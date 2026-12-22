@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useRef } from "react";
+import { isShopPromoType } from "@/config/shopPromos";
+import { newShopPromoBlock } from "@/utils/shopPromoLayout";
 import { newCulturaBlock, newCulturaFacebookBlock, supportsCulturaFacebookGrid } from "@/utils/homepageLayout";
 import { PRIMARY_SLOT, validSlot } from "@/video/model";
 import { hasVideoSlot, newVideoBlock } from "@/video/layout";
@@ -191,6 +193,13 @@ export function GridProvider({
 
   const handleCreateStaticBlock = (type: StaticBlockType, slot = PRIMARY_SLOT) => {
     if (!gridState) return;
+    if (isShopPromoType(type)) {
+      setGridState(previous => ({
+        ...previous,
+        blocks: [...previous.blocks, newShopPromoBlock(previous.blocks, type)],
+      }));
+      return;
+    }
     if (type === "culturaBanner" || type === "culturaFacebook") {
       if (type === "culturaBanner" && apiEndpoint !== "/api/grid") return;
       if (type === "culturaFacebook" && !canAddCulturaFacebook) return;

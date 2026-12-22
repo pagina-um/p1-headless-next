@@ -7,6 +7,7 @@ import { StaticBlock as StaticBlockComponent } from "../blocks/StaticBlock";
 import { GripVertical, Loader } from "lucide-react";
 import { CategoryBlockClient } from "../blocks/CategoryBlock.client";
 import { NewsStoryClient } from "../blocks/NewsStory/NewsStory.client";
+import { isShopPromoType, shopPromoDefinition } from "@/config/shopPromos";
 import { ROW_HEIGHT } from "@/constants/blocks";
 import { useGrid } from "@/components/ui/GridContext";
 import { CategoryCarouselClient } from "../ui/CategoryCarousel.client";
@@ -31,9 +32,11 @@ export function EditableGrid({ columns }: EditableGridProps) {
         y: block.gridPosition?.y || 0,
         w: block.gridPosition?.width || 2,
         h: block.gridPosition?.height || 2,
-        minW: 1,
+        minW: block.blockType === "static" && isShopPromoType(block.type)
+          ? shopPromoDefinition(block.type).minSize.width : 1,
         maxW: columns,
-        minH: 1,
+        minH: block.blockType === "static" && isShopPromoType(block.type)
+          ? shopPromoDefinition(block.type).minSize.height : 1,
         maxH: 12,
       })),
     [blocks, columns]

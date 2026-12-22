@@ -3,7 +3,8 @@ import { useEditorVideos } from "../video/VideoEditor";
 import Link from "next/link";
 import { hasVideoSlot } from "@/video/layout";
 import React from "react";
-import { Layout, Play, Mail, Plus, Handshake, Palette, Facebook, FolderSearch, Newspaper } from "lucide-react";
+import { isShopPromoType, isLegacyBookPromo } from "@/config/shopPromos";
+import { Layout, Play, Mail, Plus, Handshake, Palette, Facebook, FolderSearch, Newspaper, BookOpen, ShoppingBag } from "lucide-react";
 import { STATIC_BLOCKS } from "../../constants/blocks";
 import type { StaticBlockType } from "../../types";
 
@@ -20,7 +21,7 @@ export function StaticBlockCreator({ onCreateBlock }: StaticBlockCreatorProps) {
     type === "culturaBanner" && hasCultura;
   const videos = useEditorVideos();
   const blocks = Object.values(STATIC_BLOCKS).filter(
-    block => block.type !== "videoDestaque" &&
+    block => block.type !== "videoDestaque" && !isLegacyBookPromo(block.type) &&
       (block.type !== "culturaBanner" || isHomepage) &&
       (block.type !== "culturaFacebook" || canAddCulturaFacebook)
   );
@@ -73,6 +74,10 @@ export function StaticBlockCreator({ onCreateBlock }: StaticBlockCreatorProps) {
                 <Palette className="w-5 h-5 text-amber-700" />
               ) : block.type === "culturaFacebook" ? (
                 <Facebook className="w-5 h-5 text-[#1877f2]" />
+              ) : isShopPromoType(block.type) ? (
+                block.type.startsWith("shopStore")
+                  ? <ShoppingBag className="w-5 h-5 text-primary" />
+                  : <BookOpen className="w-5 h-5 text-primary-dark" />
               ) : block.type === "projecto" ? (
                 <FolderSearch className="w-5 h-5 text-teal-700" />
               ) : block.type === "historias" ? (
