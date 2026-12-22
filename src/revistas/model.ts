@@ -41,7 +41,7 @@ export function validCoverData(s: unknown): s is string {
   return typeof s === "string" && s.length <= MAX_COVER_LENGTH &&
     /^data:image\/(?:jpeg|webp|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(s);
 }
-export function parseMagazine(raw: unknown): Revista {
+export function parseMagazine(raw: unknown, cultura=false): Revista {
   if (!raw || typeof raw !== "object") throw new Error("Dados da edição inválidos.");
   const r = raw as Record<string, unknown>;
   const number = Number(r.number);
@@ -53,7 +53,7 @@ export function parseMagazine(raw: unknown): Revista {
   if (!pdfUrl) throw new Error("Indique o endereço HTTPS do PDF na Biblioteca Multimédia do PÁGINA UM (Amazon S3).");
   const cover = typeof r.coverUrl === "string" ? r.coverUrl.trim() : "";
   if (cover && !magazineMediaUrl(cover,"image") && !validCoverData(cover) &&
-      !(number === 1 && cover === "/revistas/capa-001.webp"))
+      !(number === 1 && cover === (cultura ? "/revistas/cultura-001.webp" : "/revistas/capa-001.webp")))
     throw new Error("Capa inválida. Utilize uma imagem do alojamento do jornal ou carregue um JPEG/PNG/WebP.");
   const headline = typeof r.headline === "string" ? r.headline.trim() : "";
   const description = typeof r.description === "string" ? r.description.trim() : "";
@@ -65,6 +65,7 @@ export function parseMagazine(raw: unknown): Revista {
 const months = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 export function issuePeriod(r: Pick<Revista,"from"|"to">): string {
   const [a,m,d] = r.from.split("-").map(Number), [b,n,e] = r.to.split("-").map(Number);
+  if (r.from === r.to) return d+" de "+months[m-1]+" de "+a;
   if (a===b && m===n) return d+" a "+e+" de "+months[m-1]+" de "+a;
   if (a===b) return d+" de "+months[m-1]+" a "+e+" de "+months[n-1]+" de "+a;
   return d+" de "+months[m-1]+" de "+a+" a "+e+" de "+months[n-1]+" de "+b;
@@ -73,7 +74,10 @@ export function issueSize(bytes?: number): string {
   return bytes ? (bytes/1024/1024).toLocaleString("pt-PT",{maximumFractionDigits:1})+" MB" : "";
 }
 export function publicIssue(r: Revista): Revista {
-  return {...r, coverUrl:validCoverData(r.coverUrl) ? "/revistas/capas/"+issueId(r.number) : r.coverUrl};
+  return issueForDisplay(r, false);
+}
+export function issueForDisplay(r:Revista,cultura:boolean):Revista {
+  return {...r, coverUrl:validCoverData(r.coverUrl) ? (cultura?"/cultura":"")+"/revistas/capas/"+issueId(r.number) : r.coverUrl};
 }
 export function sortIssues(rows: Revista[]): Revista[] {
   return rows.slice().sort((a,b)=>b.number-a.number);

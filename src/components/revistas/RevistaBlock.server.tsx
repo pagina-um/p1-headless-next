@@ -1,8 +1,8 @@
 import { listRevistas } from "@/revistas/store";
-import { publicIssue } from "@/revistas/model";
+import { issueForDisplay } from "@/revistas/model";
 import { RevistaCard } from "./RevistaCard";
 
-export async function RevistaBlockServer() {
-  const latest = (await listRevistas())[0];
-  return <RevistaCard issue={publicIssue(latest)} />;
+export async function RevistaBlockServer({cultura=false}:{cultura?:boolean}) {
+  const latest = (await listRevistas(false,cultura))[0];
+  return <RevistaCard issue={issueForDisplay(latest,cultura)} cultura={cultura} />;
 }

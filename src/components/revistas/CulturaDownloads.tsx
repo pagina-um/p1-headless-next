@@ -1,5 +1,5 @@
 import "server-only";
-import { culturaIssues } from "@/revistas/cultura";
+import { listRevistas } from "@/revistas/store";
 import {
   calendarCount,
   lisbonDay,
@@ -14,8 +14,9 @@ export async function CulturaDownloads({
 }: {
   compact?: boolean;
 }) {
-  let rows: Stats[];
+  let rows: Stats[], culturaIssues;
   try {
+    culturaIssues = await listRevistas(true,true);
     rows = await readStatistics(
       culturaIssues.map((issue) => issue.number),
       "cultura"
@@ -44,7 +45,7 @@ export async function CulturaDownloads({
             </p>
             <p className="text-xs text-stone-600">
               {culturaIssues[i].from.split("-").reverse().join("/")} ·{" "}
-              {culturaIssues[i].pages} páginas
+              {culturaIssues[i].pages ? culturaIssues[i].pages+" páginas" : "PDF"}
             </p>
           </div>
           <dl className="flex flex-wrap gap-5 tabular-nums">

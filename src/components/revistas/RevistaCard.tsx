@@ -57,9 +57,7 @@ export function RevistaCard({
           {cultura ? "Suplemento Cultura" : "Revista Semanal"}
         </h2>
         <p className="mt-1 text-xs leading-snug text-stone-600">
-          {cultura
-            ? issuePeriod(issue).replace(/^\d+ a /, "")
-            : issuePeriod(issue)}
+          {issuePeriod(issue)}
         </p>
         <p className="mt-2 text-sm leading-tight font-semibold text-stone-900">
           {issue.headline}

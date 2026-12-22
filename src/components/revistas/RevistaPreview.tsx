@@ -1,15 +1,16 @@
 "use client";
 import { useState,useEffect } from "react";
+import { culturaIssues } from "@/revistas/cultura";
 import { FIRST_ISSUE } from "@/revistas/seed";
 import { type Revista } from "@/revistas/model";
 import { RevistaCard } from "./RevistaCard";
-export function RevistaPreview() {
-  const [issue,setIssue]=useState<Revista>(FIRST_ISSUE);
+export function RevistaPreview({cultura=false}:{cultura?:boolean}) {
+  const [issue,setIssue]=useState<Revista>(cultura ? culturaIssues[0] : FIRST_ISSUE);
   useEffect(()=>{
     const abort=new AbortController();
-    fetch("/revistas/ultima",{signal:abort.signal,cache:"no-store"})
+    fetch((cultura?"/cultura":"")+"/revistas/ultima",{signal:abort.signal,cache:"no-store"})
       .then(r=>r.ok?r.json():null).then(d=>{if(d?.issue)setIssue(d.issue);}).catch(()=>{});
     return ()=>abort.abort();
-  },[]);
-  return <RevistaCard issue={issue} isAdmin/>;
+  },[cultura]);
+  return <RevistaCard issue={issue} cultura={cultura} isAdmin/>;
 }

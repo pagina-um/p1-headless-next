@@ -12,7 +12,7 @@ export const culturaIssues: Revista[] = [
     bytes: 24993240,
     coverUrl: "/revistas/cultura-001.webp",
     pdfUrl:
-      "https://paginaum-cultura-pdf.pav-1969.chatgpt.site/Suplemento_Cultura_01_21-12-2026.pdf",
+      "https://p1-media-uploads.s3-accelerate.amazonaws.com/2026%2F12%2FSuplemento_Cultura_01_21-12-2026-1.pdf",
   },
 ];
 
