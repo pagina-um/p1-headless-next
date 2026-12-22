@@ -52,7 +52,9 @@ export async function middleware(request: NextRequest) {
     return response;
   }
   // The Cultura magazine desk is private even in preview deployments.
-  const cultureMagazine = editorialPath === "/admin-cultura/estatisticas" ||
+  const cultureMagazine = editorialPath === "/admin-cultura/exportacao-editorial" ||
+    editorialPath.startsWith("/admin-cultura/exportacao-editorial/") ||
+    editorialPath === "/admin-cultura/estatisticas" ||
     editorialPath.startsWith("/admin-cultura/estatisticas/") ||
     editorialPath === "/admin-cultura/revistas" ||
     editorialPath.startsWith("/admin-cultura/revistas/");

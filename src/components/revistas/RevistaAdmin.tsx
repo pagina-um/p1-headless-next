@@ -10,8 +10,8 @@ function nextDay(s:string,days:number) {
 }
 function newDraft(issues:Revista[],cultura:boolean) {
   const latest=issues.slice().sort((a,b)=>b.number-a.number)[0];
-  const from=cultura?nextDay(latest.from,14):nextDay(latest.to,1);
-  return {number:latest.number+1,from,to:cultura?from:nextDay(from,6),headline:"",description:"",pdfUrl:"",coverUrl:"",pages:undefined} as Revista;
+  const from=nextDay(latest.to,cultura && latest.from===latest.to?14:1);
+  return {number:latest.number+1,from,to:nextDay(from,cultura?13:6),headline:"",description:"",pdfUrl:"",coverUrl:"",pages:undefined} as Revista;
 }
 async function resizeCover(file:File):Promise<string> {
   if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>15000000) throw Error("Escolha um JPEG, PNG ou WebP até 15 MB.");
@@ -66,8 +66,8 @@ export function RevistaAdmin({initialIssues,cultura=false,admin="/admin/revistas
       <h2 className="font-serif text-2xl font-bold">{editing?"Rectificar edição":"Nova edição"}</h2>
       <label className="block text-sm font-semibold">Número da edição<input className={inputClass} required type="number" min={1} max={999999} value={draft.number} readOnly={editing} onChange={e=>change({number:Number(e.target.value)})}/></label>
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block text-sm font-semibold">{cultura?"Data da edição":"De"}<input className={inputClass} required type="date" value={draft.from} readOnly={editing} onChange={e=>change(cultura?{from:e.target.value,to:e.target.value}:{from:e.target.value})}/></label>
-        {!cultura&&<label className="block text-sm font-semibold">Até<input className={inputClass} required type="date" value={draft.to} readOnly={editing} onChange={e=>change({to:e.target.value})}/></label>}
+        <label className="block text-sm font-semibold">De<input className={inputClass} required type="date" value={draft.from} readOnly={editing} onChange={e=>change({from:e.target.value})}/></label>
+        <label className="block text-sm font-semibold">Até<input className={inputClass} required type="date" value={draft.to} readOnly={editing} onChange={e=>change({to:e.target.value})}/></label>
       </div>
       <label className="block text-sm font-semibold">Endereço do PDF no WordPress<input className={inputClass} required type="url" value={draft.pdfUrl} onChange={e=>change({pdfUrl:e.target.value})}/></label>
       <label className="block text-sm font-semibold">Manchete<input className={inputClass} maxLength={160} value={draft.headline} onChange={e=>change({headline:e.target.value})}/></label>
