@@ -158,13 +158,6 @@ export default function CartaInteligenciaArtificial() {
             <a href="mailto:geral@paginaum.pt">geral@paginaum.pt</a>, indicando
             o título do trabalho, a data de publicação e a passagem em causa.
           </p>
-          <p>
-            <strong>
-              Se for o leitor a descobrir o quarto documento que nos escapou,
-              devemos-lhe uma explicação. De pouco lhe servirá saber que também
-              escapou à máquina.
-            </strong>
-          </p>
         </article>
       </main>
       <PostFooter />
