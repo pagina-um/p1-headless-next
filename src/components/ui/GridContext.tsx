@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useRef } from "react";
+import { newCulturaMagazine } from "@/utils/culturaMagazineLayout";
 import { isShopPromoType } from "@/config/shopPromos";
 import { newShopPromoBlock } from "@/utils/shopPromoLayout";
 import { newCulturaBlock, newCulturaFacebookBlock, supportsCulturaFacebookGrid } from "@/utils/homepageLayout";
@@ -27,6 +28,7 @@ import { getStoryPostsIds } from "@/utils/categoryUtils";
 type GridContextType = {
   gridState: GridState | undefined;
   isHomepage: boolean;
+  isCultura: boolean;
   canAddCulturaFacebook: boolean;
   isSaving: boolean;
   hasUnsavedChanges: boolean;
@@ -193,6 +195,15 @@ export function GridProvider({
 
   const handleCreateStaticBlock = (type: StaticBlockType, slot = PRIMARY_SLOT) => {
     if (!gridState) return;
+    if (type === "revistaCultura") {
+      if (apiEndpoint !== "/api/grid-cultura") return;
+      setGridState(previous => {
+        if (previous.blocks.some(b => b.blockType === "static" && b.type === type)) return previous;
+        return { ...previous, culturaMagazineVersion: 1,
+          blocks: [...previous.blocks, newCulturaMagazine(previous.blocks)] };
+      });
+      return;
+    }
     if (isShopPromoType(type)) {
       setGridState(previous => ({
         ...previous,
@@ -319,6 +330,7 @@ export function GridProvider({
     getStoryPostsIds(gridState?.blocks || []) || [];
 
   const value = {
+    isCultura: apiEndpoint === "/api/grid-cultura",
     isHomepage: apiEndpoint === "/api/grid",
     canAddCulturaFacebook,
     gridState,

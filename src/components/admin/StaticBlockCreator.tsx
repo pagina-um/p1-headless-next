@@ -13,15 +13,17 @@ interface StaticBlockCreatorProps {
 }
 
 export function StaticBlockCreator({ onCreateBlock }: StaticBlockCreatorProps) {
-  const { gridState, isHomepage, canAddCulturaFacebook } = useGrid();
+  const { gridState, isHomepage, isCultura, canAddCulturaFacebook } = useGrid();
   const hasCultura = gridState?.blocks.some(
     b => b.blockType === "static" && b.type === "culturaBanner"
   );
   const isPlaced = (type: StaticBlockType) =>
-    type === "culturaBanner" && hasCultura;
+    (type === "culturaBanner" && hasCultura) ||
+    (type === "revistaCultura" && gridState?.blocks.some(b => b.blockType === "static" && b.type === type));
   const videos = useEditorVideos();
   const blocks = Object.values(STATIC_BLOCKS).filter(
     block => block.type !== "videoDestaque" && !isLegacyBookPromo(block.type) &&
+      (block.type !== "revistaCultura" || isCultura) &&
       (block.type !== "culturaBanner" || isHomepage) &&
       (block.type !== "culturaFacebook" || canAddCulturaFacebook)
   );
@@ -70,6 +72,8 @@ export function StaticBlockCreator({ onCreateBlock }: StaticBlockCreatorProps) {
                 <Mail className="w-5 h-5 text-primary" />
               ) : block.type === "donation" ? (
                 <Handshake className="w-5 h-5 text-primary" />
+              ) : block.type === "revistaCultura" ? (
+                <BookOpen className="w-5 h-5 text-primary-dark" />
               ) : block.type === "culturaBanner" ? (
                 <Palette className="w-5 h-5 text-amber-700" />
               ) : block.type === "culturaFacebook" ? (

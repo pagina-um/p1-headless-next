@@ -51,11 +51,14 @@ export async function middleware(request: NextRequest) {
     for (const [name, value] of Object.entries(AUDIENCIAS_PRIVATE_HEADERS)) response.headers.set(name, value);
     return response;
   }
+  // The Cultura counter is private even in preview deployments.
+  const cultureStats = editorialPath === "/admin-cultura/estatisticas" ||
+    editorialPath.startsWith("/admin-cultura/estatisticas/");
   // Check if the path starts with /admin
   if (
-    request.nextUrl.pathname.startsWith("/admin") &&
+    cultureStats || (request.nextUrl.pathname.startsWith("/admin") &&
     process.env.NODE_ENV === "production" &&
-    process.env.NEXT_PUBLIC_VERCEL_TARGET_ENV === "production"
+    process.env.NEXT_PUBLIC_VERCEL_TARGET_ENV === "production")
   ) {
     const isCultura =
       request.nextUrl.pathname.startsWith("/admin-cultura");
@@ -65,6 +68,9 @@ export async function middleware(request: NextRequest) {
     const expectedPassword = isCultura
       ? ADMIN_CULTURA_PASSWORD
       : ADMIN_PASSWORD;
+    if (cultureStats && (!expectedUsername || !expectedPassword)) {
+      return new Response("Acesso não configurado.", { status: 503, headers: EDITORIAL_EXPORT_HEADERS });
+    }
     const realm = isCultura ? "Admin Cultura Area" : "Admin Area";
 
     // Get the Authorization header
@@ -87,7 +93,11 @@ export async function middleware(request: NextRequest) {
 
       if (username === expectedUsername && password === expectedPassword) {
         // Authentication successful, continue to the route
-        return NextResponse.next();
+        const response = NextResponse.next();
+        if (cultureStats) {
+          for (const [name, value] of Object.entries(EDITORIAL_EXPORT_HEADERS)) response.headers.set(name, value);
+        }
+        return response;
       }
 
       // Invalid credentials, return 401

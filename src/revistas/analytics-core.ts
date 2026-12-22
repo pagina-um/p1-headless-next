@@ -35,6 +35,10 @@ export function source(r:Request):Source{
   if(ref)try{
     const u=new URL(ref),h=u.hostname,path=u.pathname.replace(/\/+$/,"")||"/";
     if(hosts.has(h)){
+      if (new URL(r.url).pathname.startsWith("/cultura/revistas/")) {
+        if (path === "/cultura") return "homepage";
+        if (path === "/cultura/revistas") return "arquivo";
+      }
       if(path==="/")return "homepage";
       if(path==="/revistas")return "arquivo";
       if(/^\/revistas\/\d{1,6}$/.test(path))return "edicao";

@@ -119,6 +119,12 @@ export const STATIC_BLOCKS: Record<string, StaticBlockDefinition> = {
     content: "Abre o vídeo no YouTube. Arraste o bloco para o lugar pretendido na grelha.",
     defaultSize: { width: 3, height: 3 },
   },
+  revistaCultura: {
+    type: "revistaCultura",
+    title: "Suplemento Cultura · Edição digital",
+    content: "Capa e ligação ao PDF da edição mais recente do Suplemento Cultura.",
+    defaultSize: { width: 4, height: 4 },
+  },
   revistaSemanal: {
     type: "revistaSemanal",
     title: "Revista Semanal",
