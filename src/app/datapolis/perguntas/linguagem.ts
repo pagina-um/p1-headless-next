@@ -322,7 +322,7 @@ export function questionPlan(
   }
   const safe = (p: Plan) => target(c, p);
   const imprensa = q.replace(
-    / (?:(?:na base|no projecto|em|no|de) )?farmaceuticas (?:e )?imprensa$/,
+    / (?:(?:na base|no projecto|em|no|de|entre) )?farmaceuticas (?:e )?imprensa$/,
     ""
   );
   const baseIndicada = imprensa !== q;
