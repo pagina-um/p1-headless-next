@@ -1,3 +1,4 @@
+import { DataActualizacao } from "@/components/projectos/DataActualizacao";
 import { Painel } from "./Painel";
 import { Apresentacao } from "./Apresentacao";
 import { Logo } from "@/components/ui/Logo";
@@ -214,6 +215,7 @@ export function Cabecalho({ slug }: { slug: string }) {
             <p className="!mt-3 max-w-[58ch] text-pretty text-[15px] leading-[1.45] text-stone-800 sm:text-[17px]">
               {introductions[slug] ?? p.description}
             </p>
+        <DataActualizacao slug={slug} />
           </div>
           <div className="hidden w-[22%] max-w-[248px] shrink-0 md:block [&_.dp-arte]:w-full">
             <Figura slug={slug} />

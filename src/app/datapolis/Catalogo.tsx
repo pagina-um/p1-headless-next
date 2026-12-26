@@ -1,4 +1,5 @@
 "use client";
+import { DataActualizacao } from "@/components/projectos/DataActualizacao";
 import { useState, useEffect, useRef, type CSSProperties } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import {
@@ -79,6 +80,7 @@ function CatalogueCard({ project, hit }: { project: Projecto; hit?: string }) {
         <p className="text-[15px] leading-relaxed text-stone-700">
           {project.description}
         </p>
+        <DataActualizacao slug={project.slug} />
         {hit && (
           <div className="mt-3 border-l-2 border-[color:var(--accent)] pl-3 text-sm [overflow-wrap:anywhere]">
             <strong className="block text-xs uppercase tracking-wide text-stone-800">
