@@ -13,6 +13,8 @@ export type Job = {
   requested: string;
   started?: string;
   target?: string;
+  // Binds a direct, explicitly requested manual pass to its reservation.
+  run?: string;
 };
 export type Check = { at: string; hash?: string; error?: string };
 export type Receipt = Job & {
@@ -25,7 +27,6 @@ export type Receipt = Job & {
   sourceDate?: string;
   reason?: string;
   proof?: string;
-  run?: string;
 };
 export type State = { job?: Job; history: Receipt[]; check?: Check };
 export const success = (r: Receipt) =>
@@ -89,6 +90,19 @@ export function claim(s: State, scheduled: boolean): State {
     },
   };
 }
+export function isManualRun(run: unknown): run is string {
+  return typeof run === "string" && /^manual-[a-zA-Z0-9._:+-]{1,113}$/.test(run);
+}
+export function claimManual(s: State, run: string): State {
+  if (!isManualRun(run)) throw Error("run");
+  if (s.history.some((r) => r.run === run)) throw Error("recorded");
+  // Respect active reservations and restore requests. An existing pending
+  // update can be consumed without replacing its id or original request date.
+  if (s.job && (s.job.started || s.job.action !== "update" || s.job.run))
+    throw Error("busy");
+  const next = claim(s.job ? s : enqueue(s), false);
+  return { ...next, job: { ...next.job!, run } };
+}
 export const reasons: Record<string, string> = {
   source: "Fonte indisponível ou incompleta",
   validation: "Falha de validação",
@@ -103,6 +117,7 @@ export const reasons: Record<string, string> = {
 export function finish(s: State, r: Receipt, check?: Check): State {
   const j = s.job;
   if (!j?.started || j.id !== r.id) throw Error("lease");
+  if (j.run && j.run !== r.run) throw Error("run");
   const at = new Date().toISOString();
   const entry: Receipt = { ...j, at, outcome: r.outcome };
   const identifier = /^[a-zA-Z0-9._:+-]{1,120}$/;

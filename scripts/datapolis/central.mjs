@@ -6,8 +6,10 @@ import { createInterface } from "node:readline";
 import {
   Store,
   claim,
+  claimManual,
   finish,
   inspect,
+  isManualRun,
   success,
 } from "../../src/app/admin/datapolis/estado.ts";
 import { catalog } from "../../src/app/admin/datapolis/catalogo.ts";
@@ -29,13 +31,16 @@ async function reconcile(db, slug, accept, failure, wait) {
   }
   throw failure;
 }
-export async function reserve(db, slug, scheduled, wait = pause) {
+export async function reserve(db, slug, scheduled, wait = pause, manualRun) {
   const marker = randomUUID();
   let id;
   let row;
   try {
     [row] = await db.change([slug], (s) => {
-      const next = claim(s, scheduled);
+      const next =
+        manualRun === undefined
+          ? claim(s, scheduled)
+          : claimManual(s, manualRun);
       id = next.job.id;
       return { ...next, leaseMarker: marker };
     });
@@ -85,22 +90,19 @@ export async function record(db, slug, result, check, wait = pause) {
   if (!row) throw Error("lease");
   return row.state.history[0];
 }
-async function main() {
-  const input = createInterface({ input: process.stdin, terminal: false });
-  const [url, token, command] = JSON.parse(
-    (await input[Symbol.asyncIterator]().next()).value,
-  );
-  input.close();
-  process.stdin.pause();
-  const { action, slug, result } = command;
-  const db = new Store(catalog, url, token);
+export async function runCommand(db, command) {
+  const { action, slug, result, run } = command;
   if (action === "list") {
+    if (run !== undefined && !isManualRun(run)) throw Error("run");
     const rows = await db.read(Object.keys(catalog));
     return rows.map(({ slug, state }) => ({
       slug,
       job: state.job,
       last: state.history[0],
       verified: state.history.find(success),
+      ...(run === undefined
+        ? {}
+        : { manualReceipt: state.history.find((r) => r.run === run) }),
     }));
   }
   if (action === "scan") {
@@ -124,8 +126,15 @@ async function main() {
   }
   db.key(slug);
   if (action === "probe") return inspect(catalog[slug].probe);
-  if (action === "claim" || action === "scheduled") {
-    const s = await reserve(db, slug, action === "scheduled");
+  if (action === "claim" || action === "scheduled" || action === "manual") {
+    if (action === "manual" && !isManualRun(run)) throw Error("run");
+    const s = await reserve(
+      db,
+      slug,
+      action === "scheduled",
+      pause,
+      action === "manual" ? run : undefined,
+    );
     return {
       slug,
       job: s.job,
@@ -147,6 +156,15 @@ async function main() {
   }
   throw Error("command");
 }
+async function main() {
+  const input = createInterface({ input: process.stdin, terminal: false });
+  const [url, token, command] = JSON.parse(
+    (await input[Symbol.asyncIterator]().next()).value,
+  );
+  input.close();
+  process.stdin.pause();
+  return runCommand(new Store(catalog, url, token), command);
+}
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   main()
     .then((data) => console.log(JSON.stringify(data)))
@@ -161,6 +179,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
           "target",
           "busy",
           "lease",
+          "run",
+          "recorded",
           "evidence",
           "changed",
           "storage",
