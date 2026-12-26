@@ -11,6 +11,10 @@ export function Complemento({slug}:{slug:string}) {
         <tbody>{c.r.map((row,i)=><tr key={i} className="border-b">{row.map((v,j)=><td key={j} className="p-2">{v.startsWith("https://")?<a className="underline" href={v}>PDF</a>:v}</td>)}</tr>)}</tbody>
       </table>
     </div>}
+    {slug === "transparencia-dos-media" && <div className="my-2 flex flex-wrap gap-3 underline">
+      <a href="/datapolis-erc-20261226-orgaos.json" download>Descarregar 1.849 órgãos (JSON)</a>
+      <a href="/datapolis-erc-20261226-entidades.json" download>Descarregar 1.440 entidades (JSON)</a>
+    </div>}
     {c.u && <a className="underline" href={c.u}>Consultar fonte original</a>}
   </details>;
 }
