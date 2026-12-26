@@ -58,6 +58,8 @@ const cases: Case[] = [
   ["os-interesses-do-poder", "Quantas fichas constam de Os Interesses do Poder?"],
   ["os-interesses-do-poder", "Quantas declarações nos Interesses do Poder?"],
   ["quem-manda-nas-empresas", "Quantos registos com endereço legal em Portugal na GLEIF?"],
+  ["farmaceuticas-imprensa", "Quanto declararam as farmacêuticas a empresas de comunicação social em 2016?", undefined, 2],
+  ["farmaceuticas-imprensa", "Quanto foi declarado a participantes na base Farmacêuticas & Imprensa em 2016?", undefined, 3],
   ["farmaceuticas-imprensa", "Quantas declarações na base Farmacêuticas e Imprensa?", undefined, 1],
   ["ensaios-clinicos-portugal", "Quantos ensaios clínicos com centros em Portugal?", undefined, 1],
   ["ensaios-clinicos-portugal", "Quantos ensaios clínicos tiveram início em 2025?", undefined, 1],
