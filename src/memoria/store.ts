@@ -11,11 +11,11 @@ const key = "memoria:desk:v1";
 export async function readDesk(): Promise<Desk> {
   return (await db().get<Desk>(key)) ?? { version: "", draft: [], live: null, history: [] };
 }
-export async function save(version: string, cards: Card[], publish: boolean) {
+export async function save(version: string, cards: Card[], publish: boolean, archive?: Desk["archive"]) {
   const old = await readDesk();
   if (old.version !== version) return null;
   const next: Desk = {
-    version: crypto.randomUUID(), draft: cards,
+    version: crypto.randomUUID(), draft: archive ? old.draft : cards, archive: archive ?? old.archive,
     live: publish ? { date: new Date().toISOString(), cards } : old.live,
     history: publish && old.live ? [old.live, ...old.history].slice(0, 8) : old.history,
   };

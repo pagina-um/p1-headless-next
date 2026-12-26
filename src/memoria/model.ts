@@ -16,7 +16,7 @@ export const edition = z.array(cardSchema).max(80).refine(
   cards => new Set(cards.map(c => c.path)).size === cards.length
 );
 export type Issue = { date: string; cards: Card[] };
-export type Desk = { version: string; draft: Card[]; live: Issue | null; history: Issue[] };
+export type Desk = { archive?: import("./archive").Entry[]; version: string; draft: Card[]; live: Issue | null; history: Issue[] };
 export function move(cards: Card[], from: number, to: number) {
   const next = cards.slice();
   next.splice(to, 0, ...next.splice(from, 1));

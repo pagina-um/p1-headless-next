@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { ArchiveManager } from "./ArchiveManager";
 import { Front } from "@/memoria/Front";
 import { edition, move, type Desk, type Card } from "@/memoria/model";
 
@@ -25,7 +26,7 @@ export function Editor({initial}:{initial:Desk}) {
   const [busy,wait] = useState(false);
   const [message,tell] = useState("");
   const [preview,view] = useState(false);
-  const dirty = cards!==desk.draft;
+  const dirty = JSON.stringify(cards)!==JSON.stringify(desk.draft);
   useEffect(()=>{
     function warn(e:BeforeUnloadEvent){ e.preventDefault(); e.returnValue = ""; }
     if (dirty) window.addEventListener("beforeunload",warn);
@@ -78,13 +79,15 @@ export function Editor({initial}:{initial:Desk}) {
       <h1 className="font-serif font-bold text-4xl">Memória</h1>
       <a className="underline" href="/memoria" target="_blank" rel="noopener">Página pública ↗</a>
     </div>
-    <p className="my-3 text-sm">{desk.live?"Publicada em "+date(desk.live.date):"Sem edição publicada"} · {cards.length} artigos {dirty && " · Alterações por guardar"}</p>
+    <p className="my-3 text-sm">{desk.live?"Publicada em "+date(desk.live.date):"Sem destaques publicados"} · {cards.length} {cards.length===1?"destaque":"destaques"} {dirty && " · Alterações por guardar"}</p>
     <div className="sticky top-0 z-10 bg-gray-100 py-2 flex flex-wrap gap-2 items-center">
       <button className={button} disabled={busy} onClick={()=>view(!preview)}>{preview?"Voltar à edição":"Pré-visualizar"}</button>
       <button className={button} disabled={busy} onClick={()=>save(false)}>Guardar rascunho</button>
       <button className="bg-primary text-white px-4 py-2 font-bold disabled:opacity-40" disabled={busy||!cards.length} onClick={()=>save(true)}>Publicar</button>
       <span role="status" className="text-sm break-words max-w-full">{message}</span>
     </div>
+    <div hidden={preview}><ArchiveManager desk={desk} busy={busy} request={request} run={run} update={setDesk}/></div>
+    {!preview && <h2 className="font-serif font-bold text-2xl">Destaques da primeira página</h2>}
     {preview?<Front cards={cards} preview/>:
     <fieldset disabled={busy} className="min-w-0 grid lg:grid-cols-3 gap-5 mt-4">
       <aside className="space-y-5 min-w-0">

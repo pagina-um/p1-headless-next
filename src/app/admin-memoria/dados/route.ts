@@ -3,9 +3,11 @@ import { z } from "zod";
 import { editorialExportAuth, editorialExportDenied, EDITORIAL_EXPORT_HEADERS as headers } from "@/services/editorial-export-auth";
 import { lookup } from "@/memoria/articles";
 import { copySchema, edition, pathPattern } from "@/memoria/model";
+import { recordSchema } from "@/memoria/archive";
 import { save } from "@/memoria/store";
 
 const command = z.discriminatedUnion("action", [
+  z.object({action:z.literal("archive"), version:z.string().max(64), changes:z.array(recordSchema).max(3000)}),
   z.object({action:z.literal("search"), query:z.string().trim().min(2).max(700)}),
   z.object({action:z.literal("write"), path:z.string().regex(pathPattern), note:z.string().max(800), position:z.number().int().min(0).max(79)}),
   z.object({action:z.enum(["save","publish"]), cards:edition, version:z.string().max(64)}),
@@ -22,6 +24,10 @@ export async function POST(req: Request) {
   if (!parsed.success) return reply({error:"Verifique os títulos, imagens, limites e artigos repetidos."},400);
   const input = parsed.data;
   try {
+    if (input.action === "archive") {
+      const updated = await save(input.version,[],false,input.changes);
+      return updated ? reply(updated) : reply({error:"Edição alterada noutra sessão. Recarregue antes de editar."},409);
+    }
     if (input.action === "search") return reply((await lookup(input.query)).map(x => x.card));
     if (input.action === "write") {
       const [source] = await lookup(input.path);
