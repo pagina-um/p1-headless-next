@@ -321,12 +321,23 @@ export function questionPlan(
       return target(c, plan("quem-vive-dos-fundos-europeus", "publico-sintese", d, "ultimo", funds[q]));
   }
   const safe = (p: Plan) => target(c, p);
-  const imprensa = q.match(
-    /^(quantas declaracoes|quanto (?:foi declarado|declararam as farmaceuticas) (?:a empresas de comunicacao|a participantes))(?: na base| no projecto| em| no| de)? farmaceuticas (?:e |& )?imprensa$/
+  const imprensa = q.replace(
+    / (?:(?:na base|no projecto|em|no|de) )?farmaceuticas (?:e )?imprensa$/,
+    ""
   );
-  if (imprensa && (!d.years.length || (d.from === d.to && /^\d{4}$/.test(d.from)))) {
-    const col = imprensa[1].startsWith("quantas") ? 1 : imprensa[1].endsWith("participantes") ? 3 : 2;
-    return safe(plan("farmaceuticas-imprensa", d.years.length ? "publico-anos" : "publico-sintese", d, "ultimo", col));
+  const baseIndicada = imprensa !== q;
+  const declaracoes = baseIndicada && imprensa === "quantas declaracoes";
+  const verba = imprensa.match(
+    /^quanto (declararam as farmaceuticas|foi declarado pelas farmaceuticas|foi declarado) (?:a|as|aos|para|para as|para os) (empresas de comunicacao(?: social)?|orgaos de comunicacao social|imprensa|media|participantes(?: e intermediarios)?)$/
+  );
+  if (declaracoes || (verba && (baseIndicada ||
+      (verba[1] !== "foi declarado" && !verba[2].startsWith("participantes"))))) {
+    const col = declaracoes ? 1 : verba?.[2].startsWith("participantes") ? 3 : 2;
+    if (!d.years.length && !d.from && !d.to)
+      return safe(plan("farmaceuticas-imprensa", "publico-sintese", d, "ultimo", col));
+    if (/^\d{4}$/.test(d.from) && /^\d{4}$/.test(d.to))
+      return safe(plan("farmaceuticas-imprensa", "publico-anos", d,
+        d.from === d.to ? "ultimo" : "somar", col));
   }
   const trials = q.match(
     /^quantos ensaios clinicos(?: (promovidos pela industria|concluidos sem resultados|concluidos|com apoio declarado))?(?: (?:com centros )?em portugal)?(?: (?:tiveram inicio|se iniciaram|comecaram|ha|existem|constam do registo))?$/
