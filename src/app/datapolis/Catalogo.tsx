@@ -1,4 +1,5 @@
 "use client";
+import { complementos } from "@/projectos/complementos";
 import { DataActualizacao } from "@/components/projectos/DataActualizacao";
 import { useState, useEffect, useRef, type CSSProperties } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
@@ -131,6 +132,11 @@ export function Catalogo() {
     };
   }, [term, deep]);
   const words = normalise(query).split(/\s+/);
+  function extra(slug:string) {
+    const c = complementos[slug];
+    if (!deep || !c) return undefined;
+    return [c.n,...c.r.map(row=>row.filter(v=>!v.startsWith("https://")).join(" · "))].find(line=>words.every(w=>normalise(line).includes(w)));
+  }
   const matches = groups.map((g) => ({
     ...g,
     items: g.items.filter((p) => {
@@ -138,7 +144,7 @@ export function Catalogo() {
         [g.title, p.title, p.kicker, p.description, p.slug].join(" ")
       );
       return (
-        !!current?.hits[p.slug] ||
+        !!current?.hits[p.slug] || !!extra(p.slug) ||
         words.every((word) => haystack.includes(word))
       );
     }),
@@ -296,7 +302,7 @@ export function Catalogo() {
                   <CatalogueCard
                     key={p.slug}
                     project={p}
-                    hit={current?.hits[p.slug]}
+                    hit={current?.hits[p.slug] ?? extra(p.slug)}
                   />
                 ))}
               </div>

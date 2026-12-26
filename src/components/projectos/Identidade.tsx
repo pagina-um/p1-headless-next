@@ -1,3 +1,4 @@
+import { Complemento } from "@/components/projectos/Complemento";
 import { DataActualizacao } from "@/components/projectos/DataActualizacao";
 import { Painel } from "./Painel";
 import { Apresentacao } from "./Apresentacao";
@@ -216,6 +217,7 @@ export function Cabecalho({ slug }: { slug: string }) {
               {introductions[slug] ?? p.description}
             </p>
         <DataActualizacao slug={slug} />
+        <Complemento slug={slug} />
           </div>
           <div className="hidden w-[22%] max-w-[248px] shrink-0 md:block [&_.dp-arte]:w-full">
             <Figura slug={slug} />
