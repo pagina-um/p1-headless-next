@@ -304,7 +304,7 @@ export const PROJECTOS: Projecto[] = [
     title: "Farmacêuticas & Imprensa",
     kicker: "Quem financia a informação sobre saúde?",
     description:
-      "Cruze as declarações entregues ao Infarmed com as parcerias entre farmacêuticas, órgãos de comunicação social e participantes em iniciativas de saúde, desde 2016.",
+      "Descubra as ligações entre farmacêuticas, órgãos de comunicação e jornalistas desde 2016. Consulte podcasts, campanhas, debates, prémios e acções de media training, com os intervenientes e as fontes de cada iniciativa.",
     icon: "file-search",
     color: "#086968",
     colorDark: "#102E44",

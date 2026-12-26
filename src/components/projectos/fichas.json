@@ -266,9 +266,9 @@
       "reference": ""
     },
   "farmaceuticas-imprensa": {
-    "source": "Infarmed, ERC, relatórios das empresas, arquivos editoriais e investigações do PÁGINA UM",
-    "method": "O PÁGINA UM cruza as declarações com as fontes editoriais. Cada verba é atribuída ao destinatário declarado. Uma participação ou uma parceria não demonstra pagamento. As possíveis duplicações ficam excluídas dos totais.",
-    "url": "https://extranet.infarmed.pt/pmro/Publico/ListagemPublica.aspx",
+    "source": "Arquivos dos meios, programas, relatórios, comunicados, regulamentos, investigações do PÁGINA UM, ERC e Infarmed",
+    "method": "O PÁGINA UM identifica os parceiros, as funções e a divulgação pública do apoio. A participação de um jornalista não implica uma parceria com a sua entidade patronal. O cruzamento com o Infarmed é complementar. Uma declaração não localizada não prova incumprimento.",
+    "url": "https://farmaceuticas-imprensa-pagina-um.pav-1969.chatgpt.site/#metodo",
     "period": "Desde 2016. Cobertura parcial e actualização por ordem manual.",
     "reference": ""
   },
