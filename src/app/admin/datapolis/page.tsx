@@ -77,6 +77,14 @@ export default async function Central() {
       >
         Conferir a cobertura da pesquisa nas bases de dados
       </Link>
+      <a
+        href="https://fi-redaccao-pagina-um.pav-1969.chatgpt.site/"
+        rel="noopener noreferrer"
+        target="_blank"
+        className="mt-4 block font-semibold text-teal-800 underline"
+      >
+        Farmacêuticas &amp; Imprensa · Revisão editorial reservada
+      </a>
       <Panel projects={projects} reasons={reasons} />
     </main>
   );
