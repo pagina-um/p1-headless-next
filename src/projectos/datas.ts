@@ -24,7 +24,7 @@ export const edicoes: Record<string, string> = {
   "palavra-de-governo": "2026-12-20",
   "governantes-e-as-suas-redes": "2026-12-17",
   "fora-de-ordem": "2026-12-20",
-  "caderno-parlamentar": "2026-12-19",
+  "caderno-parlamentar": "2026-12-26",
   "patrimonio-publico-doado": "2026-12-09",
   "o-estado-compra": "2026-12-26",
   "empresas-em-rede": "2026-12-20",
