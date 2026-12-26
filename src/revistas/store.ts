@@ -1,10 +1,10 @@
 import "server-only";
 import { culturaIssues } from "./cultura";
-import { FIRST_ISSUE } from "./seed";
+import { weeklyIssues } from "./seed";
 import { REVISTAS_KEY, REVISTAS_TAG, parseMagazine, sortIssues, type Revista } from "./model";
 
 export const catalogueKey = (cultura:boolean) => cultura ? "revistas:cultura:published:v1" : REVISTAS_KEY;
-const firstIssue = (cultura:boolean) => cultura ? culturaIssues[0] : FIRST_ISSUE;
+const bundledIssues = (cultura:boolean) => cultura ? culturaIssues : weeklyIssues;
 
 function credentials() {
   const url=process.env.KV_REST_API_URL, token=process.env.KV_REST_API_TOKEN;
@@ -28,7 +28,8 @@ function decode(value: unknown,cultura:boolean): Revista {
   return parseMagazine(typeof value==="string" ? JSON.parse(value) : value,cultura);
 }
 export async function listRevistas(fresh=false,cultura=false): Promise<Revista[]> {
-  const issues=new Map<number,Revista>([[1,firstIssue(cultura)]]);
+  const bundled = bundledIssues(cultura);
+  const issues = new Map<number, Revista>(bundled.map(row => [row.number, row]));
   try {
     const data=await redisRead("/hgetall/"+catalogueKey(cultura),fresh);
     if (data===null || data===undefined) return sortIssues(Array.from(issues.values()));
@@ -43,7 +44,7 @@ export async function listRevistas(fresh=false,cultura=false): Promise<Revista[]
     if(fresh) throw e;
     // Do not make the entire news homepage unavailable if Redis is down.
     console.error("Magazine catalogue read failed");
-    return [firstIssue(cultura)];
+    return sortIssues(bundled);
   }
 }
 
@@ -54,7 +55,7 @@ export async function getRevista(number:number,cultura=false):Promise<Revista|un
   } catch {
     console.error("Magazine lookup failed");
   }
-  return number===1 ? firstIssue(cultura) : undefined;
+  return bundledIssues(cultura).find(row => row.number === number);
 }
 export async function saveRevista(row: Revista,cultura=false) {
   const {url,token}=credentials();
