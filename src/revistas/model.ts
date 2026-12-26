@@ -1,3 +1,5 @@
+import { weeklyIssues } from "./seed";
+
 export interface Revista {
   number: number;
   from: string;
@@ -52,8 +54,10 @@ export function parseMagazine(raw: unknown, cultura=false): Revista {
   const pdfUrl = magazineMediaUrl(r.pdfUrl,"pdf");
   if (!pdfUrl) throw new Error("Indique o endereço HTTPS do PDF na Biblioteca Multimédia do PÁGINA UM (Amazon S3).");
   const cover = typeof r.coverUrl === "string" ? r.coverUrl.trim() : "";
-  if (cover && !magazineMediaUrl(cover,"image") && !validCoverData(cover) &&
-      !(number === 1 && cover === (cultura ? "/revistas/cultura-001.webp" : "/revistas/capa-001.webp")))
+  const bundledCover = cultura
+    ? number === 1 && cover === "/revistas/cultura-001.webp"
+    : weeklyIssues.some(issue => issue.number === number && issue.coverUrl === cover);
+  if (cover && !bundledCover && !magazineMediaUrl(cover,"image") && !validCoverData(cover))
     throw new Error("Capa inválida. Utilize uma imagem do alojamento do jornal ou carregue um JPEG/PNG/WebP.");
   const headline = typeof r.headline === "string" ? r.headline.trim() : "";
   const description = typeof r.description === "string" ? r.description.trim() : "";
