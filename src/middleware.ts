@@ -11,7 +11,7 @@ import {
 
 export async function middleware(request: NextRequest) {
   const editorialPath = request.nextUrl.pathname;
-  if (editorialPath === "/admin/video" || editorialPath.startsWith("/admin/video/") || editorialPath === "/admin/datapolis" || editorialPath.startsWith("/admin/datapolis/") || editorialPath === "/admin/exportacao-editorial" || editorialPath.startsWith("/admin/exportacao-editorial/") || editorialPath === "/admin/revistas" || editorialPath.startsWith("/admin/revistas/")) {
+  if (editorialPath === "/admin-memoria" || editorialPath.startsWith("/admin-memoria/") || editorialPath === "/admin/video" || editorialPath.startsWith("/admin/video/") || editorialPath === "/admin/datapolis" || editorialPath.startsWith("/admin/datapolis/") || editorialPath === "/admin/exportacao-editorial" || editorialPath.startsWith("/admin/exportacao-editorial/") || editorialPath === "/admin/revistas" || editorialPath.startsWith("/admin/revistas/")) {
     const auth = editorialExportAuth(request.headers);
     if (auth !== "ok") return editorialExportDenied(auth);
     const response = NextResponse.next();
@@ -128,5 +128,5 @@ export async function middleware(request: NextRequest) {
 
 // Configure the middleware to only run on /admin routes
 export const config = {
-  matcher: ["/admin/:path*", "/admin-cultura/:path*", "/audiencias/:path*"],
+  matcher: ["/admin-memoria/:path*", "/admin/:path*", "/admin-cultura/:path*", "/audiencias/:path*"],
 };
