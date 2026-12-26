@@ -23,6 +23,10 @@ export function Front({cards, preview = false}: {cards:Card[];preview?:boolean})
       <h1 className="font-instrument text-7xl md:text-9xl">Memória</h1>
       <p className="pb-1 font-serif text-lg italic">Uma selecção do PÁGINA UM</p>
     </div>
+    {!preview&&<nav className="flex flex-wrap gap-3 pb-3 text-sm font-bold">
+      <a href="#dossiers" className="px-4 py-3 bg-stone-900 text-white">Dossiers temáticos ↓</a>
+      <a href="#indice-memoria" className="px-4 py-3 border border-stone-900">Pesquisar no arquivo ↓</a>
+    </nav>}
     {!!topics.length && <nav aria-label="Dossiers" className="flex flex-wrap gap-2 py-4">
       {["",...topics].map(t=><button key={t} aria-pressed={t===active} onClick={()=>setFilter(t)}
         className={"break-words max-w-full border px-3 py-2 text-sm "+(active===t?"bg-stone-900 text-white":"bg-white")}>{t||"Todos"}</button>)}

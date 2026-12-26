@@ -1,5 +1,27 @@
 [
  {
+  "path": "/2026/12/26/nova-derrota-de-luis-neves-em-tribunal-psp-vai-ter-de-mostrar-documentos-sobre-utilizacao-de-bens-apreendidos",
+  "title": "Nova derrota de Luís Neves em tribunal: PSP vai ter de mostrar documentos sobre utilização de bens apreendidos",
+  "tags": [
+   "bens",
+   "tribunais"
+  ]
+ },
+ {
+  "path": "/2026/12/23/metro-de-lisboa-destina-mais-de-um-milhao-de-euros-a-obras-de-arte",
+  "title": "Metro de Lisboa destina mais de um milhão de euros a obras de arte e contrata artistas com ligações ao curador",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2026/12/22/matrioska-informatica-as-22-empresas-de-dois-socios-e-os-seus-negocios",
+  "title": "‘Matrioska informática’: as 22 empresas de dois sócios e os seus negócios milionários com as universidades de Coimbra",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
   "path": "/2026/12/17/viagem-ao-arctico-silencio-do-secretario-de-estado-da-agricultura-vai-ser-quebrado-pelo-tribunal",
   "title": "Viagem ao Árctico: silêncio do secretário de Estado da Agricultura vai ser quebrado pelo tribunal",
   "tags": [
@@ -7,10 +29,24 @@
   ]
  },
  {
+  "path": "/2026/12/16/antes-da-tragedia-da-gloria-avisos-dos-inspectores-caiam-em-saco-roto",
+  "title": "Antes da tragédia da Glória, avisos dos inspectores caiam em saco roto",
+  "tags": [
+   "gloria"
+  ]
+ },
+ {
   "path": "/2026/12/15/juiza-acumula-expedientes-dilatorios-em-processo-urgente-sobre-transparencia-das-contas-dos-partidos",
   "title": "Juíza acumula expedientes dilatórios em processo urgente sobre transparência das contas dos partidos",
   "tags": [
    "tribunais"
+  ]
+ },
+ {
+  "path": "/2026/12/12/ministerio-publico-investiga-incompatibilidades-da-presidente-e-do-vice-presidente-da-erc",
+  "title": "Ministério Público investiga incompatibilidades da presidente e do vice-presidente da ERC que podem conduzir à sua destituição",
+  "tags": [
+   "erc"
   ]
  },
  {
@@ -24,35 +60,72 @@
   "path": "/2026/12/10/tribunal-condena-policia-judiciaria-a-mostrar-documentos-sobre-bens-apreendidos",
   "title": "Tribunal condena Polícia Judiciária a mostrar documentos sobre bens apreendidos e rejeita argumento do inquérito parlamentar a Luís Neves",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "bens"
   ]
  },
  {
   "path": "/2026/12/03/terceira-vitoria-da-transparencia-contra-o-obscurantismo-gnr",
   "title": "Terceira vitória da transparência contra o obscurantismo: GNR vai ter de mostrar documentos sobre bens apreendidos",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "bens"
+  ]
+ },
+ {
+  "path": "/2026/12/02/seguranca-privada-na-camara-de-lisboa-seis-anos-de-calvario-judicial-culminam-em-mais-118-milhoes-em-ajustes-directos",
+  "title": "Segurança privada na Câmara de Lisboa: seis anos de calvário judicial culminam em mais 11,8 milhões em ajustes directos",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2026/11/28/em-20-anos-de-erc-so-o-conselho-regulador-de-helena-sousa-defendeu",
+  "title": "Em 20 anos de ERC, só o Conselho Regulador de Helena Sousa defendeu que jornalistas paguem para trabalhar",
+  "tags": [
+   "erc"
   ]
  },
  {
   "path": "/2026/11/25/segunda-sentenca-favoravel-sobre-bens-apreendidos-entidade-gestora-dos-veiculos-do-estado-vai-ter-de-mostrar-documentos",
   "title": "Segunda sentença favorável sobre bens apreendidos: Entidade gestora dos veículos do Estado vai ter de mostrar documentos",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "bens"
+  ]
+ },
+ {
+  "path": "/2026/11/23/gouveia-e-melo-tribunal-da-relacao-afunda-derradeira-tentativa-de-condenar-o-pagina-um",
+  "title": "Gouveia e Melo: Tribunal da Relação afunda (derradeira) tentativa de condenar o PÁGINA UM por investigação sobre vacinação (indevida) de médicos",
+  "tags": [
+   "tribunal",
+   "vacina",
+   "covid"
   ]
  },
  {
   "path": "/2026/11/17/quase-uma-decada-depois-e-dois-milhoes-gastos-a-justica-continua-sem-a-plataforma",
   "title": "Quase uma década depois e dois milhões gastos, a Justiça continua sem a plataforma exigida por lei para gerir bens apreendidos",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "bens"
   ]
  },
  {
   "path": "/2026/11/16/tribunal-da-razao-ao-pagina-um-na-primeira-decisao-de-nove-processos",
   "title": "Tribunal dá razão ao PÁGINA UM na primeira decisão de nove processos sobre acesso à gestão de bens apreendidos",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "bens"
+  ]
+ },
+ {
+  "path": "/2026/11/13/camara-de-oeiras-sustenta-a-empresa-da-filha-de-isaltino-morais",
+  "title": "Câmara de Oeiras sustenta a empresa da filha de Isaltino Morais e dá-lhe nova avença por mais dois anos",
+  "tags": [
+   "municipios",
+   "contratos"
   ]
  },
  {
@@ -66,7 +139,8 @@
   "path": "/2026/11/01/tribunal-administrativo-condena-erc-a-abrir-sete-anos-de-actas-guardadas-a-sete-chaves",
   "title": "Tribunal Administrativo condena ERC a abrir sete anos de actas ‘guardadas a sete chaves’",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "erc"
   ]
  },
  {
@@ -80,35 +154,69 @@
   "path": "/2026/10/28/dez-entidades-nao-revelam-a-gestao-dos-bens-apreendidos-pagina-um-ja-levou-nove-a-tribunal",
   "title": "Dez entidades não revelam a gestão dos bens apreendidos. PÁGINA UM já levou nove a tribunal",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "bens"
+  ]
+ },
+ {
+  "path": "/2026/10/27/ajuste-directo-de-meio-milhao-de-euros-ocultado-durante-seis-anos",
+  "title": "Ajuste directo de meio milhão de euros ocultado durante seis anos",
+  "tags": [
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2026/10/26/vendas-enganosas-nas-escolas-tres-entidades-publicas-remetem-caso-para-o-ministerio-publico",
+  "title": "Vendas enganosas nas escolas: três entidades públicas remetem caso para o Ministério Público",
+  "tags": [
+   "escolas"
+  ]
+ },
+ {
+  "path": "/2026/10/23/mais-de-oito-em-cada-dez-entidades-de-media-ainda-escondem-se-recebem-publicidade-do-estado",
+  "title": "Mais de oito em cada dez entidades de media ainda escondem se recebem publicidade do Estado",
+  "tags": [
+   "media"
   ]
  },
  {
   "path": "/2026/10/19/policia-judiciaria-vai-ter-de-justificar-em-tribunal-recusa-de-acesso-a-distribuicao-de-bens-apreendidos",
   "title": "Polícia Judiciária vai ter de justificar em tribunal recusa de acesso à distribuição de bens apreendidos",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "bens"
   ]
  },
  {
   "path": "/2026/10/12/nao-ha-duas-sem-quatro-policia-maritima-e-igfej-tambem-nao-querem-mostrar-bens-apreendidos",
   "title": "Não há duas sem quatro: Polícia Marítima e IGFEJ também não querem mostrar bens apreendidos",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "bens"
   ]
  },
  {
   "path": "/2026/10/09/sem-alarido-em-setembro-de-2021-houve-logo-12-adolescentes-internados-com-efeitos-adversos-das-vacinas-covid",
   "title": "Sem alarido, em Setembro de 2021 houve logo 11 adolescentes internados com efeitos adversos das vacinas covid",
   "tags": [
-   "covid"
+   "covid",
+   "corpus"
+  ]
+ },
+ {
+  "path": "/2026/10/08/casal-criou-duas-empresas-de-1-euro-e-ja-ganhou-33-milhoes-em-contratos-publicos",
+  "title": "Casal criou duas empresas de 1 euro e já ganhou 3,3 milhões em contratos públicos",
+  "tags": [
+   "contratos"
   ]
  },
  {
   "path": "/2026/10/06/bens-apreendidos-ministerio-da-justica-nega-possuir-relatorios-exigidos-por-lei-de-2011",
   "title": "Bens apreendidos: Ministério da Justiça nega possuir relatórios exigidos por lei de 2011",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "bens"
   ]
  },
  {
@@ -116,7 +224,23 @@
   "title": "Ana Paula Martins deu ordens para impedir (a todo o custo) acesso aos contratos e comunicações sobre as vacinas covid-19",
   "tags": [
    "covid",
-   "tribunais"
+   "tribunais",
+   "contratos",
+   "ocultos"
+  ]
+ },
+ {
+  "path": "/2026/09/30/gnr-diz-nao-ter-base-de-dados-sobre-uso-de-bens-apreendidos",
+  "title": "GNR diz não ter base de dados sobre uso de bens apreendidos",
+  "tags": [
+   "bens"
+  ]
+ },
+ {
+  "path": "/2026/09/29/calvario",
+  "title": "Calvário",
+  "tags": [
+   "tribunal"
   ]
  },
  {
@@ -127,11 +251,28 @@
   ]
  },
  {
+  "path": "/2026/09/24/governo-classifica-como-secretos-os-contratos-de-75-milhoes-de-euros-de-apoio-espacial-a-ucrania",
+  "title": "Governo classifica como secretos os contratos de 75 milhões de euros de apoio espacial à Ucrânia",
+  "tags": [
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2026/09/23/autarquia-socialista-de-leiria-aproveita-kristin-para-fatiar-contratos-e-lanca-cinco-concursos-suspeitos",
+  "title": "Autarquia socialista de Leiria aproveita Kristin para ‘fatiar’ contratos e lança cinco concursos suspeitos",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
   "path": "/2026/09/22/erc-vs-rtp-dois-anos-de-batalha-judicial-sobre-a-entrevista-de-jose-rodrigues-dos-santos-a-marta-temido-ja-chegou-ao-supremo",
   "title": "ERC vs. RTP: dois anos de batalha judicial sobre a entrevista de José Rodrigues dos Santos a Marta Temido já chegou ao Supremo",
   "tags": [
    "tribunais",
-   "cada"
+   "cada",
+   "erc"
   ]
  },
  {
@@ -154,35 +295,72 @@
   "title": "Vacinas covid-19: Tribunal ordena que Ministério da Saúde mostre contratos e correspondência com as farmacêuticas",
   "tags": [
    "covid",
-   "tribunais"
+   "tribunais",
+   "contratos",
+   "ocultos"
   ]
  },
  {
   "path": "/2026/09/12/ideacao-suicida-jovens-disparou",
   "title": "O trágico lado do ‘vai ficar tudo bem’: internamentos de menores por ideação suicida dispararam a partir de 2021",
   "tags": [
-   "covid"
+   "covid",
+   "corpus"
   ]
  },
  {
   "path": "/2026/09/09/pj-ca-gestor-do-portal-base-admite-ao-tribunal-que-esconde-contratos-sem-saber-se-sao-segredo-de-estado",
   "title": "PJ & Ca.: Gestor do Portal Base admite ao Tribunal que esconde contratos sem saber se são segredo de Estado",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2026/08/31/burla-nas-escolas-disseram-para-nao-usarmos-a-palavra-contrato-nas-reunioes-com-os-pais",
+  "title": "‘Burla’ nas escolas: ‘disseram para não usarmos a palavra contrato nas reuniões com os pais’",
+  "tags": [
+   "escolas"
+  ]
+ },
+ {
+  "path": "/2026/08/30/raio-x-as-vacinas-em-portugal",
+  "title": "Raio-X às vacinas em Portugal: as doenças que desapareceram, as que regressaram e as que mudaram de idade",
+  "tags": [
+   "corpus"
   ]
  },
  {
   "path": "/2026/08/27/erc-diz-em-tribunal-que-jornalistas-nao-tem-interesse-qualificado-para-consultar-as-suas-actas",
   "title": "ERC diz em tribunal que jornalistas não têm “interesse qualificado” para consultar as suas actas sobre remunerações e sinecuras",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "erc"
+  ]
+ },
+ {
+  "path": "/2026/08/25/associacao-ligada-a-vendas-enganosas-em-escolas-publicas-sem-rasto-nos-registos-oficiais",
+  "title": "‘Associação’ ligada a vendas ‘enganosas’ em escolas públicas sem rasto nos registos oficiais",
+  "tags": [
+   "escolas"
+  ]
+ },
+ {
+  "path": "/2026/08/23/camara-socialista-entregava-ajustes-directos-a-camaradas",
+  "title": "Fornos de Algodres: câmara socialista entregava ajustes directos a ‘camaradas’ da Assembleia Municipal",
+  "tags": [
+   "municipios",
+   "contratos"
   ]
  },
  {
   "path": "/2026/08/21/gestor-do-portal-base-vai-ter-de-explicar-em-tribunal-por-que-esconde-contratos-da-pj-governo-e-parlamento",
   "title": "Gestor do Portal Base vai ter de explicar em tribunal por que esconde contratos da PJ, Governo e Parlamento",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "ocultos",
+   "contratos"
   ]
  },
  {
@@ -200,10 +378,25 @@
   ]
  },
  {
+  "path": "/2026/08/18/tetano-despareceu-do-mapa-sanitario-sem-mortes-desde-2013-e-sem-internamentos-desde-2022",
+  "title": "Tétano despareceu do ‘mapa sanitário’: sem mortes desde 2013 e sem internamentos desde 2022",
+  "tags": [
+   "corpus"
+  ]
+ },
+ {
   "path": "/2026/08/18/dirigentes-da-erc-decidem-gastar-dinheiro-publico-em-recurso-para-continuar-a-esconder-abuso-de-viaturas",
   "title": "Dirigentes da ERC decidem gastar dinheiro público em recurso para continuar a esconder (ab)uso de viaturas",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "erc"
+  ]
+ },
+ {
+  "path": "/2026/08/16/reinternamentos-cardiacos-apos-miocardite-subiram-62-entre-jovens-internados-em-2021",
+  "title": "Reinternamentos cardíacos após miocardite subiram 62% entre jovens internados em 2021",
+  "tags": [
+   "corpus"
   ]
  },
  {
@@ -214,17 +407,120 @@
   ]
  },
  {
+  "path": "/2026/08/05/governo-e-assembleia-da-republica-estao-entre-as-16-entidades-publicas-com-contratos-secretos-nos-ultimos-dois-anos",
+  "title": "Governo e Assembleia da República estão entre as 16 entidades públicas com ‘contratos secretos’ nos últimos dois anos",
+  "tags": [
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2026/08/04/helena-sousa-acumulou-presidencia-da-erc-com-gerencia-de-ourivesaria-e-solar-turistico",
+  "title": "Incompatibilidades: Helena Sousa acumulou presidência da ERC com gerência de ourivesaria e solar turístico com piscina",
+  "tags": [
+   "erc"
+  ]
+ },
+ {
+  "path": "/2026/08/01/antes-das-trincheiras-ha-sofrimento-73-menores-entre-o-corpo-recusado-e-a-vontade-de-morrer",
+  "title": "Antes das trincheiras, há sofrimento: 73 menores entre o corpo recusado e a vontade de morrer",
+  "tags": [
+   "corpus"
+  ]
+ },
+ {
+  "path": "/2026/07/29/protegida-de-montenegro-na-erc-rita-rola-recebe-avenca-mensal-de-seis-mil-euros-por-uma-deslocacao-semanal",
+  "title": "‘Protegida de Montenegro’ na ERC: Rita Rola recebe ‘avença’ mensal de 6.166 euros por uma deslocação semanal (de avião) a Lisboa",
+  "tags": [
+   "erc"
+  ]
+ },
+ {
+  "path": "/2026/07/27/ajuste-directo-de-47-milhoes-obra-empresa-mercearia-do-bairro-alto",
+  "title": "Ajuste directo de 4,7 milhões: obra em centro escolar no Montijo entregue a empresa unipessoal com sede em mercearia do Bairro Alto",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2026/07/24/de-14-para-135-por-ano-disparam-novos-utentes-com-diagnostico-de-transexualismo-no-sns",
+  "title": "De 14 para 135 por ano: disparam novos utentes com diagnóstico de transexualismo no SNS",
+  "tags": [
+   "corpus"
+  ]
+ },
+ {
+  "path": "/2026/07/24/antigo-fotografo-de-cavaco-e-medina-vence-contrato-de-quase-900-mil-euros-na-assembleia-da-republica",
+  "title": "Antigo fotógrafo de Cavaco e Medina vence contrato de quase 900 mil euros na Assembleia da República",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2026/07/21/microempresa-de-cunhado-de-antonio-guterres-acumula-13-anos-de-ajustes-directos",
+  "title": "Microempresa de cunhado de António Guterres acumula 13 anos de ajustes directos para programas informáticos da Educação",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
   "path": "/2026/07/20/tribunal-arrasa-erc-e-obriga-a-mostrar-detalhes-sobre-uso-de-veiculos",
   "title": "Tribunal arrasa ERC e obriga a mostrar mordomias dos cinco membros do Conselho Regulador",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "erc"
   ]
  },
  {
   "path": "/2026/07/19/corpus-quatro-anos-de-luta-pela-transparencia-na-saude-agora-numa-pagina-da-internet",
   "title": "CORPUS: quatro anos de luta pela transparência na saúde (agora) numa página da Internet",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "corpus"
+  ]
+ },
+ {
+  "path": "/2026/07/18/a-nova-plataforma-corpus-tem-dados-que-o-estado-nao-gosta-de-mostrar",
+  "title": "‘A nova plataforma CORPUS tem dados que o Estado não gosta de mostrar’",
+  "tags": [
+   "corpus"
+  ]
+ },
+ {
+  "path": "/2026/07/15/taxa-de-interrupcao-da-gravidez-atinge-maximo-historico-em-2024-apos-subida-de-quase-30-desde-2021",
+  "title": "Taxa de interrupção da gravidez atinge máximo histórico em 2024 após subida de quase 30% desde 2021",
+  "tags": [
+   "corpus"
+  ]
+ },
+ {
+  "path": "/2026/07/13/burla-nas-escolas-erc-abre-processo-contra-o-pagina-um-por-fazer-jornalismo-de-investigacao-em-caso-sob-suspeita-no-diap",
+  "title": "Burla nas escolas: ERC abre processo contra o PÁGINA UM por fazer jornalismo de investigação em caso sob suspeita no DIAP",
+  "tags": [
+   "escolas",
+   "erc"
+  ]
+ },
+ {
+  "path": "/2026/07/12/nasceu-o-corpus-esta-aberta-a-caixa-negra-dos-hospitais-publicos-portugueses",
+  "title": "Nasceu o CORPUS: está aberta a caixa-negra dos hospitais públicos portugueses",
+  "tags": [
+   "corpus"
+  ]
+ },
+ {
+  "path": "/2026/07/09/empresa-investigada-por-vendas-agressivas-em-escolas-recebe-fundos-publicos-para-instalar-ia-e-chatbots",
+  "title": "Empresa investigada por vendas agressivas em escolas recebe fundos públicos para instalar IA e ‘chatbots’",
+  "tags": [
+   "escolas"
+  ]
+ },
+ {
+  "path": "/2026/07/04/dos-0-aos-109-anos",
+  "title": "Dos 0 aos 109 anos: a biografia epidemiológica dos portugueses nos hospitais públicos",
+  "tags": [
+   "corpus"
   ]
  },
  {
@@ -235,6 +531,13 @@
   ]
  },
  {
+  "path": "/2026/06/30/pagina-um-mostra-o-que-se-passou-nos-hospitais-na-pior-onda-de-calor-deste-seculo",
+  "title": "PÁGINA UM mostra o que se passou nos hospitais na pior onda de calor deste século",
+  "tags": [
+   "corpus"
+  ]
+ },
+ {
   "path": "/2026/06/29/em-tribunal-ecfp-ja-se-agarra-a-tudo-para-evitar-que-seja-julgada-a-ocultacao-dos-doadores",
   "title": "Em tribunal, Entidade das Contas e Financiamentos Políticos já se ‘agarra a tudo’ para evitar que seja julgada a ocultação dos doadores",
   "tags": [
@@ -242,10 +545,64 @@
   ]
  },
  {
+  "path": "/2026/06/24/924-quedas-de-doentes-acamados-nos-hospitais-do-sns-em-apenas-cinco-anos",
+  "title": "Registos oficiais mostram 924 quedas de doentes acamados nos hospitais do SNS em apenas cinco anos",
+  "tags": [
+   "corpus"
+  ]
+ },
+ {
+  "path": "/2026/06/18/liberdade-vs-gustavo-carona-ou-como-hoje-vi-medicos-verticais",
+  "title": "Liberdade vs. Gustavo Carona, ou como hoje vi médicos verticais",
+  "tags": [
+   "tribunal"
+  ]
+ },
+ {
+  "path": "/2026/06/15/vice-presidente-da-erc-acumula-docencia-em-tres-universidades-usando-viatura-e-motorista-pagos-pelo-regulador",
+  "title": "Vice-presidente da ERC acumula docência em três universidades usando viatura e motorista pagos pelo regulador",
+  "tags": [
+   "erc"
+  ]
+ },
+ {
   "path": "/2026/06/14/covid-19-nos-hospitais-internamentos-e-obitos",
   "title": "Pandemia desvendada: 4.518 pessoas morreram com covid-19 que ‘apanharam’ nos hospitais",
   "tags": [
+   "covid",
+   "corpus"
+  ]
+ },
+ {
+  "path": "/2026/06/06/filipe-froes-no-tribunal-4-horas-e-meia-de-um-depoimento-esclarecedor",
+  "title": "Filipe Froes no tribunal: 4 horas e meia de um depoimento ‘esclarecedor’",
+  "tags": [
+   "tribunal",
+   "vacina",
    "covid"
+  ]
+ },
+ {
+  "path": "/2026/06/03/amor-odio-vodafone-ganha-contrato-milionario-do-fisco-dois-dias-antes-de-lhe-meter-uma-accao-litigiosa-no-tribunal",
+  "title": "Amor & Ódio: Vodafone ganha contrato milionário do Fisco dois dias antes de lhe meter uma acção litigiosa no tribunal",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2026/05/30/19-milhoes-em-cinco-anos-contratos-de-mao-beijada",
+  "title": "19 milhões em cinco anos: contratos de ‘mão beijada’ a advogados dão rendas de favor a políticos e amigos",
+  "tags": [
+   "advogados",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2026/05/27/ajustes-directos-na-base-confianca-55-milhoes",
+  "title": "Ajustes directos de advogados com base na confiança (e amizade) superam os 55 milhões de euros em apenas cinco anos",
+  "tags": [
+   "advogados",
+   "contratos"
   ]
  },
  {
@@ -256,10 +613,26 @@
   ]
  },
  {
+  "path": "/2026/05/24/burla-nas-escolas-direccao-geral-da-educacao-autorizou-empresa-privada",
+  "title": "Burla nas escolas: Direcção-Geral da Educação autorizou empresa privada a ‘sacar’ dados de alunos a partir de 2011",
+  "tags": [
+   "escolas"
+  ]
+ },
+ {
   "path": "/2026/05/21/gouveia-e-melo-em-tribunal-oica-como-funcionava-a-task-force-e-o-que-disse-sobre-a-vacinacao-de-medicos-nao-prioritarios",
   "title": "Gouveia e Melo em tribunal: oiça como funcionava a task force e o que disse sobre a vacinação de médicos não-prioritários",
   "tags": [
-   "covid"
+   "covid",
+   "vacina",
+   "tribunal"
+  ]
+ },
+ {
+  "path": "/2026/05/19/diap-de-lisboa-confirma-abertura-de-inquerito-a-empresa-que-vendia-cursos-em-escolas-publicas",
+  "title": "DIAP de Lisboa confirma abertura de inquérito à empresa que vendia cursos em escolas públicas",
+  "tags": [
+   "escolas"
   ]
  },
  {
@@ -270,10 +643,107 @@
   ]
  },
  {
+  "path": "/2026/05/15/burlas-nas-escolas-no-ministerio-publico",
+  "title": "Burla nas escolas no Ministério Público: há ‘factos penalmente relevantes’, diz Direcção-Geral do Consumidor",
+  "tags": [
+   "escolas"
+  ]
+ },
+ {
+  "path": "/2026/05/14/burlas-nas-escolas-decadas-de-impunidade",
+  "title": "Burla nas escolas: décadas de impunidade e um silêncio cúmplice",
+  "tags": [
+   "escolas"
+  ]
+ },
+ {
+  "path": "/2026/05/13/alerta-do-ministerio-da-educacao-em-saco-roto",
+  "title": "Alerta do Ministério da Educação em saco roto: Advance Station mudou estratégia e continua a ‘atacar’ pais para vender cursos",
+  "tags": [
+   "escolas"
+  ]
+ },
+ {
+  "path": "/2026/05/12/escolas-foram-isco-para-burla",
+  "title": "‘Escolas foram isco para burla’, diz presidente da associação de directores escolares",
+  "tags": [
+   "escolas"
+  ]
+ },
+ {
+  "path": "/2026/05/11/sem-concurso-faculdade-de-medicina-da-nova-paga-240-euros-por-hora-a-sociedade-plmj",
+  "title": "Sem concurso, Faculdade de Medicina da NOVA paga 240 euros por hora à sociedade PLMJ",
+  "tags": [
+   "advogados",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2026/05/11/burla-nas-escolas-deco-denunciou-caso-a-inspeccao-geral-da-educacao-em-marco",
+  "title": "Burla nas escolas: DECO denunciou caso à Inspecção-Geral da Educação em Março",
+  "tags": [
+   "escolas"
+  ]
+ },
+ {
+  "path": "/2026/05/10/pagina-um-revela-sentenca-que-derrotou-gouveia-e-melo-miguel-guimaraes-ordem-dos-medicos-filipe-froes-e-luis-varandas",
+  "title": "PÁGINA UM revela sentença que derrotou Gouveia e Melo, Miguel Guimarães, Ordem dos Médicos, Filipe Froes e Luís Varandas",
+  "tags": [
+   "tribunal",
+   "vacina",
+   "covid"
+  ]
+ },
+ {
+  "path": "/2026/05/07/burla-nas-escolas-ministerio-da-educacao-deixou-associacao-com-redea-solta",
+  "title": "Burla nas escolas: Ministério da Educação deixou ‘associação de fachada’ com rédea solta nos últimos 12 anos",
+  "tags": [
+   "escolas"
+  ]
+ },
+ {
+  "path": "/2026/05/06/recurso-gouveia-e-melo-quer-ver-relacao-condenar-o-pagina-um",
+  "title": "Recurso: após sentença demolidora para a sua liderança na task force, Gouveia e Melo quer ver Relação condenar o PÁGINA UM",
+  "tags": [
+   "tribunal",
+   "vacina",
+   "covid"
+  ]
+ },
+ {
+  "path": "/2026/05/04/sociedade-do-putativo-futuro-presidente-do-tribunal-constitucional-ja-sacou-16-milhoes",
+  "title": "Sociedade do (putativo) futuro presidente do Tribunal Constitucional já sacou este ano 1,6 milhões de euros em contratos com o Estado",
+  "tags": [
+   "advogados",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2026/04/29/venda-agressiva-de-cursos-ministerio-da-educacao-ordena-suspensao",
+  "title": "Venda ‘agressiva’ de cursos: Ministério da Educação ordena suspensão de projectos pseudo-pedagógicos",
+  "tags": [
+   "escolas"
+  ]
+ },
+ {
   "path": "/2026/04/29/pagina-um-mete-ecfp-no-banco-dos-reus",
   "title": "PÁGINA UM mete Entidade das Contas e Financiamentos Políticos no ‘banco dos réus’ por esconder identidade dos donativos",
   "tags": [
    "tribunais"
+  ]
+ },
+ {
+  "path": "/2026/04/25/tive-sorte-porque-nao-dei-logo-o-iban",
+  "title": "Burla nas escolas: ‘Tive sorte porque não dei logo o IBAN’",
+  "tags": [
+   "escolas"
+  ]
+ },
+ {
+  "path": "/2026/04/24/associacao-sem-fins-lucrativos-e-fachada-para-vendas-agressivas",
+  "title": "Ministério da Educação sem controlo: associação sem fins lucrativos é fachada para vendas agressivas através de projectos educativos",
+  "tags": [
+   "escolas"
   ]
  },
  {
@@ -291,9 +761,32 @@
   ]
  },
  {
+  "path": "/2026/04/03/spinumviva-contratos-publicos-de-empresas-ligadas-a-lista-de-clientes-de-montenegro-disparam-apos-ida-para-sao-bento",
+  "title": "Spinumviva: contratos públicos de grupo empresarial ligado à empresa familiar de Montenegro disparam após ida para São Bento",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2026/03/28/contrato-milionario-jornal-publico-recebeu-688-mil-euros-para-prestar-servicos-a-associacao-de-promocao-de-vinhos",
+  "title": "Contrato milionário: Jornal Público recebeu 688 mil euros para prestar serviços a associação de promoção de vinhos",
+  "tags": [
+   "media"
+  ]
+ },
+ {
   "path": "/2026/03/27/vacinas-contra-a-covid-19-sao-ja-1221-dias-a-esconder-a-verdade",
   "title": "Vacinas contra a covid-19: são já 1221 dias a esconder a verdade",
   "tags": [
+   "covid"
+  ]
+ },
+ {
+  "path": "/2026/03/10/director-do-pagina-um-absolvido",
+  "title": "Director do PÁGINA UM absolvido em sentença que lança críticas aos comportamentos de Gouveia e Melo, Miguel Guimarães e Filipe Froes",
+  "tags": [
+   "tribunal",
+   "vacina",
    "covid"
   ]
  },
@@ -317,14 +810,33 @@
   "path": "/2026/02/12/igas-em-apuros-no-tribunal-relatorio-sobre-vacinas-covid-19-para-medicos-com-estranhos-lapsos",
   "title": "IGAS em apuros no tribunal: relatório sobre vacinas covid-19 para médicos com estranhos ‘lapsos’",
   "tags": [
+   "covid",
+   "tribunal",
+   "vacina"
+  ]
+ },
+ {
+  "path": "/2026/01/30/apanhado-em-falso-em-plena-audiencia-gouveia-e-melo-confrontado-com-e-mails",
+  "title": "Apanhado em ‘falso’ em plena audiência: Gouveia e Melo confrontado com e-mails que provam combinação com Ordem dos Médicos",
+  "tags": [
+   "tribunal",
+   "vacina",
    "covid"
+  ]
+ },
+ {
+  "path": "/2026/01/20/assessoria-de-comunicacao-lpm-ganha-o-seu-maior-contrato-publico-de-sempre-gracas-ao-turismo-de-portugal",
+  "title": "Assessoria de comunicação: LPM ganha o seu maior contrato público de sempre graças ao Turismo de Portugal",
+  "tags": [
+   "contratos"
   ]
  },
  {
   "path": "/2026/01/13/pgr-oculta-estado-de-inquerito-que-envolve-gouveia-e-melo",
   "title": "PGR oculta estado de inquérito que envolve Gouveia e Melo na vacinação irregular de médicos",
   "tags": [
-   "covid"
+   "covid",
+   "vacina"
   ]
  },
  {
@@ -346,14 +858,87 @@
   "title": "Contratos de vacinas covid-19: Tribunal Administrativo já gastou três anos (completos) em processo urgente sem nada decidir",
   "tags": [
    "covid",
+   "tribunais",
+   "contratos",
+   "ocultos"
+  ]
+ },
+ {
+  "path": "/2025/12/23/50-mil-euros-global-noticias-multada-por-publicidade-encapotada-ao-tabaco",
+  "title": "50 mil euros: Global Notícias multada por publicidade encapotada ao tabaco",
+  "tags": [
+   "media"
+  ]
+ },
+ {
+  "path": "/2025/12/03/sociedade-de-advogados-de-ex-ministro-do-psd-esta-a-ter-anos-de-ouro",
+  "title": "Sociedade de advogados de ex-ministro do PSD está a ter ‘anos de ouro’ em contratos públicos na era Montenegro",
+  "tags": [
+   "advogados",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/11/26/gouveia-e-melo-estara-esta-quinta-feira-no-banco-das-testemunhas-em-vez-de-no-banco-dos-reus",
+  "title": "Gouveia e Melo estará esta quinta-feira no ‘banco das testemunhas’ em vez de no ‘banco dos réus’",
+  "tags": [
+   "tribunal",
+   "vacina",
+   "covid"
+  ]
+ },
+ {
+  "path": "/2025/11/18/38-486-636-registos-de-internamentos-hospitalares",
+  "title": "38.486.636 registos de internamentos hospitalares: o PÁGINA UM tem finalmente a base de dados que três Governos quiseram esconder",
+  "tags": [
+   "corpus",
    "tribunais"
+  ]
+ },
+ {
+  "path": "/2025/11/14/gouveia-e-melo-junta-se-a-ordem-dos-medicos-para-tentar-condenacao-do-pagina-um",
+  "title": "Gouveia e Melo ‘junta-se’ à Ordem dos Médicos e a deputado do PSD para tentar condenação de director do PÁGINA UM",
+  "tags": [
+   "tribunal",
+   "vacina",
+   "covid"
+  ]
+ },
+ {
+  "path": "/2025/11/14/futuros-magistrados-cej-borrifou-se-ordem-dos-psicologos-andou-a-jogar-as-sortes",
+  "title": "Futuros magistrados: CEJ borrifou-se para o código dos contratos públicos e Ordem dos Psicólogos andou a ‘jogar às sortes’",
+  "tags": [
+   "contratos"
   ]
  },
  {
   "path": "/2025/11/06/70-euros-de-multa-diaria-dirigentes-do-ministerio-da-saude",
   "title": "70 euros de multa diária: dirigentes do Ministério da Saúde condenados a pagar (do seu bolso) por desrespeitarem sentença do tribunal",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "corpus"
+  ]
+ },
+ {
+  "path": "/2025/10/23/ministerio-publico-arquiva-processo-instaurado-por-ministra-da-saude-contra-o-pagina-um",
+  "title": "Ministério Público arquiva processo instaurado por ministra da Saúde contra o PÁGINA UM",
+  "tags": [
+   "tribunal"
+  ]
+ },
+ {
+  "path": "/2025/10/23/e-verdade-que-o-poligrafo-sabe-fazer-verificacao-cientifica-falso",
+  "title": "É verdade que o Polígrafo sabe fazer verificação científica? Falso",
+  "tags": [
+   "poligrafo"
+  ]
+ },
+ {
+  "path": "/2025/10/06/low-cost-no-contrato-dos-electricos-carris-nem-sequer-quis-saber-se-os-tecnicos-da-mntc-tinham-qualificacoes",
+  "title": "‘Low cost’ no contrato dos eléctricos: Carris nem sequer quis saber se os técnicos da MNTC tinham qualificações",
+  "tags": [
+   "gloria",
+   "contratos"
   ]
  },
  {
@@ -361,6 +946,240 @@
   "title": "Direito à informação: Juiz em início de carreira quis fazer ‘jeitinho’ ao Conselho Superior da Magistratura, mas três desembargadoras não deixaram",
   "tags": [
    "tribunais"
+  ]
+ },
+ {
+  "path": "/2025/09/27/elevador-da-gloria-o-que-se-sabe-o-que-eles-escondem-e-o-que-voce-precisa-ja-de-saber",
+  "title": "Elevador da Glória: o que se sabe, o que eles escondem e o que você precisa (já) de saber",
+  "tags": [
+   "gloria"
+  ]
+ },
+ {
+  "path": "/2025/09/26/gustavo-carona-vs-pav-de-pe-no-teatro-da-justica",
+  "title": "Gustavo Carona vs. PAV: De pé no teatro da justiça",
+  "tags": [
+   "tribunal"
+  ]
+ },
+ {
+  "path": "/2025/09/22/cabo-de-aco-do-elevador-da-gloria-custou-7-783-euros-em-2020-mas-carris-decidiu-depois-poupar-uns-cobres",
+  "title": "Cabo de aço do elevador da Glória custou 7.783 euros em 2020, mas Carris decidiu depois ‘poupar uns cobres’",
+  "tags": [
+   "gloria",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/09/18/carris-investimento-real-na-manutencao-de-electricos-caiu-21-entre-o-ultimo-ano-de-medina-e-o-terceiro-de-moedas",
+  "title": "Carris: investimento real na manutenção de eléctricos caiu 21% entre o último ano de Medina e o terceiro de Moedas",
+  "tags": [
+   "gloria"
+  ]
+ },
+ {
+  "path": "/2025/09/13/carris-vs-stcp-manutencao-pela-mntc-e-uma-balda-em-lisboa-mas-rigorosissima-no-porto",
+  "title": "Carris vs. STCP: manutenção pela MNTC é uma ‘balda’ em Lisboa mas rigorosíssima no Porto",
+  "tags": [
+   "gloria",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/09/11/lei-exigia-que-a-substituicao-do-cabo-do-elevador-da-gloria-tivesse-autorizacao-e-concordancia-do-instituto-da-mobilidade-e-dos-transportes",
+  "title": "Lei exigia que a substituição do cabo do elevador da Glória tivesse autorização e concordância do Instituto da Mobilidade e dos Transportes",
+  "tags": [
+   "gloria"
+  ]
+ },
+ {
+  "path": "/2025/09/10/garantia-nao-ser-preciso-mas-presidente-da-carris-acaba-por-publicitar-polemico-ajuste-directo-no-portal-base",
+  "title": "Garantia não ser preciso, mas presidente da Carris acaba por publicitar polémico ajuste directo no Portal Base",
+  "tags": [
+   "gloria",
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/09/08/elevador-da-gloria-empresa-de-manutencao-nem-sequer-tinha-licenca-nem-experiencia-quando-se-candidatou-ao-concurso-publico-de-2022",
+  "title": "Elevador da Glória: empresa de manutenção nem sequer tinha licença (nem experiência) quando se candidatou ao concurso público de 2022",
+  "tags": [
+   "gloria",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/09/08/cabo-do-elevador-da-gloria-carris-esconde-relatorio-de-instalacao-em-2024-e-nao-revela-fornecedor",
+  "title": "Cabo do elevador da Glória: Carris esconde relatório de instalação em 2024 e não revela fornecedor",
+  "tags": [
+   "gloria"
+  ]
+ },
+ {
+  "path": "/2025/09/06/elevador-da-gloria-caderno-de-encargos-da-manutencao-nao-exigia-qualquer-ensaio-mecanico-ao-cabo-que-colapsou",
+  "title": "Elevador da Glória: caderno de encargos da manutenção não exigia qualquer ensaio mecânico ao cabo que colapsou",
+  "tags": [
+   "gloria",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/09/05/carris-vai-gastar-mais-em-arranjos-de-jardins-do-que-em-seguranca-dos-elevadores",
+  "title": "Carris vai gastar mais em arranjos de jardins do que em segurança dos elevadores",
+  "tags": [
+   "gloria",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/09/05/ajuste-directo-de-manutencao-dos-elevadores-carris-forjou-minuta-para-parecer-contrato",
+  "title": "Ajuste directo de manutenção dos elevadores: Carris forjou minuta para parecer contrato",
+  "tags": [
+   "gloria",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/09/04/elevador-da-gloria-fidelidade-e-a-seguradora-da-carris",
+  "title": "Elevador da Glória: Fidelidade é a seguradora da Carris",
+  "tags": [
+   "gloria"
+  ]
+ },
+ {
+  "path": "/2025/09/04/elevador-da-gloria-contrato-de-manutencao-revelado-pela-carris-nao-e-eficaz-e-suscita-duvidas-de-autenticidade",
+  "title": "Elevador da Glória: contrato de manutenção revelado pela Carris não é eficaz e suscita dúvidas de autenticidade",
+  "tags": [
+   "gloria",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/09/03/elevador-da-gloria-estava-sem-servicos-de-manutencao-e-seguranca-desde-finais-de-agosto",
+  "title": "Elevador da Glória estava sem serviços de manutenção e segurança desde finais de Agosto",
+  "tags": [
+   "gloria"
+  ]
+ },
+ {
+  "path": "/2025/08/01/poligrafo-oferece-seccoes-de-verificacao-de-factos-a-quem-pagar",
+  "title": "Polígrafo oferece secções de ‘verificação de factos’ a quem pagar",
+  "tags": [
+   "media",
+   "poligrafo"
+  ]
+ },
+ {
+  "path": "/2025/07/31/negocio-da-desinformacao-poligrafo-alimenta-se-do-facebook-e-do-tiktok-para-sacar-receitas-de-11-milhoes-em-2024",
+  "title": "Negócio da desinformação: Polígrafo alimenta-se do Facebook e do TikTok para sacar receitas de 1,1 milhões em 2024",
+  "tags": [
+   "media",
+   "poligrafo"
+  ]
+ },
+ {
+  "path": "/2025/07/30/incendios-proteccao-civil-queima-722-mil-euros-em-contratos-juridicos-com-agua-no-bico",
+  "title": "Incêndios: Protecção Civil ‘queima’ 722 mil euros em contratos jurídicos com ‘água no bico’",
+  "tags": [
+   "advogados",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/07/11/gustavo-carona-o-heroi-que-quer-criminalizar-o-espirito-cientifico",
+  "title": "Gustavo Carona, o ‘herói’ que quer criminalizar o espírito científico",
+  "tags": [
+   "tribunal"
+  ]
+ },
+ {
+  "path": "/2025/07/10/helicopteros-inem-celebra-ajuste-directo-com-gulf-media-para-evitar-ter-de-lhe-aplicar-sancoes-de-milhoes",
+  "title": "Helicópteros: INEM celebra ajuste directo com Gulf Media para evitar ter de lhe aplicar sanções de milhões",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/06/24/taxa-de-promiscuidade-coimas-por-publicidade-escondida-em-16-artigos-jornalisticos-custa-apenas-08-do-valor-dos-contratos",
+  "title": "‘Taxa de promiscuidade’: coima por publicidade escondida em 16 artigos jornalísticos custa apenas 0,8% do valor dos contratos",
+  "tags": [
+   "media"
+  ]
+ },
+ {
+  "path": "/2025/06/12/poligrafo-mentiu-para-garantir-que-rui-tavares-so-dizia-verdades",
+  "title": "Polígrafo mentiu para garantir que Rui Tavares só dizia verdades",
+  "tags": [
+   "poligrafo"
+  ]
+ },
+ {
+  "path": "/2025/06/10/lagos-meio-milhao-de-euros-em-tres-esculturas-voam-em-nove-dias-por-ajuste-directo",
+  "title": "Lagos: meio milhão de euros em três esculturas ‘voam’ em nove dias por ajuste directo",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/06/06/industria-farmaceutica-montou-feudo-no-ministerio-da-saude",
+  "title": "Indústria farmacêutica ‘montou’ feudo no Ministério da Saúde",
+  "tags": [
+   "farma"
+  ]
+ },
+ {
+  "path": "/2025/06/03/pela-boca-morre-o-peixe-gouveia-e-melo-soube-de-cunha-de-politico-na-vacinacao-da-covid-19-e-nada-fez",
+  "title": "Pela boca morre o peixe: Gouveia e Melo soube de ‘cunha’ de político na vacinação da covid-19… e nada fez",
+  "tags": [
+   "vacina",
+   "covid"
+  ]
+ },
+ {
+  "path": "/2025/05/30/expo-2025-osaka-contrato-de-220-mil-euros-feito-a-pressa-para-resolver-invisibilidade-mediatica",
+  "title": "Expo 2025 Osaka: Contrato de 220 mil euros feito à pressa para resolver ‘invisibilidade’ mediática",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/05/21/poligrafo-relacoes-espurias-para-conclusoes-estupidas",
+  "title": "Polígrafo: relações espúrias para conclusões estúpidas",
+  "tags": [
+   "poligrafo"
+  ]
+ },
+ {
+  "path": "/2025/05/15/ajustes-directos-de-porco-no-espeto-sao-agora-tradicao-na-marinha",
+  "title": "Ajustes directos de ‘porco no espeto’ são agora tradição na Marinha",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/04/16/contrato-de-publicidade-exige-que-jornal-faca-fretes-a-autarquia-socialista",
+  "title": "Contrato de publicidade exige que jornal faça fretes a autarquia socialista",
+  "tags": [
+   "media",
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/04/03/informatica-so-nos-utimos-cinco-anos-houve-15-contratos-publicos-de-mais-de-5-milhoes-de-euros",
+  "title": "Informática: Só nos útimos cinco anos houve 15 contratos públicos de mais de 5 milhões de euros",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/03/25/itau-continua-a-acambarcar-de-mao-beijada-contratos-de-alimentacao-no-hospital-de-santa-maria",
+  "title": "ITAU continua a ‘açambarcar’ de mão-beijada contratos de alimentação no Hospital de Santa Maria",
+  "tags": [
+   "hospitais",
+   "contratos"
   ]
  },
  {
@@ -372,10 +1191,107 @@
   ]
  },
  {
+  "path": "/2025/03/06/forca-aerea-faz-contratos-de-59-milhoes-com-empresa-condenada-no-cartel-del-fuego",
+  "title": "Força Aérea faz contratos de 59 milhões com empresa condenada no ‘Cartel del Fuego’",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/02/12/presidente-do-infarmed-permite-esconder-negocios-comerciais-entre-farmaceuticas-e-grupos-de-media",
+  "title": "Presidente do Infarmed permite esconder negócios comerciais entre farmacêuticas e grupos de media",
+  "tags": [
+   "farma",
+   "media"
+  ]
+ },
+ {
+  "path": "/2025/01/23/hospital-garcia-de-orta-entrega-700-mil-euros-a-unilabs",
+  "title": "Hospital Garcia de Orta entrega 700 mil euros à Unilabs por serviços médicos sem contrato escrito",
+  "tags": [
+   "hospitais",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2025/01/09/a-excepcao-tornou-se-a-regra-nove-ajustes-directos-do-turismo-de-portugal-aos-mesmos-advogados-ja-vao-em-32-milhoes",
+  "title": "A excepção tornou-se a regra: nove ajustes directos do Turismo de Portugal aos mesmos advogados já vão em 3,2 milhões",
+  "tags": [
+   "advogados",
+   "contratos"
+  ]
+ },
+ {
   "path": "/2024/12/26/os-portugueses-que-tiveram-reaccoes-adversas-as-vacinas-covid-19-estao-ao-abandono",
   "title": "‘Os portugueses que tiveram reacções adversas às vacinas covid-19 estão ao abandono’",
   "tags": [
    "covid"
+  ]
+ },
+ {
+  "path": "/2024/11/28/limpeza-no-fisco-governo-montenegro-tambem-ja-entrega-contratos-de-mao-beijada-a-empresa-francesa",
+  "title": "Limpeza no Fisco: Governo Montenegro também já entrega contratos de ‘mão-beijada’ a empresa francesa",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/11/14/de-pecas-para-navios-ate-farinheiras-e-presunto-gouveia-e-melo-bate-recorde-de-ajustes-directos-na-marinha",
+  "title": "De peças para navios até farinheiras e presunto: Gouveia e Melo bate recorde de ajustes directos na Marinha",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/10/31/grupo-de-autarcas-cria-oligopolio-de-transportes-publicos-com-ajustes-directos",
+  "title": "Grupo de autarcas cria oligopólio de transportes públicos com ajustes directos",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/10/17/por-tudo-e-por-nada-estado-e-autarquias-usam-supostaurgencia-imperiosa-para-contratos-obscuros",
+  "title": "Por tudo e por nada, Estado e autarquias usam suposta “urgência imperiosa” para contratos obscuros",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/10/17/ministra-da-saude-e-deputado-do-psd-foram-fieis-depositarios-de-donativos-de-farmaceuticas",
+  "title": "Ministra da Saúde e deputado do PSD foram “fiéis depositários” de donativos de farmacêuticas",
+  "tags": [
+   "farma"
+  ]
+ },
+ {
+  "path": "/2024/10/03/conteudos-comerciais-publico-contra-ordenacao",
+  "title": "Conteúdos comerciais em secção ambiental do Público resultam em processo de contra-ordenação",
+  "tags": [
+   "media"
+  ]
+ },
+ {
+  "path": "/2024/09/19/mafra-transforma-patrocinio-em-falso-contrato-de-aquisicao-de-servicos-de-organizacao-de-prova-internacional-de-surf",
+  "title": "Mafra transforma patrocínio em falso contrato de ‘aquisição de serviços’ de organização de prova internacional de surf",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/09/19/a-revolucao-copernicana-do-poligrafo-uma-partilha-basta-para-ser-bastante-partilhado",
+  "title": "A revolução copernicana do Polígrafo: uma partilha basta para ser ‘bastante partilhado’",
+  "tags": [
+   "poligrafo"
+  ]
+ },
+ {
+  "path": "/2024/09/05/municipio-de-sintra-assina-contratos-de-refeicoes-escolares-que-se-atropelam-no-tempo",
+  "title": "Município de Sintra assina contratos de refeições escolares que se ‘atropelam’ no tempo",
+  "tags": [
+   "municipios",
+   "contratos"
   ]
  },
  {
@@ -386,10 +1302,82 @@
   ]
  },
  {
+  "path": "/2024/08/22/limpezas-na-marinha-este-ano-gouveia-e-melo-ja-soma-ajustes-directos-de-quase-quatro-milhoes",
+  "title": "Limpezas na Marinha: este ano, Gouveia e Melo já soma ajustes directos de quase quatro milhões",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/08/08/marinha-portuguesa-o-poligrafo-engana",
+  "title": "Marinha portuguesa: o Polígrafo engana",
+  "tags": [
+   "poligrafo"
+  ]
+ },
+ {
+  "path": "/2024/07/18/erc-quer-escurecer-lei-da-transparencia-dos-media",
+  "title": "ERC quer ‘escurecer’ Lei da Transparência dos Media",
+  "tags": [
+   "erc"
+  ]
+ },
+ {
+  "path": "/2024/07/11/chapa-3-parques-de-sintra-faz-tres-ajustes-directos-de-mais-de-meio-milhao-a-fotografo",
+  "title": "Chapa 3: Parques de Sintra faz três ajustes directos de mais de meio milhão a fotógrafo",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
   "path": "/2024/07/08/dados-da-dgs-mostram-que-reforco-sazonal-esta-associado-a-acrescimos-de-mortalidade-por-covid-19-nos-maiores-de-60-anos",
   "title": "Dados da DGS mostram que reforço sazonal está associado a acréscimos de mortalidade por covid-19 nos maiores de 60 anos",
   "tags": [
    "covid"
+  ]
+ },
+ {
+  "path": "/2024/07/04/assessoria-de-comunicacao-os-negocios-publicos-ao-sabor-do-ajuste-directo-e-do-amiguismo",
+  "title": "Assessoria de comunicação: os negócios públicos ao sabor do ajuste directo e do ‘amiguismo’",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/07/02/29-milhoes-de-euros-em-cinco-anos-inem-banalizou-ajustes-directos",
+  "title": "29 milhões de euros em cinco anos: INEM banalizou ajustes directos",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/06/21/empresa-varre-18-milhoes-de-euros-do-municipio-de-coimbra-em-ajustes-directos",
+  "title": "Empresa ‘varre’ 1,8 milhões de euros do Município de Coimbra em ajustes directos",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/06/15/negocios-promiscuidade-entre-farmaceuticas-e-media-mantem-se-nas-barbas-do-infarmed",
+  "title": "Negócios: Promiscuidade entre farmacêuticas e media mantém-se nas ‘barbas’ do Infarmed",
+  "tags": [
+   "farma",
+   "media"
+  ]
+ },
+ {
+  "path": "/2024/06/12/controlo-inteligente-de-fronteiras-governo-ja-gastou-168-milhoes-em-dois-ajustes-directos-pouco-smart",
+  "title": "Controlo ‘inteligente’ de fronteiras: Governo já gastou 16,8 milhões em dois ajustes directos pouco ‘smart’",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/06/03/pedro-nuno-santos-nao-viu-os-55-contratos-com-a-consultora-iqvia-nos-governos-costa",
+  "title": "Pedro Nuno Santos não viu os 55 contratos com a consultora IQVIA nos Governos Costa",
+  "tags": [
+   "contratos"
   ]
  },
  {
@@ -408,10 +1396,40 @@
   ]
  },
  {
+  "path": "/2024/05/29/controlo-de-fronteiras-governo-gasta-84-milhoes-de-euros-em-ajuste-directo-decidido-por-antonio-costa",
+  "title": "Controlo de fronteiras: Governo gasta 8,4 milhões de euros em ajuste directo decidido por António Costa",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
   "path": "/2024/05/27/inquerito-nos-estados-unidos-mostra-esquema-para-encobrir-origem-da-pandemia",
   "title": "Inquérito nos Estados Unidos mostra esquema para encobrir origem da pandemia",
   "tags": [
    "covid"
+  ]
+ },
+ {
+  "path": "/2024/05/17/erc-anula-a-sua-propria-deliberacao-que-acusava-o-pagina-um-de-falta-de-rigor-informativo",
+  "title": "ERC anula a sua própria deliberação que acusava o PÁGINA UM de falta de rigor informativo",
+  "tags": [
+   "erc"
+  ]
+ },
+ {
+  "path": "/2024/05/07/santa-casa-da-publicidade-contratos-chovem-e-ja-atingem-165-milhoes-de-euros",
+  "title": "Santa Casa da Publicidade: contratos ‘chovem’ e já atingem 16,5 milhões de euros",
+  "tags": [
+   "media",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/04/29/acordao-demolidor-obriga-erc-a-mostrar-razoes-para-conceder-confidencialidade-no-portal-da-transparencia",
+  "title": "Acórdão demolidor obriga ERC a mostrar razões para conceder confidencialidade no Portal da Transparência",
+  "tags": [
+   "erc",
+   "tribunais"
   ]
  },
  {
@@ -436,10 +1454,47 @@
   ]
  },
  {
+  "path": "/2024/04/03/ministra-da-saude-geriu-em-conta-pessoal-13-milhoes-de-euros-dados-por-farmaceuticas-sem-pagar-imposto-de-selo",
+  "title": "Ministra da Saúde geriu em conta pessoal 1,3 milhões de euros dados por farmacêuticas sem pagar imposto de selo",
+  "tags": [
+   "farma"
+  ]
+ },
+ {
+  "path": "/2024/03/21/camara-de-portimao-usa-especificacoes-tecnicas-com-14-linhas-cheias-de-nada-para-suportar-contrato-de-910-mil-euros",
+  "title": "Câmara de Portimão usa especificações técnicas com 14 linhas ‘cheias de nada’ para suportar contrato de 910 mil euros",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/03/20/acores-sata-gasta-18-milhoes-de-euros-em-ajuste-directo-de-seguranca-escondido-durante-tres-anos",
+  "title": "Açores: SATA gasta 1,8 milhões de euros em ajuste directo de segurança ‘escondido’ durante três anos",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
   "path": "/2024/03/19/chega-ou-quem-tem-medo-da-verdade",
   "title": "Chega, ou quem tem medo de saber a verdade sobre a pandemia?",
   "tags": [
    "covid"
+  ]
+ },
+ {
+  "path": "/2024/03/18/doce-centenario-sem-concurso-publico-portimao-paga-quase-um-milhao-para-programa-cultural",
+  "title": "‘Doce centenário’: sem concurso público, Portimão paga quase um milhão para programa cultural",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/03/14/ajuste-milionario-a-catolica-banco-portugues-de-fomento-diz-que-afinal-consultou-outras-universidades-mas-nao-apresenta-provas",
+  "title": "Ajuste milionário à Católica: Banco Português de Fomento diz que afinal consultou outras universidades, mas não apresenta provas",
+  "tags": [
+   "contratos"
   ]
  },
  {
@@ -450,6 +1505,84 @@
   ]
  },
  {
+  "path": "/2024/02/28/administracao-central-do-sistema-de-saude-mente-nao-ha-jurisprudencia-do-tribunal-de-contas-sobre-contratos-perpetuos",
+  "title": "Administração Central do Sistema de Saúde mente: não há jurisprudência do Tribunal de Contas sobre ‘contratos perpétuos’",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/02/27/perpetuo-obscurantismo-ainda-ha-contratos-com-o-estado-por-tempo-indeterminado-mas-ninguem-sabe-quantos-sao-nem-quanto-valem",
+  "title": "Perpétuo obscurantismo: ainda há contratos com o Estado por tempo indeterminado, mas ninguém sabe quantos são nem quanto valem",
+  "tags": [
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/02/20/hospital-de-braga-escondeu-1-354-ajustes-directos",
+  "title": "Hospital de Braga escondeu 1.354 ajustes directos de 47 milhões de euros por mais de dois anos. Em muitos nem se sabe o que se comprou",
+  "tags": [
+   "hospitais",
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/02/12/104-milhoes-santiago-calatrava-saca-segundo-ajuste-directo-para-ampliacao-da-gare-do-oriente",
+  "title": "10,4 milhões: Santiago Calatrava ‘saca’ segundo ajuste directo para ampliação da Gare do Oriente",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/02/08/ipo-de-lisboa-empresa-que-impugnou-concurso-publico-premiada-com-12-ajustes-directos-sucessivos",
+  "title": "IPO de Lisboa: empresa que impugnou concurso público ‘premiada’ com 12 ajustes directos sucessivos",
+  "tags": [
+   "hospitais",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/02/07/governo-na-cgd-contrato-de-arquitectura-de-940-mil-euros-sob-risco-de-chumbo-pelo-tribunal-de-contas",
+  "title": "Governo na CGD: Contrato de arquitectura (de 940 mil euros) sob risco de ‘chumbo’ pelo Tribunal de Contas",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/02/06/medina-da-2-8-milhoes-de-euros-a-cuatrecasas-por-ser-unica",
+  "title": "Medina dá 2,8 milhões de euros à Cuatrecasas por ser ‘única’, mas afinal contrato permite subcontratação",
+  "tags": [
+   "advogados",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/01/30/falha-tecnica-dizem-forca-aerea-revela-aos-pingos-contratos-de-aeronaves-para-fogos",
+  "title": "‘Falha técnica’, dizem: Força Aérea revela ‘aos pingos’ contratos de aeronaves para fogos",
+  "tags": [
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/01/26/bandalheira-228-contratos-da-dgeste-entre-2017-e-2021-so-foram-divulgados-em-2023",
+  "title": "‘Bandalheira’: 228 contratos da DGEstE entre 2017 e 2021 só foram divulgados em 2023",
+  "tags": [
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/01/15/rtp-entrega-avenca-juridica-de-160-mil-euros-a-sociedade-de-advogados-com-menos-de-um-ano",
+  "title": "RTP entrega avença jurídica de 160 mil euros a sociedade de advogados com menos de um ano",
+  "tags": [
+   "advogados",
+   "contratos"
+  ]
+ },
+ {
   "path": "/2024/01/14/vacina-sputnik-meu-estupor-ou-meu-amor",
   "title": "Vacina Sputnik, meu estupor (ou meu amor?)",
   "tags": [
@@ -457,10 +1590,42 @@
   ]
  },
  {
+  "path": "/2024/01/12/camara-de-faro-contrato-de-transporte-escolar-de-106-euros-custa-afinal-370-mil",
+  "title": "Câmara de Faro: contrato de transporte escolar de 1,06 euros custa afinal 370 mil",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2024/01/08/torres-vedras-contrato-de-arquitectura-de-biblioteca-abortada-demorou-seis-anos-a-ver-a-luz-do-dia",
+  "title": "Torres Vedras: contrato de arquitectura de biblioteca ‘abortada’ demorou seis anos a ver a luz do dia",
+  "tags": [
+   "municipios",
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
   "path": "/2024/01/04/covid-19-reforcos-vacinais-sao-irrelevantes-conclui-estudo-austriaco",
   "title": "Covid-19: Reforços vacinais são irrelevantes, conclui estudo austríaco",
   "tags": [
    "covid"
+  ]
+ },
+ {
+  "path": "/2024/01/02/lixos-gondomar-entrega-sem-concurso-13-milhoes-de-euros-a-reu-do-processo-ajuste-secreto",
+  "title": "Lixos: Gondomar entrega sem concurso 13 milhões de euros a réu do processo ‘Ajuste Secreto’",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/12/28/chamem-a-policia-sem-contratos-escritos-gnr-entrega-136-milhoes-de-euros",
+  "title": "Chamem a polícia: sem contratos escritos, GNR entrega 13,6 milhões de euros sempre à mesma empresa de limpezas",
+  "tags": [
+   "contratos"
   ]
  },
  {
@@ -472,10 +1637,47 @@
   ]
  },
  {
+  "path": "/2023/12/18/lusa-usa-e-abusa-de-ajustes-directos-com-a-altice",
+  "title": "Lusa usa e abusa de ajustes directos com a Altice",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/12/15/universidade-nova-de-lisboa-anula-concurso-publico-para-entregar-obra-a-empresa-com-capital-social-de-5-000-euros",
+  "title": "Universidade Nova de Lisboa anula concurso público para entregar obra a empresa com capital social de 5.000 euros",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/12/13/rua-da-prata-tecnovia-fez-todas-as-obras-sem-contrato",
+  "title": "Rua da Prata: Tecnovia fez todas as obras sem contrato",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/12/12/transparencia-nos-media-poligrafo-ja-mentiu-a-erc-duas-vezes-este-ano-pelo-menos",
+  "title": "Transparência nos media: Polígrafo já mentiu à ERC duas vezes este ano… pelo menos",
+  "tags": [
+   "erc",
+   "poligrafo"
+  ]
+ },
+ {
   "path": "/2023/12/12/pisa-covid-e-incompetencia-para-dar-e-vender",
   "title": "PISA, covid e incompetência para dar e vender",
   "tags": [
    "covid"
+  ]
+ },
+ {
+  "path": "/2023/12/07/loures-urgencia-imperiosa-sem-fundamentacao-serve-para-dar-milhoes-de-euros-em-contratos-obscuros",
+  "title": "Loures: ‘Urgência imperiosa’ sem fundamentação serve para dar milhões de euros em contratos obscuros",
+  "tags": [
+   "municipios",
+   "contratos"
   ]
  },
  {
@@ -486,10 +1688,131 @@
   ]
  },
  {
+  "path": "/2023/12/04/transporte-de-doentes-centro-hospitalar-do-oeste-contratos-ilegais",
+  "title": "Transporte de doentes: Centro Hospitalar do Oeste faz uma dezena de contratos ilegais com IPSS de Mafra",
+  "tags": [
+   "hospitais",
+   "contratos"
+  ]
+ },
+ {
   "path": "/2023/11/28/paxlovid-governo-usou-norma-revogada",
   "title": "Paxlovid: Governo usou norma revogada para contrato secreto de 20 milhões com a Pfizer",
   "tags": [
-   "covid"
+   "covid",
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/11/25/poligrafo-fernando-esteves-e-o-director-editorial-falso",
+  "title": "Polígrafo: Fernando Esteves é o director editorial? FALSO!",
+  "tags": [
+   "poligrafo"
+  ]
+ },
+ {
+  "path": "/2023/11/17/seis-hospitais-publicos-ocultam-contratos-de-milhoes",
+  "title": "Seis hospitais públicos ocultam contratos de milhões",
+  "tags": [
+   "hospitais",
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/11/13/sociedade-de-advogados-com-ligacao-a-lacerda-machado-colecciona-ajustes-directos",
+  "title": "Sociedade de advogados com ligação a Lacerda Machado ‘colecciona’ ajustes directos com entidades tuteladas pelo Ministério da Saúde",
+  "tags": [
+   "advogados",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/11/09/camara-de-lisboa-so-este-ano-contratos-em-assessoria-politica",
+  "title": "Câmara de Lisboa: só este ano, contratos em assessoria política atingem os 1,8 milhões de euros",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/11/06/expo-2025-em-osaka-governo-assinou-contrato-de-136-milhoes-de-euros-para-obra-efemera",
+  "title": "Expo 2025 em Osaka: Governo assinou contrato de 13,6 milhões de euros para obra efémera",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/11/05/hospital-de-santa-maria-contratos-do-farmaco-escondidos-do-portal-base",
+  "title": "Hospital de Santa Maria: Contratos do fármaco para tratar gémeas luso-brasileiras escondidos do Portal Base",
+  "tags": [
+   "hospitais",
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/10/30/fim-de-festa-sef-revela-em-catadupa-ajustes-directos-engavetados-ha-meses-e-ate-anos",
+  "title": "Fim de festa: SEF revela, em catadupa, ajustes directos engavetados há meses, e até anos",
+  "tags": [
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/10/29/banco-de-portugal-sociedade-de-advogados-comeca-sempre-a-trabalhar-sem-contratos-para-depois-facturar-milhoes",
+  "title": "Banco de Portugal: Sociedade de advogados começa sempre a trabalhar sem contratos para depois facturar milhões",
+  "tags": [
+   "advogados",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/10/26/servico-de-estrangeiros-e-fronteiras-divulga-ajustes-directos",
+  "title": "Serviço de Estrangeiros e Fronteiras divulga ajustes directos de 900 mil euros ‘esquecidos’ durante mais de um ano",
+  "tags": [
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/10/18/contentores-enterrados-ambiolhao-tem-olho-para-ajustes-directos",
+  "title": "Contentores enterrados: Ambiolhão tem ‘olho’ para ajustes directos",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/10/12/aqui-ha-gato-autoridade-tributaria-e-aduaneira-forja-contratos-de-limpeza-com-franceses-da-samsic",
+  "title": "Aqui há gato: Autoridade Tributária e Aduaneira ‘forja’ contratos de limpeza com franceses da Samsic",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/10/10/festas-de-gondomar-quim-barreiros-e-ala-dos-namorados-em-contrato-inflacionado-e-sem-papeis",
+  "title": "Festas de Gondomar: Quim Barreiros e Ala dos Namorados em contrato inflacionado e sem papéis",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/10/09/contratos-indigestos-fornecimento-de-refeicoes-no-centro-hospitalar-de-lisboa-norte-e-um-antro-de-irregularidades",
+  "title": "Contratos indigestos: fornecimento de refeições no Centro Hospitalar de Lisboa Norte é um antro de irregularidades",
+  "tags": [
+   "hospitais",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/10/02/serralharia-de-guimaraes-contratada-para-terraplanagens",
+  "title": "A serralharia de Guimarães escolhida para montar blocos operatórios no hospital de Faro ganha segundo ajuste directo para… terraplanagens",
+  "tags": [
+   "hospitais",
+   "contratos"
   ]
  },
  {
@@ -500,6 +1823,69 @@
   ]
  },
  {
+  "path": "/2023/09/28/refugiados-ucranianos-camara-de-cascais-compra-alimentacao-sem-nexo-em-contratos-obscuros",
+  "title": "Refugiados ucranianos: Câmara de Cascais compra alimentação sem nexo em contratos obscuros",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/09/27/expresso-continua-a-usar-jornalistas-para-fazer-noticias-pagas",
+  "title": "Contrato com autarquia de Coimbra: Expresso continua a usar jornalistas para fazer notícias pagas",
+  "tags": [
+   "media",
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/09/25/siresp-motorola-ja-facturou-323-milhoes-em-contratos-publicos",
+  "title": "SIRESP: Motorola já facturou 32,3 milhões de euros em contratos públicos depois de vender quota ao Estado",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/09/25/ajuste-directo-hospital-de-santo-antonio-avia-11-contratos-trimestrais-sucessivos",
+  "title": "Ajuste directo: Hospital de Santo António avia 11 contratos trimestrais sucessivos à mesma empresa",
+  "tags": [
+   "hospitais",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/09/21/colegio-de-pediatria-critica-industria-farmaceutica",
+  "title": "Vacinação contra a covid-19: Colégio de Pediatria critica “manifestações públicas patrocinadas” por farmacêuticas",
+  "tags": [
+   "farma",
+   "covid"
+  ]
+ },
+ {
+  "path": "/2023/09/14/porto-vice-de-rui-moreira-abriu-torneira-dos-ajustes-directos-em-contratos-milionarios-de-contadores-de-agua",
+  "title": "Porto: Vice de Rui Moreira abriu torneira dos ajustes directos em contratos milionários de contadores de água",
+  "tags": [
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/09/13/no-hospital-de-braga-e-tudo-a-lagardere-so-este-mes-em-393-contratos-de-quase-11-milhoes-de-euros-foi-tudo-por-ajuste-directo",
+  "title": "No Hospital de Braga é tudo ‘à Lagardère’: só este mês, em 393 contratos, de quase 11 milhões de euros, foi tudo por ajuste directo",
+  "tags": [
+   "hospitais",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/09/11/cinco-empresas-de-refeicoes-fartam-se-de-papar-ajustes-directos-desde-2022-factura-ja-ultrapassa-os-29-milhoes-de-euros",
+  "title": "Cinco empresas de refeições fartam-se de “papar” ajustes directos: desde 2022, factura já ultrapassa os 29 milhões de euros",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
   "path": "/2023/09/10/licoes-a-suposta-tecnociencia-em-tempos-de-pandemia",
   "title": "Lições à suposta Tecnociência em tempos de pandemia",
   "tags": [
@@ -507,10 +1893,79 @@
   ]
  },
  {
+  "path": "/2023/09/07/hospital-de-loures-contratos-publicos-escritos-estao-escondidos",
+  "title": "Hospital de Loures regressa à esfera pública na companhia do obscurantismo: contratos públicos escritos estão escondidos",
+  "tags": [
+   "hospitais",
+   "ocultos",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/09/07/ajuste-directo-bloco-operatorio-do-hospital-de-faro",
+  "title": "Ajuste directo: bloco operatório do Hospital de Faro custa 800 mil euros e é montado por empresa de serralharia com sede a 600 quilómetros",
+  "tags": [
+   "hospitais",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/09/06/residuos-hospitalares-desde-janeiro-26-contratos-por-ajuste-directo-que-ja-vao-em-93-milhoes-de-euros",
+  "title": "Resíduos hospitalares: desde Janeiro, 26 contratos por ajuste directo que já vão em 9,3 milhões de euros",
+  "tags": [
+   "hospitais",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/08/19/filipe-froes-farmaceuticas-a-isencao-de-um-medico-com-324-contratos-que-valeram-453-63537-euros",
+  "title": "Filipe Froes & Farmacêuticas: a “isenção” de um médico com 324 contratos que valeram 453.635,37 euros",
+  "tags": [
+   "farma"
+  ]
+ },
+ {
+  "path": "/2023/08/18/comunicacao-da-direccao-executiva-do-sns-farmaceuticas-como-clientes",
+  "title": "Comunicação da Direcção Executiva do SNS feita por empresa que conta sete farmacêuticas como clientes",
+  "tags": [
+   "farma"
+  ]
+ },
+ {
   "path": "/2023/08/11/mortes-subitas-vacinas-contra-a-covid-19-associadas-a-1-241-casos-na-europa",
   "title": "Mortes súbitas: vacinas contra a covid-19 associadas a 1.241 casos na Europa",
   "tags": [
    "covid"
+  ]
+ },
+ {
+  "path": "/2023/08/06/este-pais-nao-e-para-burocratas-jmj",
+  "title": "Este país não é para burocratas: apenas seis dos 175 contratos da Jornada Mundial da Juventude foram a concurso público",
+  "tags": [
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/07/14/graca-freitas-compra-noticias-em-contrato-forjado-para-divulgar-plano-nacional-de-literacia-em-saude",
+  "title": "Graça Freitas compra notícias em contrato forjado para divulgar Plano Nacional de Literacia em Saúde",
+  "tags": [
+   "media",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2023/07/07/erc-detecta-quatro-grandes-empresas-de-media-com-15-contratos-publicos-forjados",
+  "title": "ERC detecta quatro grandes empresas de media com 15 contratos públicos forjados",
+  "tags": [
+   "media"
+  ]
+ },
+ {
+  "path": "/2023/07/05/afinal-facebook-continua-a-ser-o-sugar-daddy-financeiro-do-poligrafo",
+  "title": "Afinal, Facebook continua a ser o “sugar daddy financeiro” do Polígrafo",
+  "tags": [
+   "media",
+   "poligrafo"
   ]
  },
  {
@@ -526,14 +1981,62 @@
   "title": "Subdirector-geral da Saúde quer tribunais nacionais incompetentes para julgar contratos de vacinas",
   "tags": [
    "covid",
-   "tribunais"
+   "tribunais",
+   "contratos",
+   "ocultos"
+  ]
+ },
+ {
+  "path": "/2023/06/19/poligrafo-faz-apologia-a-transparencia-mas-nao-explica-quem-sao-agora-os-principais-financiadores",
+  "title": "Polígrafo faz apologia à transparência, mas não explica quem são agora os principais financiadores",
+  "tags": [
+   "poligrafo"
+  ]
+ },
+ {
+  "path": "/2023/06/16/publico-e-multado-pela-erc",
+  "title": "Público é multado pela ERC por publicidade encapotada e exige direito de resposta ao PÁGINA UM por se sentir ofendido",
+  "tags": [
+   "media",
+   "erc"
+  ]
+ },
+ {
+  "path": "/2023/06/15/a-promiscuidade-de-uma-nova-era-talks-peritos-e-associacoes-ligadas-ao-governo-lobbies-e-dinheiros-de-farmaceuticas",
+  "title": "A promiscuidade de “uma nova era”: talks, peritos e associações ligadas ao Governo, lobbies e dinheiros de farmacêuticas",
+  "tags": [
+   "farma"
+  ]
+ },
+ {
+  "path": "/2023/06/14/poligrafo-faltou-ao-rigor-e-isencao-por-classificar-pcp-bloco-de-esquerda-e-mas-como-extrema-esquerda",
+  "title": "Polígrafo faltou ao rigor e isenção por classificar PCP, Bloco de Esquerda e MAS como extrema-esquerda",
+  "tags": [
+   "poligrafo"
+  ]
+ },
+ {
+  "path": "/2023/06/12/hospital-de-braga-contratos-de-sete-milhoes-de-euros-escondidos-durante-mais-de-dois-anos",
+  "title": "Hospital de Braga: contratos de sete milhões de euros escondidos durante mais de dois anos",
+  "tags": [
+   "hospitais",
+   "ocultos",
+   "contratos"
   ]
  },
  {
   "path": "/2023/06/09/supremo-tribunal-administrativo-bdgdh",
   "title": "Supremo Tribunal Administrativo dá terceira “nega” ao Ministério da Saúde: PÁGINA UM tem direito de acesso a base de dados sobre internamentos hospitalares",
   "tags": [
-   "tribunais"
+   "tribunais",
+   "corpus"
+  ]
+ },
+ {
+  "path": "/2023/06/01/jornal-publico-multado-por-publicidade-travestida-de-noticia",
+  "title": "Jornal Público multado por publicidade ‘travestida’ de notícia",
+  "tags": [
+   "media"
   ]
  },
  {
@@ -541,7 +2044,9 @@
   "title": "Ministério da Saúde mentiu ao tribunal: disse que não tinha contratos; afinal há 14",
   "tags": [
    "covid",
-   "tribunais"
+   "tribunais",
+   "contratos",
+   "ocultos"
   ]
  },
  {
@@ -570,6 +2075,16 @@
   "title": "Juíza aplicou “ultimato”, que termina hoje, para Manuel Pizarro esclarecer contratos sonegados",
   "tags": [
    "covid",
+   "tribunais",
+   "contratos",
+   "ocultos"
+  ]
+ },
+ {
+  "path": "/2023/03/29/internamentos-hospitalares-ministerio",
+  "title": "Internamentos hospitalares: Ministério da Saúde “estrebucha” mas vai ter (mesmo) de mostrar base de dados escondida",
+  "tags": [
+   "corpus",
    "tribunais"
   ]
  },
@@ -577,7 +2092,8 @@
   "path": "/2023/03/21/gouveia-e-melo-mercadejou-mesmo-administracao",
   "title": "Gouveia e Melo “mercadejou” (mesmo) administração de vacinas a médicos não-prioritários uma semana após tomar posse na task force",
   "tags": [
-   "covid"
+   "covid",
+   "vacina"
   ]
  },
  {
@@ -607,7 +2123,9 @@
   "title": "Governo apaga contratos do Portal Base para enganar Tribunal Administrativo",
   "tags": [
    "covid",
-   "tribunais"
+   "tribunais",
+   "ocultos",
+   "contratos"
   ]
  },
  {
@@ -636,6 +2154,22 @@
   "path": "/2023/01/29/num-universo-de-4-milhoes-de-pessoas-so-cinco-mil-tiveram-pressa-em-tomar-dose-de-reforco",
   "title": "Num universo de 4 milhões de pessoas, só cinco mil tiveram pressa em tomar dose de reforço",
   "tags": [
+   "covid"
+  ]
+ },
+ {
+  "path": "/2023/01/24/inspeccao-geral-das-actividades-em-saude-investiga-vacinacao-irregular-de-3-698-medicos-nao-prioritarios",
+  "title": "Inspecção-Geral das Actividades em Saúde investiga vacinação irregular de 3.698 médicos não-prioritários",
+  "tags": [
+   "vacina",
+   "covid"
+  ]
+ },
+ {
+  "path": "/2023/01/22/antigos-dirigentes-da-dgs-com-responsabilidades-na-gestao-da-pandemia-capitalizam-agora-experiencia-junto-de-farmaceuticas",
+  "title": "Antigos dirigentes da DGS com responsabilidades na gestão da pandemia “capitalizam” agora experiência junto de farmacêuticas",
+  "tags": [
+   "farma",
    "covid"
   ]
  },
@@ -674,7 +2208,9 @@
   "title": "Vacinas: Manuel Pizarro com processo de intimação no Tribunal Administrativo por esconder contratos",
   "tags": [
    "covid",
-   "tribunais"
+   "tribunais",
+   "contratos",
+   "ocultos"
   ]
  },
  {
@@ -695,7 +2231,15 @@
   "path": "/2022/12/15/gouveia-e-melo-mercadejou-administracao-de-vacinas-a-medicos-nao-prioritarios-uma-semana-apos-tomar-posse-na-task-force",
   "title": "Gouveia e Melo “mercadejou” administração de vacinas a médicos não-prioritários uma semana após tomar posse na task force",
   "tags": [
-   "covid"
+   "covid",
+   "vacina"
+  ]
+ },
+ {
+  "path": "/2022/12/09/fundo-solidario-de-farmaceuticas",
+  "title": "Fundo solidário de farmacêuticas deu condições para criar “saco azul” de mais de 968 mil euros na Ordem dos Médicos… e há muito mais",
+  "tags": [
+   "farma"
   ]
  },
  {
@@ -714,6 +2258,13 @@
   ]
  },
  {
+  "path": "/2022/11/12/lobby-das-farmaceuticas-na-ordem-dos-medicos-perde-e-presidente-do-colegio-de-pediatria-acaba-ilibado",
+  "title": "Lobby das farmacêuticas na Ordem dos Médicos perde e presidente do Colégio de Pediatria acaba ilibado",
+  "tags": [
+   "farma"
+  ]
+ },
+ {
   "path": "/2022/11/11/sentenca-pagina-um-ganha-processo-em-prol-da-transparencia-contra-entidade-regulador-para-a-comunicacao-social",
   "title": "Sentença: PÁGINA UM ganha processo em prol da transparência contra Entidade Reguladora para a Comunicação Social",
   "tags": [
@@ -725,6 +2276,13 @@
   "title": "Excesso de mortalidade não-covid disparou: este ano é mais de 10 vezes superior a 2021",
   "tags": [
    "covid"
+  ]
+ },
+ {
+  "path": "/2022/10/29/as-contas-de-merceeiro-do-poligrafo-em-prol-da-narrativa-oficial",
+  "title": "As contas de merceeiro do Polígrafo em prol da narrativa oficial",
+  "tags": [
+   "poligrafo"
   ]
  },
  {
@@ -742,6 +2300,13 @@
   "tags": [
    "tribunais",
    "cada"
+  ]
+ },
+ {
+  "path": "/2022/10/12/jornal-publico-permite-publicidade-encapotada-ao-tabaco-aquecido",
+  "title": "Jornal Público permite publicidade “encapotada” ao tabaco aquecido",
+  "tags": [
+   "media"
   ]
  },
  {
@@ -766,6 +2331,13 @@
   ]
  },
  {
+  "path": "/2022/09/17/imprensa-ganhou-em-publicidade-do-estado-em-2021-mais-do-que-nos-cinco-anos-anteriores",
+  "title": "Imprensa ganhou em publicidade do Estado em 2021 mais do que nos cinco anos anteriores",
+  "tags": [
+   "media"
+  ]
+ },
+ {
   "path": "/2022/09/16/ate-as-derrotas-me-dao-esperanca",
   "title": "Até as derrotas me dão esperança",
   "tags": [
@@ -784,6 +2356,13 @@
   "title": "A pandemia nas prisões",
   "tags": [
    "covid"
+  ]
+ },
+ {
+  "path": "/2022/09/06/associacao-de-medicos-de-saude-publica-lanca-se-nos-bracos-das-farmaceuticas",
+  "title": "Associação de médicos de Saúde Pública “lança-se nos braços” das farmacêuticas",
+  "tags": [
+   "farma"
   ]
  },
  {
@@ -823,6 +2402,14 @@
   ]
  },
  {
+  "path": "/2022/06/28/a-luta-do-poligrafo-contra-a-desinformacao-vale-860-mil-euros-oferecidos-pelo-facebook-em-dois-anos",
+  "title": "A luta do Polígrafo “contra a desinformação” vale 860 mil euros oferecidos pelo Facebook em dois anos",
+  "tags": [
+   "media",
+   "poligrafo"
+  ]
+ },
+ {
   "path": "/2022/06/23/pandemia-foi-periodo-perigoso-para-as-criancas-nao-pelo-contrario-houve-menos-51-mil-hospitalizacoes-e-menos-233-mortes",
   "title": "Pandemia foi período perigoso para as crianças? Não; pelo contrário: houve menos 51 mil hospitalizações e menos 233 mortes",
   "tags": [
@@ -841,6 +2428,14 @@
   "title": "Covid ad infinitum? Chamem é a polícia!",
   "tags": [
    "covid"
+  ]
+ },
+ {
+  "path": "/2022/06/03/expresso-e-sic-noticias-tem-agora-nas-farmaceuticas-um-ventilador-financeiro",
+  "title": "Expresso e SIC Notícias têm agora nas farmacêuticas um ‘ventilador financeiro’",
+  "tags": [
+   "farma",
+   "media"
   ]
  },
  {
@@ -873,6 +2468,15 @@
   ]
  },
  {
+  "path": "/2022/05/06/pagina-um-revela-56-contratos-suspeitos-assinados-pelos-principais-grupos-de-media-desde-2020-mas-erc-nao-responde-se-vai-ou-nao-investigar",
+  "title": "PÁGINA UM revela 56 contratos ‘suspeitos’ assinados pelos principais grupos de media desde 2020, mas ERC não responde se vai ou não investigar",
+  "tags": [
+   "media",
+   "contratos",
+   "erc"
+  ]
+ },
+ {
   "path": "/2022/04/22/ordem-dos-medicos-e-ordem-dos-farmaceuticos-vao-ter-de-revelar-contabilidade-de-campanha-mediatica-e-milionaria-a-custa-da-pandemia",
   "title": "Ordem dos Médicos e Ordem dos Farmacêuticos vão ter de revelar contabilidade de campanha mediática e milionária à custa da pandemia",
   "tags": [
@@ -891,6 +2495,13 @@
   "title": "Quatro em cada 10 crianças com primeira dose não levaram (ainda) a segunda",
   "tags": [
    "covid"
+  ]
+ },
+ {
+  "path": "/2022/03/20/poligrafo-um-indecente-fact-checker-para-branquear-a-imprensa-mainstream",
+  "title": "Polígrafo: um indecente fact-checker para branquear a imprensa mainstream",
+  "tags": [
+   "poligrafo"
   ]
  },
  {
@@ -930,9 +2541,32 @@
   ]
  },
  {
+  "path": "/2022/02/25/pandemia-ordem-dos-medicos-extingue-o-seu-gabinete-de-crise-pagina-um-foi-ver-quanto-ganharam-das-farmaceuticas-os-seus-10-membros",
+  "title": "Ordem dos Médicos extingue o seu gabinete de crise. PÁGINA UM foi ver quanto ganharam das farmacêuticas os seus 10 membros",
+  "tags": [
+   "farma",
+   "covid"
+  ]
+ },
+ {
   "path": "/2022/02/20/vacinas-covid-19-um-negocio-da-china-visto-pela-bolsa-de-falta-de-valores",
   "title": "Vacinas covid-19: um negócio da China visto pela bolsa de (falta de) valores",
   "tags": [
+   "covid"
+  ]
+ },
+ {
+  "path": "/2022/02/17/dossier-p1-um-congresso-a-pala-saiba-quais-os-pneumologistas-que-receberam-das-farmaceuticas-e-quanto-receberam",
+  "title": "Um congresso à pala: saiba quais os pneumologistas que receberam das farmacêuticas, e quanto receberam",
+  "tags": [
+   "farma"
+  ]
+ },
+ {
+  "path": "/2022/02/16/dossier-p1-farmaceuticas-da-covid-19-e-gripe-enchem-cofres-da-sociedade-portuguesa-de-pneumologia",
+  "title": "Farmacêuticas da covid-19 e gripe enchem cofres da Sociedade Portuguesa de Pneumologia",
+  "tags": [
+   "farma",
    "covid"
   ]
  },
@@ -941,6 +2575,27 @@
   "title": "Comissão Europeia quer prolongar certificado que obriga à toma de até cinco doses da vacina contra a covid-19",
   "tags": [
    "covid"
+  ]
+ },
+ {
+  "path": "/2022/02/14/dossier-p1-sociedades-medicas-as-maquinas-ligadas-as-farmaceuticas",
+  "title": "Sociedades médicas: as máquinas ligadas às farmacêuticas",
+  "tags": [
+   "farma"
+  ]
+ },
+ {
+  "path": "/2022/02/12/covid-19-direccao-geral-da-saude-beneficiou-sic-e-tvi-nas-campanhas-de-publicidade",
+  "title": "Direcção-Geral da Saúde beneficiou SIC e TVI nas campanhas de publicidade",
+  "tags": [
+   "media"
+  ]
+ },
+ {
+  "path": "/2022/02/10/conheca-tres-dos-lobbistas-das-farmaceuticas-que-exigem-castigo-do-presidente-do-colegio-de-pediatria",
+  "title": "Conheça três dos lobbistas das farmacêuticas que exigem castigo do presidente do Colégio de Pediatria",
+  "tags": [
+   "farma"
   ]
  },
  {
@@ -1029,6 +2684,13 @@
   ]
  },
  {
+  "path": "/2022/01/13/sociedade-portuguesa-de-pneumologia-teve-ano-de-ouro-em-receitas-de-farmaceuticas-com-370-mil-euros-da-pfizer",
+  "title": "Sociedade Portuguesa de Pneumologia teve ano de ouro em receitas de farmacêuticas com 370 mil euros da Pfizer",
+  "tags": [
+   "farma"
+  ]
+ },
+ {
   "path": "/2022/01/11/segundo-inverno-de-pandemia-menos-mortifero-do-que-invernos-com-gripe",
   "title": "Segundo Inverno de pandemia menos mortífero do que invernos com gripe",
   "tags": [
@@ -1043,6 +2705,14 @@
   ]
  },
  {
+  "path": "/2022/01/05/contrato-entre-revista-visao-e-grupo-aguas-de-portugal-com-agua-no-bico",
+  "title": "Contrato entre revista Visão e Grupo Águas de Portugal com água no bico",
+  "tags": [
+   "media",
+   "contratos"
+  ]
+ },
+ {
   "path": "/2022/01/03/raio-x-a-pandemia-na-uniao-europeia-uma-analise-descritiva-e-grafica",
   "title": "Raio X à pandemia: uma análise descritiva e gráfica",
   "tags": [
@@ -1050,10 +2720,43 @@
   ]
  },
  {
+  "path": "/2022/01/02/relatora-da-ordem-dos-medicos-que-quer-condenar-medica-por-negacionismo-tem-ligacoes-a-farmaceuticas",
+  "title": "Relatora da Ordem dos Médicos que quer condenar médica por ‘negacionismo’ tem ligações a farmacêuticas",
+  "tags": [
+   "farma"
+  ]
+ },
+ {
+  "path": "/2021/12/31/expresso-e-sic-usam-jornalistas-para-executar-contrato-com-o-governo",
+  "title": "Expresso e SIC usam jornalistas para executar contrato comercial com o Governo",
+  "tags": [
+   "media",
+   "contratos"
+  ]
+ },
+ {
+  "path": "/2021/12/26/gaia-paga-mais-de-meio-milhao-de-euros-em-contratos-com-grupos-de-media-atraves-de-empresa-com-divida-astronomica",
+  "title": "Gaia paga mais de meio milhão de euros em contratos com grupos de media através de empresa com dívida astronómica",
+  "tags": [
+   "media",
+   "municipios",
+   "contratos"
+  ]
+ },
+ {
   "path": "/2021/12/16/do-crime-de-graca-freitas-a-divulgacao-de-dados-clinicos-sigilosos",
   "title": "Do crime de Graça Freitas: a divulgação de dados clínicos sigilosos",
   "tags": [
    "covid"
+  ]
+ },
+ {
+  "path": "/2021/12/09/contratos-com-a-global-media-compram-silencio",
+  "title": "Contratos com a Global Media compram silêncio",
+  "tags": [
+   "media",
+   "municipios",
+   "contratos"
   ]
  },
  {

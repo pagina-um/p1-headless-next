@@ -28,7 +28,7 @@ export function ArchiveManager({desk,busy,run,request,update}:Props) {
     category==="all"?e.tags.length:e.tags.includes(category as Tag)));
   function mark(e:Entry,tag:Tag){
     const next=e.tags.includes(tag)?e.tags.filter(t=>t!==tag):[...e.tags,tag];
-    edit(prev=>[...prev.filter(x=>x.path!==e.path),{path:e.path,title:e.title,tags:next}]);
+    edit(prev=>[...prev.filter(x=>x.path!==e.path),{path:e.path,title:e.title,tags:next,edition:2}]);
     setDirty(true);
   }
   function controls(e:Entry){
@@ -36,11 +36,13 @@ export function ArchiveManager({desk,busy,run,request,update}:Props) {
       <a target="_blank" rel="noopener" className="hover:underline break-words" href={e.path}>
         <span className="block text-xs text-stone-600">{stamp(e)}</span>{e.title} ↗
       </a>
-      <div className="flex flex-wrap gap-2 items-center">
+      <details className="min-w-0">
+        <summary className="cursor-pointer font-semibold text-sm py-2">{e.tags.length?e.tags.map(t=>labels[t]).join(" · "):"Escolher temas"} — Editar</summary>
+        <div className="grid gap-1">
         {tags.map(t=><label key={t} className={"cursor-pointer p-2 text-sm "+(e.tags.includes(t)?"bg-stone-900 text-white":"bg-white border")}>
           <input type="checkbox" className="mr-2" checked={e.tags.includes(t)} onChange={()=>mark(e,t)}/>{labels[t]}
         </label>)}
-      </div>
+      </div></details>
     </article>;
   }
   return <details className="my-4 bg-white border border-stone-300 p-4 md:p-6" onToggle={e=>{if(!e.currentTarget.open && dirty)e.currentTarget.open=true}}>
