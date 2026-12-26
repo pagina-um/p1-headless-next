@@ -299,19 +299,6 @@ export const PROJECTOS: Projecto[] = [
     credits: "PÁGINA UM",
   },
   {
-    slug: "farmaceuticas-imprensa",
-    seccao: "comunicacao",
-    title: "Farmacêuticas & Imprensa",
-    kicker: "Quem financia a informação sobre saúde?",
-    description:
-      "Descubra as ligações entre farmacêuticas, órgãos de comunicação e jornalistas desde 2016. Consulte podcasts, campanhas, debates, prémios e acções de media training, com os intervenientes e as fontes de cada iniciativa.",
-    icon: "file-search",
-    color: "#086968",
-    colorDark: "#102E44",
-    publishedAt: "2026-12-26",
-    credits: "PÁGINA UM",
-  },
-  {
     slug: "transparencia-dos-media",
     seccao: "comunicacao",
     title: "Transparência dos Media",

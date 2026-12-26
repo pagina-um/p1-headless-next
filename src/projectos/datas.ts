@@ -43,5 +43,4 @@ export const edicoes: Record<string, string> = {
   "a-agua-que-bebemos": "2026-12-26",
   "atlas-incendios-rurais": "2026-12-26",
   "cinema-portugues-em-contas": "2026-12-26",
-  "farmaceuticas-imprensa": "2026-12-26"
 };

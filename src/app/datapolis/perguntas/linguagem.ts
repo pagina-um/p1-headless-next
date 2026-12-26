@@ -321,43 +321,6 @@ export function questionPlan(
       return target(c, plan("quem-vive-dos-fundos-europeus", "publico-sintese", d, "ultimo", funds[q]));
   }
   const safe = (p: Plan) => target(c, p);
-  const imprensa = q.replace(
-    / (?:(?:na base|no projecto|em|no|de|entre) )?farmaceuticas (?:e )?imprensa$/,
-    ""
-  );
-  const baseIndicada = imprensa !== q;
-  const ligacoes = imprensa.match(
-    /^(lista|mostra|quais|quais sao|quantas|quantos|que)(?: as| os)? (fichas|ligacoes|parcerias|fichas de podcasts?|podcasts?|sessoes de media training|accoes de media training|acoes de media training|parcerias mediaticas|premios de jornalismo|bolsas de jornalismo)(?: das farmaceuticas(?: com a imprensa)?| entre farmaceuticas e imprensa)?$/
-  );
-  if (ligacoes && (baseIndicada || /(?:das farmaceuticas|entre farmaceuticas e imprensa|media training)/.test(imprensa))) {
-    const filtros: Filter[] = [];
-    if (d.from || d.to) {
-      if (d.from !== d.to || !/^\d{4}$/.test(d.from)) return;
-      filtros.push(ft(1, d.from));
-    }
-    const formato = ligacoes[2];
-    if (formato.includes("podcast")) filtros.push(ft(6, "Podcast"));
-    if (formato.includes("media training")) filtros.push(ft(6, "Media training"));
-    if (formato === "parcerias mediaticas") filtros.push(ft(6, "Parceria mediática"));
-    if (formato === "premios de jornalismo") filtros.push(ft(6, "Prémio de jornalismo"));
-    if (formato === "bolsas de jornalismo") filtros.push(ft(6, "Bolsa de jornalismo"));
-    return safe(plan("farmaceuticas-imprensa", "publico-ligacoes",
-      { from: "", to: "", years: [] },
-      ligacoes[1].startsWith("quant") ? "contar" : "listar", -1, filtros));
-  }
-  const declaracoes = baseIndicada && imprensa === "quantas declaracoes";
-  const verba = imprensa.match(
-    /^quanto (declararam as farmaceuticas|foi declarado pelas farmaceuticas|foi declarado) (?:a|as|aos|para|para as|para os) (empresas de comunicacao(?: social)?|orgaos de comunicacao social|imprensa|media|participantes(?: e intermediarios)?)$/
-  );
-  if (declaracoes || (verba && (baseIndicada ||
-      (verba[1] !== "foi declarado" && !verba[2].startsWith("participantes"))))) {
-    const col = declaracoes ? 1 : verba?.[2].startsWith("participantes") ? 3 : 2;
-    if (!d.years.length && !d.from && !d.to)
-      return safe(plan("farmaceuticas-imprensa", "publico-sintese", d, "ultimo", col));
-    if (/^\d{4}$/.test(d.from) && /^\d{4}$/.test(d.to))
-      return safe(plan("farmaceuticas-imprensa", "publico-anos", d,
-        d.from === d.to ? "ultimo" : "somar", col));
-  }
   const trials = q.match(
     /^quantos ensaios clinicos(?: (promovidos pela industria|concluidos sem resultados|concluidos|com apoio declarado))?(?: (?:com centros )?em portugal)?(?: (?:tiveram inicio|se iniciaram|comecaram|ha|existem|constam do registo))?$/
   );
