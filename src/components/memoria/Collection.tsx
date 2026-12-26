@@ -43,6 +43,14 @@ function Gallery({entries,photos,start}:{entries:Entry[];photos:Record<string,st
         <a className="border-l pl-4 border-stone-400 underline underline-offset-4" href="#indice-memoria">Pesquisar {entries.length} artigos ↓</a>
       </div>
     </header>
+    <div className="mb-6 md:mb-8">
+      <p className="font-serif italic text-[clamp(1.5rem,3.2vw,2.5rem)] leading-[1.15] tracking-tight text-balance">
+        Por cá, temos o inconveniente de não esquecer.
+      </p>
+      <p className="mt-3 max-w-4xl font-serif text-base leading-relaxed md:text-xl md:leading-relaxed text-stone-800">
+        Os protagonistas mudam de funções, os governos sucedem-se e os escândalos saem das primeiras páginas. Neste arquivo temático, o PÁGINA UM recupera aquilo que muitos prefeririam ver esquecido.
+      </p>
+    </div>
     {hero&&<div className="relative text-white" style={{backgroundColor:hero.ink}}>
       <a aria-live="polite" href={"/memoria/"+hero.id} className="grid md:grid-cols-[46%_54%] group">
         <div className="relative min-h-0 overflow-hidden aspect-[2/1] md:aspect-auto md:order-last md:min-h-[420px] bg-black/10">
