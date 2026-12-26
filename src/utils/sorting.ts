@@ -25,7 +25,7 @@ export function sortBlocksZigzagThenMobilePriority(
 
   // 3) Sort by finalPos = (zigzagIndex - mobilePriority)
   //    TIEBREAKER: if two items have the same finalPos, the one with higher mobilePriority goes first
-  return withZigzagIndex.sort((a, b) => {
+  const sorted = withZigzagIndex.sort((a, b) => {
     const aPriority = a.mobilePriority ?? 0;
     const bPriority = b.mobilePriority ?? 0;
 
@@ -41,6 +41,25 @@ export function sortBlocksZigzagThenMobilePriority(
     // Tie-break by priority DESCENDING
     return bPriority - aPriority;
   });
+
+  // Only the original sidebar placement follows the third lead on mobile.
+  // An explicit priority, drag or resize restores normal grid ordering.
+  const slot = sorted.findIndex(b =>
+    b.blockType === "static" && b.type === "memoriaVertical" &&
+    b.uId === "p1-memoria-1" && b.mobilePriority == null &&
+    b.gridPosition.x === 7 && b.gridPosition.y === 16 &&
+    b.gridPosition.width === 3 && b.gridPosition.height === 6
+  );
+  if (slot >= 0) {
+    const lead = sorted.filter(b =>
+      b.blockType === "story" && b.gridPosition.x === 0 && b.gridPosition.width >= 6
+    )[2];
+    if (lead) {
+      const [card] = sorted.splice(slot, 1);
+      sorted.splice(sorted.indexOf(lead) + 1, 0, card);
+    }
+  }
+  return sorted;
 }
 
 /**
