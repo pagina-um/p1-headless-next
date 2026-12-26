@@ -55,7 +55,7 @@ export const SECCOES_PROJECTOS = {
   },
   comunicacao: {
     title: "Comunicação",
-    description: "Explore as ocorrências que afectam a liberdade de imprensa em Portugal, a propriedade dos órgãos de comunicação social e as decisões da ERC.",
+    description: "Explore as ocorrências que afectam a liberdade de imprensa em Portugal, a propriedade dos órgãos de comunicação social, as parcerias com a indústria farmacêutica e as decisões da ERC.",
   },
   populacao: {
     title: "População",
@@ -296,6 +296,19 @@ export const PROJECTOS: Projecto[] = [
     color: "#235676",
     colorDark: "#15344C",
     publishedAt: "2026-12-19",
+    credits: "PÁGINA UM",
+  },
+  {
+    slug: "farmaceuticas-imprensa",
+    seccao: "comunicacao",
+    title: "Farmacêuticas & Imprensa",
+    kicker: "Quem financia a informação sobre saúde?",
+    description:
+      "Cruze as declarações entregues ao Infarmed com as parcerias entre farmacêuticas, órgãos de comunicação social e participantes em iniciativas de saúde, desde 2016.",
+    icon: "file-search",
+    color: "#086968",
+    colorDark: "#102E44",
+    publishedAt: "2026-12-26",
     credits: "PÁGINA UM",
   },
   {

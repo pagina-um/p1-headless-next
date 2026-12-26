@@ -1,4 +1,8 @@
 export const catalog: Record<string, { time: string; probe: string }> = {
+  "farmaceuticas-imprensa": {
+    time: "Por edição",
+    probe: "https://farmaceuticas-imprensa-pagina-um.pav-1969.chatgpt.site/datapolis-edicao.json",
+  },
   "memoria-estatistica-portugal": {
     time: "04h59",
     probe:

@@ -321,6 +321,13 @@ export function questionPlan(
       return target(c, plan("quem-vive-dos-fundos-europeus", "publico-sintese", d, "ultimo", funds[q]));
   }
   const safe = (p: Plan) => target(c, p);
+  const imprensa = q.match(
+    /^(quantas declaracoes|quanto (?:foi declarado|declararam as farmaceuticas) (?:a empresas de comunicacao|a participantes))(?: na base| no projecto| em| no| de)? farmaceuticas (?:e |& )?imprensa$/
+  );
+  if (imprensa && (!d.years.length || (d.from === d.to && /^\d{4}$/.test(d.from)))) {
+    const col = imprensa[1].startsWith("quantas") ? 1 : imprensa[1].endsWith("participantes") ? 3 : 2;
+    return safe(plan("farmaceuticas-imprensa", d.years.length ? "publico-anos" : "publico-sintese", d, "ultimo", col));
+  }
   const trials = q.match(
     /^quantos ensaios clinicos(?: (promovidos pela industria|concluidos sem resultados|concluidos|com apoio declarado))?(?: (?:com centros )?em portugal)?(?: (?:tiveram inicio|se iniciaram|comecaram|ha|existem|constam do registo))?$/
   );

@@ -13,6 +13,7 @@ export const PROJECT_PROMPTS: Partial<Record<string, string>> = {
   "os-interesses-do-poder":
     "O que mudou nas declarações de interesses dos políticos?",
   "quem-manda-nas-empresas": "Descubra onde têm sede as empresas-mãe.",
+  "farmaceuticas-imprensa": "Quem financia a informação sobre saúde?",
   "saude-as-claras": "Quem financia quem no sector da saúde?",
   "atlas-do-futebol": "Quem ganhou mais vezes no confronto entre dois clubes?",
   "sad-em-contas": "Quanto devem as sociedades desportivas de futebol?",

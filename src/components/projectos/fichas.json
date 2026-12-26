@@ -265,6 +265,13 @@
       "period": "Verificação diária às 18h59 de Lisboa. A edição indica as datas da GLEIF e do Empresas em Rede.",
       "reference": ""
     },
+  "farmaceuticas-imprensa": {
+    "source": "Infarmed, ERC, relatórios das empresas, arquivos editoriais e investigações do PÁGINA UM",
+    "method": "O PÁGINA UM cruza as declarações com as fontes editoriais. Cada verba é atribuída ao destinatário declarado. Uma participação ou uma parceria não demonstra pagamento. As possíveis duplicações ficam excluídas dos totais.",
+    "url": "https://extranet.infarmed.pt/pmro/Publico/ListagemPublica.aspx",
+    "period": "Desde 2016. Cobertura parcial e actualização por ordem manual.",
+    "reference": ""
+  },
   "ensaios-clinicos-portugal": {
     "source": "ClinicalTrials.gov · National Library of Medicine e EU Clinical Trials Register",
     "method": "Cada estudo de intervenção com pelo menos um local em Portugal conta uma vez pelo identificador NCT. O número EudraCT permite consultar as entidades que declararam apoio financeiro ou material na ficha portuguesa. O promotor pode partilhar o financiamento. A falta de resultados no ClinicalTrials.gov não exclui a publicação noutras fontes.",
