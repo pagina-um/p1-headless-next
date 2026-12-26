@@ -4,7 +4,7 @@ import { createContext, useContext, useState, useEffect, useRef } from "react";
 import { newCulturaMagazine } from "@/utils/culturaMagazineLayout";
 import { isShopPromoType } from "@/config/shopPromos";
 import { newShopPromoBlock } from "@/utils/shopPromoLayout";
-import { newCulturaBlock, newCulturaFacebookBlock, supportsCulturaFacebookGrid } from "@/utils/homepageLayout";
+import { newMemoriaBlock, newCulturaBlock, newCulturaFacebookBlock, supportsCulturaFacebookGrid } from "@/utils/homepageLayout";
 import { PRIMARY_SLOT, validSlot } from "@/video/model";
 import { hasVideoSlot, newVideoBlock } from "@/video/layout";
 import { BLOCK_MIN_ROWS, STATIC_BLOCKS } from "@/constants/blocks";
@@ -195,6 +195,14 @@ export function GridProvider({
 
   const handleCreateStaticBlock = (type: StaticBlockType, slot = PRIMARY_SLOT) => {
     if (!gridState) return;
+    if (type === "memoriaVertical" || type === "memoriaHorizontal") {
+      if (apiEndpoint !== "/api/grid") return;
+      setGridState(previous => ({
+        ...previous, memoriaBlockVersion: 1,
+        blocks: [...previous.blocks, newMemoriaBlock(previous.blocks, type)],
+      }));
+      return;
+    }
     if (type === "revistaCultura") {
       if (apiEndpoint !== "/api/grid-cultura") return;
       setGridState(previous => {

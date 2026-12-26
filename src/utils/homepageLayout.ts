@@ -111,7 +111,7 @@ export function newCulturaFacebookBlock(blocks: Block[]): StaticBlock {
   };
 }
 
-export function homepageLayout(raw: GridState): GridState {
+function legacyLayout(raw: GridState): GridState {
   const grid = withCulturaBlock(raw);
   if (grid.culturaFacebookBlockVersion === 2) return grid;
   // Reset the earlier automatic placement, even if an editor saved that grid.
@@ -123,4 +123,53 @@ export function homepageLayout(raw: GridState): GridState {
       b => b.blockType !== "static" || b.type !== "culturaFacebook"
     ),
   };
+}
+
+export function newMemoriaBlock(blocks:Block[],type:"memoriaVertical"|"memoriaHorizontal"):StaticBlock {
+  const {title,content,defaultSize}=STATIC_BLOCKS[type];
+  const ids=new Set(blocks.map(b=>b.uId));
+  let index=1;
+  while(ids.has("p1-memoria-"+index)) index++;
+  const x=type==="memoriaVertical"?GRID_COLUMNS-defaultSize.width:0;
+  let y=0;
+  for(const {gridPosition:p} of [...blocks].sort((a,b)=>a.gridPosition.y-b.gridPosition.y)){
+    if(p.x<x+defaultSize.width && p.x+p.width>x && y+defaultSize.height>p.y)
+      y=Math.max(y,p.y+p.height);
+  }
+  return {uId:"p1-memoria-"+index,type,title,content,blockType:"static",mobilePriority:null,
+    gridPosition:{x,y,...defaultSize}};
+}
+
+// Only initialise an existing front page with the right-hand video stack.
+// The editor persists the version even after the last card is removed.
+export function homepageLayout(raw:GridState):GridState {
+  const grid=legacyLayout(raw);
+  if(grid.memoriaBlockVersion===1) return grid;
+  const next:GridState={...grid,memoriaBlockVersion:1};
+  if(grid.blocks.some(b=>b.blockType==="static" && (b.type==="memoriaVertical"||b.type==="memoriaHorizontal"))) return next;
+  const card=newMemoriaBlock(grid.blocks,"memoriaVertical");
+  const {x,height}=card.gridPosition;
+  const video=grid.blocks.find(b=>b.blockType==="static"&&b.type==="videoDestaque"&&
+    (!b.videoSlot||b.videoSlot==="main")&&b.gridPosition.x===x);
+  if(!video||video.gridPosition.y<10)return next;
+  const y=video.gridPosition.y;
+  // Expand the left column proportionally down to the first cross-column block.
+  const boundary=Math.min(...grid.blocks.map(({gridPosition:p})=>
+    p.x<x && p.x+p.width>x && p.y>=y?p.y:Infinity));
+  const top=Math.min(y,...grid.blocks.map(({gridPosition:p})=>
+    p.x+p.width<=x && p.y<=y && p.y+p.height>y?p.y:Infinity));
+  const mapRow=(r:number)=>r<=top?r:r>=boundary?r+height:
+    r+Math.round(height*(r-top)/(boundary-top));
+  if(!Number.isFinite(boundary)||boundary<=y||grid.blocks.some(({gridPosition:p})=>
+    p.x+p.width>x && p.y<y && p.y+p.height>y)) return {...next,blocks:[...grid.blocks,card]};
+  const blocks=grid.blocks.map(block=>{
+    const p=block.gridPosition;
+    if(p.x+p.width<=x){
+      const start=mapRow(p.y);
+      return {...block,gridPosition:{...p,y:start,height:mapRow(p.y+p.height)-start}};
+    }
+    return p.y<y?block:{...block,gridPosition:{...p,y:p.y+height}};
+  });
+  card.gridPosition.y=y;
+  return {...next,blocks:[...blocks,card]};
 }

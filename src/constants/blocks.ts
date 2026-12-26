@@ -100,6 +100,18 @@ export const STATIC_BLOCKS: Record<string, StaticBlockDefinition> = {
     content: "Ligação directa ao suplemento de Cultura.",
     defaultSize: { width: 3, height: 2 },
   },
+  memoriaVertical: {
+    type: "memoriaVertical",
+    title: "Memória · Vertical",
+    content: "Dossier rotativo com fotografia e número de artigos. Para a coluna lateral.",
+    defaultSize: { width: 3, height: 6 },
+  },
+  memoriaHorizontal: {
+    type: "memoriaHorizontal",
+    title: "Memória · Horizontal",
+    content: "Dossier rotativo com fotografia ao lado do texto. Para uma faixa larga.",
+    defaultSize: { width: 7, height: 4 },
+  },
   culturaFacebook: {
     type: "culturaFacebook",
     title: "Cultura · Facebook",
