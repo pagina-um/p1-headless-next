@@ -3,7 +3,7 @@ import { Header } from "@/components/layout/Header";
 import { PostFooter } from "@/components/post/PostFooter";
 import { combine, inSection, stamp } from "@/memoria/archive";
 import { coverPhotos } from "@/memoria/Covers";
-import { dossiers,groups,related } from "@/memoria/dossiers";
+import { dossiers,identity,related } from "@/memoria/dossiers";
 import { Collection } from "@/memoria/Collection";
 import { readDesk } from "@/memoria/store";
 
@@ -24,7 +24,7 @@ export default async function Dossier({params}:Props){
   const {archive}=await readDesk();
   const entries=combine(archive??[]).filter(e=>inSection(e,story.id));
   if(!entries.length)notFound();
-  const group=groups.find(g=>g.ids.includes(story.id));
+  const {ink,section}=identity(story.id);
   const lead=entries.find(e=>e.path===story.lead)??entries[0];
   const photos=await coverPhotos([lead.path]);
   const links=related(entries,story.id);
@@ -34,13 +34,13 @@ export default async function Dossier({params}:Props){
         <a href="/memoria#dossiers">← Todos os dossiers</a>
         <a href="#indice-memoria">Consultar {entries.length} artigos ↓</a>
       </nav>
-      <p className="mt-8 uppercase tracking-widest font-bold text-xs" style={{color:group?.colour}}>Memória &nbsp; / &nbsp; {group?.title}</p>
+      <p className="mt-8 uppercase tracking-widest font-bold text-xs" style={{color:ink}}>Memória &nbsp; / &nbsp; {section}</p>
       <h1 className="font-instrument text-5xl md:text-7xl my-6 break-words">{story.title}</h1>
       <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] items-start">
         <div className="space-y-5 text-lg md:text-xl leading-relaxed md:leading-relaxed">
           {story.body.map((p,i)=><p key={i}>{p}</p>)}
         </div>
-        <a className="text-white group block" style={{background:group?.colour}} href={lead.path}>
+        <a className="text-white group block" style={{background:ink}} href={lead.path}>
           {photos[lead.path]&&<img src={photos[lead.path]} alt="" className="aspect-video w-full object-cover"/>}
           <div className="p-5">
             <div className="text-xs uppercase tracking-wider mb-3">Do arquivo &nbsp; / &nbsp; {stamp(lead)}</div>
@@ -58,6 +58,6 @@ export default async function Dossier({params}:Props){
         {links.map(d=><a key={d.id} href={"/memoria/"+d.id} className="underline underline-offset-4">{d.title} ({d.count})</a>)}
       </nav>}
     </article>
-    <Collection entries={entries} leads={[]} photos={{}} current={story.id}/>
+    <Collection entries={entries} current={story.id}/>
   </main><PostFooter/></>;
 }

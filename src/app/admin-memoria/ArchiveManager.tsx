@@ -48,7 +48,7 @@ export function ArchiveManager({desk,busy,run,request,update}:Props) {
   return <details className="my-4 bg-white border border-stone-300 p-4 md:p-6" onToggle={e=>{if(!e.currentTarget.open && dirty)e.currentTarget.open=true}}>
     <summary className="cursor-pointer font-serif font-bold text-xl">Gerir arquivo temático · {all.filter(e=>e.tags.length).length} artigos {dirty&&" · Por publicar"}</summary>
     <fieldset className="min-w-0" disabled={busy}>
-      <p className="my-4">Marque as secções de cada artigo. Desmarque todas para o retirar do arquivo. O original permanece no jornal. Estas alterações são independentes dos destaques.</p>
+      <p className="my-4">Marque as secções de cada artigo. Desmarque todas para o retirar do arquivo. O original permanece no jornal.</p>
       <form className="p-4 bg-stone-100" onSubmit={e=>{e.preventDefault();void run(async()=>{
         show([]);
         const list=await request<Card[]>({action:"search",query});show(list);

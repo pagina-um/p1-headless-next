@@ -46,5 +46,5 @@ export function inSection(e:Entry,id:string) {
   return id==="todos" || (id==="acesso" ? e.tags.includes("cada")||e.tags.includes("tribunais") : e.tags.includes(id as Tag));
 }
 export function topicUrl(id:Tag){
-  return original.has(id)?"/memoria#"+id:"/memoria/"+id;
+  return id==="cada"||id==="tribunais"?"/memoria#"+id:"/memoria/"+id;
 }
