@@ -22,12 +22,3 @@ export function move(cards: Card[], from: number, to: number) {
   next.splice(to, 0, ...next.splice(from, 1));
   return next;
 }
-export function width(index: number, count: number) {
-  if (index === 0) return count === 1 ? "md:col-span-6" : "md:col-span-4";
-  if (index === 1) return "md:col-span-2";
-  const remaining = count - index;
-  if (remaining === 1 && count === 3) return "md:col-span-6";
-  const tail = (count - 2) % 3;
-  return (tail === 1 && remaining <= 4) || (tail === 2 && remaining <= 2)
-    ? "md:col-span-3" : "md:col-span-2";
-}
