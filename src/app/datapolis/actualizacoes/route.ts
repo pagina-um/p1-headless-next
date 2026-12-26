@@ -20,6 +20,6 @@ export async function GET() {
     return Response.json(edicoes, { headers: { "Cache-Control": "no-store" } });
   }
   return Response.json(dates, { headers: {
-    "Cache-Control": "public, max-age=60, s-maxage=300"
+    "Cache-Control": "public, max-age=30, s-maxage=60"
   } });
 }

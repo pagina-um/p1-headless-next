@@ -41,7 +41,7 @@ export const edicoes: Record<string, string> = {
   "quem-manda-nas-empresas": "2026-12-26",
   "ensaios-clinicos-portugal": "2026-12-26",
   "a-agua-que-bebemos": "2026-12-26",
-  "atlas-incendios-rurais": "2026-12-20",
-  "cinema-portugues-em-contas": "2026-12-20",
+  "atlas-incendios-rurais": "2026-12-26",
+  "cinema-portugues-em-contas": "2026-12-26",
   "farmaceuticas-imprensa": "2026-12-26"
 };
