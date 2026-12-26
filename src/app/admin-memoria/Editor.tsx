@@ -81,9 +81,9 @@ export function Editor({initial}:{initial:Desk}) {
     </div>
     <p className="my-3 text-sm">{desk.live?"Publicada em "+date(desk.live.date):"Sem destaques publicados"} · {cards.length} {cards.length===1?"destaque":"destaques"} {dirty && " · Alterações por guardar"}</p>
     <div className="sticky top-0 z-10 bg-gray-100 py-2 flex flex-wrap gap-2 items-center">
-      <button className={button} disabled={busy} onClick={()=>view(!preview)}>{preview?"Voltar à edição":"Pré-visualizar"}</button>
+      <button className={button} disabled={busy} onClick={()=>view(!preview)}>{preview?"Voltar à edição":"Pré-visualizar destaques"}</button>
       <button className={button} disabled={busy} onClick={()=>save(false)}>Guardar rascunho</button>
-      <button className="bg-primary text-white px-4 py-2 font-bold disabled:opacity-40" disabled={busy||!cards.length} onClick={()=>save(true)}>Publicar</button>
+      <button className="bg-primary text-white px-4 py-2 font-bold disabled:opacity-40" disabled={busy||!cards.length} onClick={()=>save(true)}>Publicar destaques</button>
       <span role="status" className="text-sm break-words max-w-full">{message}</span>
     </div>
     <div hidden={preview}><ArchiveManager desk={desk} busy={busy} request={request} run={run} update={setDesk}/></div>
