@@ -24,9 +24,9 @@ export const weeklyIssues: Revista[] = [
     headline: "Escândalo Tamiflu",
     description:
       "Que benefício trouxe o Tamiflu aos doentes com gripe em estado crítico? E quanto facturou a Roche com o antigripal? Nesta edição, leia também a investigação sobre as obras de arte do Metro de Lisboa, conheça os 44 projectos do DATAPOLIS, lançado no quinto aniversário do PÁGINA UM, e visite com Brás Cubas «A casa do Serafim».",
-    pdfUrl: "https://p1-media-uploads.s3-accelerate.amazonaws.com/2026%2F12%2FPagina_UM_Revista_Semanal_003_2026-12-19_2026-12-25.pdf",
+    pdfUrl: "https://p1-media-uploads.s3-accelerate.amazonaws.com/2026/12/Revista_3_rectificada.pdf",
     coverUrl: "/revistas/capa-003.webp",
     pages: 117,
-    bytes: 42000323,
+    bytes: 11289485,
   },
 ];
