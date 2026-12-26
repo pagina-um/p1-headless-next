@@ -88,7 +88,6 @@ export const projectMarks: Partial<Record<string, ProjectMark>> = {
   "atlas-dos-internamentos": [Bed, "#2467b5", "#daecff"],
   "observatorio-das-urgencias": [Ambulance, "#c34449", "#ffe1de"],
   "atlas-da-mortalidade": [Hourglass, "#7251ac", "#ebe3fb"],
-  "farmaceuticas-imprensa": [FileSearch, "#086968", "#d4f1ed"],
   "ensaios-clinicos-portugal": [Microscope, "#087a95", "#d4f1f8"],
   "observatorio-de-farmacovigilancia": [Pill, "#b03e78", "#fce0ef"],
 

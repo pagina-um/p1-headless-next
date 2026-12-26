@@ -21,7 +21,6 @@ const paths: Record<string, string[]> = {
   "municipios-em-contas": ["/dados/datapolis/pesquisa.json"],
   "os-interesses-do-poder": ["/dados/datapolis/pesquisa.json"],
   "quem-manda-nas-empresas": ["/dados/datapolis/pesquisa.json"],
-  "farmaceuticas-imprensa": ["/dados/datapolis/pesquisa.json"],
   "saude-as-claras": ["/data/arquivo.json"],
   "atlas-da-seguranca": [
     "/dados/rasi-tipos.json",
