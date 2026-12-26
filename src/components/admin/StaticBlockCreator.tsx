@@ -23,6 +23,7 @@ export function StaticBlockCreator({ onCreateBlock }: StaticBlockCreatorProps) {
   const videos = useEditorVideos();
   const blocks = Object.values(STATIC_BLOCKS).filter(
     block => block.type !== "videoDestaque" && !isLegacyBookPromo(block.type) &&
+      (isHomepage || (block.type !== "memoriaVertical" && block.type !== "memoriaHorizontal")) &&
       (block.type !== "revistaCultura" || isCultura) &&
       (block.type !== "culturaBanner" || isHomepage) &&
       (block.type !== "culturaFacebook" || canAddCulturaFacebook)

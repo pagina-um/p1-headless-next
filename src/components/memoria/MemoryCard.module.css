@@ -1,0 +1,41 @@
+.frame{height:100%;width:100%;container:memory / size;color:white;overflow:hidden}
+.tall,.wide{display:grid;grid-template-rows:48px minmax(0,1fr) 42px;height:100%}
+.frame a{color:inherit;text-decoration:none}
+.mast,.bottom{display:flex;align-items:center;padding:0 15px;justify-content:space-between}
+.mast{border-bottom:1px solid #ffffff50}
+.mast span:first-child{font-size:35px;line-height:1}
+.mast span:last-child,.text strong{font:bold 11px/1.2 system-ui;letter-spacing:.07em;text-transform:uppercase}
+.story{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.photo{position:relative;overflow:hidden;background:#0002;display:grid;place-items:center;min-height:0}
+.photo span{position:absolute;font-size:80px;color:#ffffff75}
+.photo img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.text{padding:10px 15px 12px;align-self:center;min-width:0}
+.text h2{font-size:clamp(25px,8cqw,33px);line-height:1.04;text-wrap:balance}
+.text p{font-size:14px;line-height:1.3;margin:6px 0 8px}
+.text strong{display:block}
+.bottom{border-top:1px solid #ffffff60;padding-right:3px;gap:4px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.bottom a{margin-right:auto}
+.bottom button{font-size:21px;width:40px;height:40px;cursor:pointer}
+.bottom button:hover{background:#ffffff20}
+.story:hover h2,.bottom a:hover,.mast:hover span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.fallback{margin:auto;padding:16px}
+@media(max-width:1023px){.frame{height:410px}}
+@container memory (min-width:500px){
+ .wide .story,.tall .story{grid-template-columns:38% 1fr;grid-template-rows:1fr}
+ .text h2{font-size:clamp(26px,4cqw,37px)}
+}
+@container memory ((max-width:499px) and (max-height:335px)) or ((max-width:310px) and (max-height:390px)) or ((min-width:500px) and (max-width:700px) and (max-height:275px)){
+ .text p{display:none}
+ .text h2{margin-bottom:8px;font-size:25px}
+}
+@container memory (max-height:205px){
+ .text p,.photo,.bottom{display:none}
+ .story{display:block}
+ .text h2{font-size:23px;margin-bottom:5px}
+ .wide,.tall{grid-template-rows:40px auto}
+}
+@container memory (max-height:115px){
+ .text strong,.mast span:last-child{display:none}
+ .text{padding:4px 12px}
+ .text h2{font-size:20px}
+}

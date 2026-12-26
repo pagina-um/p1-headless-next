@@ -1,3 +1,4 @@
+import { MemoryCard } from "../memoria/MemoryCard";
 import { ShopPromoBlock } from "./ShopPromoBlock";
 import { isShopPromoType } from "@/config/shopPromos";
 import { CulturaFacebook } from "./CulturaFacebook";
@@ -188,6 +189,10 @@ export function StaticBlock({ block, isAdmin }: StaticBlockProps) {
         />
       </div>
     );
+  }
+
+  if (block.type === "memoriaVertical" || block.type === "memoriaHorizontal") {
+    return <MemoryCard horizontal={block.type === "memoriaHorizontal"} slot={block.uId} admin={isAdmin} />;
   }
 
   if (block.type === "culturaFacebook") {

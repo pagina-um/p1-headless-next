@@ -83,6 +83,8 @@ export const STATIC_BLOCK_TYPES = [
   "bookPresaleValores",
   ...SHOP_PROMO_TYPES,
   "culturaBanner",
+  "memoriaVertical",
+  "memoriaHorizontal",
   "culturaFacebook",
   "projecto",
   "historias",
@@ -98,6 +100,7 @@ export type Block = StoryBlock | CategoryBlock | StaticBlock;
 
 // Grid state
 export interface GridState {
+  memoriaBlockVersion?: 1;
   videoBlockVersion?: 1;
   culturaMagazineVersion?: 1;
   culturaBlockVersion?: 1;
