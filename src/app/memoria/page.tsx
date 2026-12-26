@@ -1,4 +1,4 @@
-import { combine } from "@/memoria/archive";
+import { combine, inSection } from "@/memoria/archive";
 import { coverPhotos } from "@/memoria/Covers";
 import { Collection } from "@/memoria/Collection";
 import { Header } from "@/components/layout/Header";
@@ -12,7 +12,7 @@ export default async function Memory() {
   const {live,archive} = await readDesk();
   const entries = combine(archive ?? []).filter(e=>e.tags.length);
   const leads = ["covid","acesso"].map((id,i)=>{
-    const group=entries.filter(e=>i===0?e.tags.includes("covid"):e.tags.some(t=>t!=="covid"));
+    const group=entries.filter(e=>inSection(e,id));
     return (group.find(e=>e.path.endsWith(i===0?"/covid-19-nos-hospitais-internamentos-e-obitos":"/tribunal-condena-policia-judiciaria-a-mostrar-documentos-sobre-bens-apreendidos"))??group[0])?.path??"";
   });
   const photos=await coverPhotos(leads.filter(Boolean));
