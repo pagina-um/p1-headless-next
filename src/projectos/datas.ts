@@ -28,7 +28,7 @@ export const edicoes: Record<string, string> = {
   "patrimonio-publico-doado": "2026-12-09",
   "o-estado-compra": "2026-12-26",
   "empresas-em-rede": "2026-12-20",
-  "natal-em-contas": "2026-12-20",
+  "natal-em-contas": "2026-12-26",
   "atlas-da-jurisprudencia": "2026-12-21",
   "tribunal-de-contas": "2026-12-19",
   "atlas-da-seguranca": "2026-12-10",
