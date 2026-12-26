@@ -1,3 +1,4 @@
+import { DataActualizacao } from "@/components/projectos/DataActualizacao";
 import { Ficha } from "@/components/projectos/Identidade";
 import { ProjectoAccessBar } from "@/components/projectos/ProjectoAccessBar";
 import { getProjecto, projectoHref, projectoMetadata } from "@/projectos/registry";
@@ -29,6 +30,7 @@ export default function SaudeAsClarasPage() {
             Abrir à parte<span className="sr-only"> (nova janela)</span>
           </a>
         </ProjectoAccessBar>
+        <div className="mx-auto max-w-7xl px-4 pb-2"><DataActualizacao slug={slug} /></div>
         <iframe
           src={edition}
           title={project.title}
