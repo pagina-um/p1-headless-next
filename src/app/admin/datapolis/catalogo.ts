@@ -1,4 +1,8 @@
 export const catalog: Record<string, { time: string; probe: string }> = {
+  "observatorio-integridade-cientifica": {
+    time: "Por edição",
+    probe: "https://datapolis-oic.pav-1969.chatgpt.site/datapolis-edicao.json",
+  },
   "farmaceuticas-imprensa": {
     time: "Por edição",
     probe: "https://farmaceuticas-imprensa-pagina-um.pav-1969.chatgpt.site/datapolis-edicao.json",
