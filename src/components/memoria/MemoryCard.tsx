@@ -57,7 +57,7 @@ export function MemoryCard({horizontal,slot,admin}:{horizontal:boolean;slot:stri
         <span className="font-instrument">Memória</span>
         <span>{total?total+" dossiers":"Arquivo temático"} ↗</span>
       </a>
-      {active&&<a className={styles.story} href={admin?undefined:"/memoria/"+active.id} aria-live="polite">
+      {active&&<a className={styles.story} href={admin?undefined:"/memoria"} aria-live="polite">
         <div className={styles.photo}>
           <span aria-hidden="true" className="font-instrument">{String(index+1).padStart(2,"0")}</span>
           {active.image&&<img key={active.id} alt="" src={active.image} onError={e=>e.currentTarget.hidden=true}/>}
@@ -65,12 +65,12 @@ export function MemoryCard({horizontal,slot,admin}:{horizontal:boolean;slot:stri
         <div className={styles.text}>
           <h2 className="font-instrument">{active.title}</h2>
           <p>{active.summary}</p>
-          <strong>{active.count} artigos · Ler o dossier ↗</strong>
+          <strong>{active.count} artigos · Visitar a Memória ↗</strong>
         </div>
       </a>}
       {!active&&<a className={styles.fallback} href={admin?undefined:"/memoria"}>Consultar o arquivo do PÁGINA UM ↗</a>}
       {total>1&&<div className={styles.bottom}>
-        <a href={admin?undefined:"/memoria#dossiers"}>Todos os dossiers ↗</a>
+        <a href={admin?undefined:"/memoria"}>Todos os dossiers ↗</a>
         <button disabled={admin} type="button" aria-label="Dossier anterior" onClick={()=>turn(-1)}>←</button>
         <span>{index+1} / {total}</span>
         <button disabled={admin} type="button" aria-label="Dossier seguinte" onClick={()=>turn(1)}>→</button>
