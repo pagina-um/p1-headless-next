@@ -78,38 +78,12 @@ it("uses Lisbon calendar dates across the summer shift and includes today once",
   expect(periodKeys(0, now)).toEqual(periodKeys(0, new Date(0)));
 });
 
-it("separates old clicks from measured clicks and weights the overall rate by views", () => {
-  const a = first.slug,
-    b = second.slug,
-    c = third.slug;
-  const result = rankProjects(
-    [
-      {
-        [a]: 50,
-        [b]: 12,
-        ["view:" + a]: 90,
-        ["click:" + a]: 5,
-        ["view:" + b]: 10,
-        ["click:" + b]: 2,
-        ["view:" + c]: 10,
-      },
-      ["view:" + a, "10", "click:" + a, "1"],
-    ],
-    "taxa"
-  );
-  expect(result).toMatchObject({
-    total: 62,
-    matched: 8,
-    views: 120,
-    rate: 8 / 120,
-  });
-  expect(result.rows[0]).toMatchObject({ project: second, rate: 0.2, rank: 1 });
-  expect(result.rows[1]).toMatchObject({ project: first, rate: 0.06, rank: 2 });
-  expect(result.rows[2]).toMatchObject({ project: third, rate: 0, rank: 3 });
-  expect(result.rows[3]).toMatchObject({ rate: null, rank: null });
-  expect(rankProjects([{ [a]: 13 }], "taxa").rate).toBeNull();
+it("combines old and current clicks without counting historical views or matched clicks again", () => {
+  const a = first.slug;
+  expect(rankProjects([{ [a]: 14, ["view:" + a]: 400, ["click:" + a]: 7 }, { [a]: 2 }]).total).toBe(16);
 });
-it("checks event kinds and anonymous presentation tokens", async () => {
+
+it("discards even well-formed old views and accepts old and current clicks", async () => {
   const original = click();
   const send = (kind: string, body: string) =>
     bannerEvent(
@@ -121,12 +95,10 @@ it("checks event kinds and anonymous presentation tokens", async () => {
       "production"
     );
   const token = "a".repeat(32);
-  expect(await bannerEvent(original, "production")).toEqual({
-    kind: "legacy",
-    slug: first.slug,
-  });
-  for (const kind of ["click", "view"])
-    expect(await send(kind, token)).toEqual({ kind, slug: first.slug, token });
+  expect(await bannerEvent(original, "production")).toEqual({ slug: first.slug });
+  expect(await send("click", token)).toEqual({ slug: first.slug });
+  expect(await send("click", "bad")).toBeNull();
+  expect(await send("view", token)).toBeNull();
   expect(await send("other", token)).toBeNull();
-  expect(await send("view", "bad")).toBeNull();
+  expect(await send("click&evento=view", token)).toBeNull();
 });

@@ -5,7 +5,8 @@ import {
   saveGridStateLocal,
 } from "@/services/local-storage";
 import { isDevelopment } from "@/services/config";
-import { loadGridStateRedis, saveGridStateRedis } from "@/services/redis";
+import { isGrid, readFrontPage, saveFrontPage } from "@/services/front-page";
+import { editorialExportAuth, editorialExportDenied } from "@/services/editorial-export-auth";
 import { FEATURES } from "@/config/features";
 import { sortBlocksZigzagThenMobilePriority } from "@/utils/sorting";
 import { GridState, StoryBlock } from "@/types";
@@ -13,23 +14,23 @@ import { getTTSMetadata, acquireTTSBatchLock } from "@/services/tts-cache";
 import { start } from "workflow/api";
 import { ttsBatchWorkflow } from "../tts/workflow";
 
-// Default empty grid state
-const DEFAULT_GRID_STATE = {
-  blocks: [],
-  createdAt: new Date().toISOString(),
-};
-
 export async function POST(request: Request) {
-  const gridState = await request.json();
-  if (!gridState) {
+  const auth = editorialExportAuth(request.headers);
+  if (auth !== "ok") return editorialExportDenied(auth);
+  const gridState = await request.json().catch(() => null);
+  if (!isGrid(gridState)) {
     return Response.json({ error: "Invalid request body" }, { status: 400 });
   }
 
   try {
+    let revision: string | null = "";
     if (isDevelopment) {
       await saveGridStateLocal(gridState);
     } else {
-      await saveGridStateRedis(gridState);
+      const expected = request.headers.get("X-Grid-Revision");
+      if (!expected) return Response.json({ error: "Refresh editor" }, { status: 409 });
+      revision = await saveFrontPage(gridState, expected);
+      if (!revision) return Response.json({ error: "Layout changed" }, { status: 409 });
     }
 
     revalidateTag("homepage-grid"); // Revalidate all fetches with this tag
@@ -42,7 +43,7 @@ export async function POST(request: Request) {
       });
     }
 
-    return Response.json({ revalidated: true });
+    return Response.json({ revalidated: true, revision });
   } catch (error) {
     console.error("Failed to save grid state:", error);
     return Response.json(
@@ -54,22 +55,15 @@ export async function POST(request: Request) {
 
 export async function GET() {
   try {
-    let gridState;
-
-    if (isDevelopment) {
-      gridState = await loadGridStateLocal();
-    } else {
-      gridState = await loadGridStateRedis();
-      // If Redis returns null, use default empty state
-      if (!gridState) {
-        gridState = DEFAULT_GRID_STATE;
-      }
-    }
-
-    return Response.json(gridState ? homepageLayout(gridState) : gridState);
-  } catch (error) {
-    console.error("Failed to load grid state:", error);
-    return Response.json(DEFAULT_GRID_STATE);
+    const { grid, revision } = isDevelopment
+      ? { grid: await loadGridStateLocal(), revision: "" }
+      : await readFrontPage();
+    if (!grid) throw Error("Layout unavailable");
+    return Response.json(homepageLayout(grid), {
+      headers: { "Cache-Control": "private, no-store", "X-Grid-Revision": revision },
+    });
+  } catch {
+    return Response.json({ error: "Layout unavailable" }, { status: 503 });
   }
 }
 

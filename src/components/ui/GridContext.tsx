@@ -73,14 +73,22 @@ export function GridProvider({
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [showToast, setShowToast] = useState(false);
   const [saveError, setSaveError] = useState(false);
+  const revision = useRef("");
+  const [loadError, setLoadError] = useState(false);
+  const [conflict, setConflict] = useState(false);
   const originalGridStateRef = useRef<GridState | null>(null);
 
   // Load initial grid state
   useEffect(() => {
+    let active = true;
     const fetchGridState = async () => {
-      const response = await fetch(apiEndpoint);
+      const response = await fetch(apiEndpoint, { cache: "no-store" });
+      if (!response.ok) throw Error("No saved layout");
       const fetchedGridState = await response.json();
-      if (fetchedGridState) {
+      if (!Array.isArray(fetchedGridState?.blocks)) throw Error("Invalid layout");
+      if (active) {
+        revision.current = response.headers.get("X-Grid-Revision") ?? "";
+        setLoadError(false);
         setGridState(fetchedGridState);
         originalGridStateRef.current = JSON.parse(
           JSON.stringify(fetchedGridState)
@@ -89,8 +97,9 @@ export function GridProvider({
       }
     };
 
-    fetchGridState();
-  }, []);
+    fetchGridState().catch(() => { if (active) setLoadError(true); });
+    return () => { active = false; };
+  }, [apiEndpoint]);
 
   // Check for unsaved changes whenever gridState updates
   useEffect(() => {
@@ -104,7 +113,10 @@ export function GridProvider({
     const hasChanges =
       JSON.stringify(currentBlocks) !== JSON.stringify(originalBlocks);
     setHasUnsavedChanges(hasChanges);
-    if (!hasChanges) setSaveError(false);
+    if (!hasChanges) {
+      setSaveError(false);
+      setConflict(false);
+    }
   }, [gridState, isSaving]);
 
   useEffect(() => {
@@ -171,19 +183,24 @@ export function GridProvider({
   };
 
   const handleSave = async () => {
-    if (!gridState || isSaving) return;
+    if (!gridState || isSaving || loadError || !originalGridStateRef.current) return;
     setShowToast(false);
     try {
       setIsSaving(true);
+      const headers = new Headers({ "Content-Type": "application/json" });
+      if (revision.current) headers.set("X-Grid-Revision", revision.current);
       const response = await fetch(apiEndpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify(gridState),
       });
-      if (!response.ok || (await response.json())?.revalidated !== true) {
+      setConflict(response.status === 409);
+      const result = response.ok ? await response.json() : null;
+      if (result?.revalidated !== true) {
         throw new Error("Unconfirmed layout");
       }
 
+      if (typeof result.revision === "string") revision.current = result.revision;
       originalGridStateRef.current = JSON.parse(JSON.stringify(gridState));
       setSaveError(false);
       setShowToast(true);
@@ -379,7 +396,22 @@ export function GridProvider({
     handleResetChanges,
   };
 
-  return <GridContext.Provider value={value}>{children}</GridContext.Provider>;
+  return (
+    <GridContext.Provider value={value}>
+      {loadError && (
+        <p role="alert" className="bg-red-50 p-4 text-red-900">
+          Não foi possível abrir a grelha guardada. Recarregue a página antes de editar.
+        </p>
+      )}
+      {conflict && saveError && (
+        <p role="alert" className="bg-amber-100 p-4 text-amber-950">
+          A grelha mudou desde que abriu o editor. Abra a versão actual noutro separador
+          e confira as alterações antes de voltar a guardar.
+        </p>
+      )}
+      {children}
+    </GridContext.Provider>
+  );
 }
 
 // Helper hook for using the context

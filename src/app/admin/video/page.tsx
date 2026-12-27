@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { headers } from "next/headers";
 import { editorialExportAuth } from "@/services/editorial-export-auth";
-import { loadGridStateRedis } from "@/services/redis";
+import { publicFrontPage } from "@/services/front-page";
 import { hasVideoSlot, withVideoBlock } from "@/video/layout";
 import { videoLibrary, videoClicks } from "@/video/store";
 import { clickField, youtubeLink, type VideoSlot } from "@/video/model";
@@ -83,7 +83,7 @@ export default async function VideoAdmin({
   const [videos, counts, grid] = await Promise.all([
     videoLibrary(true).catch(() => null),
     videoClicks().catch(() => null),
-    loadGridStateRedis().catch(() => null),
+    publicFrontPage().catch(() => null),
   ]);
   if (!videos)
     return (

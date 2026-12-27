@@ -5,7 +5,7 @@ import { GridState } from "@/types";
 import { PostFooter } from "@/components/post/PostFooter";
 import { Metadata } from "next";
 import { loadGridStateLocal } from "@/services/local-storage";
-import { loadGridStateRedis } from "@/services/redis";
+import { publicFrontPage } from "@/services/front-page";
 import { isDevelopment } from "@/services/config";
 import { ArticleSupportModal } from "@/components/post/ArticleSupportModal";
 import { Header } from "@/components/layout/Header";
@@ -29,7 +29,7 @@ async function getInitialState(): Promise<GridState | null> {
   if (isDevelopment) {
     return await loadGridStateLocal();
   }
-  return await loadGridStateRedis();
+  return await publicFrontPage();
 }
 
 export default async function HomePage() {
