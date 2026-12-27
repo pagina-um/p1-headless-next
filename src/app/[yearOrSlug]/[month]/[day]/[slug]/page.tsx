@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { Suspense } from "react";
 import type { HTMLReactParserOptions } from "html-react-parser";
 import { notFound } from "next/navigation";
@@ -124,16 +125,16 @@ export async function generateStaticParams() {
 }
 
 /**
- * Resolve TTS audio for the article at render time. This page is ISR-cached
- * for an hour, so the KV store sees one read per article per hour instead of
- * one per page view (the client used to call /api/tts on every mount, which
- * exhausted the Upstash daily quota). A KV failure must never take the
- * article down, so it degrades to "no player".
+ * Resolve TTS audio at render time. Only this metadata is cached here
+ * for an hour. A metadata outage must never take down the article.
  */
 async function getArticleAudio(postId: number): Promise<ArticleAudio | null> {
   if (!FEATURES.TTS_ENABLED) return null;
   try {
-    const metadata = await getTTSMetadata(postId);
+    const metadata = await unstable_cache(
+      () => getTTSMetadata(postId), ["p1-tts-sql",String(postId)],
+      { revalidate: 3600, tags: ["tts-post-" + postId] }
+    )();
     if (!metadata?.blobUrl) return null;
     return { url: metadata.blobUrl, durationSeconds: metadata.durationSeconds };
   } catch (error) {

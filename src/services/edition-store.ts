@@ -59,3 +59,35 @@ export async function increment(key: string, field = "", seconds = 0) {
   if (!Number.isSafeInteger(n) || n < 1) throw Error("Invalid edition counter");
   return n;
 }
+
+// Expiring state is logically absent at its deadline, even between sweeps.
+export async function acquireLease(key: string, seconds: number) {
+  writable();
+  const now = Date.now();
+  const rev = crypto.randomUUID();
+  const [rows] = await editionDb({
+    sql: `INSERT INTO p1_store_v1(k,f,v,until_ms,rev) VALUES(?,'','1',?,?)
+      ON CONFLICT(k,f) DO UPDATE SET v='1', until_ms=excluded.until_ms, rev=excluded.rev
+      WHERE until_ms>0 AND until_ms<=? RETURNING rev`,
+    args: [key, String(now + seconds * 1000), rev, String(now)],
+  });
+  return rows[0]?.[0] === rev;
+}
+
+export async function discard(key: string) {
+  writable();
+  // Tombstone keeps the former durable metadata available for recovery.
+  await editionDb({
+    sql: "UPDATE p1_store_v1 SET previous=CASE WHEN until_ms=0 THEN v END, v='',until_ms=1,rev=? WHERE k=? AND f=''",
+    args: [crypto.randomUUID(), key],
+  });
+}
+
+export async function sweepExpired() {
+  writable();
+  const now = String(Date.now());
+  await editionDb(
+    { sql: "DELETE FROM p1_store_v1 WHERE until_ms>1 AND until_ms<=?", args: [now] },
+    { sql: "DELETE FROM p1_import_v1 WHERE until_ms>1 AND until_ms<=?", args: [now] }
+  );
+}

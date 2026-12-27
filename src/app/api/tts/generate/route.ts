@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { put } from "@vercel/blob";
 import { getTTSMetadata, saveTTSMetadata, setTTSError } from "@/services/tts-cache";
 import { getTTSProvider } from "@/services/tts-provider";
@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
       contentType: "audio/mpeg",
     });
 
-    // Save metadata to Redis
+    // Save metadata to Turso
     await saveTTSMetadata({
       postId,
       blobUrl: blob.url,
@@ -80,6 +80,7 @@ export async function POST(request: NextRequest) {
 
     // The article page resolves audio at render time and is ISR-cached, so
     // purge it now rather than waiting up to an hour for the player to appear.
+    revalidateTag("tts-post-" + postId);
     if (data.post.uri) {
       revalidatePath(data.post.uri);
     }

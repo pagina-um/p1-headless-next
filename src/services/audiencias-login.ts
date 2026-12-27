@@ -55,7 +55,7 @@ export async function readAudienciasCredentials(request: Request): Promise<{ use
 const attempts = new Map<string, { count: number; reset: number }>();
 const WINDOW_SECONDS = 600;
 
-/** Use the existing Redis for a distributed limit; bounded memory is the outage fallback. */
+/** Use the edition database for a distributed limit; bounded memory is the outage fallback. */
 export async function checkAudienciasLoginRate(request: Request): Promise<void> {
   const bucket = Math.floor(Date.now() / (WINDOW_SECONDS * 1000));
   const address = (request.headers.get("x-vercel-forwarded-for") || request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim().slice(0, 100);
@@ -71,20 +71,13 @@ export async function checkAudienciasLoginRate(request: Request): Promise<void> 
   }
   local.count++;
   let count = local.count;
-  const url = process.env.KV_REST_API_URL;
-  const token = process.env.KV_REST_API_TOKEN;
-  if (url && token) {
+  if (process.env.VERCEL_ENV === "production") {
     try {
-      const response = await fetch(url, {
-        method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(2000),
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify(["EVAL", "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],ARGV[1]); end; return n", 1, key, WINDOW_SECONDS * 2]),
-      });
-      if (response.ok) {
-        const body = await response.json();
-        if (typeof body.result === "number" && Number.isSafeInteger(body.result)) count = Math.max(count, body.result);
-      }
-    } catch { /* The in-process limit still applies while Redis is unavailable. */ }
+      const { increment, sweepExpired } = await import("./edition-store");
+      const remote = await increment(key, "", WINDOW_SECONDS * 2);
+      count = Math.max(count, remote);
+      if (remote === 1) await sweepExpired();
+    } catch { /* The same bounded local limit applies during an outage. */ }
   }
   if (count > 20) throw new AudienciasLoginError("Foram efectuadas várias tentativas de entrada. Aguarde alguns minutos.", 429);
 }

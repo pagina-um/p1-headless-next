@@ -135,7 +135,7 @@ async function activate(rows) {
   await db([[`CREATE TABLE IF NOT EXISTS p1_store_v1 (
     k TEXT NOT NULL, f TEXT NOT NULL, v TEXT NOT NULL, until_ms INTEGER NOT NULL DEFAULT 0,
     rev TEXT NOT NULL, previous TEXT, baseline TEXT, PRIMARY KEY(k,f))`]]);
-  const imported = rows.filter(r=>r.group!=="previous" &&
+  const imported = rows.filter(r=>r.k!=="grid-state" &&
     (phase!=="editorial" || !["temporary","audio","reports","limit"].includes(r.group)));
   let changes=0, counters=0;
   for (const part of chunks(imported)) {
@@ -180,6 +180,10 @@ async function checkEditorial() {
     ["magazines", "SELECT CAST(count(*) AS TEXT) FROM p1_magazine_counts_v1 WHERE check_after=0 AND json_extract(archive,'$.total')>0",4],
     ["clicks", "SELECT CAST(count(*) AS TEXT) FROM p1_store_v1 WHERE k='{datapolis-banner-v1}:all' AND instr(f,':')=0",1],
   ];
+  if (phase==="services" || phase==="verify") {
+    tests.push(["audio", "SELECT CAST(count(*) AS TEXT) FROM p1_store_v1 WHERE k GLOB 'tts:[0-9]*' AND json_extract(v,'$.blobUrl') IS NOT NULL",1]);
+    tests.push(["magazine archive", "SELECT CAST(count(DISTINCT k) AS TEXT) FROM p1_store_v1 WHERE k GLOB 'revistas:*audiencia:v1:*' AND f='total'",4]);
+  }
   for (const [label,sql,minimum] of tests) {
     step="health-"+label;
     const [[row]]=await db([[sql]]);
