@@ -84,7 +84,7 @@ export interface AudienciasReport {
   source: {
     provider: "Vercel Web Analytics";
     fetchedAt: string;
-    cache: "live" | "memory" | "redis";
+    cache: "live" | "memory" | "turso";
     snapshotStored: boolean;
     dashboardUrl: string;
   };

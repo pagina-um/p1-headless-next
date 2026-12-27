@@ -35,9 +35,9 @@ e cinco segundos de leitura. As respostas nunca devolvem os valores recebidos.
 "Sair" elimina o cookie com o mesmo âmbito, sem modificar a administração antiga.
 
 A entrada admite até 20 tentativas por endereço e por janela de dez minutos.
-Usa o Redis existente para partilhar esse limite quando disponível. Guarda
+Usa a Turso para partilhar esse limite quando disponível. Guarda
 apenas uma chave hash com a janela temporal, sem a palavra-passe nem o endereço
-em claro. A cache local continua a limitar tentativas quando o Redis não está
+em claro. A cache local continua a limitar tentativas quando a Turso não está
 disponível, embora nesse caso o limite seja por processo. Em desenvolvimento,
 o formulário requer HTTPS para respeitar o atributo `Secure` do cookie.
 
@@ -50,7 +50,7 @@ Variáveis privadas do servidor:
 | `VERCEL_ANALYTICS_PROJECT_ID` | Identificador do projecto. Quando ausente, usa o nome `p1-headless-next`. |
 | `VERCEL_ANALYTICS_TEAM_ID` | Identificador da equipa que detém o projecto. O código tem a equipa do projecto como valor por defeito. |
 | `VERCEL_ANALYTICS_DATA_START` | Data `AAAA-MM-DD` a partir da qual a recolha foi confirmada. Opcional, nunca inferida de valores zero. |
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Redis existente, usado para conservar a última cópia agregada de cada consulta. Opcional. |
+| `MYSQL_TURSO_DATABASE_URL`, `MYSQL_TURSO_AUTH_TOKEN` | Turso, usado para conservar a última cópia agregada de cada consulta. Opcional. |
 | `NEXT_PUBLIC_WP_URL` | Endereço já existente do WordPress, para os metadados públicos dos artigos. |
 
 O token Vercel só participa numa chamada do servidor para a API oficial.
@@ -154,7 +154,7 @@ iguais partilham a mesma recolha. O processo permite até seis consultas novas
 por minuto, no máximo quatro pedidos simultâneos à Vercel e um prazo global
 de 35 segundos. Estes limites por processo não são um rate limiter distribuído.
 
-Quando o Redis existente está configurado, conserva-se a última resposta
+Quando a Turso está configurada, conserva-se a última resposta
 agregada de cada combinação de filtros durante 30 dias, com o prefixo de chave
 `audiencias:v2:consulta:`. A versão nova exclui as cópias anteriores produzidas
 com `visits/count`. A chave inclui os limites efectivos, pelo que a primeira
@@ -213,10 +213,9 @@ condicionar os builds normais do jornal.
 Depois de `next build`, o script inicia o servidor compilado com `next start`,
 ligado apenas a `127.0.0.1`, numa porta local disponível. Usa as credenciais
 que já existem no ambiente Vercel, sem as passar em argumentos do processo,
-ficheiros ou logs. O servidor recebe uma cópia do ambiente com as duas
-variáveis Redis vazias: isso impede a reutilização de snapshots e escritas
+ficheiros ou logs. O servidor recebe uma cópia do ambiente com o acesso aos contadores de produção desactivado: isso impede a reutilização de snapshots e escritas
 externas durante o ensaio, mantendo o limite de entrada em memória já previsto.
-Não altera a configuração do projecto. A cache e o Redis não são validados
+Não altera a configuração do projecto. A cache e a Turso não são validados
 por este ensaio.
 
 A sequência confere o encaminhamento anónimo e o JSON privado, entra pelo

@@ -143,23 +143,18 @@ describe("Audience source integration", () => {
   });
 
   test("uses a new snapshot namespace so totals from the old count implementation cannot be reused", async () => {
-    process.env.KV_REST_API_URL = "https://redis.example.test";
-    process.env.KV_REST_API_TOKEN = "test-only-redis-token";
-    const commands: unknown[][] = [];
-    global.fetch = jest.fn(async (input: string | URL | Request, init?: RequestInit) => {
-      const url = new URL(String(input));
-      if (url.origin === "https://redis.example.test") {
-        const command = JSON.parse(String(init?.body)) as unknown[];
-        commands.push(command);
-        return jsonResponse({ result: command[0] === "SET" ? "OK" : null });
-      }
-      return jsonResponse(sourceBody(url));
-    }) as typeof fetch;
+    process.env.VERCEL_ENV = "production";
+    const entry = jest.fn().mockResolvedValue(null);
+    const saveEntry = jest.fn().mockResolvedValue(undefined);
+    jest.doMock("./edition-store", () => ({ entry, saveEntry, sweepExpired: async () => {} }));
+    global.fetch = jest.fn(async (input: string | URL | Request) =>
+      jsonResponse(sourceBody(new URL(String(input))))) as typeof fetch;
     const { getAudienciasReport } = await import("./audiencias");
     const report = await getAudienciasReport(filters, now);
     expect(report.source.snapshotStored).toBe(true);
-    expect(commands.map((command) => command[0])).toEqual(["GET", "SET"]);
-    for (const command of commands) expect(command[1]).toMatch(/^audiencias:v2:consulta:/);
+    expect(entry).toHaveBeenCalledWith(expect.stringMatching(/^audiencias:v2:consulta:/));
+    expect(saveEntry).toHaveBeenCalledWith(entry.mock.calls[0][0], expect.any(String), "", 2592000);
+    jest.dontMock("./edition-store");
   });
 
   test("reports absent setup without any upstream request", async () => {

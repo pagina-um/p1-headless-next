@@ -1,3 +1,5 @@
+jest.mock("@/services/edition-store", () => ({ fields: jest.fn() }));
+import { fields } from "@/services/edition-store";
 jest.mock("server-only", () => ({}), { virtual: true });
 jest.mock("@/services/edition-db", () => ({ editionDb: jest.fn() }));
 
@@ -8,8 +10,7 @@ const sqlite = (process as unknown as {
   getBuiltinModule: (id: string) => { DatabaseSync: new (path: string) => any }
 }).getBuiltinModule("node:sqlite");
 const env = process.env;
-const original = global.fetch;
-const redis = jest.fn();
+const archive = fields as jest.Mock;
 const start = Date.parse("2026-01-01T10:00:00Z");
 const day = 86400000;
 let db: any;
@@ -20,30 +21,28 @@ function snapshot(count: number) {
     "day:2026-01-01": count, "source:arquivo": count, "device:tablet": count,
     "window:24h": count, "window:48h": count, "window:7d": count, "window:30d": count,
   };
-  return Response.json([{ result: Object.entries(values).flat().map(String) }]);
+  return [Object.entries(values).map(([field, value]) => [field, String(value)])];
 }
 
 beforeEach(() => {
-  process.env = { ...env, VERCEL_ENV: "production", KV_REST_API_URL: "https://archive.invalid", KV_REST_API_TOKEN: "test" };
+  process.env = { ...env, VERCEL_ENV: "production" };
   db = new sqlite.DatabaseSync(":memory:");
   (editionDb as jest.Mock).mockReset().mockImplementation(async (...queries: Parameters<typeof editionDb>) =>
     queries.map(q => db.prepare(q.sql).all(...(q.args ?? [])).map((r: object) => Object.values(r)))
   );
-  redis.mockReset().mockImplementation(async () => snapshot(5));
-  global.fetch = redis;
+  archive.mockReset().mockImplementation(async () => snapshot(5));
   jest.spyOn(Date, "now").mockReturnValue(start + 3 * day);
 });
 afterEach(() => {
   db.close();
   process.env = env;
-  global.fetch = original;
   jest.restoreAllMocks();
 });
 
 test("copies all fields once, then atomically counts across the original window boundaries", async () => {
   const [before] = await readStatistics([1]);
   expect(before.total).toBe(5);
-  expect(JSON.parse(redis.mock.calls[0][1].body)).toEqual([["HGETALL", statsKey(1)]]);
+  expect(archive).toHaveBeenCalledWith([statsKey(1)]);
   await Promise.all(Array.from({ length: 10 }, (_, i) =>
     recordOpening(1, "homepage", "telemovel", new Date(start + day + i))));
   await recordOpening(1, "social", "tablet", new Date(start + 7 * day));
@@ -55,19 +54,19 @@ test("copies all fields once, then atomically counts across the original window 
     windows: { "24h": 5, "48h": 15, "7d": 15, "30d": 16 },
   });
   expect(after.daily.map(r => r.count)).toEqual([5, 10, 1]);
-  expect(redis).toHaveBeenCalledTimes(1);
+  expect(archive).toHaveBeenCalledTimes(1);
 });
 
 test("replaces only the legacy portion after cutover and never decreases it", async () => {
   await recordOpening(1, "homepage", "computador", new Date(start + 3 * day));
   jest.spyOn(Date, "now").mockReturnValue(start + 4 * day);
-  redis.mockResolvedValueOnce(snapshot(2)).mockResolvedValueOnce(snapshot(6));
+  archive.mockResolvedValueOnce(snapshot(2)).mockResolvedValueOnce(snapshot(6));
   expect((await readStatistics([1]))[0].total).toBe(6);
   expect((await readStatistics([1]))[0].total).toBe(7);
-  redis.mockRejectedValue(Error("offline"));
+  archive.mockRejectedValue(Error("offline"));
   await recordOpening(1, "directo", "tablet", new Date(start + 5 * day));
   expect((await readStatistics([1]))[0].total).toBe(8);
-  expect(redis).toHaveBeenCalledTimes(3);
+  expect(archive).toHaveBeenCalledTimes(3);
   const record = db.prepare("SELECT original, archive, live FROM p1_magazine_counts_v1").get();
   expect([record.original, record.archive, record.live].map(s => JSON.parse(s).total)).toEqual([5, 6, 2]);
 });
@@ -75,7 +74,7 @@ test("replaces only the legacy portion after cutover and never decreases it", as
 test("simultaneous initialisation and series with the same issue number stay independent", async () => {
   await Promise.all([1, 2].map(() => recordOpening(1, "directo", "tablet", new Date(start + 1), "cultura")));
   expect((await readStatistics([1], "cultura"))[0].total).toBe(7);
-  expect(JSON.parse(redis.mock.calls[0][1].body)).toEqual([["HGETALL", statsKey(1, "cultura")]]);
+  expect(archive).toHaveBeenCalledWith([statsKey(1, "cultura")]);
   expect((await readStatistics([1]))[0].total).toBe(5);
 });
 
@@ -85,12 +84,12 @@ test("new editions do not depend on Redis and keep the first clock across redire
   const [a, b] = await readStatistics([4, 5]);
   expect(a).toMatchObject({ first: start, total: 4, windows: { "30d": 3 } });
   expect(b).toMatchObject({ first: null, total: 0 });
-  expect(redis).not.toHaveBeenCalled();
+  expect(archive).not.toHaveBeenCalled();
 });
 
 test("unavailable, empty and inconsistent historical responses cannot become zero", async () => {
-  for (const result of [{ error: "quota" }, { result: [] }, { result: ["total", "5"] }]) {
-    redis.mockResolvedValueOnce(Response.json([result]));
+  for (const result of [null, [], [["total", "5"]]]) {
+    archive.mockResolvedValueOnce([result]);
     await expect(readStatistics([2])).rejects.toThrow();
   }
   expect((await readStatistics([2]))[0].total).toBe(5);
@@ -103,5 +102,5 @@ test("no uncertain write is replayed and previews never touch live counters", as
   await recordOpening(1, "homepage", "telemovel");
   await expect(readStatistics([1])).rejects.toThrow();
   expect(editionDb).toHaveBeenCalledTimes(1);
-  expect(redis).not.toHaveBeenCalled();
+  expect(archive).not.toHaveBeenCalled();
 });

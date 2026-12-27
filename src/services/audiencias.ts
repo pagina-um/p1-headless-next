@@ -36,26 +36,12 @@ function connection() {
   };
 }
 
-async function redisCommand(command: unknown[]): Promise<unknown> {
-  const url = process.env.KV_REST_API_URL;
-  const token = process.env.KV_REST_API_TOKEN;
-  if (!url || !token) return null;
-  try {
-    const response = await fetch(url, {
-      method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(2500),
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify(command),
-    });
-    if (!response.ok) return null;
-    const body = await response.json();
-    return body?.result ?? null;
-  } catch { return null; }
-}
-
 async function getSnapshot(key: string): Promise<AudienciasReport | null> {
-  const value = await redisCommand(["GET", key]);
-  if (typeof value !== "string") return null;
+  if (process.env.VERCEL_ENV !== "production") return null;
   try {
+    const { entry } = await import("./edition-store");
+    const value = (await entry(key))?.value;
+    if (!value) return null;
     const report = JSON.parse(value) as AudienciasReport;
     if (report.ok !== true || report.source?.provider !== "Vercel Web Analytics" ||
       !Array.isArray(report.pages?.rows) || !Array.isArray(report.series) ||
@@ -67,11 +53,16 @@ async function getSnapshot(key: string): Promise<AudienciasReport | null> {
 
 async function putSnapshot(key: string, report: AudienciasReport): Promise<boolean> {
   const stored = { ...report, source: { ...report.source, snapshotStored: true } };
-  const result = await redisCommand(["SET", key, JSON.stringify(stored), "EX", SNAPSHOT_TTL_SECONDS]);
-  return result === "OK";
+  if (process.env.VERCEL_ENV !== "production") return false;
+  try {
+    const { saveEntry, sweepExpired } = await import("./edition-store");
+    await saveEntry(key, JSON.stringify(stored), "", SNAPSHOT_TTL_SECONDS);
+    await sweepExpired().catch(() => console.warn("Expired report cleanup pending"));
+    return true;
+  } catch { return false; }
 }
 
-function cachedCopy(report: AudienciasReport, cache: "memory" | "redis"): AudienciasReport {
+function cachedCopy(report: AudienciasReport, cache: "memory" | "turso"): AudienciasReport {
   return { ...report, source: { ...report.source, cache } };
 }
 
@@ -196,7 +187,7 @@ export async function getAudienciasReport(filters: AudienciasFilters, now = new 
 
   const work = (async () => {
     const snapshot = await getSnapshot(key);
-    if (snapshot && now.getTime() - Date.parse(snapshot.source.fetchedAt) < CACHE_MS) return cachedCopy(snapshot, "redis");
+    if (snapshot && now.getTime() - Date.parse(snapshot.source.fetchedAt) < CACHE_MS) return cachedCopy(snapshot, "turso");
     if (Date.now() - rateWindow.start > 60_000) rateWindow = { start: Date.now(), requests: 0 };
     if (rateWindow.requests >= 6) throw new AudienciasSourceError("RATE_LIMITED", "Foram efectuadas várias consultas novas. Aguarde um minuto antes de alterar novamente os filtros.", 429);
     rateWindow.requests++;

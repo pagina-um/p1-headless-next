@@ -6,8 +6,7 @@ import { Metadata } from "next";
 import { loadGridStateLocal } from "@/services/local-storage";
 import { unstable_cache } from "next/cache";
 import { entry } from "@/services/edition-store";
-import { isGrid } from "@/services/front-page";
-import { loadGridStateRedis } from "@/services/redis";
+import { isGrid, previewGrid } from "@/services/front-page";
 import { isDevelopment } from "@/services/config";
 import { Header } from "@/components/layout/Header";
 
@@ -34,7 +33,7 @@ async function getInitialState(): Promise<GridState | null> {
     return await loadGridStateLocal("grid-state-cultura.json");
   }
   if (process.env.VERCEL_ENV === "production") return cachedGrid();
-  return await loadGridStateRedis("grid-state-cultura", "cultura-grid");
+  return previewGrid("grid-cultura");
 }
 
 export default async function CulturaPage() {

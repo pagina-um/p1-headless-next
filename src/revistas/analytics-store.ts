@@ -1,3 +1,4 @@
+import { fields as archiveFields } from "@/services/edition-store";
 import "server-only";
 import { editionDb } from "@/services/edition-db";
 import { lisbonDay, decodeStats, WINDOWS, type Source, type Device, type Stats } from "./analytics-core";
@@ -32,23 +33,8 @@ function validate(n: number, fields: Fields) {
 }
 
 async function legacy(n: number, series: Series): Promise<Fields> {
-  const url = process.env.KV_REST_API_URL, token = process.env.KV_REST_API_TOKEN;
-  if (!url || !token) throw Error("Magazine archive unavailable");
-  const response = await fetch(url.replace(/\/+$/, "") + "/pipeline", {
-    method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(6000),
-    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-    body: JSON.stringify([["HGETALL", statsKey(n, series)]]),
-  });
-  if (!response.ok) throw Error("Magazine archive unavailable");
-  const replies = await response.json();
-  if (!Array.isArray(replies) || replies.length !== 1 || replies[0]?.error)
-    throw Error("Invalid magazine response");
-  const raw = replies[0]?.result;
-  if (!raw || typeof raw !== "object" || (Array.isArray(raw) && raw.length % 2))
-    throw Error("Missing magazine history");
-  const entries = Array.isArray(raw)
-    ? Array.from({ length: raw.length / 2 }, (_, i) => [raw[2 * i], raw[2 * i + 1]])
-    : Object.entries(raw);
+  // Immutable recovery copy in Turso. Existing live totals are already separate.
+  const [entries] = await archiveFields([statsKey(n, series)]);
   const fields: Fields = Object.create(null);
   for (const [k, v] of entries) {
     if (typeof k !== "string" || k in fields || !/^\d+$/.test(String(v)) || !Number.isSafeInteger(Number(v)))
