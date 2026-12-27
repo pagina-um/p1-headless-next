@@ -37,9 +37,11 @@ export function AdminPanel({
   historias = [],
 }: AdminPanelProps) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const saveDialog = React.useRef<HTMLDialogElement>(null);
 
   const {
     handleCreateCategoryBlock,
+    isHomepage,
     gridState,
     handleCreateStaticBlock,
     handleCreateStoryBlock,
@@ -55,6 +57,10 @@ export function AdminPanel({
   } = useGrid();
 
   const handleSaveWithConfirmation = () => {
+    if (isHomepage) {
+      saveDialog.current?.showModal();
+      return;
+    }
     if (window.confirm("Tem certeza que deseja guardar o layout?")) {
       handleSave();
     }
@@ -168,6 +174,36 @@ export function AdminPanel({
           </div>
         </div>
       </div>
+
+      {isHomepage && (
+        <dialog
+          ref={saveDialog}
+          aria-labelledby="front-page-confirm"
+          aria-describedby="front-page-description"
+          className="m-auto w-[min(92vw,28rem)] rounded-lg bg-white p-6 text-slate-900 shadow-xl backdrop:bg-black/50"
+        >
+          <h2 id="front-page-confirm" className="text-xl font-bold">
+            Publicar a primeira página?
+          </h2>
+          <p id="front-page-description" className="mt-2 text-sm leading-6">
+            A nova disposição dos {gridState?.blocks.length} blocos ficará visível aos leitores.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-end gap-3">
+            <button type="button" className="rounded border px-4 py-2"
+              onClick={() => saveDialog.current?.close()}>
+              Cancelar
+            </button>
+            <button type="button" className="rounded bg-blue-700 px-4 py-2 font-semibold text-white disabled:bg-gray-400"
+              disabled={isSaving || !hasUnsavedChanges}
+              onClick={() => {
+                saveDialog.current?.close();
+                void handleSave();
+              }}>
+              Guardar e publicar
+            </button>
+          </div>
+        </dialog>
+      )}
 
       {saveError && hasUnsavedChanges && (
         <div role="alert" className="sticky top-2 z-20 border border-red-400 bg-red-50 p-4 text-red-900 shadow">
