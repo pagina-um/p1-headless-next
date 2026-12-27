@@ -1,5 +1,6 @@
 // Complemento exclusivo de central.mjs para duas edições nativas.
 // Exige prova recente do servidor E releitura pública contemporânea no navegador.
+import { runnerStore } from "../../src/services/edition-driver.ts";
 import { createHash } from "node:crypto";
 import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
@@ -66,7 +67,7 @@ async function main() {
   process.stdin.pause();
   const { slug } = command;
   requireProof(native.includes(slug));
-  const db = new Store(catalog, url, token);
+  const db = new Store(catalog, runnerStore(url, token));
   const direct = await inspect(catalog[slug].probe);
   const [row] = await db.change([slug], (s) => confirm(s, command, direct));
   if (!row) throw Error("lease");

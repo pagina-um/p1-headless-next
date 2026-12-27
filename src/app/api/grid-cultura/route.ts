@@ -5,60 +5,46 @@ import {
   saveGridStateLocal,
 } from "@/services/local-storage";
 import { isDevelopment } from "@/services/config";
-import { loadGridStateRedis, saveGridStateRedis } from "@/services/redis";
+import { entry, saveRevision } from "@/services/edition-store";
+import { deskAuth } from "@/revistas/desk";
+import { isGrid } from "@/services/front-page";
 
 const STORAGE_FILENAME = "grid-state-cultura.json";
 const STORAGE_KEY = "grid-state-cultura";
 const CACHE_TAG = "cultura-grid";
 
-// Default empty grid state
-const DEFAULT_GRID_STATE = {
-  blocks: [],
-  createdAt: new Date().toISOString(),
-};
-
 export async function POST(request: Request) {
-  const gridState = await request.json();
-  if (!gridState) {
-    return Response.json({ error: "Invalid request body" }, { status: 400 });
-  }
-
+  if (!isDevelopment && deskAuth(request.headers, "cultura") !== "ok")
+    return Response.json({ error: "Access denied" }, { status: 403 });
+  const gridState = await request.json().catch(() => null);
+  if (!isGrid(gridState)) return Response.json({ error: "Invalid layout" }, { status: 400 });
   try {
-    if (isDevelopment) {
-      await saveGridStateLocal(gridState, STORAGE_FILENAME);
-    } else {
-      await saveGridStateRedis(gridState, STORAGE_KEY);
+    let revision: string | null = "";
+    if (isDevelopment) await saveGridStateLocal(gridState, STORAGE_FILENAME);
+    else {
+      const expected = request.headers.get("X-Grid-Revision");
+      if (!expected) return Response.json({ error: "Refresh editor" }, { status: 409 });
+      revision = await saveRevision(STORAGE_KEY, expected, JSON.stringify(gridState));
+      if (!revision) return Response.json({ error: "Layout changed" }, { status: 409 });
     }
-
     revalidateTag(CACHE_TAG);
     revalidatePath("/cultura");
-
-    return Response.json({ revalidated: true });
-  } catch (error) {
-    console.error("Failed to save cultura grid state:", error);
-    return Response.json(
-      { error: "Failed to save grid state" },
-      { status: 500 }
-    );
+    return Response.json({ revalidated: true, revision });
+  } catch {
+    return Response.json({ error: "Failed to save layout" }, { status: 500 });
   }
 }
 
 export async function GET() {
   try {
-    let gridState;
-
-    if (isDevelopment) {
-      gridState = await loadGridStateLocal(STORAGE_FILENAME);
-    } else {
-      gridState = await loadGridStateRedis(STORAGE_KEY, CACHE_TAG);
-      if (!gridState) {
-        gridState = DEFAULT_GRID_STATE;
-      }
-    }
-
-    return Response.json(culturaMagazineLayout(gridState));
-  } catch (error) {
-    console.error("Failed to load cultura grid state:", error);
-    return Response.json(DEFAULT_GRID_STATE);
+    const row = isDevelopment ? null : await entry(STORAGE_KEY);
+    const grid = isDevelopment ? await loadGridStateLocal(STORAGE_FILENAME)
+      : row && JSON.parse(row.value);
+    if (!isGrid(grid)) throw Error("No saved layout");
+    return Response.json(culturaMagazineLayout(grid), {
+      headers: { "Cache-Control": "private, no-store", "X-Grid-Revision": row?.revision ?? "" },
+    });
+  } catch {
+    return Response.json({ error: "Layout unavailable" }, { status: 503 });
   }
 }

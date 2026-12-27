@@ -130,9 +130,67 @@ async function backup(rows) {
     assert(copy.every((r,i)=>r.length===1 && r[0][0]===part[i].v && Number(r[0][1])===part[i].until));
   }
 }
+async function activate(rows) {
+  // The baseline is the last verified upstream value. Live writers never change it.
+  await db([[`CREATE TABLE IF NOT EXISTS p1_store_v1 (
+    k TEXT NOT NULL, f TEXT NOT NULL, v TEXT NOT NULL, until_ms INTEGER NOT NULL DEFAULT 0,
+    rev TEXT NOT NULL, previous TEXT, baseline TEXT, PRIMARY KEY(k,f))`]]);
+  const imported = rows.filter(r=>r.group!=="previous" &&
+    (phase!=="editorial" || !["temporary","audio","reports","limit"].includes(r.group)));
+  let changes=0, counters=0;
+  for (const part of chunks(imported)) {
+    const updates=part.map(({k,f,v,until,group})=>{
+      const counter=["cultureClicks","videoClicks","limit"].includes(group);
+      if (counter) counters++;
+      // New readings go on top of the historical delta. A second run cannot
+      // count the same delta twice. Never replace a live conflicting edit.
+      const update = counter
+        ? `v=CAST(CAST(v AS INTEGER)+CAST(excluded.v AS INTEGER)-CAST(coalesce(baseline,'0') AS INTEGER) AS TEXT),
+           baseline=excluded.v,rev=excluded.rev WHERE CAST(excluded.v AS INTEGER)>CAST(coalesce(baseline,'0') AS INTEGER)`
+        : `v=excluded.v,baseline=excluded.v,rev=excluded.rev,until_ms=excluded.until_ms
+           WHERE v=baseline AND excluded.v<>baseline`;
+      return [`INSERT INTO p1_store_v1(k,f,v,until_ms,rev,baseline)
+        SELECT k,f,v,until_ms,?,v FROM p1_import_v1 WHERE batch=? AND k=? AND f=?
+        ON CONFLICT(k,f) DO UPDATE SET ${update} RETURNING rev`,randomUUID(),run,k,f];
+    });
+    const applied=await db(updates);
+    changes+=applied.filter(r=>r.length).length;
+    const checks=await db(part.map(({k,f})=>[
+      `SELECT CAST(s.baseline=b.v AS TEXT),CAST(s.v=b.v AS TEXT),CAST(CAST(s.v AS INTEGER)>=CAST(b.v AS INTEGER) AS TEXT)
+       FROM p1_store_v1 s JOIN p1_import_v1 b ON b.k=s.k AND b.f=s.f
+       WHERE b.batch=? AND b.k=? AND b.f=?`,run,k,f]));
+    checks.forEach(([result],i)=>{
+      const group=part[i].group;
+      step="compare-"+group;
+      assert(result);
+      if (["cultureClicks","videoClicks","limit"].includes(group)) assert(result[2]==="1");
+      else if (!["temporary","reports"].includes(group)) assert(result[0]==="1");
+      if (applied[i].length && !["cultureClicks","videoClicks","limit"].includes(group)) assert(result[1]==="1");
+    });
+  }
+  console.info("P1_TRANSFER active verified",imported.length,"applied",changes,"counter fields",counters);
+}
+
+async function checkEditorial() {
+  // Read only coarse validation counts. No private fields in the log.
+  const tests = [
+    ["front-page", "SELECT CAST(json_array_length(layout,'$.blocks') AS TEXT) FROM p1_front_page_v1 WHERE id=1",1],
+    ["culture", "SELECT CAST(json_array_length(v,'$.blocks') AS TEXT) FROM p1_store_v1 WHERE k='grid-state-cultura'",1],
+    ["weekly-002", "SELECT CAST(count(*) AS TEXT) FROM p1_store_v1 WHERE k='revistas:published:v1' AND f='2' AND json_extract(v,'$.number')=2",1],
+    ["magazines", "SELECT CAST(count(*) AS TEXT) FROM p1_magazine_counts_v1 WHERE check_after=0 AND json_extract(archive,'$.total')>0",4],
+    ["clicks", "SELECT CAST(count(*) AS TEXT) FROM p1_store_v1 WHERE k='{datapolis-banner-v1}:all' AND instr(f,':')=0",1],
+  ];
+  for (const [label,sql,minimum] of tests) {
+    step="health-"+label;
+    const [[row]]=await db([[sql]]);
+    assert(row && Number(row[0])>=minimum);
+    console.info("P1_TRANSFER health",label,"ok");
+  }
+}
+
 async function main() {
   step="inventory";
-  const keys=await inventory();
+  const keys=(await inventory()).filter(k=>phase!=="editorial" || !["temporary","audio","reports","limit","previous"].includes(kind(k)));
   console.info("P1_TRANSFER selected keys",keys.length);
   step="schema";
   await db([[`CREATE TABLE IF NOT EXISTS p1_import_v1 (
@@ -156,6 +214,9 @@ async function main() {
   assert(counts.culture && counts.weekly && counts.banner && rows.some(r=>r.group==="weekly" && r.f==="2"));
   const [[check]] = await db([["SELECT CAST(count(*) AS TEXT) FROM p1_import_v1 WHERE batch=?",run]]);
   assert(Number(check[0])===rows.length);
+  step="apply";
+  await activate(rows);
+  await checkEditorial();
   console.info("P1_TRANSFER complete",phase);
 }
 main().catch(e=>{

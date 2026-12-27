@@ -143,27 +143,22 @@ test("Resposta perdida após reserva manual é recuperada apenas pelo marcador p
   await assert.rejects(reserve(db2, slug, false, wait, manual), /timeout/);
 });
 test("Comandos reais sobre Store: CAS concorrente, list por ordem, fecho e prova", async (t) => {
-  // Emula apenas os comandos HTTP MGET e CAS que Store usa, sem rede ou dados reais.
-  const values = new Map();
+  const { DatabaseSync } = await import("node:sqlite");
+  const { records } = await import("../../src/services/edition-driver.ts");
+  const sql = new DatabaseSync(":memory:");
+  t.after(() => sql.close());
+  sql.exec("CREATE TABLE p1_store_v1(k TEXT,f TEXT,v TEXT,rev TEXT,until_ms INTEGER DEFAULT 0,previous TEXT, PRIMARY KEY(k,f))");
   let writes = 0;
-  t.mock.method(globalThis, "fetch", async (url, opts) => {
-    if (url === "https://fixture.invalid/pipeline") {
-      const commands = JSON.parse(opts.body);
-      return Response.json(commands.map(([op, ...a]) => {
-        if (op === "MGET") return { result: a.map((k) => values.get(k) ?? null) };
-        assert.equal(op, "EVAL");
-        const [, count, key, previous, next] = a;
-        assert.equal(count, "1");
-        if ((values.get(key) || "") !== previous) return { result: 0 };
-        writes++;
-        values.set(key, next);
-        return { result: 1 };
-      }));
-    }
+  const connection = records(async (...queries) => queries.map(q => {
+    const rows = sql.prepare(q.sql).all(...q.args).map(Object.values);
+    if (!q.sql.startsWith("SELECT")) writes += rows.length;
+    return rows;
+  }), () => {});
+  t.mock.method(globalThis, "fetch", async (url) => {
     assert.equal(url, catalog[slug].probe);
     return Response.json({ total: 1 });
   });
-  const db = new Store(catalog, "https://fixture.invalid", "fixture");
+  const db = new Store(catalog, connection);
   await assert.rejects(runCommand(db, { action: "manual", slug }), /run/);
   await assert.rejects(runCommand(db, { action: "manual", slug: "corpus", run: manual }), /slug/);
   const [a, b] = await Promise.allSettled([

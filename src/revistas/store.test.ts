@@ -1,21 +1,15 @@
 jest.mock("server-only", () => ({}), { virtual: true });
+jest.mock("next/cache", () => ({ unstable_cache: (f: unknown) => f }));
+jest.mock("@/services/edition-store", () => ({ fields: jest.fn(), saveEntry: jest.fn() }));
+import { fields } from "@/services/edition-store";
 import { parseMagazine, readIssuePath } from "./model";
 import { getRevista, listRevistas } from "./store";
 import { weeklyIssues } from "./seed";
 
-const original = process.env;
 const third = weeklyIssues.find(row => row.number === 3)!;
-
-beforeEach(() => {
-  process.env = { ...original, KV_REST_API_URL: "https://redis.example", KV_REST_API_TOKEN: "test" };
-});
-afterEach(() => {
-  process.env = original;
-  jest.restoreAllMocks();
-});
+beforeEach(() => { (fields as jest.Mock).mockReset().mockResolvedValue([[]]); });
 
 test("weekly 003 uses its own cover and tracked reading link", async () => {
-  jest.spyOn(global, "fetch").mockImplementation(async () => Response.json({ result: null }));
   expect(parseMagazine(third)).toMatchObject({ number: 3, pages: 117, coverUrl: "/revistas/capa-003.webp" });
   expect(readIssuePath(3)).toBe("/revistas/003/ler");
   expect(await getRevista(3)).toEqual(third);
@@ -27,9 +21,7 @@ test("weekly 003 uses its own cover and tracked reading link", async () => {
 test("stored issues and corrections take precedence without duplicate entries", async () => {
   const second = { ...third, number: 2, coverUrl: "" };
   const correction = { ...third, headline: "Rectificação" };
-  jest.spyOn(global, "fetch")
-    .mockResolvedValueOnce(Response.json({ result: ["2", JSON.stringify(second), "3", JSON.stringify(correction)] }))
-    .mockResolvedValueOnce(Response.json({ result: correction }));
+  (fields as jest.Mock).mockResolvedValue([[["2", JSON.stringify(second)], ["3", JSON.stringify(correction)]]]);
   const rows = await listRevistas(true);
   expect(rows.map(row => row.number)).toEqual([3, 2, 1]);
   expect(rows[0]).toEqual(correction);

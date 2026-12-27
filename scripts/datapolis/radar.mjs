@@ -1,4 +1,5 @@
 // Reviewed, immutable operator. No mail credentials, shell inputs or public write route.
+import { runnerStore } from "../../src/services/edition-driver.ts";
 import { createInterface } from "node:readline";
 import { catalog } from "../../src/app/admin/datapolis/catalogo.ts";
 import { Store, day } from "../../src/app/admin/datapolis/estado.ts";
@@ -42,8 +43,7 @@ async function main() {
         return result;
       },
       write,
-      url,
-      token
+      runnerStore(url, token)
     );
   if (cmd.action === "rules")
     return withRadar((r) => ({
@@ -59,7 +59,7 @@ async function main() {
       )
     );
     if (!slugs.length) return [];
-    const rows = await new Store(catalog, url, token).read(slugs);
+    const rows = await new Store(catalog, runnerStore(url, token)).read(slugs);
     return rows.map(({ slug, state }) => {
       const record = evidence(state);
       return {
@@ -154,7 +154,7 @@ async function main() {
     }, true);
   if (cmd.action === "add") {
     const story = cmd.story;
-    const db = new Store(catalog, url, token);
+    const db = new Store(catalog, runnerStore(url, token));
     const [row] = await db.read([story.slug]);
     const receipt = evidence(row.state);
     if (

@@ -1,4 +1,5 @@
 // Run from the repository with Node 24. Input is private JSON on stdin only.
+import { runnerStore } from "../../src/services/edition-driver.ts";
 import { randomUUID } from "node:crypto";
 import { setTimeout as pause } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
@@ -163,7 +164,7 @@ async function main() {
   );
   input.close();
   process.stdin.pause();
-  return runCommand(new Store(catalog, url, token), command);
+  return runCommand(new Store(catalog, runnerStore(url, token)), command);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   main()
