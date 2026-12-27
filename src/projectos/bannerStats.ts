@@ -41,11 +41,8 @@ export function projectFromRequest(request: Request, environment?: string) {
   return targets[0];
 }
 
-// Old cached pages still submit plain clicks. Keep them out of the CTR.
-export type BannerEvent = { slug: string } & (
-  | { kind: "legacy" }
-  | { kind: "view" | "click"; token: string }
-);
+// Old tabs send both events. Drop impressions before reading a body or touching storage.
+export type BannerEvent = { slug: string };
 
 export async function bannerEvent(
   request: Request,
@@ -54,32 +51,14 @@ export async function bannerEvent(
   const slug = projectFromRequest(request, environment);
   if (!slug) return null;
   const kinds = new URL(request.url).searchParams.getAll("evento");
-  if (!kinds.length) return { slug, kind: "legacy" };
-  const kind = kinds[0];
-  if (
-    kinds.length !== 1 ||
-    (kind !== "view" && kind !== "click") ||
-    Number(request.headers.get("content-length")) > 32
-  )
-    return null;
-  const token = await request.text();
-  return /^[a-f0-9]{32}$/.test(token) ? { slug, kind, token } : null;
+  if (kinds.length === 0) return { slug };
+  if (kinds.length !== 1 || kinds[0] !== "click" ||
+      Number(request.headers.get("content-length")) > 32) return null;
+  return /^[a-f0-9]{32}$/.test(await request.text()) ? { slug } : null;
 }
 
-// Keep all keys in the same Redis cluster slot.
+// Retain access to the existing, read-only totals.
 const key = "{datapolis-banner-v1}:";
-export function exposureKey(slug: string, token: string) {
-  return key + "shown:" + slug + ":" + token;
-}
-
-export function eventKeys(event: BannerEvent, now: Date) {
-  const day = lisbonDay(now);
-  const keys = [key + "all", key + day];
-  if (event.kind !== "legacy")
-    keys.push(key + shiftDay(day, -1), exposureKey(event.slug, event.token));
-  return keys;
-}
-
 export function periodKeys(days: Days, now: Date) {
   const today = lisbonDay(now);
   return days === 0
@@ -99,68 +78,32 @@ function entries(raw: unknown): [string, unknown][] {
   throw Error("Invalid statistics");
 }
 
-export const orders = [
-  { id: "taxa", label: "Taxa de cliques" },
-  { id: "aparicoes", label: "Aparições" },
-  { id: "cliques", label: "Cliques associados" },
-  { id: "total", label: "Todos os cliques" },
-] as const;
-export type Order = (typeof orders)[number]["id"];
-
-export function rankProjects(hashes: unknown[], order: Order = "total") {
+export function rankProjects(hashes: unknown[]) {
   const counts = new Map<string, number>();
   for (const hash of hashes) {
     for (const [field, value] of entries(hash)) {
-      if (!slugs.has(field.replace(/^(view|click):/, ""))) continue;
+      // Only bare project slugs represent all clicks. The earlier view: and
+      // click: fields are presentation metrics, not additional clicks.
+      if (!slugs.has(field)) continue;
       const n = Number(value);
-      if (
-        (typeof value !== "string" && typeof value !== "number") ||
-        !/^\d+$/.test(String(value)) ||
-        !Number.isSafeInteger(n)
-      )
+      if ((typeof value !== "string" && typeof value !== "number") ||
+          !/^\d+$/.test(String(value)) || !Number.isSafeInteger(n))
         throw Error("Invalid count");
       counts.set(field, (counts.get(field) ?? 0) + n);
     }
   }
-  const projects = PROJECTOS.map((project) => {
-    const views = counts.get("view:" + project.slug) ?? 0;
-    const matched = counts.get("click:" + project.slug) ?? 0;
-    const clicks = counts.get(project.slug) ?? 0;
-    const rate = views ? matched / views : null;
-    const score = {
-      taxa: rate,
-      aparicoes: views,
-      cliques: matched,
-      total: clicks,
-    }[order];
-    return { project, views, matched, clicks, rate, score };
-  }).sort(
-    (a, b) =>
-      (b.score ?? -1) - (a.score ?? -1) ||
-      b.views - a.views ||
-      a.project.title.localeCompare(b.project.title, "pt")
-  );
+  const projects = PROJECTOS.map(project => ({
+    project, clicks: counts.get(project.slug) ?? 0,
+  })).sort((a, b) => b.clicks - a.clicks || a.project.title.localeCompare(b.project.title, "pt"));
   const total = projects.reduce((sum, row) => sum + row.clicks, 0);
-  const views = projects.reduce((sum, row) => sum + row.views, 0);
-  const matched = projects.reduce((sum, row) => sum + row.matched, 0);
   let position = 0;
   const rows = projects.map((row, index) => {
-    if (!index || projects[index - 1].score !== row.score) position = index + 1;
+    if (!index || projects[index - 1].clicks !== row.clicks) position = index + 1;
     return {
       ...row,
-      rank:
-        row.score === null || (!row.score && order !== "taxa")
-          ? null
-          : position,
+      rank: row.clicks ? position : null,
       share: total ? row.clicks / total : 0,
     };
   });
-  return {
-    rows,
-    total,
-    views,
-    matched,
-    rate: views ? matched / views : null,
-    active: projects.filter((p) => p.clicks > 0).length,
-  };
+  return { rows, total, active: projects.filter((p) => p.clicks > 0).length };
 }

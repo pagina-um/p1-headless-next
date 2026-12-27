@@ -3,12 +3,12 @@ import Link from "next/link";
 import { RefreshCw } from "lucide-react";
 import { editorialExportAuth } from "@/services/editorial-export-auth";
 import { SECCOES_PROJECTOS, projectoHref } from "@/projectos/registry";
-import { periods, orders, type Order } from "@/projectos/bannerStats";
+import { periods } from "@/projectos/bannerStats";
 import { readBannerStats } from "@/projectos/bannerStore";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Barra azul · Aparições e cliques | DATAPOLIS | PÁGINA UM",
+  title: "Barra azul · Cliques nos projectos | DATAPOLIS | PÁGINA UM",
   robots: { index: false, follow: false },
 };
 
@@ -26,8 +26,8 @@ const stamp = new Intl.DateTimeFormat("pt-PT", {
   dateStyle: "short",
   timeStyle: "medium",
 });
-const href = (days: number, order: Order) =>
-  "/admin/datapolis/cliques?dias=" + days + "&ordem=" + order;
+const href = (days: number) =>
+  "/admin/datapolis/cliques?dias=" + days;
 const tab =
   "rounded border border-stone-300 bg-white px-3 py-2 text-sm font-semibold hover:border-blue-800 aria-[current=page]:border-blue-800 aria-[current=page]:bg-blue-800 aria-[current=page]:text-white";
 
@@ -38,16 +38,12 @@ export default async function BannerReport({
 }) {
   if (editorialExportAuth(new Headers(await headers())) !== "ok")
     return <main>Acesso reservado à administração.</main>;
-  const { dias, ordem } = await searchParams;
+  const { dias } = await searchParams;
   const period = periods.find((p) => String(p.days) === dias) ?? periods[0];
-  const order = orders.find((o) => o.id === ordem) ?? orders[0];
   const now = new Date();
-  const stats = await readBannerStats(period.days, now, order.id).catch(
+  const stats = await readBannerStats(period.days, now).catch(
     () => null
   );
-  const all = order.id === "total";
-  const sort = (id: Order) =>
-    order.id === id ? ("descending" as const) : undefined;
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 text-stone-900 sm:px-7">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-sm">
@@ -59,7 +55,7 @@ export default async function BannerReport({
           ‹ Administração
         </Link>
         <a
-          href={href(period.days, order.id)}
+          href={href(period.days)}
           className="inline-flex items-center gap-2 rounded border border-blue-800 px-3 py-2 font-semibold text-blue-900 hover:bg-blue-50"
         >
           <RefreshCw size={15} aria-hidden /> Actualizar contagens
@@ -70,12 +66,11 @@ export default async function BannerReport({
           DataPolis · Barra azul
         </p>
         <h1 className="mt-1 font-serif text-3xl font-bold md:text-5xl">
-          Aparições e cliques
+          Cliques nos projectos
         </h1>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-stone-700">
-          A taxa de cliques indica quantos cliques recebeu cada projecto por 100
-          aparições. Compare também o número de aparições. Um só clique pode dar
-          uma taxa elevada quando o projecto apareceu poucas vezes.
+          Cada clique na ligação de um projecto da barra azul conta uma vez.
+          O peso de cada projecto corresponde à sua parte no total de cliques do período.
         </p>
       </header>
       <nav
@@ -85,7 +80,7 @@ export default async function BannerReport({
         {periods.map((p) => (
           <a
             key={p.days}
-            href={href(p.days, order.id)}
+            href={href(p.days)}
             aria-current={p.days === period.days ? "page" : undefined}
             className={tab}
           >
@@ -100,12 +95,13 @@ export default async function BannerReport({
         </p>
       ) : (
         <>
-          <dl className="grid grid-cols-2 gap-4 border-y border-stone-300 py-4 sm:grid-cols-4">
+          {stats.partial && <p role="alert" className="mb-3 border-l-4 border-amber-600 p-3">
+            Consulta parcial. O histórico anterior à mudança de contador está indisponível.
+          </p>}
+          <dl className="grid grid-cols-2 gap-4 border-y border-stone-300 py-4">
             {[
-              ["Aparições", number.format(stats.views)],
-              ["Cliques associados", number.format(stats.matched)],
-              ["Taxa de cliques", percent(stats.rate)],
-              ["Todos os cliques", number.format(stats.total)],
+              ["Cliques", number.format(stats.total)],
+              ["Projectos com cliques", number.format(stats.active) + " de " + stats.rows.length],
             ].map(([label, value]) => (
               <div key={label}>
                 <dt className="text-sm font-semibold text-stone-600">
@@ -118,35 +114,11 @@ export default async function BannerReport({
             ))}
           </dl>
           <div className="mt-2 flex flex-wrap justify-between gap-1 text-xs text-stone-600">
-            <p>
-              {stats.active} de {stats.rows.length} projectos com cliques
-            </p>
             <p>Consulta em {stamp.format(now)} · Lisboa</p>
           </div>
-          <nav
-            aria-label="Ordenar projectos"
-            className="mt-6 flex flex-wrap items-center gap-2"
-          >
-            <span className="mr-1 text-sm font-semibold">Ordenar por</span>
-            {orders.map((o) => (
-              <a
-                key={o.id}
-                href={href(period.days, o.id)}
-                aria-current={o.id === order.id ? "page" : undefined}
-                className={tab}
-              >
-                {o.label}
-              </a>
-            ))}
-          </nav>
-          <p className="my-3 text-sm leading-relaxed text-stone-600">
-            {all
-              ? "Inclui os cliques anteriores à medição das aparições. O peso de cada projecto corresponde à sua parte no total de cliques do período."
-              : "A taxa usa apenas os cliques associados às aparições do período. Um traço indica que o projecto ainda não apareceu. Escolha «Todos os cliques» para consultar o histórico completo."}
-          </p>
           <table className="w-full table-fixed text-left text-sm">
             <caption className="sr-only">
-              Barra azul · {period.label} · {order.label}
+              Barra azul · {period.label} · Cliques
             </caption>
             <thead className="border-b-2 border-stone-500">
               <tr>
@@ -160,51 +132,14 @@ export default async function BannerReport({
                 <th scope="col" className="py-3 sm:px-2">
                   Projecto
                 </th>
-                {all ? (
-                  <>
-                    <th
-                      scope="col"
-                      aria-sort="descending"
-                      className="w-20 text-right sm:w-28"
-                    >
-                      Cliques
-                    </th>
-                    <th scope="col" className="w-20 text-right sm:w-56">
-                      Peso no total
-                    </th>
-                  </>
-                ) : (
-                  <>
-                    <th
-                      scope="col"
-                      className="w-[22%] text-right text-xs sm:w-28 sm:text-sm"
-                      aria-sort={sort("aparicoes")}
-                    >
-                      Aparições
-                    </th>
-                    <th
-                      scope="col"
-                      className="w-[18%] text-right text-xs sm:w-28 sm:text-sm"
-                      aria-sort={sort("cliques")}
-                    >
-                      Cliques
-                      <span className="hidden sm:inline"> associados</span>
-                    </th>
-                    <th
-                      scope="col"
-                      className="w-[20%] text-right text-xs sm:w-48 sm:text-sm"
-                      aria-sort={sort("taxa")}
-                    >
-                      Taxa<span className="hidden sm:inline"> de cliques</span>
-                    </th>
-                  </>
-                )}
+                <th scope="col" aria-sort="descending" className="w-20 text-right sm:w-28">Cliques</th>
+                <th scope="col" className="w-20 text-right sm:w-56">Peso no total</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-200 tabular-nums">
               {stats.rows.map(
-                ({ project, clicks, rank, share, views, matched, rate }) => {
-                  const ratio = all ? share : rate;
+                ({ project, clicks, rank, share }) => {
+                  const ratio = share;
                   return (
                     <tr key={project.slug} className="hover:bg-blue-50">
                       <td className="hidden text-center text-stone-500 sm:table-cell">
@@ -226,13 +161,8 @@ export default async function BannerReport({
                           </span>
                         )}
                       </th>
-                      {!all && (
-                        <td className="text-right text-xs sm:text-sm">
-                          {number.format(views)}
-                        </td>
-                      )}
                       <td className="text-right text-xs font-semibold sm:text-sm">
-                        {number.format(all ? clicks : matched)}
+                        {number.format(clicks)}
                       </td>
                       <td className="text-right text-xs font-bold text-blue-900 sm:text-sm">
                         <div className="flex items-center justify-end gap-2">
@@ -259,14 +189,9 @@ export default async function BannerReport({
             </tbody>
           </table>
           <p className="mt-5 border-t border-stone-300 pt-3 text-xs leading-relaxed text-stone-600">
-            Cada destaque conta uma vez quando pelo menos metade da ligação fica
-            visível num separador activo. Voltar ao topo não soma outra
-            aparição. Os cliques repetidos contam e a taxa pode ultrapassar
-            100%. A taxa global divide a soma dos cliques associados pela soma
-            das aparições. Os períodos incluem hoje e seguem a hora de Lisboa.
-            Os cliques nas 22 horas seguintes à aparição são atribuídos ao dia
-            em que o destaque apareceu. «Todos os cliques» usa a data do clique.
+            A contagem segue a hora de Lisboa. Os cliques repetidos contam.
             A ligação ao catálogo e o botão «Outro projecto» ficam de fora.
+            A recolha sofreu uma interrupção em 27 de Dezembro de 2026 a partir das 10h51.
           </p>
         </>
       )}
