@@ -192,7 +192,80 @@ async function checkEditorial() {
   }
 }
 
+// Final cutover check. No access to the former service or writes to live records.
+// Keep a single consistent snapshot across the four durable tables, including
+// edits and accepted clicks since the legacy copies. Omit expiring state.
+async function checkpoint() {
+  step="verify-source-coverage";
+  const [[coverage]] = await db([[`
+    WITH durable AS (SELECT DISTINCT k,f FROM p1_import_v1
+      WHERE until_ms=0 AND batch LIKE 'capture-%' AND k<>'grid-state')
+    SELECT CAST(count(*) AS TEXT),
+      CAST(sum(CASE WHEN s.baseline IS NULL THEN 1 ELSE 0 END) AS TEXT)
+    FROM durable d LEFT JOIN p1_store_v1 s ON s.k=d.k AND s.f=d.f`]]);
+  assert(Number(coverage[0])>0 && coverage[1]==="0");
+  console.info("P1_TRANSFER original durable fields accounted for",coverage[0]);
+  step="verify-magazine-fields";
+  const [[match]] = await db([[`
+    WITH archive AS (
+      SELECT 'revistas:' || CASE m.series WHEN 'cultura' THEN 'cultura:' ELSE '' END ||
+        'audiencia:v1:' || m.issue AS k, j.key AS f, CAST(j.value AS TEXT) AS v
+      FROM p1_magazine_counts_v1 AS m, json_each(m.archive) AS j
+      WHERE (m.series='semanal' AND CAST(m.issue AS INTEGER) BETWEEN 1 AND 3)
+        OR (m.series='cultura' AND CAST(m.issue AS INTEGER)=1)
+    ), source AS (
+      SELECT k,f,v FROM p1_store_v1 WHERE k GLOB 'revistas:*audiencia:v1:*'
+    )
+    SELECT CAST((SELECT count(*) FROM source) AS TEXT),
+      CAST((SELECT count(*) FROM (SELECT * FROM source EXCEPT SELECT * FROM archive)) AS TEXT),
+      CAST((SELECT count(*) FROM (SELECT * FROM archive EXCEPT SELECT * FROM source)) AS TEXT)`]]);
+  assert(Number(match[0])>=4 && match[1]==="0" && match[2]==="0");
+  console.info("P1_TRANSFER original magazine fields equal",match[0]);
+  step="checkpoint-schema";
+  await db([[`CREATE TABLE IF NOT EXISTS p1_recovery_v1 (
+    batch TEXT NOT NULL,section TEXT NOT NULL,k TEXT NOT NULL,f TEXT NOT NULL,
+    body TEXT NOT NULL,created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (batch,section,k,f))`]]);
+  const [[banner]]=await db([["SELECT name FROM sqlite_master WHERE type='table' AND name='p1_banner_clicks_v1'"]]);
+  const image = `SELECT 'store' AS section,k,f,
+      json_object('v',v,'rev',rev,'previous',previous,'baseline',baseline,'until_ms',until_ms) AS body
+      FROM p1_store_v1 WHERE until_ms=0
+    UNION ALL SELECT 'front', CAST(id AS TEXT),'',
+      json_object('layout',layout,'original',original,'previous',previous,'revision',revision,'changed_at',changed_at)
+      FROM p1_front_page_v1
+    UNION ALL SELECT 'magazine',series,issue,
+      json_object('archive',archive,'original',original,'live',live,'first_ms',first_ms,'check_after',check_after)
+      FROM p1_magazine_counts_v1` +
+    (banner ? " UNION ALL SELECT 'click',day,slug,json_object('clicks',clicks) FROM p1_banner_clicks_v1" : "");
+  step="checkpoint-copy";
+  // A single short transaction prevents concurrent increments from producing a
+  // false mismatch. Only counts and sections travel back over the connection.
+  const [,,diff,sections] = await db([
+    ["BEGIN IMMEDIATE"],
+    ["INSERT INTO p1_recovery_v1(batch,section,k,f,body) SELECT ?,section,k,f,body FROM ("+image+")",run],
+    [`WITH live AS (${image}), copy AS (SELECT section,k,f,body FROM p1_recovery_v1 WHERE batch=?)
+      SELECT CAST((SELECT count(*) FROM (SELECT * FROM live EXCEPT SELECT * FROM copy)) AS TEXT),
+        CAST((SELECT count(*) FROM (SELECT * FROM copy EXCEPT SELECT * FROM live)) AS TEXT)`,run],
+    ["SELECT section,CAST(count(*) AS TEXT) FROM p1_recovery_v1 WHERE batch=? GROUP BY section",run],
+    ["COMMIT"],
+  ]);
+  step="checkpoint-readback";
+  assert(diff[0][0]==="0" && diff[0][1]==="0");
+  const totals=Object.fromEntries(sections);
+  assert(totals.front==="1" && Number(totals.magazine)>=4 && Number(totals.store)>0);
+  const [[saved]]=await db([["SELECT CAST(count(*) AS TEXT) FROM p1_recovery_v1 WHERE batch=? AND json_valid(body)",run]]);
+  assert(Number(saved[0])===sections.reduce((n,[,v])=>n+Number(v),0));
+  console.info("P1_TRANSFER verified recovery rows",saved[0],"differences 0");
+}
+
 async function main() {
+  if (phase==="verify") {
+    await checkEditorial();
+    await checkpoint();
+    console.info("P1_TRANSFER complete",phase);
+    return;
+  }
+  assert(phase==="services" || phase==="editorial");
   step="inventory";
   const keys=(await inventory()).filter(k=>phase!=="editorial" || !["temporary","audio","reports","limit","previous"].includes(kind(k)));
   console.info("P1_TRANSFER selected keys",keys.length);

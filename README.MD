@@ -1,6 +1,6 @@
 # Página UM - Headless Wordpress App with NextJS
 
-A modern blog application built with Next.js 14+, using WordPress as a headless CMS. It features a landing page, article pages (both statically generated) and an admin panel. The admin panel edits and saves a grid state to Redis and the landing page uses it to display the news stories/articles.
+A modern blog application built with Next.js 14+, using WordPress as a headless CMS. It features a landing page, article pages (both statically generated) and an admin panel. The admin panel edits and saves the production layout in Turso and the landing page uses it to display the news stories/articles.
 
 ## Features
 
@@ -8,7 +8,7 @@ A modern blog application built with Next.js 14+, using WordPress as a headless 
 - **Article Pages**: Statically generated for optimal performance
 - **Admin Panel**: Easy-to-use interface for managing content and layout
 - **WordPress Integration**: Uses WordPress as a headless CMS for content management
-- **Redis Integration**: Stores and retrieves layout configuration data
+- **Turso Integration**: Stores and retrieves layout configuration data
 - **X Promotion**: Drafts and publishes promotional posts for published stories (see below)
 
 ## Prerequisites
@@ -16,7 +16,7 @@ A modern blog application built with Next.js 14+, using WordPress as a headless 
 - Node.js 20.x.x or newer
 - npm or yarn package manager
 - A WordPress instance (local or remote)
-- A Redis instance (local or cloud-based)
+- An isolated Turso database for integration testing of stored editions
 
 ## Getting Started
 
@@ -33,15 +33,7 @@ A modern blog application built with Next.js 14+, using WordPress as a headless 
    ```
    
    Then edit the `.env` file and add your configuration:
-   - Set up your Redis instance
-     - You can use Redis Cloud for free tier hosting
-     - Alternatively, run Redis locally using Docker: `docker run -p 6379:6379 redis`
-   - Get your Redis connection string
-   - Update the corresponding variables in the `.env` file:
-     ```
-     PORT=3000
-     REDIS_URL=your-redis-connection-string
-     ```
+   Local grid editing uses JSON files. Use an isolated test database when testing stored editions and keep private bindings out of Git. See [edition storage](docs/edition-storage.md).
 
 3. **Install dependencies**
    ```bash
@@ -78,7 +70,7 @@ A modern blog application built with Next.js 14+, using WordPress as a headless 
 The following environment variables are required:
 
 - `PORT`: The port the server will run on
-- `REDIS_URL`: Your Redis connection string
+- `MYSQL_TURSO_DATABASE_URL` and `MYSQL_TURSO_AUTH_TOKEN` for server-side edition storage
 
 ## X Promotion (`/admin/x`)
 
@@ -105,11 +97,7 @@ read-only keeps failing with a 403 on publish.
 
 ## Data Storage
 
-This application uses Redis for data persistence. All data is stored in Redis as JSON strings, providing:
-- Fast read/write operations
-- Simple data structure
-- Reliable data persistence
-- Expiration and TTL capabilities
+Turso holds published layouts, newsroom state, aggregate counters and time-limited reports. WordPress supplies articles. Audio files remain in Blob. See [edition storage and recovery](docs/edition-storage.md).
 
 ## Contributing
 
