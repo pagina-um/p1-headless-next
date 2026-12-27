@@ -19,16 +19,30 @@ function decode(row: string[]) {
   return { grid, revision: row[1] };
 }
 
-// A preview can use only the already public grids. It never bootstraps or
-// overwrites a production row and never needs the former store.
-export async function previewGrid(kind: "grid" | "grid-cultura") {
+// Read only the published layouts when the preview has a database binding.
+// Never expose an editable revision, initialise a row or use the former store.
+export async function previewGrid(kind: "grid" | "grid-cultura"): Promise<GridState> {
   if (process.env.VERCEL_ENV === "production") throw Error("Preview only");
+  if (process.env.MYSQL_TURSO_DATABASE_URL && process.env.MYSQL_TURSO_AUTH_TOKEN) {
+    const [rows] = await editionDb(kind === "grid" ? select : {
+      sql: "SELECT v FROM p1_store_v1 WHERE k='grid-state-cultura' AND f='' AND until_ms=0"
+    });
+    const grid = rows.length && JSON.parse(rows[0][0]);
+    if (isGrid(grid)) return grid;
+    throw Error("Missing preview layout");
+  }
+  // An isolated sandbox has no private credentials. Fetch a published layout
+  // if reachable, otherwise use the local fixture only in this sandbox.
   const res = await fetch("https://paginaum.pt/api/" + kind, {
     redirect: "error", next: { revalidate: 300 }, signal: AbortSignal.timeout(10000),
-  });
-  const grid = res.ok && await res.json();
-  if (!isGrid(grid)) throw Error("Preview layout unavailable");
-  return grid;
+  }).catch(() => null);
+  const grid = res?.ok && await res.json().catch(() => null);
+  if (isGrid(grid)) return grid;
+  console.warn("Public layout inaccessible in isolated preview. Using local layout", kind);
+  const { loadGridStateLocal } = await import("./local-storage");
+  const local = await loadGridStateLocal(kind === "grid" ? "grid-state.json" : "grid-state-cultura.json");
+  if (!isGrid(local)) throw Error("Invalid local preview layout");
+  return local;
 }
 
 export async function readFrontPage() {
