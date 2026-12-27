@@ -1,4 +1,5 @@
 import { GridState } from "@/types";
+import { KVWriteError } from "./kv-write";
 
 // Initialize Redis client using the KV REST API
 const KV_REST_API_URL = process.env.KV_REST_API_URL;
@@ -74,11 +75,12 @@ export async function saveGridStateRedis(
       body: JSON.stringify(gridState),
     });
 
-    if (!response.ok) {
-      throw new Error(`KV Store responded with status: ${response.status}`);
+    const reply = await response.json().catch(() => null);
+    if (!response.ok || reply?.error || reply?.result !== "OK") {
+      throw new KVWriteError(reply?.error, response.status);
     }
   } catch (error) {
-    console.error("KV Store error saving grid state:", error);
+    console.error("KV Store error saving grid state:", error instanceof KVWriteError ? error.message : "connection or configuration");
     throw new Error("Failed to save state to KV Store");
   }
 }

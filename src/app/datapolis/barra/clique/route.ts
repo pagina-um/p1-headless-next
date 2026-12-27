@@ -1,5 +1,6 @@
 import { bannerEvent } from "@/projectos/bannerStats";
 import { recordBannerEvent } from "@/projectos/bannerStore";
+import { KVWriteError } from "@/services/kv-write";
 
 export const dynamic = "force-dynamic";
 
@@ -10,8 +11,9 @@ export async function POST(request: Request) {
   if (event) {
     try {
       await recordBannerEvent(event);
-    } catch {
-      console.error("DataPolis banner counter unavailable");
+    } catch (error) {
+      console.error("DataPolis banner counter unavailable",
+        error instanceof KVWriteError ? error.message : "connection or configuration");
     }
   }
   return new Response(null, {

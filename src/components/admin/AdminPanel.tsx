@@ -47,6 +47,7 @@ export function AdminPanel({
     handleSave,
     setShowToast,
     showToast,
+    saveError,
     isSaving,
     handleClearLayout,
     handleResetChanges,
@@ -167,6 +168,14 @@ export function AdminPanel({
           </div>
         </div>
       </div>
+
+      {saveError && hasUnsavedChanges && (
+        <div role="alert" className="sticky top-2 z-20 border border-red-400 bg-red-50 p-4 text-red-900 shadow">
+          <strong>O servidor não confirmou a gravação.</strong>{" "}
+          As alterações continuam neste separador. Mantenha-o aberto, sem recarregar
+          a página, e volte a clicar em «Guardar Layout» quando o serviço estiver disponível.
+        </div>
+      )}
 
       <Suspense fallback={<Loader className="w-8 h-8 animate-spin mx-auto" />}>
         {gridState && <EditableGrid columns={GRID_COLUMNS} />}

@@ -1,4 +1,5 @@
 import "server-only";
+import { KVWriteError } from "@/services/kv-write";
 import {
   eventKeys,
   periodKeys,
@@ -52,22 +53,26 @@ async function command(path: string, body: unknown): Promise<unknown> {
     },
     body: JSON.stringify(body),
   });
+  if (path === "") {
+    const reply = await response.json().catch(() => null);
+    if (!response.ok || reply?.error || Number(reply?.result) !== 1)
+      throw new KVWriteError(reply?.error, response.status);
+    return reply;
+  }
   if (!response.ok) throw Error("Statistics unavailable");
   return response.json();
 }
 
 export async function recordBannerEvent(event: BannerEvent, now = new Date()) {
   const keys = eventKeys(event, now);
-  const reply = (await command("", [
+  await command("", [
     "EVAL",
     increment,
     keys.length,
     ...keys,
     event.slug,
     event.kind,
-  ])) as { result?: unknown; error?: unknown };
-  if (reply?.error || Number(reply?.result) !== 1)
-    throw Error("Failed to count banner event");
+  ]);
 }
 
 export async function readBannerStats(

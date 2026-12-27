@@ -32,6 +32,7 @@ type GridContextType = {
   canAddCulturaFacebook: boolean;
   isSaving: boolean;
   hasUnsavedChanges: boolean;
+  saveError: boolean;
   showToast: boolean;
   allPostsIdsInStoryBlock: string[];
   setShowToast: (show: boolean) => void;
@@ -71,6 +72,7 @@ export function GridProvider({
   const [isSaving, setIsSaving] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [showToast, setShowToast] = useState(false);
+  const [saveError, setSaveError] = useState(false);
   const originalGridStateRef = useRef<GridState | null>(null);
 
   // Load initial grid state
@@ -102,7 +104,18 @@ export function GridProvider({
     const hasChanges =
       JSON.stringify(currentBlocks) !== JSON.stringify(originalBlocks);
     setHasUnsavedChanges(hasChanges);
-  }, [gridState]);
+    if (!hasChanges) setSaveError(false);
+  }, [gridState, isSaving]);
+
+  useEffect(() => {
+    if (!saveError || !hasUnsavedChanges) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = true;
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [saveError, hasUnsavedChanges]);
 
   const handleClearLayout = () => {
     if (!gridState) return;
@@ -158,21 +171,26 @@ export function GridProvider({
   };
 
   const handleSave = async () => {
-    if (!gridState) return;
+    if (!gridState || isSaving) return;
+    setShowToast(false);
     try {
       setIsSaving(true);
-      await fetch(apiEndpoint, {
+      const response = await fetch(apiEndpoint, {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(gridState),
       });
+      if (!response.ok || (await response.json())?.revalidated !== true) {
+        throw new Error("Unconfirmed layout");
+      }
 
       originalGridStateRef.current = JSON.parse(JSON.stringify(gridState));
-      setHasUnsavedChanges(false);
+      setSaveError(false);
       setShowToast(true);
+    } catch {
+      setSaveError(true);
+    } finally {
       setIsSaving(false);
-    } catch (error) {
-      setIsSaving(false);
-      console.error("Failed to save grid state:", error);
     }
   };
 
@@ -344,6 +362,7 @@ export function GridProvider({
     gridState,
     isSaving,
     hasUnsavedChanges,
+    saveError,
     showToast,
     allPostsIdsInStoryBlock,
     setShowToast,

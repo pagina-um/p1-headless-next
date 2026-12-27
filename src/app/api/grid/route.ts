@@ -36,7 +36,10 @@ export async function POST(request: Request) {
     revalidatePath("/");
 
     if (FEATURES.TTS_ENABLED && process.env.VERCEL_ENV === "production") {
-      await triggerTTSForTopArticles(gridState);
+      // Audio generation is independent of the already persisted layout.
+      await triggerTTSForTopArticles(gridState).catch(() => {
+        console.error("Audio generation unavailable after saving grid");
+      });
     }
 
     return Response.json({ revalidated: true });
