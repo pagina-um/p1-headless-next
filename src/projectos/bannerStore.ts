@@ -1,3 +1,4 @@
+import { fields } from "@/services/edition-store";
 import "server-only";
 import { editionDb } from "@/services/edition-db";
 import { lisbonDay, shiftDay } from "@/revistas/analytics-core";
@@ -22,22 +23,9 @@ export async function recordBannerEvent(event: BannerEvent, now = new Date()) {
 }
 
 async function archive(days: Days, now: Date) {
-  const url = process.env.KV_REST_API_URL;
-  const token = process.env.KV_REST_API_TOKEN;
-  if (!url || !token) throw Error("Archive unavailable");
-  const keys = periodKeys(days, now);
-  const response = await fetch(url.replace(/\/+$/, "") + "/pipeline", {
-    method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(4000),
-    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-    body: JSON.stringify(keys.map(key => ["HGETALL", key])),
-  });
-  if (!response.ok) throw Error("Archive unavailable");
-  const replies = await response.json();
-  if (!Array.isArray(replies) || replies.length !== keys.length) throw Error("Incomplete statistics");
-  return replies.map(reply => {
-    if (!reply || reply.error || !("result" in reply)) throw Error("Invalid statistics");
-    return reply.result;
-  });
+  const rows = await fields(periodKeys(days, now));
+  if (!days && !rows[0]?.length) throw Error("Missing banner history");
+  return rows.map(pairs => Object.fromEntries(pairs));
 }
 
 export async function readBannerStats(days: Days, now = new Date()) {

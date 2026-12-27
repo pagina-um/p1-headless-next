@@ -37,7 +37,7 @@ test("The registry covers every original, excluding CORPUS", () => {
       .filter((s) => s !== "corpus")
       .sort()
   );
-  const db = new Store(catalog, "https://example.org", "test");
+  const db = new Store(catalog);
   for (const bad of ["corpus", "constructor", "../news"])
     expect(() => db.key(bad)).toThrow();
 });

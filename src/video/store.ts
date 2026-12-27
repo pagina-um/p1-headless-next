@@ -1,3 +1,5 @@
+import { entry, fields, increment, saveEntry } from "@/services/edition-store";
+import { unstable_cache } from "next/cache";
 import "server-only";
 import {
   anniversary,
@@ -13,56 +15,22 @@ export const VIDEO_TAG = "p1-home-video-v1";
 const EXTRA_VIDEOS = VIDEO_TAG + "-slots";
 const CLICKS = VIDEO_TAG + "-clicks";
 
-async function redis(
-  path: string,
-  command?: string[],
-  cached = false
-): Promise<unknown> {
-  const url = process.env.KV_REST_API_URL;
-  const token = process.env.KV_REST_API_TOKEN;
-  if (!url || !token) throw new Error("Video store not configured");
-  const res = await fetch(url.replace(/\/+$/, "") + path, {
-    headers: {
-      Authorization: "Bearer " + token,
-      "Content-Type": "application/json",
-    },
-    signal: AbortSignal.timeout(3500),
-    ...(command ? { method: "POST", body: JSON.stringify(command) } : {}),
-    ...(cached
-      ? {
-          cache: "force-cache" as const,
-          next: { tags: [VIDEO_TAG], revalidate: 300 },
-        }
-      : { cache: "no-store" as const }),
-  });
-  if (!res.ok) throw new Error("Video store unavailable");
-  const data = await res.json();
-  if (data.error || !("result" in data)) throw new Error("Video store error");
-  return data.result;
+async function primary() {
+  const row = await entry(VIDEO_TAG);
+  return row ? parseVideo(JSON.parse(row.value)) : anniversary;
 }
+const cachedPrimary = unstable_cache(primary, ["video-primary-sql"], { tags: [VIDEO_TAG], revalidate: 300 });
+const slots = async () => (await fields([EXTRA_VIDEOS]))[0];
+const cachedSlots = unstable_cache(slots, ["video-slots-sql"], { tags: [VIDEO_TAG], revalidate: 300 });
 
 export async function videoSettings(fresh = false): Promise<FeaturedVideo> {
-  const raw = await redis("/get/" + VIDEO_TAG, undefined, !fresh);
-  if (raw === null) return anniversary;
-  return parseVideo(typeof raw === "string" ? JSON.parse(raw) : raw);
-}
-
-function hashEntries(raw: unknown): [string, unknown][] {
-  if (raw === null) return [];
-  if (Array.isArray(raw)) {
-    const pairs: [string, unknown][] = [];
-    for (let i = 0; i < raw.length; i += 2)
-      pairs.push([String(raw[i]), raw[i + 1]]);
-    return pairs;
-  }
-  if (typeof raw === "object") return Object.entries(raw);
-  throw new Error("Invalid hash");
+  return fresh ? primary() : cachedPrimary();
 }
 
 async function extraVideos(fresh: boolean): Promise<VideoSlot[]> {
-  const raw = await redis("/hgetall/" + EXTRA_VIDEOS, undefined, !fresh);
+  const raw = fresh ? await slots() : await cachedSlots();
   const items: VideoSlot[] = [];
-  for (const [slot, value] of hashEntries(raw)) {
+  for (const [slot, value] of raw) {
     if (slot === PRIMARY_SLOT || !validSlot(slot)) continue;
     try {
       items.push({
@@ -100,19 +68,14 @@ export async function homepageVideos() {
 export async function saveVideo(item: FeaturedVideo, slot: string) {
   if (!validSlot(slot)) throw new Error("Invalid slot");
   const value = JSON.stringify(parseVideo(item));
-  if (slot === PRIMARY_SLOT) {
-    if ((await redis("", ["SET", VIDEO_TAG, value])) !== "OK")
-      throw new Error("Video not saved");
-  } else {
-    const saved = await redis("", ["HSET", EXTRA_VIDEOS, slot, value]);
-    if (saved !== 0 && saved !== 1) throw new Error("Video not saved");
-  }
+  if (slot === PRIMARY_SLOT) await saveEntry(VIDEO_TAG, value);
+  else await saveEntry(EXTRA_VIDEOS, value, slot);
 }
 
 export async function videoClicks() {
-  const fields = hashEntries(await redis("/hgetall/" + CLICKS));
+  const [clicks] = await fields([CLICKS]);
   const result = new Map<string, number>();
-  for (const [key, count] of fields) {
+  for (const [key, count] of clicks) {
     const n = Number(count);
     if (Number.isSafeInteger(n) && n >= 0) result.set(key, n);
   }
@@ -122,6 +85,6 @@ export async function videoClicks() {
 export async function countClick(id: string, slot: string) {
   const current = (await homepageVideos()).find((video) => video.slot === slot);
   if (current?.id === id) {
-    await redis("", ["HINCRBY", CLICKS, clickField(slot, id), "1"]);
+    await increment(CLICKS, clickField(slot, id));
   }
 }

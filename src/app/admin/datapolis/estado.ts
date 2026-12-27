@@ -224,17 +224,10 @@ export async function inspect(url: string): Promise<Check> {
 // Compare and swap per project. A concurrent task can never overwrite another lease.
 export class Store {
   readonly catalog: Record<string, { probe: string }>;
-  private readonly url: string;
-  private readonly token: string;
-  constructor(
-    catalog: Record<string, { probe: string }>,
-    url = process.env.KV_REST_API_URL,
-    token = process.env.KV_REST_API_TOKEN
-  ) {
-    if (!url || !token || !url.startsWith("https://")) throw Error("config");
+  private readonly connection?: ReturnType<typeof import("@/services/edition-driver").records>;
+  constructor(catalog: Record<string, { probe: string }>, connection?: ReturnType<typeof import("@/services/edition-driver").records>) {
+    this.connection = connection;
     this.catalog = catalog;
-    this.url = url;
-    this.token = token;
   }
   key(slug: string) {
     if (
@@ -245,32 +238,9 @@ export class Store {
       throw Error("slug");
     return "datapolis:v1:" + slug;
   }
-  private async request(commands: string[][]) {
-    const res = await fetch(this.url + "/pipeline", {
-      method: "POST",
-      cache: "no-store",
-      redirect: "error",
-      headers: {
-        Authorization: "Bearer " + this.token,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(commands),
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!res.ok) throw Error("storage");
-    const replies = (await res.json()) as { result: unknown; error?: string }[];
-    if (
-      !Array.isArray(replies) ||
-      replies.length !== commands.length ||
-      replies.some((r) => r.error)
-    )
-      throw Error("storage");
-    return replies.map((r) => r.result);
-  }
   async read(slugs: string[]) {
-    const [raws] = await this.request([
-      ["MGET", ...slugs.map((k) => this.key(k))],
-    ]);
+    const { many } = this.connection ?? await import("@/services/edition-store");
+    const raws = await many(slugs.map((k) => this.key(k)));
     if (!Array.isArray(raws) || raws.length !== slugs.length)
       throw Error("storage");
     return slugs.map((slug, i) => {
@@ -286,16 +256,10 @@ export class Store {
       .map(({ slug, raw, state }) => ({ slug, raw, state: fn(state, slug) }))
       .filter((x) => x.state);
     if (!edits.length) return [];
-    const results = await this.request(
-      edits.map(({ slug, raw, state }) => [
-        "EVAL",
-        "if (redis.call('get',KEYS[1]) or '') ~= ARGV[1] then return 0 end redis.call('set',KEYS[1],ARGV[2]) return 1",
-        "1",
-        this.key(slug),
-        raw,
-        JSON.stringify(state),
-      ])
-    );
+    const { compareValues } = this.connection ?? await import("@/services/edition-store");
+    const results = await compareValues(edits.map(({ slug, raw, state }) => ({
+      key: this.key(slug), expected: raw || null, value: JSON.stringify(state),
+    })));
     return edits
       .filter((_, i) => Number(results[i]) === 1)
       .map((x) => ({ slug: x.slug, state: x.state! }));

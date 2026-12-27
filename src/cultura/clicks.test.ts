@@ -4,8 +4,8 @@ import { readCulturaClicks } from "./clicks";
 jest.mock("server-only", () => ({}), { virtual: true });
 const mockIncr = jest.fn();
 const mockGet = jest.fn();
-jest.mock("@upstash/redis", () => ({
-  Redis: jest.fn(() => ({ incr: mockIncr, get: mockGet })),
+jest.mock("@/services/edition-store", () => ({
+  increment: (k: string) => mockIncr(k), entry: (k: string) => mockGet(k),
 }));
 
 const origin = "https://paginaum.pt";
@@ -15,8 +15,6 @@ beforeEach(() => {
   process.env = {
     ...original,
     VERCEL_ENV: "production",
-    KV_REST_API_URL: "https://test.invalid",
-    KV_REST_API_TOKEN: "test",
   };
 });
 afterEach(() => {
@@ -39,7 +37,7 @@ function click(extra: Record<string, string> = {}, site = origin) {
 }
 
 it("stores only an aggregate and never exposes the tally to visitors", async () => {
-  mockGet.mockResolvedValueOnce(null).mockResolvedValueOnce(2);
+  mockGet.mockResolvedValueOnce(null).mockResolvedValueOnce({ value: "2" });
   expect(await readCulturaClicks()).toBe(0);
   const response = await click();
   await click({}, "https://www.paginaum.pt");
@@ -72,6 +70,6 @@ it("excludes other pages, previews, prefetches, bots and external origins", asyn
 it("distinguishes an unavailable counter from a genuine zero", async () => {
   mockGet.mockRejectedValueOnce(new Error("offline"));
   await expect(readCulturaClicks()).rejects.toThrow("offline");
-  mockGet.mockResolvedValueOnce(-1);
+  mockGet.mockResolvedValueOnce({ value: "-1" });
   await expect(readCulturaClicks()).rejects.toThrow("Invalid Cultura counter");
 });
