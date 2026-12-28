@@ -23,7 +23,7 @@ export async function GET(request:Request) {
     const rows=(highlight?[highlight,...posts.filter(p=>p.id!==highlight.id)]:posts)
       .filter(p=>p.uri&&p.title).slice(0,12).map(p=>({
         title:plain(p.title),date:String(p.date||"").slice(0,10),author:plain(p.author?.node.name),
-        kicker:plain(p.postFields?.antetitulo),image:p.featuredImage?.node.sourceUrl||"",
+        kicker:plain((p.postFields as {antetitulo?:string|null}|null|undefined)?.antetitulo),image:p.featuredImage?.node.sourceUrl||"",
         href:"https://paginaum.pt/"+String(p.uri).replace(/^\/+/,"")
       }))
     return Response.json(rows,{headers:{"Cache-Control":"public, max-age=60, s-maxage=300","X-Robots-Tag":"noindex"}})
