@@ -450,3 +450,187 @@ export default function Desk({articles,initial,matched}:{articles:Article[],init
     </dialog>
   </main>
 }
+
+import type { Block, StoryBlock } from "@/types"
+import type { StoryPost } from "@/services/wp-graphql"
+import { NewsStoryCommon } from "@/components/blocks/NewsStory/NewsStoryCommon"
+import { twMerge } from "tailwind-merge"
+import { order } from "./model"
+
+type LayoutState = { stories:string[]; extras:string[]; mobile:string[]|null }
+type ReplicaProps = { articles:Article[]; posts:Record<string,StoryPost>; blocks:Block[];
+  parts:React.ReactNode[]; mast:React.ReactNode; foot:React.ReactNode; stamp:string }
+function storyId(b:StoryBlock){return b.historiaSlug?"historia:"+b.historiaSlug:String(b.databaseId)}
+const words:Record<string,string>={
+  newsletter:"Newsletter",podcast:"Podcast",donation:"Donativos",accountsCounter:"Contador de contas",
+  bookPresale:"Correio Mercantil de Brás Cubas",bookPresalePrimado:"Primado do Direito",
+  bookPresaleValores:"Valores em vez de Ideologias",culturaBanner:"Suplemento Cultura",
+  memoriaVertical:"Memória · vertical",memoriaHorizontal:"Memória · horizontal",
+  culturaFacebook:"Cultura · Facebook",projecto:"Projecto",historias:"Histórias",
+  revistaSemanal:"Revista Semanal",revistaCultura:"Revista Cultura",videoDestaque:"Vídeo em destaque"
+}
+function labelOf(b:Block){
+  if(b.blockType==="category")return b.wpCategoryName
+  if(b.blockType==="story")return b.title||"Artigo"
+  const k=b.type.replace(/Horizontal|Vertical/g,"") as Kind
+  return words[b.type]||titles[k]||b.title||b.type
+}
+export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaProps) {
+  const visual=blocks.slice().sort((a,b)=>a.gridPosition.y-b.gridPosition.y||a.gridPosition.x-b.gridPosition.x)
+  const slots=visual.filter((b):b is StoryBlock=>b.blockType==="story")
+  const other=visual.filter(b=>b.blockType!=="story")
+  const regular=slots.map(storyId)
+  const phoneSlots=blocks.filter((b):b is StoryBlock=>b.blockType==="story")
+  const pool=order(regular,articles.map(a=>a.id))
+  const base:LayoutState={stories:pool,extras:other.map(b=>b.uId),mobile:null}
+  const [work,write]=useState(base)
+  const [undo,history]=useState<LayoutState[]>([])
+  const [original,compare]=useState(false)
+  const [templates,switchView]=useState(false)
+  const [small,screen]=useState(false)
+  const [device,selectDevice]=useState(false)
+  const [notice,report]=useState("")
+  const [section,tab]=useState(0)
+  const [query,filter]=useState("")
+  const panel=useRef<HTMLDialogElement>(null)
+  const keyName="p1:copia:"+stamp+":"+regular.join("-")
+  const shown=original?base:work
+  const byId=new Map(articles.map(a=>[a.id,a]))
+  const storyAt=(state:LayoutState,b:StoryBlock)=>state.stories[slots.indexOf(b)]
+  const mobileList=(state:LayoutState)=>state.mobile||order(phoneSlots.map(b=>storyAt(state,b)),state.stories)
+  const current=device?mobileList(work):work.stories
+  useEffect(()=>{
+    const mq=window.matchMedia("(max-width: 1023px)")
+    const update=()=>screen(mq.matches)
+    update()
+    mq.addEventListener("change",update)
+    if(location.hash.startsWith("#capa="))switchView(true)
+    return ()=>mq.removeEventListener("change",update)
+  },[])
+  function commit(next:LayoutState,msg:string){
+    history([...undo.slice(-29),work]);write(next);compare(false);report(msg)
+  }
+  function changeStory(id:string,n:number,swap:boolean){
+    const changed=place(current,id,n,swap)
+    commit(device?{...work,mobile:changed}:{...work,stories:changed},device?"Ordem móvel alterada":"Ordem alterada")
+  }
+  function restoreLocal(){
+    try{
+      const data=JSON.parse(localStorage.getItem(keyName)||"null")
+      if(!data||!Array.isArray(data.stories)||!Array.isArray(data.extras)||data.extras.length!==base.extras.length||
+        !base.extras.every(id=>data.extras.includes(id)))throw Error()
+      commit({stories:order(data.stories,pool),extras:data.extras,mobile:data.mobile?order(data.mobile,pool):null},"Ensaio recuperado")
+    }catch{report("Sem ensaio compatível neste navegador.")}
+  }
+  function remember(){
+    try{localStorage.setItem(keyName,JSON.stringify(work));report("Ensaio guardado neste navegador")}
+    catch{report("Não foi possível guardar.")}
+  }
+  function revert(){
+    if(!undo.length)return
+    write(undo[undo.length-1]);history(undo.slice(0,-1));compare(false);report("Alteração anulada")
+  }
+  function renderStory(b:StoryBlock){
+    const id=small&&shown.mobile?shown.mobile[phoneSlots.indexOf(b)]:storyAt(shown,b)
+    const source=slots.find(item=>storyId(item)===id)
+    const post=posts[id]
+    const story=source===b?b:{...b,title:source?.title,antetitulo:source?.antetitulo,
+      chamadaManchete:source?.chamadaManchete,chamadaDestaque:source?.chamadaDestaque,
+      objectPosition:source?.objectPosition??"center",antetituloColor:source?.antetituloColor,
+      postId:post?.id||id,databaseId:post?.databaseId||0,historiaSlug:source?.historiaSlug}
+    return <NewsStoryCommon story={story} data={post?{post}:undefined} error={undefined} isAdmin={false}/>
+  }
+  const dirty=JSON.stringify(work)!==JSON.stringify(base)
+  const seriesCount=other.filter(b=>b.blockType==="category").length
+  function goTemplates(){
+    panel.current?.close();switchView(true);window.scrollTo(0,0)
+  }
+  if(templates)return <>
+    <div className="bg-stone-900 text-white text-center text-sm p-2"><button className="underline" onClick={()=>{switchView(false);window.scrollTo(0,0)}}>← Voltar à cópia da capa</button> · Modelos alternativos</div>
+    <Desk articles={articles} initial={work.stories} matched={slots.length}/>
+  </>
+  return <>
+    {mast}
+    <main className="max-w-7xl mx-auto pb-8">
+      <div className="layout grid grid-cols-1 lg:grid-cols-10 gap-4 lg:mt-4 lg:mx-4">
+        {blocks.map((b,i)=>{
+          const p=b.gridPosition
+          const index=b.blockType==="story"?i:blocks.findIndex(x=>x.uId===shown.extras[base.extras.indexOf(b.uId)])
+          return <div key={b.uId} style={{"--p1-row":(p.y+1)+" / span "+p.height} as React.CSSProperties}
+            className={twMerge("col-span-1","lg:col-start-"+(p.x+1),"lg:col-span-"+p.width,"lg:[grid-row:var(--p1-row)]",i===0&&"max-md:mt-4")}>
+            {b.blockType==="story"?renderStory(b):parts[index]}
+          </div>
+        })}
+      </div>
+    </main>
+    {foot}
+    <div className="h-16"/>
+    <nav aria-label="Ensaio de paginação" className="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-gray-300 shadow-lg">
+      <div className="max-w-7xl mx-auto flex gap-2 items-center p-2 text-sm">
+        <b className="text-primary text-xs uppercase tracking-wide">{original?"Original":dirty?"Ensaio":"Cópia"}</b>
+        <span className="hidden lg:block">{slots.length} artigos · {seriesCount} dossiers · {other.length-seriesCount} blocos</span>
+        <span className="hidden xl:block text-stone-500 text-xs">{stamp}</span>
+        <div className="flex-1"/>
+        <button className={btn+" hidden md:inline-flex"} onClick={goTemplates}>Modelos</button>
+        {dirty&&<button className={btn} onClick={()=>compare(!original)}>{original?"Ver ensaio":"Ver original"}</button>}
+        <button className={red} onClick={()=>{selectDevice(small);panel.current?.showModal()}}>Editar cópia</button>
+      </div>
+    </nav>
+    <dialog ref={panel} className="m-0 ml-auto h-[100dvh] max-h-[100dvh] w-full max-w-xl p-0 backdrop:bg-black/30 text-stone-900">
+      <header className="sticky top-0 bg-white z-10 p-4 border-b shadow-sm">
+        <div className="flex items-center justify-between"><h2 className="font-bold text-2xl">Ensaio de capa</h2>
+          <button className={red} onClick={()=>{compare(false);panel.current?.close()}}>Ver capa</button></div>
+        <p className="text-xs mt-1 text-stone-600">Cópia de {stamp} · Sem publicação no jornal</p>
+        <div className="flex flex-wrap gap-1 my-3">
+          <button className={btn+" !px-2"} onClick={revert} disabled={!undo.length}>Anular</button>
+          <button className={btn+" !px-2"} onClick={()=>commit(base,"Cópia reposta")}>Repor original</button>
+          <button className={btn+" !px-2"} onClick={remember}>Guardar</button>
+          <button className={btn+" !px-2"} onClick={restoreLocal}>Recuperar</button>
+          <button className={btn+" !px-2"} onClick={goTemplates}>Modelos</button>
+        </div>
+        <div role="status" className="text-xs text-primary mb-2">{notice||"As alterações ficam apenas neste navegador."}</div>
+        <div className="flex gap-2">
+          {["Artigos","Dossiers","Blocos"].map((item,i)=><button key={i} className={section===i?red:btn} onClick={()=>{tab(i);filter("")}}>{item}</button>)}
+        </div>
+        {section===0?<><div className="flex gap-2 items-center my-2">
+          <button className={device?btn:red} onClick={()=>selectDevice(false)}>Computador</button>
+          <button className={device?red:btn} onClick={()=>selectDevice(true)}>Telemóvel</button>
+          {work.mobile&&<button className="text-xs underline" onClick={()=>commit({...work,mobile:null},"Prioridades móveis de origem")}>Voltar a ligar</button>}
+        </div>
+        <p className="text-xs text-stone-600">{device?"Uma alteração aqui separa a ordem móvel. Veja o resultado num ecrã estreito.":"Mover faz descer as outras peças. Trocar permuta os dois artigos."}</p>
+        <input placeholder="Pesquisar título ou autor" aria-label="Pesquisar título ou autor" className="mt-2 border rounded w-full p-2" value={query} onChange={ev=>filter(ev.target.value)}/></>:
+        <p className="text-sm mt-2">Troque conteúdos entre espaços da mesma dimensão. Os modelos alternativos permitem inserir novas faixas.</p>}
+      </header>
+      <div className="px-4 pb-8">
+      {section===0?current.map((id,i)=>{
+        const a=byId.get(id)
+        if(!a||!fold(a.title+" "+a.author).includes(fold(query)))return null
+        return <div key={id} className="py-3 border-b">
+          <div className="text-xs text-stone-500">{i<slots.length?<b className="text-primary">{i===0?"Manchete":rank(i)}</b>:"Fora da capa"} · {a.author} · {a.date.slice(0,10)}</div>
+          <p className="font-semibold my-1 text-sm">{a.title}</p>
+          <div className="flex flex-wrap gap-1">
+            {[0,1,2].map(n=><button key={n} className={btn+" !px-2 !py-1"} disabled={i===n} onClick={()=>changeStory(id,n,false)}>{n===0?"Manchete":(n+1)+".ª"}</button>)}
+            {[false,true].map(swap=><select key={String(swap)} aria-label={(swap?"Trocar ":"Mover ")+a.title} className="text-sm rounded border bg-white p-1" value="" onChange={ev=>changeStory(id,Number(ev.target.value),swap)}>
+              <option value="" disabled>{swap?"Trocar":"Mover"}…</option>
+              {slots.map((b,n)=><option key={b.uId} value={n} disabled={i===n}>{rank(n)}</option>)}
+            </select>)}
+          </div>
+        </div>
+      }):other.map((slot,i)=>{
+        const b=other.find(x=>x.uId===work.extras[i])!
+        if((section===1)!==(b.blockType==="category"))return null
+        const p=slot.gridPosition
+        const targets=other.map((x,j)=>({x,j})).filter(({x,j})=>j!==i&&x.gridPosition.width===p.width&&x.gridPosition.height===p.height)
+        return <div className="border-b py-3" key={slot.uId}>
+          <div className="text-xs text-stone-500">Linha {p.y+1} · coluna {p.x+1} · {p.width} × {p.height}</div>
+          <p className="font-bold">{labelOf(b)}</p>
+          {targets.length>0&&<select aria-label={"Trocar "+labelOf(b)} className="w-full bg-white text-sm border p-2 mt-2" value="" onChange={ev=>commit({...work,extras:place(work.extras,b.uId,Number(ev.target.value),true)},"Blocos trocados")}>
+            <option value="" disabled>Trocar com…</option>
+            {targets.map(({x,j})=><option key={j} value={j}>{labelOf(other.find(o=>o.uId===work.extras[j])!)} · linha {x.gridPosition.y+1}</option>)}
+          </select>}
+        </div>
+      })}
+      </div>
+    </dialog>
+  </>
+}
