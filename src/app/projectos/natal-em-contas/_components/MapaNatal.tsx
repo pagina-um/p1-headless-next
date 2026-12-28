@@ -30,5 +30,5 @@ export function MapaNatal({initial}:{initial:string}) {
     }
     if(!seen.size){missing++;for(const id of r.parties.buyerIds) unknown.add(id)}
   }
-  return <MapaInteractivo initial={initial} data={perfis} catalog={catalog} edition={edition} missing={missing} unknown={[...unknown]} />;
+  return <MapaInteractivo initial={initial} data={perfis} catalog={catalog} edition={edition} missing={missing} unknown={Array.from(unknown)} />;
 }
