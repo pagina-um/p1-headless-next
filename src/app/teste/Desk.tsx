@@ -759,7 +759,7 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
         </div>
       </div>
     </div>
-    {mast}
+    <div className="relative [&>header]:!absolute">{mast}</div>
     <main className="max-w-7xl mx-auto pb-8">
       <div className={"layout grid grid-cols-1 lg:grid-cols-10 gap-4 lg:mt-4 lg:mx-4"+(markers&&!original?" lg:!auto-rows-[60px]":"")}>
         {shown.sequence.map((uid,i)=>{
