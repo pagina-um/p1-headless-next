@@ -459,7 +459,8 @@ import { order } from "./model"
 
 import { createPortal } from "react-dom"
 type Unit={uid:string;source:number;card?:Insert;x:number;w:number;h:number;heading?:string;hide?:string}
-type LayoutState = { stories:string[]; units:Unit[]; sequence:string[]; mobile:string[]|null }
+type CoverText = {title:string;antetitulo:string;chamadaDestaque:string;chamadaManchete:string}
+type LayoutState = { copy?:Record<string,CoverText>; stories:string[]; units:Unit[]; sequence:string[]; mobile:string[]|null }
 const pickKind=(b:Block):Kind=>{
   if(b.blockType==="category")return series.find(k=>fold(dossiers[k]).replace(/[^a-z0-9]/g,"")===fold(b.wpCategoryName).replace(/[^a-z0-9]/g,""))||"corpus"
   if(b.blockType==="story")return "linha"
@@ -546,6 +547,13 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
   const [section,tab]=useState(0)
   const [query,filter]=useState("")
   const panel=useRef<HTMLDialogElement>(null)
+  const articleDialog=useRef<HTMLDialogElement>(null)
+  const [article,setArticle]=useState<{id:string;text:CoverText}|null>(null)
+  useEffect(()=>{
+    if(!notice)return
+    const timer=setTimeout(()=>report(""),4000)
+    return ()=>clearTimeout(timer)
+  },[notice])
   const keyName="p1:prova:3:"+base.sequence.join("-")
   const shown=original?base:work
   const byId=new Map(articles.map(a=>[a.id,a]))
@@ -577,7 +585,7 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
   function nameOf(u:Unit){
     if(isArticle(u)){
       const b=getBlock(u) as StoryBlock
-      return (slots.indexOf(b)+1)+". "+(byId.get(storyAt(work,b))?.title||"Artigo").slice(0,55)
+      return (slots.indexOf(b)+1)+". "+(work.copy?.[current[slots.indexOf(b)]]?.title||byId.get(current[slots.indexOf(b)])?.title||"Artigo").slice(0,55)
     }
     return u.heading||u.card?.title||(u.card?titles[u.card.kind]:labelOf(getBlock(u)))
   }
@@ -653,7 +661,13 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
         !data.units.every(u=>data.sequence.includes(u.uid)&&Number.isInteger(u.source)&&u.source>=-1&&u.source<blocks.length&&
           (u.card?valid(u.card):u.source>=0)&&u.x>=0&&u.w>0&&u.x+u.w<=10&&u.h>0&&u.h<=40)||
         !slots.every(b=>data.units.some(u=>u.uid===b.uId&&u.source===blocks.indexOf(b))))throw Error()
-      const next={stories:order(data.stories,pool),units:data.units,sequence:data.sequence,mobile:data.mobile?order(data.mobile,pool):null}
+      const next:LayoutState={stories:order(data.stories,pool),mobile:data.mobile?order(data.mobile,pool):null,sequence:data.sequence,units:data.units}
+      if(data.copy){
+        for(const [id,t] of Object.entries(data.copy)){
+          if(!pool.includes(id)||![t.title,t.antetitulo,t.chamadaDestaque,t.chamadaManchete].every(v=>typeof v==="string"))throw Error()
+        }
+        next.copy=data.copy
+      }
       if(automatic){write(next);report("Ensaio guardado recuperado")}else commit(next,"Ensaio recuperado")
     }catch{if(!automatic)report("Sem ensaio compatível neste navegador.")}
   }
@@ -665,6 +679,29 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
     if(!undo.length)return
     write(undo[undo.length-1]);history(undo.slice(0,-1));compare(false);report("Alteração anulada")
   }
+  function openArticle(id:string){
+    const src=slots.find(b=>storyId(b)===id)
+    const a=byId.get(id)
+    const f=posts[id]?.postFields as {antetitulo?:string|null;chamadaDestaque?:string|null;chamadaManchete?:string|null}|undefined
+    const text=work.copy?.[id]??{
+      title:src?.title||a?.title||"",
+      antetitulo:src?.antetitulo??f?.antetitulo??"",
+      chamadaDestaque:src?.chamadaDestaque??f?.chamadaDestaque??"",
+      chamadaManchete:src?.chamadaManchete??f?.chamadaManchete??a?.lead??""
+    }
+    setArticle({id,text})
+    articleDialog.current?.showModal()
+  }
+  function applyArticle(reset=false){
+    if(!article)return
+    const copy={...work.copy}
+    if(reset)delete copy[article.id]
+    else copy[article.id]={...article.text,title:article.text.title.trim()}
+    const next:LayoutState={...work,copy}
+    if(!Object.keys(copy).length)delete next.copy
+    commit(next,reset?"Texto original reposto":"Chamada alterada na capa")
+    articleDialog.current?.close()
+  }
   function renderStory(b:StoryBlock){
     const id=device&&shown.mobile?shown.mobile[phoneSlots.indexOf(b)]:storyAt(shown,b)
     const source=slots.find(item=>storyId(item)===id)
@@ -673,7 +710,24 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
       chamadaManchete:source?.chamadaManchete,chamadaDestaque:source?.chamadaDestaque,
       objectPosition:source?.objectPosition??"center",antetituloColor:source?.antetituloColor,
       postId:post?.id||id,databaseId:post?.databaseId||0,historiaSlug:source?.historiaSlug}
-    return <NewsStoryCommon story={story} data={post?{post}:undefined} error={undefined} isAdmin={false}/>
+    const news=<NewsStoryCommon story={shown.copy?.[id]?{...story,...shown.copy[id]}:story} data={post?{post}:undefined} error={undefined} isAdmin={false}/>
+    if(!markers||original)return news
+    const pos=slots.indexOf(b)
+    return <div className="flex flex-col h-full">
+      <div role="group" aria-label={"Artigo "+(pos+1)} className="flex flex-wrap gap-1 items-center bg-stone-100 p-1 mb-1 text-xs font-semibold rounded">
+        <span className="px-1">{rank(pos)}</span>
+        <button className="rounded px-2 py-2 bg-stone-900 text-white" onClick={()=>openArticle(id)}>Editar</button>
+        {["Manchete","2.ª","3.ª"].slice(0,slots.length).map((label,n)=>
+          <button key={n} className="bg-white border rounded px-2 py-2 hover:border-primary disabled:bg-primary disabled:text-white" disabled={pos===n}
+            title={pos===n?"Posição actual":"Trocar com "+(n===0?"a manchete":"a "+label+" notícia")}
+            onClick={e=>{
+              const doc=e.currentTarget.ownerDocument
+              changeStory(id,n,true)
+              requestAnimationFrame(()=>doc.getElementById("slot-"+slots[n].uId)?.scrollIntoView({block:"center"}))
+            }}>{label}</button>)}
+      </div>
+      <div className="min-h-0 flex-1 cursor-pointer" onClickCapture={e=>{e.preventDefault();e.stopPropagation();openArticle(id)}}>{news}</div>
+    </div>
   }
   const dirty=JSON.stringify(work)!==JSON.stringify(base)
   const seriesCount=shown.units.filter(u=>!isArticle(u)&&isSeries(kindOf(u))).length
@@ -683,7 +737,7 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
   const page=<>
     {mast}
     <main className="max-w-7xl mx-auto pb-8">
-      <div className="layout grid grid-cols-1 lg:grid-cols-10 gap-4 lg:mt-4 lg:mx-4">
+      <div className={"layout grid grid-cols-1 lg:grid-cols-10 gap-4 lg:mt-4 lg:mx-4"+(markers&&!original?" lg:!auto-rows-[60px]":"")}>
         {shown.sequence.map((uid,i)=>{
           const u=shown.units.find(v=>v.uid===uid)!
           if(u.hide===(device?"phone":"desktop"))return null
@@ -697,7 +751,7 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
       </div>
     </main>
     {foot}
-    <div className="h-16"/>
+    <div className="h-32 sm:h-16"/>
   </>
   if(templates)return <>
     <div className="bg-stone-900 text-white text-center text-sm p-2"><button className="underline" onClick={()=>{switchView(false);window.scrollTo(0,0)}}>← Voltar à cópia da capa</button> · Modelos alternativos</div>
@@ -712,11 +766,30 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
         <button className={btn+" !px-1"} onClick={()=>selectDevice(!device)}>{device?"Computador":"Telemóvel"}</button>
         <div className="flex-1"/>
         <button className={btn+" hidden md:inline-flex"} onClick={goTemplates}>Modelos</button>
-        {!original&&<button className={btn+" hidden sm:inline-flex"} onClick={()=>mark(!markers)}>{markers?"Ocultar botões":"Editar na página"}</button>}
+        {markers&&!original&&<>
+          {notice&&<div role="status" className="absolute bottom-full left-2 bg-stone-900 text-white px-3 py-2 rounded pointer-events-none">{notice}</div>}
+          <button className={btn+" !px-2"} disabled={!undo.length} onClick={revert}>Anular</button>
+          <button className={btn+" !px-2"} onClick={remember}>Guardar</button>
+        </>}
+        {!original&&<button className={btn+" !px-2"} onClick={()=>mark(!markers)}>{markers?"Ocultar botões":"Editar na página"}</button>}
         {dirty&&<button className={btn} onClick={()=>compare(!original)}>{original?"Ver ensaio":"Ver original"}</button>}
         <button className={red+" !px-2"} onClick={()=>{compare(false);panel.current?.showModal()}}>Editar cópia</button>
       </div>
     </nav>
+    <dialog ref={articleDialog} aria-label="Editar artigo" className="m-auto rounded-lg w-[94vw] max-w-xl max-h-[90dvh] backdrop:bg-black/40 text-stone-900">
+      {article&&<form className="p-5 space-y-4" onSubmit={e=>{e.preventDefault();applyArticle()}}>
+        <h2 className="font-bold text-2xl">Editar artigo</h2>
+        <p className="text-sm">A chamada muda nas duas vistas do ensaio. O artigo publicado fica intacto.</p>
+        <label className="block">Antetítulo<input className={field} value={article.text.antetitulo} onChange={e=>setArticle({...article,text:{...article.text,antetitulo:e.target.value}})}/></label>
+        <label className="block">Título<textarea className={field} rows={3} required value={article.text.title} onChange={e=>setArticle({...article,text:{...article.text,title:e.target.value}})}/></label>
+        <label className="block">Chamada<textarea className={field} rows={5} value={article.text.chamadaDestaque||article.text.chamadaManchete} onChange={e=>setArticle({...article,text:{...article.text,chamadaDestaque:e.target.value,chamadaManchete:e.target.value}})}/></label>
+        <div className="flex flex-wrap items-center gap-2">
+          {work.copy?.[article.id]&&<button type="button" className="text-sm underline mr-auto" onClick={()=>applyArticle(true)}>Repor texto original</button>}
+          <button type="button" className={btn} onClick={()=>articleDialog.current?.close()}>Cancelar</button>
+          <button className={red} disabled={!article.text.title.trim()}>Aplicar na capa</button>
+        </div>
+      </form>}
+    </dialog>
     <dialog ref={panel} className="m-0 ml-auto h-[100dvh] max-h-[100dvh] w-full max-w-xl p-0 backdrop:bg-black/30 text-stone-900">
       <header className="sticky top-0 bg-white z-10 p-4 border-b shadow-sm">
         <div className="flex items-center justify-between"><h2 className="font-bold text-2xl">Ensaio de capa</h2>
@@ -745,7 +818,8 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
       </header>
       <div className="px-4 pb-8">
       {section===0?current.map((id,i)=>{
-        const a=byId.get(id)
+        const source=byId.get(id)
+        const a=source&&work.copy?.[id]?{...source,title:work.copy[id].title}:source
         if(!a||!fold(a.title+" "+a.author).includes(fold(query)))return null
         return <div key={id} className="py-3 border-b">
           <div className="text-xs text-stone-500">{i<slots.length?<b className="text-primary">{i===0?"Manchete":rank(i)}</b>:"Fora da capa"} · {a.author} · {a.date.slice(0,10)}</div>
