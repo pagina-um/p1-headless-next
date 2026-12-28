@@ -1,3 +1,4 @@
+import { titulo } from "../editorial";
 import { ContractSummary } from "../_components/ContractSummary";
 import Link from "next/link";
 import { ProjectoShell } from "@/components/projectos/ProjectoShell";
@@ -90,7 +91,7 @@ export default function Page() {
                     href={catalog + "/" + r.routeKey}
                     className="inline-block py-1 underline"
                   >
-                    {r.subject}
+                    {titulo(r.subject)}
                   </Link>
                   <span className="block">
                     {allocationLabels[r.allocation!.kind]}

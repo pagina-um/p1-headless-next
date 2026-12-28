@@ -1,3 +1,4 @@
+import { titulo, entidade } from "./editorial";
 import { MapaAnterior } from "./_components/MapaAnterior";
 import { redirect } from "next/navigation";
 import { ContractSummary } from "./_components/ContractSummary";
@@ -128,9 +129,9 @@ export default async function Page({
               <li key={r.key} style={{ display: "block" }}>
                 <ContractSummary
                   rank={i + 1}
-                  name={r.places.join(" e ") || r.buyer}
+                  name={r.places.join(" e ") || entidade(r.buyer)}
                   amount={r.amount}
-                  detail={`${r.category} · ${r.subject}`}
+                  detail={`${r.category} · ${titulo(r.subject)}`}
                   href={`${catalog}/${r.routeKey}`}
                 />
               </li>

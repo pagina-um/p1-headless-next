@@ -1,3 +1,4 @@
+import { titulo, entidade } from "../editorial";
 import Form from "next/form";
 import Link from "next/link";
 import { ProjectoShell } from "@/components/projectos/ProjectoShell";
@@ -270,7 +271,7 @@ export default async function Page({
               ? `Valor documentado da quadra em ${apportioned.length} contratos com parcela apurada, excluindo o apoio social: ${euros(sum(apportioned, seasonAmount))}.`
               : "Parcela da quadra por apurar nos contratos seleccionados."}
             {estimates.length > 0 &&
-              ` Médias estimadas de ${estimates.length} contrato(s): ${euros(sum(estimates, seasonEstimate))}. Total com estimativas: ${euros(sum(apportioned, seasonAmount) + sum(estimates, seasonEstimate))}.`}
+              ` Médias estimadas de ${estimates.length} ${estimates.length === 1 ? "contrato" : "contratos"}: ${euros(sum(estimates, seasonEstimate))}. Total com estimativas: ${euros(sum(apportioned, seasonAmount) + sum(estimates, seasonEstimate))}.`}
           </p>
         )}
       {rows.length === 0 && (
@@ -286,22 +287,22 @@ export default async function Page({
               href={href(`${catalog}/${r.routeKey}`, query)}
               className="inline-block py-1 font-semibold text-primary-dark underline"
             >
-              {r.subject}
+              {titulo(r.subject)}
             </Link>
             <span className="block text-stone-700">
               {r.parties.buyerIds
                 .map((id) => directory.names.get(id))
-                .join(" · ") || r.buyer}{" "}
-              · {r.procedure}
+                .join(" • ") || entidade(r.buyer)}{" "}
+              <span className="mx-1 font-bold text-slate-800">•</span> {r.procedure}
             </span>
             <span className="block text-stone-700">
-              Adjudicatário ·{" "}
+              {r.parties.supplierIds.length > 1 ? "Adjudicatários" : "Adjudicatário"} <span className="mx-1 font-bold text-slate-800">•</span>{" "}
               {r.parties.supplierIds
                 .map((id) => directory.names.get(id))
-                .join(" · ") || "Por identificar"}
+                .join(" • ") || "Por identificar"}
             </span>
             <span className="block text-sm text-stone-600">
-              {r.category} · {group === "pista" ? r.state : r.scope} ·{" "}
+              {r.category} • {group === "pista" ? r.state : r.scope} •{" "}
               {formatDate(r.published)}
             </span>
             <strong className="block">{euros(r.amount)}</strong>
