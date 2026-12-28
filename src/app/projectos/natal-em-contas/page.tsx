@@ -1,3 +1,4 @@
+import { MapaNatal } from "./_components/MapaNatal";
 import { ContractSummary } from "./_components/ContractSummary";
 import Link from "next/link";
 import { ProjectoShell } from "@/components/projectos/ProjectoShell";
@@ -136,6 +137,7 @@ export default async function Page({
         ))}
       </dl>
       <p>
+        <a href="#mapa">Mapa por concelho</a> ·{" "}
         <Link href={catalog}>Pesquisar contratos</Link> ·{" "}
         <Link href={href(catalog, { ano: "anteriores" })}>
           Contratos de anos anteriores
@@ -145,6 +147,7 @@ export default async function Page({
           Descarregar o Excel
         </a>
       </p>
+      <MapaNatal initial={values(params,"perfil")[0] || "Lisboa"} />
       <section id="adjudicatarios" className="my-10">
         <h2>Os 20 adjudicatários com maior valor contratado</h2>
         <p>
