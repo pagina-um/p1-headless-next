@@ -1,3 +1,4 @@
+import { entidade } from "./editorial";
 import { tradicional } from "@/projectos/ortografia/grafia";
 import daily from "./data/impic-diario.json";
 import december15 from "./data/actualizacao-15-dezembro.json";
@@ -168,13 +169,13 @@ for (const row of dataset) {
     throw new Error("Invalid indexed BASE amount");
   seenContracts.add(row.id);
 }
-export const directory = createDirectory({
+const originalDirectory = createDirectory({
   entities: { ...directoryData.entities, ...december12.entities, ...december15.entities, ...daily.entities },
   buyers: { ...directoryData.buyers, ...december12.buyers, ...december15.buyers, ...daily.buyers },
   contracts: { ...directoryData.contracts, ...december12.contracts, ...december15.contracts, ...daily.contracts },
 }, dataset);
 export const records = dataset.map((row) => {
-  const parties = attachParties(directory, row.id);
+  const parties = attachParties(originalDirectory, row.id);
   const allocation = allocations[row.id] ?? null;
   const places = distinct(row.municipalities.map(municipality));
   const procedure = row.procedure || "Por apurar";
@@ -200,7 +201,7 @@ export const records = dataset.map((row) => {
         row.buyer,
         row.supplier,
         ...[...parties.buyerIds, ...parties.supplierIds].map((id) =>
-          directory.names.get(id)
+          originalDirectory.names.get(id)
         ),
         ...parties.types,
         ...parties.towns,
@@ -221,6 +222,14 @@ export const records = dataset.map((row) => {
     ),
   };
 });
+// Conservar a pesquisa e a impressão digital da edição original.
+export const directory = {
+  ...originalDirectory,
+  names: new Map(Array.from(originalDirectory.names, ([id, name]) => [id, entidade(name)] as const)),
+};
+export function originalContract(id: string) {
+  return dataset.find(row => row.id === id);
+}
 export const partyOptions = entityOptions(directory, records);
 export type Contract = (typeof records)[number];
 export const indexed = records.filter((r) => r.group === "indexado");

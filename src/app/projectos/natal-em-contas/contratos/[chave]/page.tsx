@@ -1,7 +1,9 @@
+import { titulo, entidade } from "../../editorial";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ProjectoShell } from "@/components/projectos/ProjectoShell";
 import {
+  originalContract,
   allocationLabels,
   mean,
   catalog,
@@ -28,7 +30,7 @@ export async function generateMetadata({ params }: Props) {
   const row = records.find((r) => r.routeKey === chave);
   return row
     ? {
-        title: row.subject + " | Natal em Contas",
+        title: titulo(row.subject) + " | Natal em Contas",
         alternates: { canonical: `${catalog}/${chave}` },
       }
     : {};
@@ -45,20 +47,20 @@ export default async function Page({ params, searchParams }: Props) {
   const query = await searchParams;
   const fields: [string, string | null][] = [
     ["Identificador", r.id],
-    ["Tipo de entidade adjudicante", r.parties.types.join(" · ")],
-    ["Município da entidade", r.parties.towns.join(" · ") || null],
+    ["Tipo de entidade adjudicante", r.parties.types.join(" • ")],
+    ["Município da entidade", r.parties.towns.join(" • ") || null],
     [
       "Freguesia adjudicante",
       r.parties.parishIds
         .map((id) => directory.profiles.get(id)?.parish)
-        .join(" · ") || null,
+        .join(" • ") || null,
     ],
     ["Celebração", formatDate(r.signed)],
     ["Publicação", formatDate(r.published)],
     ["Local de execução (município)", r.places.join(", ") || unknownPlace],
     ["Critério territorial", r.placeBasis],
-    ["Entidade adjudicante", r.parties.buyerIds.map(id=>directory.names.get(id)).join(" · ") || r.buyer],
-    ["Adjudicatário", r.parties.supplierIds.map(id=>directory.names.get(id)).join(" · ") || "Por identificar"],
+    ["Entidade adjudicante", r.parties.buyerIds.map(id=>directory.names.get(id)).join(" • ") || entidade(r.buyer)],
+    ["Adjudicatário", r.parties.supplierIds.map(id=>directory.names.get(id)).join(" • ") || "Por identificar"],
     ["Procedimento", r.procedure],
     ["Temática", r.category],
     ["Âmbito", r.scope],
@@ -74,7 +76,12 @@ export default async function Page({ params, searchParams }: Props) {
         </Link>
       </p>
       <div className="mt-5 max-w-3xl">
-        <h2>{r.subject}</h2>
+        <h2>{titulo(r.subject)}</h2>
+        <details className="my-3 text-sm text-stone-700">
+          <summary className="cursor-pointer">Consultar a redacção original do registo</summary>
+          <p>{originalContract(r.id)?.subject}</p>
+          <p>{r.buyer} • {r.supplier || "Por identificar"}</p>
+        </details>
         <p>
           {r.state}
           {r.group === "pista" ? " · Fora dos totais contratuais" : ""}
