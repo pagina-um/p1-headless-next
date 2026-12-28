@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ProjectoShell } from "@/components/projectos/ProjectoShell";
 import {
   catalog,
-  date,
   distinct,
   edition,
   euros,
@@ -82,13 +81,6 @@ export default async function Page({
   const estimates = rows.filter((r) => seasonEstimate(r) != null);
   return (
     <ProjectoShell slug={slug} nav={nav} headerImage={headerImage}>
-      <h2>Pesquisar contratos</h2>
-      <p>
-        Cruze o município ou a freguesia com a entidade que adjudica, o
-        adjudicatário, o procedimento e a temática. O filtro de local de
-        execução indica onde decorre a prestação. Dados de {formatDate(date)}.
-      </p>
-      <MethodNote />
       <Form
         action={catalog}
         key={href(catalog, query)}
@@ -350,6 +342,7 @@ export default async function Page({
           Descarregar o levantamento completo em Excel
         </a>
       </p>
+      <MethodNote />
     </ProjectoShell>
   );
 }

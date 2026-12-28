@@ -29,7 +29,7 @@ export function MapaInteractivo({data,initial,catalog,edition,missing,unknown}:{
     u.hash="mapa";
     window.history.replaceState(null,"",u);
   }
-  return <section id="mapa" className="my-10 scroll-mt-24 border-y border-stone-300 py-6">
+  return <section id="mapa" className="scroll-mt-24 pb-6">
     <h2>Quanto se contratou no seu concelho?</h2>
     <p>Seleccione um dos 308 concelhos. O mapa agrupa os contratos pela sede identificada de quem adjudicou, incluindo câmaras, juntas e outras entidades. O local de execução pode ser diferente.</p>
     <div className="mt-5 grid items-start gap-6 md:grid-cols-[40%_1fr]">
