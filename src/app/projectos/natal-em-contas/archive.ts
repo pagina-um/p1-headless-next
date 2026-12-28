@@ -31,6 +31,7 @@ export const excel = `${base}/levantamento.xlsx`;
 export const nav = [
   { label: "Síntese", href: base },
   { label: "Pesquisar contratos", href: catalog },
+  { label: "Mapas", href: base + "/mapas" },
   { label: "Metodologia e fontes", href: `${base}/metodo` },
 ];
 export const { edition } = source;
