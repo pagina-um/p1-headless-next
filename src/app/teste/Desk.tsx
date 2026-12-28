@@ -566,7 +566,10 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
     update()
     mq.addEventListener("change",update)
     if(location.hash.startsWith("#capa="))switchView(true)
-    else restoreLocal(true)
+    else {
+      restoreLocal(true)
+      if(new URLSearchParams(location.search).get("editar")==="1")mark(true)
+    }
     return ()=>mq.removeEventListener("change",update)
   },[])
   const [picked,choose]=useState<Unit|null>(null)
@@ -734,7 +737,28 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
   function goTemplates(){
     panel.current?.close();switchView(true);window.scrollTo(0,0)
   }
+  function setEditing(active:boolean){
+    compare(false)
+    mark(active)
+    const url=new URL(window.location.href)
+    if(active)url.searchParams.set("editar","1")
+    else url.searchParams.delete("editar")
+    if(url.hash.startsWith("#capa="))url.hash=""
+    window.history.replaceState(window.history.state,"",url)
+  }
+  const editingPage=markers&&!original
   const page=<>
+    <div className="bg-stone-900 text-white">
+      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+        <span className="text-xs font-bold tracking-wider uppercase">PÁGINA UM · Testes</span>
+        <div className="flex items-center flex-wrap gap-3">
+          {editingPage&&<button className="text-sm underline" onClick={()=>panel.current?.showModal()}>Painel lateral</button>}
+          <button type="button" className="inline-flex items-center gap-2 rounded bg-primary hover:bg-primary-dark text-white text-lg font-bold px-5 py-3 border border-white shadow" onClick={()=>setEditing(!editingPage)}>
+            <Settings2 size={21} aria-hidden="true"/>{editingPage?"Sair da edição":"Administração"}
+          </button>
+        </div>
+      </div>
+    </div>
     {mast}
     <main className="max-w-7xl mx-auto pb-8">
       <div className={"layout grid grid-cols-1 lg:grid-cols-10 gap-4 lg:mt-4 lg:mx-4"+(markers&&!original?" lg:!auto-rows-[60px]":"")}>
@@ -771,7 +795,7 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
           <button className={btn+" !px-2"} disabled={!undo.length} onClick={revert}>Anular</button>
           <button className={btn+" !px-2"} onClick={remember}>Guardar</button>
         </>}
-        {!original&&<button className={btn+" !px-2"} onClick={()=>mark(!markers)}>{markers?"Ocultar botões":"Editar na página"}</button>}
+        {!original&&<button className={btn+" !px-2"} onClick={()=>setEditing(!markers)}>{markers?"Ocultar botões":"Editar na página"}</button>}
         {dirty&&<button className={btn} onClick={()=>compare(!original)}>{original?"Ver ensaio":"Ver original"}</button>}
         <button className={red+" !px-2"} onClick={()=>{compare(false);panel.current?.showModal()}}>Editar cópia</button>
       </div>
@@ -814,7 +838,7 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
         <p className="text-xs text-stone-600">{device?"Uma alteração aqui separa a ordem móvel. Ver capa abre a prova móvel.":"Mover faz descer as outras peças. Trocar permuta os dois artigos."}</p>
         <input placeholder="Pesquisar título ou autor" aria-label="Pesquisar título ou autor" className="mt-2 border rounded w-full p-2" value={query} onChange={ev=>filter(ev.target.value)}/></>:
         <div className="flex gap-2 mt-3"><button className={red} onClick={()=>openUnit()}>+ Inserir {section===1?"dossier":"bloco"}</button>
-          <button className={btn} onClick={()=>{mark(true);panel.current?.close()}}>Editar na página</button></div>}
+          <button className={btn} onClick={()=>{setEditing(true);panel.current?.close()}}>Editar na página</button></div>}
       </header>
       <div className="px-4 pb-8">
       {section===0?current.map((id,i)=>{
