@@ -12,7 +12,102 @@ import { CulturaFacebook } from "@/components/blocks/CulturaFacebook"
 import { RevistaPreview } from "@/components/revistas/RevistaPreview"
 import { youtubeId } from "@/video/model"
 
+const dossiers = {
+  "corpus": "Corpus",
+  "correiomercantil": "Correio Mercantil",
+  "p1podcast": "P1 PODCAST",
+  "opiniao": "Opinião",
+  "burla-nas-escolas": "Burla nas escolas",
+  "cronica": "Crónica",
+  "editorial": "Editorial",
+  "desmascarar-influencers": "Desmascarar influencers",
+  "geografia-das-pequenas-vergonhas": "Geografia das Pequenas Vergonhas",
+  "visaodomundo": "Visão do Mundo",
+  "horapolitica": "Hora Política",
+  "arranhadelas": "Arranhadelas",
+  "cadernodosmundos": "Caderno dos Mundos"
+}
+type Series = keyof typeof dossiers
+const series=Object.keys(dossiers) as Series[]
+const isSeries=(s:string):s is Series=>Object.prototype.hasOwnProperty.call(dossiers,s)
+type Entry={title:string;date:string;author:string;kicker:string;image:string;href:string}
+const feeds=new Map<string,Promise<Entry[]>>()
+function readSeries(slug:Series) {
+  const cached=feeds.get(slug)
+  if(cached)return cached
+  const request=fetch("/teste/dossiers?rubrica="+slug).then(async response=>{
+    if(!response.ok)throw Error()
+    const rows:Entry[]=await response.json()
+    if(!rows.length)throw Error()
+    return rows
+  }).catch(err=>{feeds.delete(slug);throw err})
+  feeds.set(slug,request)
+  setTimeout(()=>{if(feeds.get(slug)===request)feeds.delete(slug)},300000)
+  return request
+}
+function Rail({slug,count}:{slug:Series;count:number}) {
+  const track=useRef<HTMLDivElement>(null)
+  const [rows,fill]=useState<Entry[]>([])
+  const [failed,fail]=useState(false)
+  const [attempt,retry]=useState(0)
+  const [edges,mark]=useState([true,false])
+  const title=dossiers[slug]
+  const url="https://paginaum.pt/cat/"+slug
+  useEffect(()=>{
+    const node=track.current!
+    let alive=true
+    const observer=new IntersectionObserver(events=>{
+      if(!events.some(line=>line.isIntersecting))return
+      observer.disconnect()
+      readSeries(slug).then(items=>{if(alive)fill(items)}).catch(()=>{if(alive)fail(true)})
+    },{rootMargin:"650px"})
+    observer.observe(node)
+    return ()=>{alive=false;observer.disconnect()}
+  },[slug,attempt])
+  useEffect(()=>{
+    const node=track.current!
+    const measure=()=>mark([node.scrollLeft<2,node.scrollLeft+node.clientWidth>=node.scrollWidth-2])
+    node.addEventListener("scroll",measure)
+    const resize=new ResizeObserver(measure)
+    resize.observe(node)
+    measure()
+    return ()=>{node.removeEventListener("scroll",measure);resize.disconnect()}
+  },[rows,count])
+  function slide(direction:number) {
+    const node=track.current!
+    const w=node.firstElementChild?.getBoundingClientRect().width||0
+    node.scrollBy({left:direction*(w+16),behavior:"smooth"})
+  }
+  return <section aria-label={title} className="border-t-2 border-stone-900 pt-3 min-w-0">
+    <div className="flex items-center flex-wrap gap-2 mb-3">
+      <h2 className="mr-auto text-2xl font-bold font-serif leading-tight">{title}</h2>
+      <a href={url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-primary">Ver tudo ↗</a>
+      {rows.length>1&&<div className="flex gap-1">
+        <button className={btn} aria-label={"Anterior · "+title} disabled={edges[0]} onClick={()=>slide(-1)}>←</button>
+        <button className={btn} aria-label={"Seguinte · "+title} disabled={edges[1]} onClick={()=>slide(1)}>→</button>
+      </div>}
+    </div>
+    <div ref={track} aria-label={"Percorrer "+title} role="group" tabIndex={0}
+      className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 min-w-0 overscroll-x-contain"
+      onKeyDown={ev=>{if(ev.key==="ArrowLeft"||ev.key==="ArrowRight"){ev.preventDefault();slide(ev.key==="ArrowLeft"?-1:1)}}}>
+      {failed?<button className={btn} onClick={()=>{fail(false);retry(attempt+1)}}>Não foi possível carregar. Tentar de novo</button>:
+        !rows.length?<div className="w-full h-40 p-4 bg-stone-50 text-sm text-stone-500">A carregar {title}…</div>:
+        rows.slice(0,count).map((p,i)=><a key={p.href} href={p.href} target="_blank" rel="noopener noreferrer"
+          style={{flex:"0 0 min(84%, 265px)"}} className="min-w-0 snap-start group">
+          <div className="relative bg-stone-100 aspect-video overflow-hidden">
+            {p.image?<img className="h-full w-full object-cover" alt="" src={p.image} loading="lazy"/>:<div className="font-serif font-bold text-xl p-4">{title}</div>}
+            {slug==="p1podcast"&&<span className="absolute bottom-2 left-2 bg-stone-900 text-white text-xs px-2 py-1">▶ Podcast</span>}
+          </div>
+          <div className="mt-2 text-[11px] uppercase font-semibold text-primary line-clamp-2">{(slug==="opiniao"||slug==="cronica")?p.author:p.kicker||p.author}</div>
+          <h3 className="font-serif text-lg leading-tight font-bold mt-1 group-hover:text-primary break-words">{p.title}</h3>
+          <div className="text-xs text-stone-500 mt-2">{i+1} / {Math.min(count,rows.length)} · {p.date.split("-").reverse().join("/")}</div>
+        </a>)}
+    </div>
+  </section>
+}
+
 const titles = {
+  ...dossiers,
   memoria:"Memória", shopBrasCubas:"Correio Mercantil de Brás Cubas",
   shopPrimado:"Primado do Direito", shopValores:"Valores em vez de Ideologias",
   shopStore:"Loja PÁGINA UM", semanal:"Revista Semanal", suplemento:"Revista Cultura",
@@ -21,10 +116,11 @@ const titles = {
   anuncio:"Publicidade", video:"Vídeo do YouTube", linha:"Separador de secção"
 }
 type Kind = keyof typeof titles
-type Insert = { kind:Kind; at:number; phone:number; width:number; title:string; url:string; image:string; text:string }
+type Insert = { count?:number; kind:Kind; at:number; phone:number; width:number; title:string; url:string; image:string; text:string }
 type Edition = Ranking & { inserts:Insert[] }
 const blank = (kind:Kind,at:number,width=3):Insert=>({kind,at,phone:-2,width,title:"",url:"",image:"",text:""})
-const samples = [blank("memoria",3),blank("shopBrasCubas",6,1),blank("shopPrimado",6,1),
+const defaults=series.map((k,i)=>blank(k,[3,6,9,12,12,15,15,18,18,21,21,24,24][i]))
+const samples = [...defaults,blank("memoria",3),blank("shopBrasCubas",6,1),blank("shopPrimado",6,1),
   blank("shopValores",6,1),blank("dados",9),blank("semanal",12,2),blank("shopStore",12,1),blank("cultura",18)]
 const anchors=[0,-1,3,6,9,12,15,18,21,24,99]
 const position=(n:number)=>n===99?"Oculto":n===-2?"Seguir computador":n===-1?"Lateral da abertura":n===0?"Antes da manchete":"Após a notícia "+n
@@ -36,7 +132,7 @@ function validUrl(s:string) {
   } catch {return false}
 }
 function valid(b:Insert) {
-  return b && Object.prototype.hasOwnProperty.call(titles,b.kind) && anchors.includes(b.at)
+  return b && (b.count===undefined||[4,6,8,12].includes(b.count)) && Object.prototype.hasOwnProperty.call(titles,b.kind) && anchors.includes(b.at)
     && (b.phone===-2 || (b.phone!==-1 && anchors.includes(b.phone))) && [1,2,3].includes(b.width)
     && [b.title,b.url,b.image,b.text].every(s=>typeof s==="string"&&s.length<=1600)
     && (!flexible(b.kind) || (b.title.trim() && (b.kind==="linha" || (validUrl(b.url)
@@ -48,6 +144,7 @@ function recover(raw:string,base:Edition):Edition {
   return {...restore(raw,base),inserts:saved??samples}
 }
 function Card({b,vertical,slot}:{b:Insert;vertical:boolean;slot:string}) {
+  if(isSeries(b.kind))return <Rail slug={b.kind} count={b.count??12}/>
   const shop=b.kind+(vertical?"Vertical":"Horizontal")
   if(isShopPromoType(shop)) return <div className={SHOP_PROMOS[shop].orientation==="vertical"?"h-[340px]":"h-[172px]"}><ShopPromoBlock type={shop} isAdmin={false}/></div>
   if(b.kind==="memoria") return <div className={vertical?"h-[400px]":"h-[260px]"}><MemoryCard horizontal={!vertical} slot={slot} admin={false}/></div>
@@ -132,13 +229,14 @@ export default function Desk({articles,initial,matched}:{articles:Article[],init
     catch { window.prompt("Copiar ligação da prova",url) }
   }
   const compact=phone
+  const [catalog,showCatalog]=useState(false)
   const [blocks,showBlocks]=useState(false)
   const [draft,edit]=useState<Insert>(blank("memoria",3))
   const [index,pick]=useState(-1)
   const modal=useRef<HTMLDialogElement>(null)
-  function configure(i:number, at=3) {
+  function configure(i:number, at=3,kind:Kind="memoria") {
     pick(i)
-    edit(i<0?blank("memoria",at):e.inserts[i])
+    edit(i<0?blank(kind,at):e.inserts[i])
     modal.current?.showModal()
   }
   function apply(inserts:Insert[],message:string) {
@@ -167,7 +265,7 @@ export default function Desk({articles,initial,matched}:{articles:Article[],init
     </div>
   }
   function after(at:number) {
-    return <div key={at}>{band(at)}{blocks&&!preview&&<button className="w-full py-2 my-3 text-xs border border-dashed border-stone-400 text-stone-600 hover:text-primary" onClick={()=>configure(-1,at)}>+ Inserir bloco · {position(at)}</button>}</div>
+    return <div key={at}>{band(at)}{(blocks||catalog)&&!preview&&<button className="w-full py-2 my-3 text-xs border border-dashed border-stone-400 text-stone-600 hover:text-primary" onClick={()=>configure(-1,at,catalog?"corpus":"memoria")}>+ Inserir {catalog?"dossier":"bloco"} · {position(at)}</button>}</div>
   }
   const field="block mt-1 border rounded w-full p-2 text-sm bg-white"
   function story(a:Article,i:number,kind:"hero"|"side"|"normal"|"wide"|"pair") {
@@ -221,11 +319,34 @@ export default function Desk({articles,initial,matched}:{articles:Article[],init
       </div>
       <div className={preview?"":"grid gap-4 lg:grid-cols-[340px_minmax(0,1fr)] items-start"}>
         {!preview&&<aside className="bg-white border p-4 lg:sticky lg:top-3 min-w-0">
-          <div className="flex mb-4 gap-1">
-            <button className={blocks?btn:red} onClick={()=>showBlocks(false)}>Artigos</button>
-            <button className={blocks?red:btn} onClick={()=>showBlocks(true)}>Blocos e publicidade</button>
+          <div className="flex flex-wrap mb-3 gap-1">
+            <button className={(blocks||catalog?btn:red)+" !px-2"} onClick={()=>{showBlocks(false);showCatalog(false)}}>Artigos</button>
+            <button className={(catalog?red:btn)+" !px-2"} onClick={()=>showCatalog(true)}>Dossiers</button>
+            <button className={(blocks&&!catalog?red:btn)+" !px-2"} onClick={()=>{showBlocks(true);showCatalog(false)}}>Blocos</button>
           </div>
-          {blocks?<div>
+          {catalog?<div>
+            <h2 className="font-bold text-xl">Dossiers em faixa</h2>
+            <p className="my-2 text-xs text-stone-600">Cada faixa vai buscar as peças ao arquivo da rubrica. Escolha a posição e o número de artigos em Editar.</p>
+            <div className="overflow-y-auto max-h-80 lg:max-h-[calc(100vh-290px)]">
+              {series.map((k,n)=>{
+                const found=e.inserts.map((b,i)=>({b,i})).filter(({b})=>b.kind===k)
+                return <div key={k} className="border-t py-2">
+                  <div className="text-sm font-bold">{dossiers[k]}</div>
+                  {found.map(({b,i})=><div key={i} className="flex items-center gap-2 text-xs py-1">
+                    <span className="mr-auto text-stone-600">{position(anchor(b))} · {b.count??12}</span>
+                    <button className="font-semibold py-1" onClick={()=>configure(i)}>Editar</button>
+                    <button className="text-primary py-1" onClick={()=>apply(e.inserts.filter((_,j)=>j!==i),dossiers[k]+" · retirado")}>Retirar</button>
+                  </div>)}
+                  {!found.length&&<button className="text-primary text-sm py-1 font-semibold" onClick={()=>configure(-1,defaults[n].at,k)}>+ Inserir {dossiers[k]}</button>}
+                </div>
+              })}
+            </div>
+            <div className="flex justify-between pt-2 gap-2">
+              <button className="text-xs underline" onClick={()=>apply([...e.inserts,...defaults.filter(d=>!e.inserts.some(b=>d.kind===b.kind))],"Dossiers repostos")}>Inserir os que faltam</button>
+              <button className="text-xs underline" onClick={()=>apply(e.inserts.filter(b=>!isSeries(b.kind)),"Dossiers retirados")}>Retirar dossiers</button>
+            </div>
+          </div>:blocks?<div>
+            <h2 className="font-bold mb-2">Blocos e publicidade</h2>
             <button className={red+" w-full"} onClick={()=>configure(-1)}>+ Inserir bloco</button>
             <p className="text-xs text-stone-600 my-3">Os blocos mantêm o lugar quando muda a manchete. As setas ordenam blocos na mesma faixa.</p>
             <div className="max-h-72 lg:max-h-[calc(100vh-285px)] overflow-y-auto">
@@ -298,8 +419,9 @@ export default function Desk({articles,initial,matched}:{articles:Article[],init
       }}>
         <div className="flex items-center justify-between"><h2 className="font-bold text-2xl">{index<0?"Inserir bloco":"Editar bloco"}</h2><button type="button" aria-label="Fechar" onClick={()=>modal.current?.close()}><X/></button></div>
         <label className="block">Conteúdo<select className={field} value={draft.kind} onChange={ev=>edit({...blank(ev.target.value as Kind,draft.at,draft.width),phone:draft.phone})}>
-          {Object.entries(titles).map(([v,label])=><option key={v} value={v}>{label}</option>)}
+          {Object.entries(titles).filter(([v])=>!catalog||!isSeries(draft.kind)||isSeries(v)).map(([v,label])=><option key={v} value={v}>{label}</option>)}
         </select></label>
+        {isSeries(draft.kind)&&<label className="block">Artigos na faixa horizontal<select className={field} value={draft.count??12} onChange={ev=>edit({...draft,count:Number(ev.target.value)})}>{[4,6,8,12].map(n=><option key={n} value={n}>Até {n} artigos</option>)}</select></label>}
         {flexible(draft.kind)&&<>
           <label className="block">Título<input className={field} required maxLength={180} value={draft.title} onChange={ev=>edit({...draft,title:ev.target.value})}/></label>
           {draft.kind!=="linha"&&<>
