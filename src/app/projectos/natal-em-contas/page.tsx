@@ -125,7 +125,7 @@ export default async function Page({
           <p>Contratos exclusivos da quadra, por ordem decrescente de valor.</p>
           <ol role="list" className="list-none p-0">
             {top.map((r, i) => (
-              <li key={r.key}>
+              <li key={r.key} style={{ display: "block" }}>
                 <ContractSummary
                   rank={i + 1}
                   name={r.places.join(" e ") || r.buyer}
@@ -171,7 +171,7 @@ export default async function Page({
               </p>
               <ol role="list" className="list-none p-0">
                 {rankingByTown().map((g, i) => (
-                  <li key={g.name}>
+                  <li key={g.name} style={{ display: "block" }}>
                     <ContractSummary
                       rank={i + 1}
                       name={g.name}
@@ -197,7 +197,7 @@ export default async function Page({
               </p>
               <ol role="list" className="list-none p-0">
                 {local.map((g, i) => (
-                  <li key={g.key}>
+                  <li key={g.key} style={{ display: "block" }}>
                     <ContractSummary
                       rank={i + 1}
                       name={g.key}
@@ -256,7 +256,7 @@ export default async function Page({
         </p>
         <ol role="list" className="my-4 list-none p-0">
           {suppliers.map((g, i) => (
-            <li key={g.key}>
+            <li key={g.key} style={{ display: "block" }}>
               <ContractSummary
                 rank={i + 1}
                 name={g.name}
