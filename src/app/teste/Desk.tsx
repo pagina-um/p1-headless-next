@@ -457,7 +457,60 @@ import { NewsStoryCommon } from "@/components/blocks/NewsStory/NewsStoryCommon"
 import { twMerge } from "tailwind-merge"
 import { order } from "./model"
 
-type LayoutState = { stories:string[]; extras:string[]; mobile:string[]|null }
+import { createPortal } from "react-dom"
+type Unit={uid:string;source:number;card?:Insert;x:number;w:number;h:number;heading?:string;hide?:string}
+type LayoutState = { stories:string[]; units:Unit[]; sequence:string[]; mobile:string[]|null }
+const pickKind=(b:Block):Kind=>{
+  if(b.blockType==="category")return series.find(k=>fold(dossiers[k]).replace(/[^a-z0-9]/g,"")===fold(b.wpCategoryName).replace(/[^a-z0-9]/g,""))||"corpus"
+  if(b.blockType==="story")return "linha"
+  const k=b.type.replace(/Vertical|Horizontal/g,"")
+  if(Object.prototype.hasOwnProperty.call(titles,k))return k as Kind
+  const types:Record<string,Kind>={revistaSemanal:"semanal",revistaCultura:"suplemento",videoDestaque:"video",culturaBanner:"cultura",donation:"apoio",newsletter:"boletim",culturaFacebook:"facebook",bookPresale:"shopBrasCubas",bookPresalePrimado:"shopPrimado",bookPresaleValores:"shopValores"}
+  return types[k]||"chamada"
+}
+function heightFor(k:Kind,w:number){
+  if(isSeries(k))return 7
+  if(k==="linha")return 2
+  if(k==="anuncio"||k==="chamada"||k==="video")return 8
+  if(k==="memoria")return w<=4?7:5
+  if(k==="cultura"||k==="facebook")return 2
+  if(k.startsWith("shop"))return w<=4?6:3
+  return k==="semanal"||k==="suplemento"?5:3
+}
+function afterId(list:string[],uid:string,after:string){
+  const next=list.filter(id=>id!==uid)
+  next.splice(after===""?0:next.indexOf(after)+1,0,uid)
+  return next
+}
+function positions(items:Unit[]){
+  const bottom=Array(10).fill(0) as number[]
+  const result=new Map<string,number>()
+  let last=0
+  for(const item of items){
+    if(item.hide==="desktop")continue
+    const y=Math.max(last,...bottom.slice(item.x,item.x+item.w))
+    result.set(item.uid,y)
+    bottom.fill(y+item.h,item.x,item.x+item.w)
+    last=y
+  }
+  return result
+}
+function Frame({children,phone}:{children:React.ReactNode;phone:boolean}){
+  const [body,mount]=useState<HTMLElement|null>(null)
+  return <div className="overflow-auto bg-stone-200" style={{height:"calc(100dvh - 60px)"}}>
+    <iframe data-cover="" title={phone?"Pré-visualização móvel":"Pré-visualização de computador"} className="mx-auto bg-white h-full border-0" style={{width:phone?390:1320,maxWidth:phone?"100%":"none"}}
+      onLoad={ev=>{
+        const doc=ev.currentTarget.contentDocument
+        if(!doc)return
+        doc.documentElement.lang="pt"
+        doc.body.className=document.body.className
+        document.querySelectorAll('link[rel="stylesheet"],style').forEach(el=>doc.head.appendChild(el.cloneNode(true)))
+        mount(doc.body)
+      }} srcDoc="<!doctype html><html><head></head><body></body></html>"/>
+    {body&&createPortal(children,body)}
+  </div>
+}
+
 type ReplicaProps = { articles:Article[]; posts:Record<string,StoryPost>; blocks:Block[];
   parts:React.ReactNode[]; mast:React.ReactNode; foot:React.ReactNode; stamp:string }
 function storyId(b:StoryBlock){return b.historiaSlug?"historia:"+b.historiaSlug:String(b.databaseId)}
@@ -477,12 +530,12 @@ function labelOf(b:Block){
 }
 export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaProps) {
   const visual=blocks.slice().sort((a,b)=>a.gridPosition.y-b.gridPosition.y||a.gridPosition.x-b.gridPosition.x)
-  const slots=visual.filter((b):b is StoryBlock=>b.blockType==="story")
-  const other=visual.filter(b=>b.blockType!=="story")
+  const slots=blocks.filter((b):b is StoryBlock=>b.blockType==="story")
+  
   const regular=slots.map(storyId)
   const phoneSlots=blocks.filter((b):b is StoryBlock=>b.blockType==="story")
   const pool=order(regular,articles.map(a=>a.id))
-  const base:LayoutState={stories:pool,extras:other.map(b=>b.uId),mobile:null}
+  const base:LayoutState={stories:pool,mobile:null,sequence:blocks.map(b=>b.uId),units:visual.map(b=>({uid:b.uId,source:blocks.indexOf(b),x:b.gridPosition.x,w:b.gridPosition.width,h:b.gridPosition.height}))}
   const [work,write]=useState(base)
   const [undo,history]=useState<LayoutState[]>([])
   const [original,compare]=useState(false)
@@ -493,7 +546,7 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
   const [section,tab]=useState(0)
   const [query,filter]=useState("")
   const panel=useRef<HTMLDialogElement>(null)
-  const keyName="p1:copia:"+stamp+":"+regular.join("-")
+  const keyName="p1:prova:3:"+base.sequence.join("-")
   const shown=original?base:work
   const byId=new Map(articles.map(a=>[a.id,a]))
   const storyAt=(state:LayoutState,b:StoryBlock)=>state.stories[slots.indexOf(b)]
@@ -501,26 +554,108 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
   const current=device?mobileList(work):work.stories
   useEffect(()=>{
     const mq=window.matchMedia("(max-width: 1023px)")
-    const update=()=>screen(mq.matches)
+    const update=()=>{screen(mq.matches);selectDevice(mq.matches)}
     update()
     mq.addEventListener("change",update)
     if(location.hash.startsWith("#capa="))switchView(true)
+    else restoreLocal(true)
     return ()=>mq.removeEventListener("change",update)
   },[])
+  const [picked,choose]=useState<Unit|null>(null)
+  const [draft,edit]=useState<Insert>(blank("memoria",3))
+  const [native,keep]=useState(false)
+  const [dest,moveTo]=useState("")
+  const [phoneDest,mobileTo]=useState("")
+  const [follow,linkPosition]=useState(false)
+  const [markers,mark]=useState(false)
+  const form=useRef<HTMLDialogElement>(null)
+  const field="block mt-1 border rounded w-full p-2 text-sm bg-white"
+  const mobileView=device
+  const getBlock=(u:Unit)=>blocks[u.source]
+  const isArticle=(u:Unit)=>u.source>=0&&getBlock(u).blockType==="story"
+  const kindOf=(u:Unit)=>u.card?.kind||pickKind(getBlock(u))
+  function nameOf(u:Unit){
+    if(isArticle(u)){
+      const b=getBlock(u) as StoryBlock
+      return (slots.indexOf(b)+1)+". "+(byId.get(storyAt(work,b))?.title||"Artigo").slice(0,55)
+    }
+    return u.heading||u.card?.title||(u.card?titles[u.card.kind]:labelOf(getBlock(u)))
+  }
+  const editing=picked&&work.units.some(x=>x.uid===picked.uid)
+  const ordered=work.sequence.map(id=>work.units.find(b=>b.uid===id)!)
+
+  const layout=positions(shown.units)
+  const originalGeometry=(data:LayoutState)=>data.units.length===base.units.length&&data.units.every((u,i)=>{
+    const p=base.units[i]
+    return p.uid===u.uid&&p.w===u.w&&p.x===u.x&&p.h===u.h&&u.hide!=="desktop"
+  })
+  const exact=originalGeometry(shown)
+  function openUnit(u?:Unit,duplicate=false){
+    const target=u||work.units.find(x=>x.uid===slots[2]?.uId)
+    const k=u?kindOf(u):section===1?"corpus":"memoria"
+    const cell=u||{uid:"",source:-1,x:0,w:10,h:heightFor(k,10)}
+    const item={...cell,uid:!u||duplicate?crypto.randomUUID():cell.uid}
+    choose(item)
+    keep(!cell.card&&cell.source>=0)
+    edit(cell.card||blank(k,3))
+    const previous=(items:Unit[])=>items[items.findIndex(v=>v.uid===target?.uid)-(u&&!duplicate?1:0)]?.uid||""
+    moveTo(previous(work.units));mobileTo(previous(ordered));linkPosition(!u||duplicate)
+    form.current?.showModal()
+    if(form.current)form.current.scrollTop=0
+  }
+  const [focusId,focus]=useState("")
+  function showPage(){
+    compare(false);form.current?.close();panel.current?.close()
+    const uid=focusId
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const doc=document.querySelector("iframe[data-cover]")?.ownerDocument||document
+      const inner=doc.querySelector<HTMLIFrameElement>("iframe[data-cover]")?.contentDocument||doc
+      if(uid)inner.getElementById("slot-"+uid)?.scrollIntoView({block:"center"})
+    }))
+  }
+  function applyUnit(){
+    if(!picked||(!native&&!valid(draft)))return
+    const saved={...picked,card:native?undefined:draft,h:picked.h+(picked.heading&&!work.units.find(x=>x.uid===picked.uid)?.heading&&picked.h<40?1:0)}
+    const units=work.units.filter(u=>u.uid!==saved.uid)
+    units.splice(dest===""?0:units.findIndex(u=>u.uid===dest)+1,0,saved)
+    const sequence=afterId(work.sequence,saved.uid,follow?dest:phoneDest)
+    commit({...work,units,sequence},nameOf(saved)+" · alterações aplicadas")
+    focus(saved.uid);tab(isSeries(kindOf(saved))?1:2)
+    if(saved.hide==="phone")selectDevice(false)
+    if(saved.hide==="desktop")selectDevice(true)
+    form.current?.close()
+    if(!panel.current?.open)requestAnimationFrame(()=>document.getElementById("slot-"+saved.uid)?.scrollIntoView({block:"center"}))
+  }
+  function drop(u:Unit){
+    commit({...work,units:work.units.filter(x=>x.uid!==u.uid),sequence:work.sequence.filter(x=>x!==u.uid)},nameOf(u)+" · retirado. Pode anular.")
+    focus("")
+  }
+  function cellBody(u:Unit){
+    if(isArticle(u))return renderStory(getBlock(u) as StoryBlock)
+    const content=u.card?<Card b={u.card} vertical={device||u.w<=4} slot={u.uid}/>:parts[u.source]
+    if(!u.heading)return content
+    return <div className="flex flex-col h-full"><h2 className="text-xl font-bold mb-2">{u.heading}</h2><div className="min-h-0 flex-1">{content}</div></div>
+  }
+
   function commit(next:LayoutState,msg:string){
     history([...undo.slice(-29),work]);write(next);compare(false);report(msg)
   }
   function changeStory(id:string,n:number,swap:boolean){
     const changed=place(current,id,n,swap)
+    focus(slots[n].uId)
     commit(device?{...work,mobile:changed}:{...work,stories:changed},device?"Ordem móvel alterada":"Ordem alterada")
   }
-  function restoreLocal(){
+  function restoreLocal(automatic=false){
     try{
-      const data=JSON.parse(localStorage.getItem(keyName)||"null")
-      if(!data||!Array.isArray(data.stories)||!Array.isArray(data.extras)||data.extras.length!==base.extras.length||
-        !base.extras.every(id=>data.extras.includes(id)))throw Error()
-      commit({stories:order(data.stories,pool),extras:data.extras,mobile:data.mobile?order(data.mobile,pool):null},"Ensaio recuperado")
-    }catch{report("Sem ensaio compatível neste navegador.")}
+      const data:LayoutState=JSON.parse(localStorage.getItem(keyName)||"null")
+      if(!data||!Array.isArray(data.stories)||!Array.isArray(data.sequence)||!Array.isArray(data.units)||
+        data.units.length!==data.sequence.length||new Set(data.sequence).size!==data.units.length||
+        !data.units.every(u=>data.sequence.includes(u.uid)&&Number.isInteger(u.source)&&u.source>=-1&&u.source<blocks.length&&
+          (u.card?valid(u.card):u.source>=0)&&u.x>=0&&u.w>0&&u.x+u.w<=10&&u.h>0&&u.h<=40)||
+        !slots.every(b=>data.units.some(u=>u.uid===b.uId&&u.source===blocks.indexOf(b))))throw Error()
+      const next={stories:order(data.stories,pool),units:data.units,sequence:data.sequence,mobile:data.mobile?order(data.mobile,pool):null}
+      if(automatic){write(next);report("Ensaio guardado recuperado")}else commit(next,"Ensaio recuperado")
+    }catch{if(!automatic)report("Sem ensaio compatível neste navegador.")}
   }
   function remember(){
     try{localStorage.setItem(keyName,JSON.stringify(work));report("Ensaio guardado neste navegador")}
@@ -531,7 +666,7 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
     write(undo[undo.length-1]);history(undo.slice(0,-1));compare(false);report("Alteração anulada")
   }
   function renderStory(b:StoryBlock){
-    const id=small&&shown.mobile?shown.mobile[phoneSlots.indexOf(b)]:storyAt(shown,b)
+    const id=device&&shown.mobile?shown.mobile[phoneSlots.indexOf(b)]:storyAt(shown,b)
     const source=slots.find(item=>storyId(item)===id)
     const post=posts[id]
     const story=source===b?b:{...b,title:source?.title,antetitulo:source?.antetitulo,
@@ -541,51 +676,57 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
     return <NewsStoryCommon story={story} data={post?{post}:undefined} error={undefined} isAdmin={false}/>
   }
   const dirty=JSON.stringify(work)!==JSON.stringify(base)
-  const seriesCount=other.filter(b=>b.blockType==="category").length
+  const seriesCount=shown.units.filter(u=>!isArticle(u)&&isSeries(kindOf(u))).length
   function goTemplates(){
     panel.current?.close();switchView(true);window.scrollTo(0,0)
   }
-  if(templates)return <>
-    <div className="bg-stone-900 text-white text-center text-sm p-2"><button className="underline" onClick={()=>{switchView(false);window.scrollTo(0,0)}}>← Voltar à cópia da capa</button> · Modelos alternativos</div>
-    <Desk articles={articles} initial={work.stories} matched={slots.length}/>
-  </>
-  return <>
+  const page=<>
     {mast}
     <main className="max-w-7xl mx-auto pb-8">
       <div className="layout grid grid-cols-1 lg:grid-cols-10 gap-4 lg:mt-4 lg:mx-4">
-        {blocks.map((b,i)=>{
-          const p=b.gridPosition
-          const index=b.blockType==="story"?i:blocks.findIndex(x=>x.uId===shown.extras[base.extras.indexOf(b.uId)])
-          return <div key={b.uId} style={{"--p1-row":(p.y+1)+" / span "+p.height} as React.CSSProperties}
-            className={twMerge("col-span-1","lg:col-start-"+(p.x+1),"lg:col-span-"+p.width,"lg:[grid-row:var(--p1-row)]",i===0&&"max-md:mt-4")}>
-            {b.blockType==="story"?renderStory(b):parts[index]}
+        {shown.sequence.map((uid,i)=>{
+          const u=shown.units.find(v=>v.uid===uid)!
+          if(u.hide===(device?"phone":"desktop"))return null
+          const y=exact?getBlock(u).gridPosition.y:layout.get(uid)??0
+          return <div key={uid} id={"slot-"+uid} style={{"--p1-row":(y+1)+" / span "+u.h,"--p1-col":(u.x+1)+" / span "+u.w} as React.CSSProperties}
+            className={twMerge("relative col-span-1 lg:[grid-column:var(--p1-col)] lg:[grid-row:var(--p1-row)]",i===0&&"max-md:mt-4")}>
+            {markers&&!original&&!isArticle(u)&&<button className="absolute z-30 right-1 top-1 bg-stone-900 text-white shadow px-3 py-2 text-sm rounded" onClick={()=>openUnit(u)}>Editar · {isSeries(kindOf(u))?"Dossier":"Bloco"}</button>}
+            {cellBody(u)}
           </div>
         })}
       </div>
     </main>
     {foot}
     <div className="h-16"/>
+  </>
+  if(templates)return <>
+    <div className="bg-stone-900 text-white text-center text-sm p-2"><button className="underline" onClick={()=>{switchView(false);window.scrollTo(0,0)}}>← Voltar à cópia da capa</button> · Modelos alternativos</div>
+    <Desk articles={articles} initial={work.stories} matched={slots.length}/>
+  </>
+  return <>
+    {device===small?page:<Frame phone={device}>{page}</Frame>}
     <nav aria-label="Ensaio de paginação" className="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-gray-300 shadow-lg">
-      <div className="max-w-7xl mx-auto flex gap-2 items-center p-2 text-sm">
-        <b className="text-primary text-xs uppercase tracking-wide">{original?"Original":dirty?"Ensaio":"Cópia"}</b>
-        <span className="hidden lg:block">{slots.length} artigos · {seriesCount} dossiers · {other.length-seriesCount} blocos</span>
-        <span className="hidden xl:block text-stone-500 text-xs">{stamp}</span>
+      <div className="max-w-7xl mx-auto flex flex-wrap sm:flex-nowrap gap-1 sm:gap-2 items-center p-2 text-sm">
+        <b className="hidden sm:block text-primary text-xs uppercase tracking-wide">{original?"Original":dirty?"Ensaio":"Cópia"}</b>
+        <span className="hidden lg:block">{slots.length} artigos · {seriesCount} dossiers · {shown.units.length-slots.length-seriesCount} blocos</span>
+        <button className={btn+" !px-1"} onClick={()=>selectDevice(!device)}>{device?"Computador":"Telemóvel"}</button>
         <div className="flex-1"/>
         <button className={btn+" hidden md:inline-flex"} onClick={goTemplates}>Modelos</button>
+        {!original&&<button className={btn+" hidden sm:inline-flex"} onClick={()=>mark(!markers)}>{markers?"Ocultar botões":"Editar na página"}</button>}
         {dirty&&<button className={btn} onClick={()=>compare(!original)}>{original?"Ver ensaio":"Ver original"}</button>}
-        <button className={red} onClick={()=>{selectDevice(small);panel.current?.showModal()}}>Editar cópia</button>
+        <button className={red+" !px-2"} onClick={()=>{compare(false);panel.current?.showModal()}}>Editar cópia</button>
       </div>
     </nav>
     <dialog ref={panel} className="m-0 ml-auto h-[100dvh] max-h-[100dvh] w-full max-w-xl p-0 backdrop:bg-black/30 text-stone-900">
       <header className="sticky top-0 bg-white z-10 p-4 border-b shadow-sm">
         <div className="flex items-center justify-between"><h2 className="font-bold text-2xl">Ensaio de capa</h2>
-          <button className={red} onClick={()=>{compare(false);panel.current?.close()}}>Ver capa</button></div>
+          <button className={red} onClick={showPage}>Ver capa</button></div>
         <p className="text-xs mt-1 text-stone-600">Cópia de {stamp} · Sem publicação no jornal</p>
         <div className="flex flex-wrap gap-1 my-3">
           <button className={btn+" !px-2"} onClick={revert} disabled={!undo.length}>Anular</button>
           <button className={btn+" !px-2"} onClick={()=>commit(base,"Cópia reposta")}>Repor original</button>
           <button className={btn+" !px-2"} onClick={remember}>Guardar</button>
-          <button className={btn+" !px-2"} onClick={restoreLocal}>Recuperar</button>
+          <button className={btn+" !px-2"} onClick={()=>restoreLocal()}>Recuperar</button>
           <button className={btn+" !px-2"} onClick={goTemplates}>Modelos</button>
         </div>
         <div role="status" className="text-xs text-primary mb-2">{notice||"As alterações ficam apenas neste navegador."}</div>
@@ -597,9 +738,10 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
           <button className={device?red:btn} onClick={()=>selectDevice(true)}>Telemóvel</button>
           {work.mobile&&<button className="text-xs underline" onClick={()=>commit({...work,mobile:null},"Prioridades móveis de origem")}>Voltar a ligar</button>}
         </div>
-        <p className="text-xs text-stone-600">{device?"Uma alteração aqui separa a ordem móvel. Veja o resultado num ecrã estreito.":"Mover faz descer as outras peças. Trocar permuta os dois artigos."}</p>
+        <p className="text-xs text-stone-600">{device?"Uma alteração aqui separa a ordem móvel. Ver capa abre a prova móvel.":"Mover faz descer as outras peças. Trocar permuta os dois artigos."}</p>
         <input placeholder="Pesquisar título ou autor" aria-label="Pesquisar título ou autor" className="mt-2 border rounded w-full p-2" value={query} onChange={ev=>filter(ev.target.value)}/></>:
-        <p className="text-sm mt-2">Troque conteúdos entre espaços da mesma dimensão. Os modelos alternativos permitem inserir novas faixas.</p>}
+        <div className="flex gap-2 mt-3"><button className={red} onClick={()=>openUnit()}>+ Inserir {section===1?"dossier":"bloco"}</button>
+          <button className={btn} onClick={()=>{mark(true);panel.current?.close()}}>Editar na página</button></div>}
       </header>
       <div className="px-4 pb-8">
       {section===0?current.map((id,i)=>{
@@ -616,21 +758,84 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
             </select>)}
           </div>
         </div>
-      }):other.map((slot,i)=>{
-        const b=other.find(x=>x.uId===work.extras[i])!
-        if((section===1)!==(b.blockType==="category"))return null
-        const p=slot.gridPosition
-        const targets=other.map((x,j)=>({x,j})).filter(({x,j})=>j!==i&&x.gridPosition.width===p.width&&x.gridPosition.height===p.height)
-        return <div className="border-b py-3" key={slot.uId}>
-          <div className="text-xs text-stone-500">Linha {p.y+1} · coluna {p.x+1} · {p.width} × {p.height}</div>
-          <p className="font-bold">{labelOf(b)}</p>
-          {targets.length>0&&<select aria-label={"Trocar "+labelOf(b)} className="w-full bg-white text-sm border p-2 mt-2" value="" onChange={ev=>commit({...work,extras:place(work.extras,b.uId,Number(ev.target.value),true)},"Blocos trocados")}>
+      }):work.units.map((u,i)=>{
+        if(isArticle(u)||(section===1)!==isSeries(kindOf(u)))return null
+        const targets=work.units.filter(x=>x.uid!==u.uid&&!isArticle(x)&&x.w===u.w&&x.h===u.h)
+        return <div className="border-b py-3" key={u.uid}>
+          <div className="text-xs text-stone-500">Posição {i+1} · coluna {u.x+1} · {u.w} × {u.h} {u.hide==="phone"?"· Só computador":u.hide==="desktop"?"· Só telemóvel":""}</div>
+          <p className="font-bold">{nameOf(u)}</p>
+          <div className="flex gap-2 mt-2 flex-wrap">
+            <button className={red} onClick={()=>openUnit(u)}>Editar</button>
+            <button className={btn} onClick={()=>openUnit(u,true)}>Duplicar</button>
+            <button className={btn} onClick={()=>drop(u)}>Retirar</button>
+          </div>
+          {targets.length>0&&<select aria-label={"Trocar "+nameOf(u)} className="w-full bg-white text-sm border p-2 mt-2" value="" onChange={ev=>{
+            const v=targets[Number(ev.target.value)]
+            const swap=(a:Unit,b:Unit)=>({...b,x:a.x,w:a.w,h:a.h,uid:a.uid})
+            commit({...work,units:work.units.map(x=>x===u?swap(u,v):x===v?swap(v,u):x)},"Blocos trocados")
+            focus(v.uid)
+          }}>
             <option value="" disabled>Trocar com…</option>
-            {targets.map(({x,j})=><option key={j} value={j}>{labelOf(other.find(o=>o.uId===work.extras[j])!)} · linha {x.gridPosition.y+1}</option>)}
+            {targets.map((x,j)=><option key={x.uid} value={j}>{nameOf(x)} · posição {work.units.indexOf(x)+1}</option>)}
           </select>}
         </div>
       })}
       </div>
+    </dialog>
+    <dialog ref={form} className="w-[96%] max-w-lg max-h-[92dvh] rounded p-0 backdrop:bg-black/40">
+      {picked&&<form className="space-y-3 text-sm p-5" onSubmit={ev=>{ev.preventDefault();applyUnit()}}>
+        <div className="flex items-start gap-2 justify-between"><h2 className="text-xl font-bold">{editing?"Editar":"Inserir"} {isSeries(draft.kind)?"dossier":"bloco"}</h2><button aria-label="Cancelar" type="button" onClick={()=>form.current?.close()}><X/></button></div>
+        <label className="block">Conteúdo<select className={field} value={native?"native":draft.kind} onChange={ev=>{
+          const v=ev.target.value
+          if(v==="native"){keep(true);edit(blank(pickKind(getBlock(picked)),3));choose({...picked,h:getBlock(picked).gridPosition.height});return}
+          const k=v as Kind
+          keep(false);edit(blank(k,3));choose({...picked,h:heightFor(k,picked.w)})
+        }}>
+          {picked.source>=0&&<option value="native">Original · {labelOf(getBlock(picked))}</option>}
+          <optgroup label="Dossiers">{series.map(k=><option key={k} value={k}>{titles[k]}</option>)}</optgroup>
+          <optgroup label="Blocos e publicidade">{Object.entries(titles).filter(([k])=>!isSeries(k)).map(([k,v])=><option key={k} value={k}>{v}</option>)}</optgroup>
+        </select></label>
+        {native&&isSeries(draft.kind)&&<label className="block">Artigos na faixa horizontal<select className={field} value="" onChange={ev=>{keep(false);edit({...draft,count:Number(ev.target.value)});choose({...picked,h:7})}}>
+          <option value="">Formato actual do jornal</option>{[4,6,8,12].map(n=><option key={n} value={n}>Até {n} artigos</option>)}</select></label>}
+        {!native&&<>
+        {isSeries(draft.kind)&&<label className="block">Artigos na faixa horizontal<select className={field} value={draft.count??12} onChange={ev=>edit({...draft,count:Number(ev.target.value)})}>{[4,6,8,12].map(n=><option key={n} value={n}>Até {n} artigos</option>)}</select></label>}
+        {flexible(draft.kind)&&<>
+          <label className="block">Título<input className={field} required maxLength={180} value={draft.title} onChange={ev=>edit({...draft,title:ev.target.value})}/></label>
+          {draft.kind!=="linha"&&<>
+            <label className="block">Ligação {draft.kind==="video"?"do YouTube":""}<input className={field} type="url" required maxLength={1600} placeholder="https://" value={draft.url} onChange={ev=>edit({...draft,url:ev.target.value.trim()})}/></label>
+            {draft.kind!=="video"&&<label className="block">Endereço da imagem (facultativo)<input className={field} type="url" maxLength={1600} placeholder="https://" value={draft.image} onChange={ev=>edit({...draft,image:ev.target.value.trim()})}/></label>}
+            <label className="block">Texto (facultativo)<textarea className={field} maxLength={420} value={draft.text} onChange={ev=>edit({...draft,text:ev.target.value})}/></label>
+          </>}
+        </>}
+
+        </>}
+        <label className="block">Chamada acima do conteúdo (facultativa)<input className={field} maxLength={100} value={picked.heading||""} onChange={ev=>choose({...picked,heading:ev.target.value})}/></label>
+        <label className="block">Posição no computador<select className={field} value={dest} onChange={ev=>{moveTo(ev.target.value);linkPosition(true)}}>
+          <option value="">Antes da manchete</option>
+          {work.units.filter(u=>u.uid!==picked.uid).map((u,i)=><option key={u.uid} value={u.uid}>Após {rank(i)} · {nameOf(u)}</option>)}
+        </select></label>
+        <div className="grid grid-cols-2 gap-3">
+          <label>Largura e coluna<select className={field} value={picked.x+"/"+picked.w} onChange={ev=>{
+            const [x,w]=ev.target.value.split("/").map(Number)
+            choose({...picked,x,w,h:native?picked.h:heightFor(draft.kind,w)})
+          }}>
+            {Array.from(new Set([...(picked.source>=0?[getBlock(picked).gridPosition.x+"/"+getBlock(picked).gridPosition.width]:[]),"0/10","0/7","7/3","0/5","5/5"])).map(v=><option key={v} value={v}>{({"0/10":"Faixa inteira","0/7":"Principal · 70%","7/3":"Lateral · 30%","0/5":"Esquerda · 50%","5/5":"Direita · 50%"} as Record<string,string>)[v]||"Original · "+v.split("/")[1]+"/10"}</option>)}
+          </select></label>
+          <label>Altura (linhas)<input type="number" min={1} max={40} className={field} value={picked.h||""} required onChange={ev=>choose({...picked,h:Number(ev.target.value)})}/></label>
+        </div>
+        <label className="block">Posição no telemóvel<select className={field} value={follow?"follow":phoneDest} onChange={ev=>{linkPosition(ev.target.value==="follow");mobileTo(ev.target.value)}}>
+          <option value="follow">Seguir a alteração no computador</option><option value="">Antes da manchete</option>
+          {ordered.filter(u=>u.uid!==picked.uid).map((u,i)=><option key={u.uid} value={u.uid}>Após {rank(i)} · {nameOf(u)}</option>)}
+        </select></label>
+        <label className="block">Mostrar em<select className={field} value={picked.hide||""} onChange={ev=>choose({...picked,hide:ev.target.value})}>
+          <option value="">Ambos os ecrãs</option><option value="phone">Só computador</option><option value="desktop">Só telemóvel</option>
+        </select></label>
+        {!native&&!valid(draft)&&<p className="text-primary">Preencha o título e as ligações HTTPS aplicáveis.</p>}
+        <div className="sticky bottom-0 bg-white pt-2 flex gap-2">
+          <button type="submit" className={red+" flex-1 disabled:opacity-50"} disabled={!native&&!valid(draft)}>{editing?"Aplicar alterações":"Inserir na capa"}</button>
+          <button type="button" className={btn} onClick={()=>form.current?.close()}>Cancelar</button>
+        </div>
+      </form>}
     </dialog>
   </>
 }
