@@ -496,6 +496,31 @@ function positions(items:Unit[]){
   }
   return result
 }
+const dropModes=["before","swap","after"] as const
+type DropMode=typeof dropModes[number]
+const dropLabel={before:"Antes",swap:"Trocar",after:"Depois"}
+function moveOnCover(state:LayoutState,from:string,to:string,mode:DropMode,phone:boolean):LayoutState{
+  const ids=phone?state.sequence:state.units.map(u=>u.uid)
+  if(from===to||!ids.includes(from)||!ids.includes(to))return state
+  const next=ids.filter(id=>id!==from)
+  if(mode==="swap"){
+    next.splice(next.indexOf(to),1,from)
+    next.splice(ids.indexOf(from),0,to)
+  }else next.splice(next.indexOf(to)+(mode==="after"?1:0),0,from)
+  if(phone)return {...state,sequence:next}
+  const items=new Map(state.units.map(u=>[u.uid,u]))
+  const source=items.get(from)!,target=items.get(to)!
+  const units=next.map(id=>{
+    const item=items.get(id)!
+    if(mode==="swap"&&(id===from||id===to)){
+      const other=id===from?target:source
+      return {...item,x:other.x,w:other.w}
+    }
+    if(id===from)return {...item,x:Math.min(target.x,10-item.w)}
+    return item
+  })
+  return {...state,units}
+}
 function Frame({children,phone}:{children:React.ReactNode;phone:boolean}){
   const [body,mount]=useState<HTMLElement|null>(null)
   return <div className="overflow-auto bg-stone-200" style={{height:"calc(100dvh - 60px)"}}>
@@ -531,10 +556,9 @@ function labelOf(b:Block){
 }
 export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaProps) {
   const visual=blocks.slice().sort((a,b)=>a.gridPosition.y-b.gridPosition.y||a.gridPosition.x-b.gridPosition.x)
-  const slots=blocks.filter((b):b is StoryBlock=>b.blockType==="story")
+  const fixedSlots=blocks.filter((b):b is StoryBlock=>b.blockType==="story")
   
-  const regular=slots.map(storyId)
-  const phoneSlots=blocks.filter((b):b is StoryBlock=>b.blockType==="story")
+  const regular=fixedSlots.map(storyId)
   const pool=order(regular,articles.map(a=>a.id))
   const base:LayoutState={stories:pool,mobile:null,sequence:blocks.map(b=>b.uId),units:visual.map(b=>({uid:b.uId,source:blocks.indexOf(b),x:b.gridPosition.x,w:b.gridPosition.width,h:b.gridPosition.height}))}
   const [work,write]=useState(base)
@@ -557,9 +581,13 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
   const keyName="p1:prova:3:"+base.sequence.join("-")
   const shown=original?base:work
   const byId=new Map(articles.map(a=>[a.id,a]))
-  const storyAt=(state:LayoutState,b:StoryBlock)=>state.stories[slots.indexOf(b)]
-  const mobileList=(state:LayoutState)=>state.mobile||order(phoneSlots.map(b=>storyAt(state,b)),state.stories)
-  const current=device?mobileList(work):work.stories
+  const slotMap=new Map(fixedSlots.map(b=>[b.uId,b]))
+  const desktopIds=(state:LayoutState)=>state.units.map(u=>u.uid).filter(id=>slotMap.has(id))
+  const desktopOrder=desktopIds(work)
+  const idsInView=device?work.sequence.filter(id=>slotMap.has(id)):desktopOrder.join("|")===desktopIds(base).join("|")?fixedSlots.map(b=>b.uId):desktopOrder
+  const slots=idsInView.map(id=>slotMap.get(id)!)
+  const assigned=device&&work.mobile?work.mobile:work.stories
+  const current=[...slots.map(b=>assigned[fixedSlots.indexOf(b)]),...assigned.slice(slots.length)]
   useEffect(()=>{
     const mq=window.matchMedia("(max-width: 1023px)")
     const update=()=>{screen(mq.matches);selectDevice(mq.matches)}
@@ -652,7 +680,8 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
     history([...undo.slice(-29),work]);write(next);compare(false);report(msg)
   }
   function changeStory(id:string,n:number,swap:boolean){
-    const changed=place(current,id,n,swap)
+    const view=place(current,id,n,swap)
+    const changed=[...fixedSlots.map(b=>view[slots.indexOf(b)]),...view.slice(slots.length)]
     focus(slots[n].uId)
     commit(device?{...work,mobile:changed}:{...work,stories:changed},device?"Ordem móvel alterada":"Ordem alterada")
   }
@@ -706,7 +735,7 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
     articleDialog.current?.close()
   }
   function renderStory(b:StoryBlock){
-    const id=device&&shown.mobile?shown.mobile[phoneSlots.indexOf(b)]:storyAt(shown,b)
+    const id=(device&&shown.mobile?shown.mobile:shown.stories)[fixedSlots.indexOf(b)]
     const source=slots.find(item=>storyId(item)===id)
     const post=posts[id]
     const story=source===b?b:{...b,title:source?.title,antetitulo:source?.antetitulo,
@@ -718,7 +747,7 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
     const pos=slots.indexOf(b)
     return <div className="flex flex-col h-full">
       <div role="group" aria-label={"Artigo "+(pos+1)} className="flex flex-wrap gap-1 items-center bg-stone-100 p-1 mb-1 text-xs font-semibold rounded">
-        <span className="px-1">{rank(pos)}</span>
+        {handle(b.uId)}<span className="px-1">{rank(pos)}</span>
         <button className="rounded px-2 py-2 bg-stone-900 text-white" onClick={()=>openArticle(id)}>Editar</button>
         {["Manchete","2.ª","3.ª"].slice(0,slots.length).map((label,n)=>
           <button key={n} className="bg-white border rounded px-2 py-2 hover:border-primary disabled:bg-primary disabled:text-white" disabled={pos===n}
@@ -747,10 +776,102 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
     window.history.replaceState(window.history.state,"",url)
   }
   const editingPage=markers&&!original
+  const [dragging,setDragging]=useState(false)
+  const [pickedMove,pickMove]=useState("")
+  const [targetHint,hint]=useState<{uid:string;mode:DropMode}|null>(null)
+  const cleanupMove=useRef<null|(()=>void)>(null)
+  useEffect(()=>{
+    pickMove("");hint(null);setDragging(false)
+    return ()=>cleanupMove.current?.()
+  },[editingPage,device,templates,work])
+  function moveUnit(from:string,to:string,mode:DropMode){
+    pickMove("");hint(null)
+    if(from===to)return
+    const a=work.units.find(u=>u.uid===from),b=work.units.find(u=>u.uid===to)
+    if(!a||!b)return
+    if(isArticle(a)&&isArticle(b)&&mode==="swap"){
+      changeStory(current[idsInView.indexOf(from)],idsInView.indexOf(to),true)
+      return
+    }
+    const next=moveOnCover(work,from,to,mode,device)
+    if(JSON.stringify(next)!==JSON.stringify(work))commit(next,(device?"Telemóvel":"Computador")+(mode==="swap"?" · posições trocadas":" · posição alterada"))
+  }
+  function beginMove(e:React.PointerEvent<HTMLButtonElement>,uid:string){
+    if(!e.isPrimary||e.button!==0)return
+    cleanupMove.current?.()
+    const node=e.currentTarget,doc=node.ownerDocument,win=doc.defaultView!
+    const pointer=e.pointerId,x0=e.clientX,y0=e.clientY
+    let x=x0,y=y0,started=false,frame=0,last=""
+    let dest:{uid:string;mode:DropMode}|null=null
+    node.setPointerCapture(pointer)
+    function locate(){
+      const cell=doc.elementFromPoint(x,y)?.closest<HTMLElement>("[data-move-id]")
+      const id=cell?.dataset.moveId
+      dest=null
+      if(cell&&id&&id!==uid){
+        const r=cell.getBoundingClientRect()
+        const f=(y-r.top)/r.height
+        dest={uid:id,mode:f<0.25?"before":f>0.75?"after":"swap"}
+      }
+      const key=dest?dest.uid+dest.mode:""
+      if(key!==last){last=key;hint(dest)}
+    }
+    function tick(){
+      const top=doc.querySelector("header")?.getBoundingClientRect().height||0
+      const bottom=win.innerHeight-(win===window?80:0)
+      const dy=y<top+50?-Math.min(24,(top+50-y)/3):y>bottom-60?Math.min(24,(y-bottom+60)/3):0
+      const dx=x<36?-12:x>win.innerWidth-36?12:0
+      if(dy||dx){win.scrollBy(dx,dy);locate()}
+      frame=win.requestAnimationFrame(tick)
+    }
+    function track(ev:PointerEvent){
+      if(ev.pointerId!==pointer)return
+      x=ev.clientX;y=ev.clientY
+      if(!started&&Math.hypot(x-x0,y-y0)>5){
+        started=true;setDragging(true);pickMove(uid);frame=win.requestAnimationFrame(tick)
+      }
+      if(started)locate()
+    }
+    function clean(){
+      win.cancelAnimationFrame(frame)
+      node.removeEventListener("pointermove",track)
+      node.removeEventListener("pointerup",finish)
+      node.removeEventListener("lostpointercapture",cancel)
+      node.removeEventListener("pointercancel",cancel)
+      doc.removeEventListener("keydown",key)
+      win.removeEventListener("blur",cancel)
+      if(node.hasPointerCapture(pointer))node.releasePointerCapture(pointer)
+      cleanupMove.current=null
+    }
+    function cancel(){clean();setDragging(false);pickMove("");hint(null)}
+    function key(ev:KeyboardEvent){if(ev.key==="Escape")cancel()}
+    function finish(ev:PointerEvent){
+      if(ev.pointerId!==pointer)return
+      track(ev);clean();setDragging(false)
+      if(!started){pickMove(pickedMove===uid?"":uid);return}
+      if(dest)moveUnit(uid,dest.uid,dest.mode)
+      else {pickMove("");hint(null)}
+    }
+    cleanupMove.current=clean
+    node.addEventListener("pointermove",track)
+    node.addEventListener("pointerup",finish)
+    node.addEventListener("lostpointercapture",cancel)
+    node.addEventListener("pointercancel",cancel)
+    doc.addEventListener("keydown",key)
+    win.addEventListener("blur",cancel)
+  }
+  function handle(uid:string){
+    return <button type="button" className="touch-none select-none cursor-grab active:cursor-grabbing bg-blue-800 text-white px-2 py-2 rounded text-xs font-bold"
+      title="Arraste ou seleccione e escolha outro lugar" aria-pressed={pickedMove===uid}
+      onPointerDown={e=>beginMove(e,uid)}
+      onClick={e=>{if(e.detail===0)pickMove(pickedMove===uid?"":uid)}}>⠿ Arrastar</button>
+  }
   const page=<>
+    {mast}
     <div className="bg-stone-900 text-white">
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 px-4 py-3">
         <span className="text-xs font-bold tracking-wider uppercase">PÁGINA UM · Testes</span>
+        {editingPage&&<span className="text-sm">Arraste para o centro para trocar, para cima ou para baixo para inserir.</span>}
         <div className="flex items-center flex-wrap gap-3">
           {editingPage&&<button className="text-sm underline" onClick={()=>panel.current?.showModal()}>Painel lateral</button>}
           <button type="button" className="inline-flex items-center gap-2 rounded bg-primary hover:bg-primary-dark text-white text-lg font-bold px-5 py-3 border border-white shadow" onClick={()=>setEditing(!editingPage)}>
@@ -759,16 +880,23 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
         </div>
       </div>
     </div>
-    <div className="relative [&>header]:!absolute">{mast}</div>
     <main className="max-w-7xl mx-auto pb-8">
       <div className={"layout grid grid-cols-1 lg:grid-cols-10 gap-4 lg:mt-4 lg:mx-4"+(markers&&!original?" lg:!auto-rows-[60px]":"")}>
         {shown.sequence.map((uid,i)=>{
           const u=shown.units.find(v=>v.uid===uid)!
           if(u.hide===(device?"phone":"desktop"))return null
           const y=exact?getBlock(u).gridPosition.y:layout.get(uid)??0
-          return <div key={uid} id={"slot-"+uid} style={{"--p1-row":(y+1)+" / span "+u.h,"--p1-col":(u.x+1)+" / span "+u.w} as React.CSSProperties}
+          const drop=targetHint?.uid===uid?targetHint.mode:null
+          return <div key={uid} data-move-id={editingPage?uid:undefined} id={"slot-"+uid} style={{"--p1-row":(y+1)+" / span "+u.h,"--p1-col":(u.x+1)+" / span "+u.w} as React.CSSProperties}
             className={twMerge("relative col-span-1 lg:[grid-column:var(--p1-col)] lg:[grid-row:var(--p1-row)]",i===0&&"max-md:mt-4")}>
-            {markers&&!original&&!isArticle(u)&&<button className="absolute z-30 right-1 top-1 bg-stone-900 text-white shadow px-3 py-2 text-sm rounded" onClick={()=>openUnit(u)}>Editar · {isSeries(kindOf(u))?"Dossier":"Bloco"}</button>}
+            {editingPage&&!isArticle(u)&&<div className="absolute z-30 left-1 top-1 flex gap-1 flex-wrap">{handle(uid)}<button className="bg-stone-900 text-white shadow px-2 py-2 text-xs rounded" onClick={()=>openUnit(u)}>Editar · {isSeries(kindOf(u))?"Dossier":"Bloco"}</button></div>}
+            {editingPage&&pickedMove===uid&&<div className="pointer-events-none absolute inset-0 z-30 ring-4 ring-blue-700 bg-blue-500/10"/>}
+            {editingPage&&pickedMove&&pickedMove!==uid&&!dragging&&<div className="absolute z-30 inset-x-0 top-12 flex flex-wrap justify-center gap-1 bg-white/95 p-1">
+              {dropModes.map(m=><button key={m} className="text-xs bg-blue-800 text-white rounded p-2" onClick={()=>moveUnit(pickedMove,uid,m)}>{dropLabel[m]}</button>)}
+            </div>}
+            {editingPage&&drop&&<div className={"pointer-events-none absolute z-30 inset-x-0 flex justify-center items-center bg-blue-600/20 border-4 border-blue-700 "+(drop==="before"?"top-0 h-1/4":drop==="after"?"bottom-0 h-1/4":"inset-y-0")}>
+              <strong className="text-sm text-white bg-blue-800 rounded px-3 py-2">{dropLabel[drop]}</strong>
+            </div>}
             {cellBody(u)}
           </div>
         })}
@@ -778,6 +906,7 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
     <div className="h-32 sm:h-16"/>
   </>
   if(templates)return <>
+    {mast}
     <div className="bg-stone-900 text-white text-center text-sm p-2"><button className="underline" onClick={()=>{switchView(false);window.scrollTo(0,0)}}>← Voltar à cópia da capa</button> · Modelos alternativos</div>
     <Desk articles={articles} initial={work.stories} matched={slots.length}/>
   </>
@@ -789,7 +918,7 @@ export function Replica({articles,posts,blocks,parts,mast,foot,stamp}:ReplicaPro
         <span className="hidden lg:block">{slots.length} artigos · {seriesCount} dossiers · {shown.units.length-slots.length-seriesCount} blocos</span>
         <button className={btn+" !px-1"} onClick={()=>selectDevice(!device)}>{device?"Computador":"Telemóvel"}</button>
         <div className="flex-1"/>
-        <button className={btn+" hidden md:inline-flex"} onClick={goTemplates}>Modelos</button>
+        {pickedMove&&editingPage?<button className={btn} onClick={()=>{cleanupMove.current?.();setDragging(false);pickMove("");hint(null)}}>Cancelar movimento</button>:<button className={btn+" hidden md:inline-flex"} onClick={goTemplates}>Modelos</button>}
         {markers&&!original&&<>
           {notice&&<div role="status" className="absolute bottom-full left-2 bg-stone-900 text-white px-3 py-2 rounded pointer-events-none">{notice}</div>}
           <button className={btn+" !px-2"} disabled={!undo.length} onClick={revert}>Anular</button>
